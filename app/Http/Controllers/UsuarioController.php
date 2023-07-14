@@ -1,0 +1,161 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Usuario;
+use App\Models\Role;
+use App\Models\RepositorySql as Sql;
+use App\Helpers\QueryFunctions;
+use App\Http\Repository\RepositorySql;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+/**
+ * Class UsuarioController
+ * @package App\Http\Controllers
+ */
+class UsuarioController extends Controller
+{
+
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $class          = Usuario::class;
+        $table          = 'usuarios';
+        $userModAtList  = $this->queryFunctions->getUsermodAt($class, $table);
+        $rolesList      = $this->queryFunctions->getRoles();
+
+        $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $id_rol         = isset($_GET['id_rol']) ? $_GET['id_rol'] : '';
+        $nombre         = isset($_GET['nombre']) ? $_GET['nombre'] : '';
+        $apellido       = isset($_GET['apellido']) ? $_GET['apellido'] : '';
+        $id_usuario     = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
+        /* $status_at      = !empty($status_at) ? $status_at : 'A'; */
+
+
+        $usuarios = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+           ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($id_rol, function ($query) use ($id_rol) {
+                return $query->orWhere('id_rol', $id_rol);
+            })
+            ->when($nombre, function ($query) use ($nombre) {
+                return $query->orWhere('nombre', 'LIKE', '%' . $nombre . '%');
+            })
+            ->when($apellido, function ($query) use ($apellido) {
+                return $query->orWhere('apellido', 'LIKE', '%' . $apellido . '%');
+            })
+            ->when($id_usuario, function ($query) use ($id_usuario) {
+                return $query->orWhere('id_usuario', $id_usuario);
+            })
+            ->paginate();
+
+        return view('usuario.index', compact('usuarios', 'userModAtList', 'rolesList'))->with('i', (request()->input('page', 1) - 1) * $usuarios->perPage());
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        $usuario = new Usuario();
+        $usuario->usermod_at = Auth::user()->id_usuario;
+        $usuario->updated_at = date('Y-m-d h:i:s');
+        $usuario->status_at = 'A';
+        $roles = Role::pluck('nombre', 'id_rol');
+        return view('usuario.create', compact('usuario', 'roles'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        request()->validate(Usuario::$rules);
+        $usuario = Usuario::create($request->all());
+        return redirect()->route('usuarios.index')->with('success', 'Usuario created successfully.');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id_usuario)
+    {
+        $usuario = Usuario::where('id_usuario', '=', $id_usuario)->firstOrFail();
+        $roles = Role::pluck('nombre', 'id_rol');
+        return view('usuario.show', compact('usuario', 'roles'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id_usuario)
+    {
+        $usuario = Usuario::where('id_usuario', '=', $id_usuario)->firstOrFail();
+        $roles = Role::pluck('nombre', 'id_rol');
+        return view('usuario.edit', compact('usuario', 'roles'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  Usuario $usuario
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id_usuario)
+    {
+        request()->validate(Usuario::$rules);
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
+
+        $datosForm = request()->except(['_token', '_method']);
+        Usuario::where('id_usuario', '=', $id_usuario)->update($datosForm);
+        return redirect()->route('usuarios.index')->with('success', 'Usuario updated successfully');
+    }
+
+    /**
+     * @param int $id
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Exception
+     */
+    public function destroy($id_usuario)
+    {
+        $usuario = Usuario::where('id_usuario', $id_usuario)->delete();
+        return redirect()->route('usuarios.index')->with('success', 'Usuario deleted successfully');
+    }
+
+    public function updateStatus()
+    {
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            Usuario::where('id_usuario', '=', $id)->update(array('status_at' => 'B'));
+        }
+    }
+}

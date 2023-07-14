@@ -1,0 +1,76 @@
+@extends('layouts.app')
+
+@php
+    $filtro = 'Novedades'
+@endphp
+
+@php
+    $status_at = 'Novedades'
+@endphp
+
+@section('content')
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="float-right">
+                    <a href="{{ route('novedades.create') }}" class="btn btn-circle btn-info float-right"  data-placement="left"><i class="fa fa-fw fa-file"></i></a>
+                    @include('general.filtros.index')
+                </div>
+    
+                <h4 class="card-title"><b>FORMULARIO DE NOVEDADES</b></h4>
+                <h6 class="card-subtitle">Registro de novedades por ausentismo a un programa académico</h6>
+                          
+                <div class="table-responsive m-t-40">
+                    <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
+                        <thead>
+                            <tr>
+                                <th><b>Id</b></th>
+								<th><b>Tipo Novedad</b></th>
+								<th><b>Categoria</b></th>
+                                <th><b>Ficha</b></th>
+							    <th><b>Asistencia</b></th>
+								<th><b>Usuario</b></th>
+								<th><b>Justificacion</b></th>
+								<th><b>Modificado</b></th>
+								<th><b>Estado</b></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($novedades as $novedade)
+                                <tr>
+                                    <td><b>{{ $novedade->id_novedad }}</b></td>
+								    <td>{{ $novedade->tiponovedade->nombre }}</td>
+									<td>
+                                        @switch($novedade->categoria)
+                                            @case('E') <span>Excusa</span> @break
+                                            @case('F') <span>Falta</span> @break
+                                            @case('R') <span>Retraso</span> @break
+                                            @case('O') <span>Observacion</span> @break
+                                            @default   <span></span>
+                                        @endswitch 
+                                    </td>
+                                    <td>{{ $novedade->asistencia->id_ficha_academica }}</td>
+									<td>{{ $novedade->asistencia->fecha }}</td>
+									<td>{{ $novedade->id_usuario }}</td>
+									<td>{{ $novedade->justificacion }}</td>
+									<td>{{ $novedade->usermod_at }}</td>
+									<td>{{ $novedade->status_at }}</td>
+                                    <td>
+                                        <div style="text-align:right">
+                                            <a href="{{ route('novedades.show',$novedade->id_novedad) }}"><i class="fa fa-fw fa-eye" style="font-size:20px;color:#3374FF;"></i></a>
+                                            <a href="{{ route('novedades.edit',$novedade->id_novedad) }}"><i class="fa fa-fw fa-edit" style="font-size:20px;color:#4E9F1F;"></i></a>
+                                            <a href="" onClick="updateStatus('updateStatusNove', {{$novedade->id_novedad}})"><i class="fa fa-fw fa-trash" style="font-size:20px;color:#C14061;"></i></a>                                     
+                                        </div>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@endsection

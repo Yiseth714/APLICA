@@ -1,0 +1,176 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Asistencia;
+use App\Models\RepositorySql as Sql;
+use App\Helpers\QueryFunctions;
+use App\Http\Repository\RepositorySql;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+/**
+ * Class AsistenciaController
+ * @package App\Http\Controllers
+ */
+class AsistenciaController extends Controller
+{
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $class = Asistencia::class;
+        $table = 'asistencias';
+        $asistenciasList        = $this->queryFunctions->getAsistencias();
+        $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
+        $fichasAcademicasList   = $this->queryFunctions->getFichasAsistencias($class, $table);
+        $fechasList             = $this->queryFunctions->getFechasAsistencias($class, $table);
+        $instructoresList       = $this->queryFunctions->getInstructorAsistencias($class, $table);
+        $ambientesList          = $this->queryFunctions->getAmbienteAsistencias($class, $table);
+        $horaInicioList         = $this->queryFunctions->getHoraInicioAsistencias($class, $table);
+        $horaFinList            = $this->queryFunctions->getHoraFinAsistencias($class, $table);
+
+        $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $asistencia             = isset($_GET['id_asistencia']) ? $_GET['id_asistencia'] : '';
+        $fecha_asistencia       = isset($_GET['fecha']) ? $_GET['fecha'] : '';
+        $hora_ini_asistencia    = isset($_GET['hinicio']) ? $_GET['hinicio'] : '';
+        $hora_fin_asistencia    = isset($_GET['hfin']) ? $_GET['hfin'] : '';
+        $instructor_asistencia  = isset($_GET['instructor']) ? $_GET['instructor'] : '';
+        $ambiente               = isset($_GET['ambiente']) ? $_GET['ambiente'] : '';
+        $asistencia             = isset($_GET['id_asistencia']) ? $_GET['id_asistencia'] : '';
+        $ficha_academica        = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
+        /* $status_at              = !empty($status_at) ? $status_at : 'A'; */
+
+        $asistencias = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($ficha_academica, function ($query) use ($ficha_academica) {
+                return $query->orWhere('id_ficha_academica', $ficha_academica);
+            })
+            ->when($fecha_asistencia, function ($query) use ($fecha_asistencia) {
+                return $query->orWhere('fecha', $fecha_asistencia);
+            })
+            ->when($hora_ini_asistencia, function ($query) use ($hora_ini_asistencia) {
+                return $query->orWhere('hinicio', $hora_ini_asistencia);
+            })
+            ->when($hora_fin_asistencia, function ($query) use ($hora_fin_asistencia) {
+                return $query->orWhere('hfin', $hora_fin_asistencia);
+            })
+            ->when($instructor_asistencia, function ($query) use ($instructor_asistencia) {
+                return $query->orWhere('instructor', $instructor_asistencia);
+            })
+            ->when($ambiente, function ($query) use ($ambiente) {
+                return $query->orWhere('ambiente', $ambiente);
+            })
+            ->when($asistencia, function ($query) use ($asistencia) {
+                return $query->orWhere('id_asistencia', $asistencia);
+            })
+
+            ->paginate();
+
+        return view('asistencia.index', compact('instructoresList', 'asistencias', 'fechasList', 'userModAtList', 'fichasAcademicasList', 'asistenciasList', 'horaInicioList', 'horaFinList', 'ambientesList'))->with('i', (request()->input('page', 1) - 1) * $asistencias->perPage());
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        $asistencia = new Asistencia();
+        $asistencia->id_asistencia = Sql::getMaxId('asistencias', 'id_asistencia'); 
+        $asistencia->usermod_at = Auth::user()->id_usuario;
+        $asistencia->updated_at = date('Y-m-d h:i:s');
+        $asistencia->status_at = 'A';
+        return view('asistencia.create', compact('asistencia'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        request()->validate(Asistencia::$rules);
+        $asistencia = Asistencia::create($request->all());
+        return redirect()->route('asistencias.index')->with('success', 'Asistencia created successfully.');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id_asistencia)
+    {
+        $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
+        return view('asistencia.show', compact('asistencia'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id_asistencia)
+    {
+        $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
+        return view('asistencia.edit', compact('asistencia'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  Asistencia $asistencia
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id_asistencia)
+    {
+        request()->validate(Asistencia::$rules);
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
+        
+        $datosForm = request()->except(['_token', '_method']);
+        Asistencia::where('id_asistencia', '=', $id_asistencia)->update($datosForm);
+        return redirect()->route('asistencias.index')->with('success', 'Asistencia updated successfully');
+    }
+
+    /**
+     * @param int $id
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Exception
+     */
+    public function destroy($id_asistencia)
+    {
+        $asistencia = Asistencia::where('id_asistencia', $id_asistencia)->delete();
+        return redirect()->route('asistencias.index')->with('success', 'Asistencia deleted successfully');
+    }
+
+    public function updateStatus(){
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            Asistencia::where('id_asistencia', '=', $id)->update(array('status_at' => 'B'));
+        }
+    }
+
+}

@@ -1,0 +1,173 @@
+<?php
+
+namespace App\Helpers;
+
+use App\Models\Area;
+use App\Models\Asistencia;
+use App\Models\Fichaacademica;
+use App\Models\Grupo;
+use App\Models\Novedade;
+use App\Models\TipoNovedade;
+use App\Models\Documento;
+use App\Models\Permiso;
+use App\Models\Programa;
+use App\Models\Role;
+use App\Models\Rolpermiso;
+use App\Models\Usuario;
+
+class QueryFunctions
+{
+    public function __construct()
+    {
+        // Lógica del constructor
+        // Puedes inicializar propiedades, configurar variables, etc.
+    }
+
+    public function getUsermodAt($class, $table)
+    {
+        return $class::join('usuarios as u', "$table.usermod_at", '=', 'u.id_usuario')
+            ->select('u.id_usuario', 'u.nombre', 'u.apellido')
+            ->distinct()
+            ->get();
+    }
+
+    public function getRoles()
+    {
+        return Role::all();
+    }
+
+    public function getPermisos()
+    {
+        return Permiso::all();
+    }
+
+    public function getDocumentos()
+    {
+        return Documento::all();
+    }
+
+    public function getRolpermisos()
+    {
+        return Rolpermiso::all();
+    }
+
+    public function getAreas()
+    {
+        return Area::all();
+    }
+
+    public function getTiponovedades()
+    {
+        return Tiponovedade::all();
+    }
+    
+    public function getProgramas()
+    {
+        return Programa::all();
+    }
+
+    public function getFichas()
+    {
+        return Fichaacademica::all();
+    }
+
+    public function getFechasInicio()
+    {
+        return Fichaacademica::select('finicio')->distinct()->get();
+    }
+
+    public function getGrupos()
+    {
+        return Grupo::all();
+    }
+
+    public function getFichasGrupo($class, $table)
+    {
+        return Grupo::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+    
+    public function getUsuariosGrupos($class, $table)
+    {
+        return Grupo::select('id_usuario')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getFichasAsistencias($class, $table)
+    {
+        return Asistencia::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+    
+    public function getFechasAsistencias($class, $table)
+    {
+        return Asistencia::select('fecha')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getHoraInicioAsistencias($class, $table)
+    {
+        return Asistencia::select('hinicio')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getHoraFinAsistencias($class, $table)
+    {
+        return Asistencia::select('hfin')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getInstructorAsistencias($class, $table)
+    {
+        return Asistencia::select('instructor')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getAmbienteAsistencias($class, $table)
+    {
+        return Asistencia::select('ambiente')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getAsistencias()
+    {
+        return Asistencia::all();
+    }
+
+    public function getNovedades()
+    {
+        return Novedade::all();
+    }
+
+    public function getTipoNovedadNovedades($class, $table)
+    {
+        return Novedade::select('id_tipo_novedad')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getCategoriasNovedades($class, $table)
+    {
+        return Novedade::select('categoria')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+    
+    public function getAsistenciasNovedades($class, $table)
+    {
+        return Novedade::select('id_asistencia')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getUsuariosNovedades($class, $table)
+    {
+        return Novedade::select('id_usuario')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+    
+    public function getJustificacionNovedades($class, $table)
+    {
+        return Novedade::select('justificacion')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+    
+    public function getFichasNovedades($table1)
+    {
+        return Fichaacademica::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }    // ORGANIZAR FILTRO DE FICHAS
+
+    public function getUrl()
+    {
+        return Documento::all();
+    }
+
+    public function getNombreDocumento()
+    {
+        return Documento::all();
+    }
+}

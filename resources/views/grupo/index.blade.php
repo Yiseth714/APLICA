@@ -1,0 +1,64 @@
+@extends('layouts.app')
+
+@php
+    $filtro = 'Grupos';
+@endphp
+
+@php
+    $status_at = 'Grupos';
+@endphp
+
+
+@section('content')
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="float-right">
+                        <a href="{{ route('grupos.create') }}" class="btn btn-circle btn-info float-right"
+                            data-placement="left"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
+                       {{--  @include(view('filtrosview')) --}}
+                    </div>
+
+                    <h4 class="card-title"><b>FORMULARIO GRUPOS DE USUARIOS</b></h4>
+                    <h6 class="card-subtitle">Agrupación de usuarios vinculados a una ficha académica</h6>
+
+                    <div class="table-responsive m-t-40">
+                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                            cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th><b>Id</b></th>
+                                    <th><b>Ficha</b></th>
+                                    <th><b>Usuario</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($grupos as $grupo)
+                                    <tr>
+                                        <td><b>{{ $grupo->id_grupo }}</b></td>
+                                        <td>{{ $grupo->id_ficha_academica }}</td>
+                                        <td>{{ $grupo->id_usuario }}</td>
+                                        <td>{{ $grupo->usermod_at }}</td>
+                                        <td>{{ $grupo->status_at }}</td>
+                                        <td>
+                                            <div style="text-align:right">
+                                                <a href="{{ route('grupos.show', $grupo->id_grupo) }}"><i class="fa fa-fw fa-eye" style="font-size:20px;color:#3374FF;"></i></a>
+                                                <a href="{{ route('grupos.edit', $grupo->id_grupo) }}"><i class="fa fa-fw fa-edit" style="font-size:20px;color:#4E9F1F;"></i></a>
+                                                <a href="" onClick="updateStatus('updateStatusGrup', {{$grupo->id_grupo}})"><i class="fa fa-fw fa-trash" style="font-size:20px;color:#C14061;"></i></a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

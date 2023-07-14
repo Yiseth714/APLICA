@@ -1,0 +1,71 @@
+@extends('layouts.app')
+
+@php
+    $filtro = 'Asistencias'
+@endphp
+
+@php
+    $status_at = 'Asistencias'
+@endphp
+
+
+@section('content')
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="float-right">
+                        <a href="{{ route('asistencias.create') }}" class="btn btn-circle btn-info float-right"
+                            data-placement="left"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
+                    </div>
+
+                    <h4 class="card-title"><b>FORMULARIO DE ASISTENCIAS</b></h4>
+                    <h6 class="card-subtitle">Registro de asistencia a los programas académicos</h6>
+
+                    <div class="table-responsive m-t-40">
+                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                            cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th><b>Id</b></th>
+                                    <th><b>Ficha</b></th>
+                                    <th><b>Fecha</b></th>
+                                    <th><b>Hora Inicio</b></th>
+                                    <th><b>Hora Fin</b></th>
+                                    <th><b>Instructor</b></th>
+                                    <th><b>Ambiente</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($asistencias as $asistencia)
+                                    <tr>
+                                        <td><b>{{ $asistencia->id_asistencia }}</b></td>
+                                        <td>{{ $asistencia->id_ficha_academica }}</td>
+                                        <td>{{ $asistencia->fecha }}</td>
+                                        <td>{{ $asistencia->hinicio }}</td>
+                                        <td>{{ $asistencia->hfin }}</td>
+                                        <td>{{ $asistencia->instructor }}</td>
+                                        <td>{{ $asistencia->ambiente }}</td>
+                                        <td>{{ $asistencia->usermod_at }}</td>
+                                        <td>{{ $asistencia->status_at }}</td>
+                                        <td>
+                                            <div style="text-align:right">
+                                                <a href="{{ route('asistencias.show', $asistencia->id_asistencia) }}"><i class="fa fa-fw fa-eye" style="font-size:20px;color:#3374FF;"></i></a>
+                                                <a href="{{ route('asistencias.edit', $asistencia->id_asistencia) }}"><i class="fa fa-fw fa-edit" style="font-size:20px;color:#4E9F1F;"></i></a>
+                                                <a href="" onClick="updateStatus('updateStatusAsis', {{$asistencia->id_asistencia}})"><i class="fa fa-fw fa-trash" style="font-size:20px;color:#C14061;"></i></a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

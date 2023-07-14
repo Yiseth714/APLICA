@@ -1,0 +1,159 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Fichaacademica;
+use App\Models\Programa;
+use App\Models\RepositorySql as Sql;
+use App\Helpers\QueryFunctions;
+use App\Http\Repository\RepositorySql;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+
+/**
+ * Class FichaacademicaController
+ * @package App\Http\Controllers
+ */
+class FichaacademicaController extends Controller
+{
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index()
+    {
+        $class                  = Fichaacademica::class;
+        $table                  = 'fichaacademicas';
+        $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
+        $fichasAcademicasList   = $this->queryFunctions->getFichas();
+        $programasList          = $this->queryFunctions->getProgramas();
+        $finicioList            = $this->queryFunctions->getFechasInicio();
+        
+        $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $finicio            = isset($_GET['finicio']) ? $_GET['finicio'] : '';
+        $programa           = isset($_GET['id_programa']) ? $_GET['id_programa'] : '';
+        $ficha_academica    = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
+       /*  $status_at          = !empty($status_at) ? $status_at : 'A'; */
+
+
+        $fichaacademicas = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($programa, function ($query) use ($programa) {
+                return $query->orWhere('id_programa', $programa);
+            })
+            ->when($ficha_academica, function ($query) use ($ficha_academica) {
+                return $query->orWhere('id_ficha_academica', $ficha_academica);
+            })
+            ->when($finicio, function ($query) use ($finicio) {
+                return $query->orWhere('finicio', $finicio);
+            })
+    
+            ->paginate();
+
+        return view('fichaacademica.index', compact('fichaacademicas', 'fichasAcademicasList', 'userModAtList', 'programasList', 'finicioList'))->with('i', (request()->input('page', 1) - 1) * $fichaacademicas->perPage());
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function create()
+    {
+        $fichaacademica = new Fichaacademica();
+        $fichaacademica->id_ficha_academica = Sql::getMaxId('fichaacademicas', 'id_ficha_academica'); 
+        $fichaacademica->usermod_at = Auth::user()->id_usuario;
+        $fichaacademica->updated_at = date('Y-m-d h:i:s');
+        $fichaacademica->status_at = 'A';
+        $programas = Programa::pluck('nombre', 'id_programa');
+        return view('fichaacademica.create', compact('fichaacademica', 'programas'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @return \Illuminate\Http\Response
+     */
+    public function store(Request $request)
+    {
+        request()->validate(Fichaacademica::$rules);
+        $fichaacademica = Fichaacademica::create($request->all());
+        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica created successfully.');
+    }
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function show($id_ficha_academica)
+    {
+        $fichaacademica = Fichaacademica::where('id_ficha_academica', '=', $id_ficha_academica)->firstOrFail();
+        $programas = Programa::pluck('nombre', 'id_programa');
+        return view('fichaacademica.show', compact('fichaacademica', 'programas'));
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id_ficha_academica)
+    {
+        $fichaacademica = Fichaacademica::where('id_ficha_academica', '=', $id_ficha_academica)->firstOrFail();
+        $programas = Programa::pluck('nombre', 'id_programa');
+        return view('fichaacademica.edit', compact('fichaacademica', 'programas'));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     *
+     * @param  \Illuminate\Http\Request $request
+     * @param  Fichaacademica $fichaacademica
+     * @return \Illuminate\Http\Response
+     */
+    public function update(Request $request, $id_ficha_academica)
+    {
+        request()->validate(Fichaacademica::$rules);
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
+        
+        $datosForm = request()->except(['_token', '_method']);
+        Fichaacademica::where('id_ficha_academica', '=', $id_ficha_academica)->update($datosForm);
+        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica updated successfully');
+    }
+
+    /**
+     * @param int $id
+     * @return \Illuminate\Http\RedirectResponse
+     * @throws \Exception
+     */
+    public function destroy($id_ficha_academica)
+    {
+        $fichaacademica = Fichaacademica::where('id_ficha_academica', $id_ficha_academica)->delete();
+        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica deleted successfully');
+    }
+
+    public function updateStatus(){
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            Fichaacademica::where('id_ficha_academica', '=', $id)->update(array('status_at' => 'B'));
+        }
+    }
+}

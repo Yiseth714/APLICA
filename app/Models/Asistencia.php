@@ -1,0 +1,69 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * Class Asistencia
+ *
+ * @property $id_asistencia
+ * @property $id_ficha_academica
+ * @property $fecha
+ * @property $hinicio
+ * @property $hfin
+ * @property $instructor
+ * @property $ambiente
+ * @property $usermod_at
+ * @property $status_at
+ * @property $created_at
+ * @property $updated_at
+ *
+ * @property Fichaacademica $fichaacademica
+ * @property Novedade[] $novedades
+ * @package App
+ * @mixin \Illuminate\Database\Eloquent\Builder
+ */
+class Asistencia extends Model
+{
+    
+    static $rules = [
+		'id_asistencia' => 'required',
+		'id_ficha_academica' => 'required',
+		'fecha' => 'required',
+		'hinicio' => 'required',
+		'hfin' => 'required',
+		'instructor' => 'required',
+		'ambiente' => 'required',
+		'usermod_at' => 'required',
+		'status_at' => 'required',
+    ];
+
+    protected $perPage = 20;
+
+    /**
+     * Attributes that should be mass-assignable.
+     *
+     * @var array
+     */
+    protected $fillable = ['id_asistencia','id_ficha_academica','fecha','hinicio','hfin','instructor','ambiente','usermod_at','status_at'];
+
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function fichaacademica()
+    {
+        return $this->hasOne('App\Models\Fichaacademica', 'id_ficha_academica', 'id_ficha_academica');
+    }
+    
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function novedades()
+    {
+        return $this->hasMany('App\Models\Novedade', 'id_asistencia', 'id_asistencia');
+    }
+    
+
+}

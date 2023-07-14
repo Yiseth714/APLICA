@@ -1,0 +1,138 @@
+<span class="filtros-view">
+    <button type="button" data-toggle="modal" data-target="#Modal1" class="btn btn-circle btn-info float-right mr-2"
+        title="Busqueda avanzada">
+        <i class="fa fa-search" aria-hidden="true"></i>
+    </button>
+    <a href="{{ route(Route::currentRouteName()) }}" class="btn btn-circle btn-info float-right mr-2" title="Limpiar">
+        <i class="fa fa-undo"></i>
+    </a>
+
+    <div class="modal fade" id="Modal1" tabindex="-1" aria-labelledby="userFilterModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <form action="" class="row" method="GET">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="userFilterModalLabel">
+                            @if ($filtro == 'Usuarios')
+                                <strong>{{ __('FILTRO DE USUARIOS') }}</strong>
+                            @elseif($filtro == 'Roles')
+                                <strong>{{ __('FILTRO DE ROLES') }}</strong>
+                            @elseif($filtro == 'Permisos')
+                                <strong>{{ __('FILTRO DE PERMISOS') }}</strong>
+                            @elseif($filtro == 'Configurar-Permiso')
+                                <strong>{{ __('FILTRO DE CONFIGURACIÓN PARA ROLES Y PERMISOS') }}</strong>
+                            @elseif($filtro == 'Areas')
+                                <strong>{{ __('FILTRO DE AREAS') }}</strong>
+                            @elseif($filtro == 'Programas')
+                                <strong>{{ __('FILTRO DE PROGRAMAS') }}</strong>
+                            @elseif($filtro == 'Fichas-Academicas')
+                                <strong>{{ __('FILTRO DE FICHAS ACADÉMICAS') }}</strong>
+                            @elseif($filtro == 'Grupos')
+                                <strong>{{ __('FILTRO DE GRUPOS') }}</strong>
+                            @elseif($filtro == 'Asistencias')
+                                <strong>{{ __('FILTRO DE ASISTENCIAS') }}</strong>
+                            @elseif($filtro == 'Novedades')
+                                <strong>{{ __('FILTRO DE NOVEDADES') }}</strong>
+                            @elseif($filtro == 'Tipo-Novedad')
+                                <strong>{{ __('FILTRO DE TIPO DE NOVEDAD') }}</strong>
+                            @elseif($filtro == 'Documentos')
+                                <strong>{{ __('FILTRO DE DOCUMENTOS') }}</strong>
+                            @endif
+                        </h5>
+                        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+
+                    <div class="modal-body">
+                        @if ($filtro == 'Usuarios')
+                            @include('general.filtros.filtro-id_usuario')
+                            @include('general.filtros.filtro-rol')
+                            @include('general.filtros.filtro-nombre')
+                            @include('general.filtros.filtro-apellido')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif ($filtro == 'Roles')
+                            @include('general.filtros.filtro-rol')
+                            @include('general.filtros.filtro-descripcion_rol')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Permisos')
+                            @include('general.filtros.filtro-permiso')
+                            @include('general.filtros.filtro-descripcion_permiso')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Configurar-Permiso')
+                            @include('general.filtros.filtro-id_rol')
+                            @include('general.filtros.filtro-id_permiso')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Areas')
+                            @include('general.filtros.filtro-area')
+                            @include('general.filtros.filtro-descripcion_area')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Programas')
+                            @include('general.filtros.filtro-id_area')
+                            @include('general.filtros.filtro-programa')
+                            @include('general.filtros.filtro-descripcion_programa')
+                            @include('general.filtros.filtro-coordinador')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Fichas-Academicas')
+                            @include('general.filtros.filtro-ficha_academica')
+                            @include('general.filtros.filtro-id_programa')
+                            @include('general.filtros.filtro-finicio')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Grupos')
+                            @include('general.filtros.filtro-id_grupo')
+                            @include('general.filtros.filtro-ficha_academica')
+                            @include('general.filtros.filtro-id_usuario_grupo')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Asistencias')
+                            @include('general.filtros.filtro-id_asistencia')
+                            @include('general.filtros.filtro-ficha_academica')
+                            @include('general.filtros.filtro-fecha_asistencia')
+                            @include('general.filtros.filtro-hora_inicio_asistencia')
+                            @include('general.filtros.filtro-hora_fin_asistencia')
+                            @include('general.filtros.filtro-instructor_asistencia')
+                            @include('general.filtros.filtro-ambiente')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Novedades')
+                            @include('general.filtros.filtro-novedad')
+                            @include('general.filtros.filtro-id_tipo_novedad')
+                            @include('general.filtros.filtro-categoria')
+                            @include('general.filtros.filtro-ficha_academica')
+                            @include('general.filtros.filtro-id_asistencia_novedad')
+                            @include('general.filtros.filtro-id_usuario_novedad')
+                            @include('general.filtros.filtro-justificacion_novedad')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Tipo-Novedad')
+                            @include('general.filtros.filtro-id_tipo_novedad')
+                            @include('general.filtros.filtro-tipo_novedad')
+                            @include('general.filtros.filtro-descripcion_tipo_novedad')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Documentos')
+                            {{-- @include('general.filtros.filtro-id_tipo_novedad')
+                            @include('general.filtros.filtro-tipo_novedad')
+                            @include('general.filtros.filtro-descripcion_tipo_novedad') --}}
+                            @include('general.filtros.filtro-id_documento')
+                            @include('general.filtros.filtro-id_novedad')
+                            @include('general.filtros.filtro-nombre_documento')
+                            @include('general.filtros.filtro-url_documento')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @endif
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+                        <button type="submit" class="btn btn-info">Filtrar</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</span>

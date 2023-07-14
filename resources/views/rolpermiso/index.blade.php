@@ -1,0 +1,62 @@
+@extends('layouts.app')
+
+@php
+    $filtro = 'Configurar-Permiso';
+@endphp
+
+@php
+    $status_at = 'Configurar-Permiso'
+@endphp
+
+@section('content')
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="float-right">
+                        <a href="{{ route('rolpermisos.create') }}" class="btn btn-circle btn-info float-right"
+                            data-placement="left"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
+                    </div>
+
+                    <h4 class="card-title"><b>FORMULARIO DE ROLES Y PERMISOS</b></h4>
+                    <h6 class="card-subtitle">Configuración de accesos y permsios del sistema</h6>
+
+                    <div class="table-responsive m-t-40">
+                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                            cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th><b>Id</b></th>
+                                    <th><b>Rol</b></th>
+                                    <th><b>Permiso</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($rolpermisos as $rolpermiso)
+                                    <tr>
+                                        <td><b>{{ $rolpermiso->id }}</b></td>
+                                        <td>{{ $rolpermiso->role->nombre }}</td>
+                                        <td>{{ $rolpermiso->permiso->nombre }}</td>
+                                        <td>{{ $rolpermiso->usermod_at }}</td>
+                                        <td>{{ $rolpermiso->status_at }}</td>
+                                        <td>
+                                            <div style="text-align:right">
+                                                <a href="{{ route('rolpermisos.show', $rolpermiso->id) }}"><i class="fa fa-fw fa-eye" style="font-size:20px;color:#3374FF;"></i></a>
+                                                <a href="{{ route('rolpermisos.edit', $rolpermiso->id) }}"><i class="fa fa-fw fa-edit" style="font-size:20px;color:#4E9F1F;"></i></a>
+                                                <a href="" onClick="updateStatus('updateStatusRope', {{$rolpermiso->id}})"><i class="fa fa-fw fa-trash" style="font-size:20px;color:#C14061;"></i></a>                                     
+                                            </div>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
