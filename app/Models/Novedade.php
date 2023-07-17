@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Usuario;
+
 
 /**
  * Class Novedade
@@ -72,5 +74,13 @@ class Novedade extends Model
         return $this->hasOne('App\Models\Tiponovedade', 'id_tipo_novedad', 'id_tipo_novedad');
     }
     
+   /*  protected $table = 'novedades';
+    protected $primaryKey = 'id_novedade';
 
+    // Relación con el modelo Usuario
+    public function usuario()
+    {
+        return $this->belongsTo('App\Models\Usuario', 'id_usuario');
+    }
+ */
 }

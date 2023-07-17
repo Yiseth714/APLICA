@@ -4,7 +4,8 @@
     <section class="content container-fluid">
 
         @includeif('partials.errors')
-        <form method="POST" action="{{ route('grupos.update', $area->id_grupo) }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('grupos.update', $grupo->id_grupo) }}" role="form"
+            enctype="multipart/form-data">
             <div class="card ">
                 <div class="card-body">
                     @csrf
@@ -16,3 +17,5 @@
 
     </section>
 @endsection
+
+@extends('layouts.app')

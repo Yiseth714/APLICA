@@ -1,65 +1,121 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ $novedade->name ?? "{{ __('Show') Novedade" }}
-@endsection
-
 @section('content')
     <section class="content container-fluid">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div class="float-left">
-                            <span class="card-title">{{ __('Show') }} Novedade</span>
-                        </div>
-                        <div class="float-right">
-                            <a class="btn btn-primary" href="{{ route('novedades.index') }}"> {{ __('Back') }}</a>
-                        </div>
+
+        @includeif('partials.errors')
+        <form method="POST" action="{{ route('novedades.update', $novedade->id_novedad) }}" role="form"
+            enctype="multipart/form-data">
+            <div class="card ">
+                <div class="card-body">
+
+                    <div class="float-right">
+                        <a href="{{ route('novedades.index') }}" class="btn btn-circle btn-info float-right mr-2"
+                            data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                     </div>
 
-                    <div class="card-body">
-                        
-                        <div class="form-group">
-                            <strong>Id Novedad:</strong>
-                            {{ $novedade->id_novedad }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Tipo Novedad:</strong>
-                            {{ $novedade->tiponovedade->nombre }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Categoria:</strong>
-                            {{ $novedade->categoria }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Ficha:</strong>
-                            {{ $novedade->asistencia->id_ficha_academica }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Asistencia:</strong>
-                            {{ $novedade->asistencia->fecha }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Id Usuario:</strong>
-                            {{ $novedade->id_usuario }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Justificacion:</strong>
-                            {{ $novedade->justificacion }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Usermod At:</strong>
-                            {{ $novedade->usermod_at }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Status At:</strong>
-                            {{ $novedade->status_at }}
+                    <h4 class="card-title"><b>FORMULARIO DE NOVEDADES</b></h4>
+                    <h6 class="card-subtitle">Novedades de los usuarios registrados</h6>
+
+                    <div class="row">
+                        <!-- Row -->
+                        <div class="row p-t-20">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Id Novedad</label>
+                                    {{ Form::text('id_novedad', $novedade->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Tipo Novedad</label> Novedad</label>
+                                    {{-- <label>Tipo Novedad</label>  DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE OTRA TABLA --}}
+                                    {{ Form::select('id_novedad', [$novedade->tiponovedade->id => $novedade->tiponovedade->nombre], null, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
                         </div>
 
+                        <div class="row p-t-20">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Categoria</label>
+                                    {{ Form::text('categoria', $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Ficha</label>
+                                    {{ Form::text('id_ficha_academica', $novedade->asistencia->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Row -->
+                        <div class="row p-t-20">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Asistencia</label>
+                                    {{ Form::text('id_asistencia', $novedade->id_asistencia, ['class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Usuario</label>
+                                    {{ Form::text('id_usuario', $novedade->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row p-t-20">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Justificación</label>
+                                    {{ Form::text('justificacion', $novedade->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!--/title table-->
+                        <div class="card-header bg-info">
+                            <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Creado</label>
+                                    {{ Form::text('created_at', $novedade->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Actualizado</label>
+                                    {{ Form::text('updated_at', $novedade->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                        </div>
+                        <!--/row-->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Modificado</label>
+                                    {{ Form::text('usermod_at', $novedade->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Estado</label>
+                                    {{ Form::text('status_at', $novedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </form>
     </section>
 @endsection

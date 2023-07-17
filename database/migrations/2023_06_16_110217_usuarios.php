@@ -23,6 +23,7 @@ return new class extends Migration
             $table->string('correo',150);
             $table->integer('telefono');
             $table->string('direccion',255);
+            $table->string('foto');
             $table->integer('usermod_at');
             $table->char('status_at',1);
             $table->timestamps();

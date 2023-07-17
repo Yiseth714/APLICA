@@ -13,6 +13,7 @@ use App\Http\Controllers\ProgramaController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RolpermisoController;
 use App\Http\Controllers\TiponovedadeController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\UsuarioController;
 use Illuminate\Support\Facades\Auth;
 
@@ -66,6 +67,15 @@ Route::resource('rolpermisos', RolpermisoController::class)->middleware('auth');
 Route::resource('tiponovedades', TiponovedadeController::class)->middleware('auth');
 Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 
+Route::post('/usuarios/{id}/update-password', 'UserController@updatePassword')->name('usuarios.updatePassword');
+
+Route::resource('user', UserController::class);
+// Route::get('/user/create',[UserController::class,'create']);
+
+
+/* Route::get('/user', function () {
+     return view('user.index');
+}); */
 
 
 

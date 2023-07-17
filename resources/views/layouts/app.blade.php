@@ -87,6 +87,7 @@
                             <li class="nav-item hidden-sm-down"></li>
                         </ul>
                         <button class="btn btn-secondary waves-effect waves-light" type="button"><span class="btn-label"><i class="fa fa-user"></i></span>{{ Auth::user()->name }}</button>
+                        {{-- botón donde se muestra el nombre del usuario al lado derecho --}}
                         <!-- ============================================================== -->
                         <!-- User profile and search -->
                         <!-- ============================================================== -->
@@ -126,7 +127,7 @@
                                 <ul aria-expanded="false" class="collapse">
                                     <li><a href="#">Mi Perfil </a></li>
                                     <li><a href="#">Mi Estado</a></li>
-                                    <li><a href="#">Cuenta</a></li>
+                                    <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Cuenta</a></li>
                                     <li><a href="#">Configuración</a></li>
                                     <li><a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"></i> Salir</a></li>
                                         <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">

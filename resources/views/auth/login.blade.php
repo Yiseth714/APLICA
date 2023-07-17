@@ -87,7 +87,7 @@
                     </div>
                     <div class="form-group m-b-0">
                         <div class="col-sm-12 text-center">
-                            No tengo una cuenta? <a href="pages-register2.html" class="text-primary m-l-5"><b>Registrarse</b></a>
+                            No tengo una cuenta? <a href="{{ route('user.create') }}" class="text-primary m-l-5"><b>Registrarse</b></a>
                         </div>
                     </div>
                 </form>

@@ -40,7 +40,7 @@ class AreaController extends Controller
         $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : '';
         $area           = isset($_GET['nombre']) ? $_GET['nombre'] : '';
         $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
-      /*   $status_at      = !empty($status_at) ? $status_at : 'A'; */
+        // $status_at      = !empty($status_at) ? $status_at : 'A';
 
         $areas = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);

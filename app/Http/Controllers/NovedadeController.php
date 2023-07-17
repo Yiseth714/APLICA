@@ -42,7 +42,7 @@ class NovedadeController extends Controller
         $asisteciasNovedadesList    = $this->queryFunctions->getAsistenciasNovedades($class, $table);
         $usuariosList               = $this->queryFunctions->getUsuariosNovedades($class, $table);
         $justificacionesList        = $this->queryFunctions->getJustificacionNovedades($class, $table);
-        $fichasAcademicasList     = $this->queryFunctions->getFichasNovedades($table1);
+        $fichasAcademicasList       = $this->queryFunctions->getFichasNovedades($table1);
 
         $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : '';
@@ -52,11 +52,9 @@ class NovedadeController extends Controller
         $usuario_novedad    = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
         $asistencias        = isset($_GET['id_asistencia']) ? $_GET['id_asistencia'] : '';
         $justificacion      = isset($_GET['justificacion']) ? $_GET['justificacion'] : '';
-        $ficha_academica  = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
-        /* $status_at          = !empty($status_at) ? $status_at : 'A'; */
+        $ficha_academica    = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
 
-
-        $novedades = $class::join('asistencias', 'novedades.id_asistencia', '=', 'asistencias.id_asistencia')
+        /*   $novedades = $class::join('asistencias', 'novedades.id_asistencia', '=', 'asistencias.id_asistencia')
             ->when($usermod_at, function ($query) use ($usermod_at) {
                 return $query->orWhere('novedades.usermod_at', $usermod_at);
             })
@@ -86,11 +84,20 @@ class NovedadeController extends Controller
             })
             ->paginate();
 
-        return view('novedade.index', compact('fichasAcademicasList', 'usuariosList', 'asisteciasNovedadesList', 'categoriasNovedadesList', 'tipoNovedadList', 'novedades', 'novedadesList', 'userModAtList'))->with('i', (request()->input('page', 1) - 1) * $novedades->perPage());
+        return view('novedade.index', compact('fichasAcademicasList', 'usuariosList', 'asisteciasNovedadesList', 'categoriasNovedadesList', 'tipoNovedadList', 'novedades', 'novedadesList', 'userModAtList'))->with('i', (request()->input('page', 1) - 1) * $novedades->perPage()); */
 
-        /*  $novedades = $class::when($usermod_at, function ($query) use ($usermod_at) {
-            return $query->orWhere('usermod_at', $usermod_at);
+        $novedades = $class::when($ficha_academica, function ($query) use ($ficha_academica) {
+            // Subconsulta para obtener las novedades asociadas a la ficha académica
+            $query->whereIn('id_asistencia', function ($subquery) use ($ficha_academica) {
+                $subquery->select('id_asistencia')
+                    ->from('asistencias')
+                    ->where('id_ficha_academica', $ficha_academica);
+            });
         })
+
+            ->when($usermod_at, function ($query) use ($usermod_at) {
+                return $query->orWhere('novedades.usermod_at', $usermod_at);
+            })
             ->when($status_at, function ($query) use ($status_at) {
                 return $query->orWhere('status_at', $status_at);
             })
@@ -112,14 +119,12 @@ class NovedadeController extends Controller
             ->when($justificacion, function ($query) use ($justificacion) {
                 return $query->orWhere('justificacion', $justificacion);
             })
-            ->when($ficha_academica, function ($query) use ($ficha_academica) {
+            /* ->when($ficha_academica, function ($query) use ($ficha_academica) {
                 return $query->orWhere('fichaAcademica.nombre', $ficha_academica);
-            })
-            
-            
+            }) */
             ->paginate();
 
-        return view('novedade.index', compact('fichasAcademicasList', 'usuariosList', 'asisteciasNovedadesList', 'categoriasNovedadesList', 'tipoNovedadList', 'novedades', 'novedadesList', 'userModAtList'))->with('i', (request()->input('page', 1) - 1) * $novedades->perPage()); */
+        return view('novedade.index', compact('fichasAcademicasList', 'usuariosList', 'asisteciasNovedadesList', 'categoriasNovedadesList', 'tipoNovedadList', 'novedades', 'novedadesList', 'userModAtList'))->with('i', (request()->input('page', 1) - 1) * $novedades->perPage());
     }
 
     /**
@@ -133,7 +138,6 @@ class NovedadeController extends Controller
         $novedade->id_novedad = Sql::getMaxId('novedades', 'id_novedad');
         $novedade->usermod_at = Auth::user()->id_usuario;
         $novedade->updated_at = date('Y-m-d h:i:s');
-        $novedade->status_at = 'A';
         $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
         $asistencia = Asistencia::pluck('id_ficha_academica', 'id_asistencia');
         return view('novedade.create', compact('novedade', 'tiponovedade', 'asistencia'));

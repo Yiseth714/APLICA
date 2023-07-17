@@ -56,7 +56,7 @@
 									<td>{{ $novedade->id_usuario }}</td>
 									<td>{{ $novedade->justificacion }}</td>
 									<td>{{ $novedade->usermod_at }}</td>
-									<td>{{ $novedade->status_at }}</td>
+									<td>{{ $novedade->status_at}}</td>
                                     <td>
                                         <div style="text-align:right">
                                             <a href="{{ route('novedades.show',$novedade->id_novedad) }}"><i class="fa fa-fw fa-eye" style="font-size:20px;color:#3374FF;"></i></a>

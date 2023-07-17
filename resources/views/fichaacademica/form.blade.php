@@ -1,8 +1,8 @@
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i class="fa fa-save"></i></button>    
-    <a href="{{ route('fichaacademicas.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i class="fa fa-undo"></i></a>
-    
-</div>        
+    <a href="{{ route('fichaacademicas.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i class="fa fa-undo"></i></a>  
+</div> 
+
 <h4 class="card-title"><b>FORMULARIO DE FICHAS ACADEMICAS</b></h4>
 <h6 class="card-subtitle">Plan de estudio para un programa académico</h6>
 

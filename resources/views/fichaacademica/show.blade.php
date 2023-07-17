@@ -4,19 +4,21 @@
     <section class="content container-fluid">
 
         @includeif('partials.errors')
-        <form method="POST" action="{{ route('fichaacademicas.update', $fichaacademica->id_ficha_academica) }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('fichaacademicas.update', $fichaacademica->id_ficha_academica) }}" role="form"
+            enctype="multipart/form-data">
             <div class="card ">
                 <div class="card-body">
 
                     <div class="float-right">
-                        <a href="{{ route('fichaacademicas.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i class="fa fa-undo"></i></a>
-                        
-                    </div>        
+                        <a href="{{ route('fichaacademicas.index') }}" class="btn btn-circle btn-info float-right mr-2"
+                            data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
+                    </div>
+                    
                     <h4 class="card-title"><b>FORMULARIO DE FICHAS ACADEMICAS</b></h4>
                     <h6 class="card-subtitle">Plan de estudio para un programa académico</h6>
 
                     <div class="row">
-                        <!-- Row -->               
+                        <!-- Row -->
                         <div class="row p-t-20">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -24,7 +26,7 @@
                                     {{ Form::text('id_ficha_academica', $fichaacademica->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                                 </div>
                             </div>
-                                        
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Programa</label>
@@ -33,7 +35,7 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- Row -->               
+                        <!-- Row -->
                         <div class="row p-t-20">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -42,7 +44,7 @@
                                     {!! $errors->first('finicio', '<div class="invalid-feedback">:message</div>') !!}
                                 </div>
                             </div>
-                                        
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Fecha Fin</label>
@@ -63,7 +65,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!--/title table-->
                         <div class="card-header bg-info">
                             <h4 class="m-b-0 text-white">Datos de control para el registro</h4>

@@ -9,9 +9,9 @@
                 <div class="card-body">
 
                     <div class="float-right">
-                        <a href="{{ route('programas.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i class="fa fa-undo"></i></a>
-                        
-                    </div>        
+                        <a href="{{ route('programas.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i class="fa fa-undo"></i></a>  
+                    </div> 
+                           
                     <h4 class="card-title"><b>FORMULARIO DE PROGRAMAS</b></h4>
                     <h6 class="card-subtitle">Programas formativos y de aprendizaje</h6>
 
