@@ -32,6 +32,9 @@ class Documento extends Model
 		'status_at' => 'required',
     ];
 
+    protected $primaryKey = 'id_documento';
+
+
     protected $perPage = 20;
 
     /**

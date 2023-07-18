@@ -113,7 +113,7 @@
                 <div class="card-body">
 
                     <div class="float-right">
-                        <a href="{{ route('usuarios.index') }}" class="btn btn-circle btn-info float-right mr-2"
+                        <a href="{{ route('user.show', $user) }}" class="btn btn-circle btn-info float-right mr-2"
                             title="Regresar" data-placement="left"><i class="fa fa-undo"></i></a>
                     </div>
 

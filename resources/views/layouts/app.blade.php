@@ -152,7 +152,7 @@
                                     <img src="{{ asset('assets/images/users/download.png') }}" alt="user" />
                                 @endif
                                 <span class="hide-menu">
-                                    @foreach (explode(' ', Auth::user()->name) as $row)
+                                    @foreach (explode(' ', Auth::user()->name) as $row[])
                                     @endforeach
                                     {{ __($row[0] . ' ' . $row[1]) }}
                                 </span>

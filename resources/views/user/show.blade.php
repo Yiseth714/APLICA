@@ -51,10 +51,10 @@
             <div class="card ">
                 <div class="card-body">
 
-                    <div class="float-right">
+                    {{-- <div class="float-right">
                         <a href="{{ route('user.index') }}" class="btn btn-circle btn-info float-right mr-2" title="Regresar"
                             data-placement="left"><i class="fa fa-undo"></i></a>
-                    </div>
+                    </div> --}}
 
                     <div class="float-right">
                         <a href="{{ route('user.edit', $user->id) }}" class="btn btn-circle btn-info float-right mr-2"
@@ -91,14 +91,14 @@
                                 </div>
                             </div>
 
-                            <div class="col-md-6">
+                            {{-- <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Contraseña</label>
                                     <input type="password" class="form-control" name="password" value="" readonly>
                                     <small class="form-text text-muted">Recuerda cambiar tu contraseña por motivos de
                                         seguridad.</small>
                                 </div>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                 </div>

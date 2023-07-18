@@ -96,7 +96,7 @@ class UserController extends Controller
         $datosuser = request()->except('_token;');
 
         if ($request->hasFile('foto')) {
-            $datosuser['foto'] = $request->file('foto')->store('uploads', 'public');
+            $datosuser['foto'] = $request->file('foto')->store('uploads/imagenes', 'public');
         }
 
         // $user->update($request->all());
@@ -112,8 +112,12 @@ class UserController extends Controller
     {
         $request->validate(User::$rulesUpdatePassword);
 
-        $user->password = bcrypt($request->input('password'));
-        $user->save();
+        // $user->password = bcrypt($request->input('password'));
+        // $user->update();
+
+        User::whereId(auth()->user()->id)->update([
+            'password' => Hash::make($request->input('password'))
+        ]);
 
         return redirect()->route('user.show', ['user' => Auth::user()])
             ->with('success', 'Password updated successfully');

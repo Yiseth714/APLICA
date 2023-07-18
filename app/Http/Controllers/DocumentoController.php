@@ -146,11 +146,17 @@ class DocumentoController extends Controller
     {
 
         $documento = Documento::findOrFail($id_documento);
+        
+        $urlFile = '';
+
+        if ($request->hasFile('file')) {
+            $urlFile = $request->file('file')->store('uploads/documentos', 'public');
+        }
         $documento->update([
             'id_documento' => $request->id_documento,
             'id_novedad' => $request->id_novedad,
             'nombre' => $request->nombre,
-            'url' => $request->url,
+            'url' => $urlFile,
             'usermod_at' => $request->usermod_at,
             'status_at' => $request->status_at,
             // Resto de los campos del documento

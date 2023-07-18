@@ -73,7 +73,7 @@ Route::resource('tiponovedades', TiponovedadeController::class)->middleware('aut
 Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
 
-Route::patch('/user/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
+Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
 
 // Route::get('/user/create',[UserController::class,'create']);
 

@@ -94,7 +94,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Estado</label>
-                {{ Form::text('status_at', $novedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                {{ Form::text('status_at', $novedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             </div>
         </div>
     </div>
