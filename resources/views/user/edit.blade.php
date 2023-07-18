@@ -106,7 +106,9 @@
 
         @includeif('partials.errors')
 
-        <form method="POST" action="{{ route('usuarios.update', $user->id) }}" role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('user.update', $user) }}" role="form" enctype="multipart/form-data">
+            @csrf
+            {{ method_field('PATCH') }}
             <div class="card">
                 <div class="card-body">
 
@@ -168,9 +170,11 @@
             </div>
         </form>
 
-        <form method="POST" action="{{ route('usuarios.updatePassword', $user->id) }}" role="form">
+        <form method="POST" action="{{ route('user.updatePassword', $user) }}" role="form">
             <div class="card">
-                <div class="card-body">
+                    @csrf
+                    {{ method_field('PATCH') }}
+                    <div class="card-body">
 
                     <div class="float-right">
                         <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar Contraseña" data-placement="left">

@@ -21,7 +21,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Registro</label>
-                                    {{ Form::text('id_programa', $programa->id_programa, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('id_programa', $programa->id_programa, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                                         
@@ -37,7 +37,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Nombre</label>
-                                    {{ Form::text('nombre', $programa->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('nombre', $programa->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                                         
@@ -54,7 +54,7 @@
                                 <div class="form-group row">
                                     <label class="control-label text-left col-md-3">Descripción</label>
                                     <div class="col-md-12">
-                                        {{ Form::text('descripcion', $programa->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                        {{ Form::text('descripcion', $programa->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                     </div>
                                 </div>
                             </div>

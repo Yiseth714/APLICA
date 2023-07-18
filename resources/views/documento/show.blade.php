@@ -1,53 +1,91 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ $documento->name ?? "{{ __('Show') Documento" }}
-@endsection
-
 @section('content')
     <section class="content container-fluid">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div class="float-left">
-                            <span class="card-title">{{ __('Show') }} Documento</span>
-                        </div>
-                        <div class="float-right">
-                            <a class="btn btn-primary" href="{{ route('documentos.index') }}"> {{ __('Back') }}</a>
-                        </div>
+
+        @includeif('partials.errors')
+        <form method="POST" action="{{ route('documentos.update', $documento->id_documento) }}" role="form"
+            enctype="multipart/form-data">
+            <div class="card ">
+                <div class="card-body">
+
+                    <div class="float-right">
+                        <a href="{{ route('documentos.index') }}" class="btn btn-circle btn-info float-right mr-2"
+                            data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                     </div>
 
-                    <div class="card-body">
-                        
-                        <div class="form-group">
-                            <strong>Id Documento:</strong>
-                            {{ $documento->id_documento }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Id Novedad:</strong>
-                            {{ $documento->id_novedad }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Nombre:</strong>
-                            {{ $documento->nombre }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Url:</strong>
-                            {{ $documento->url }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Usermod At:</strong>
-                            {{ $documento->usermod_at }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Status At:</strong>
-                            {{ $documento->status_at }}
+                    <h4 class="card-title"><b>FORMULARIO DE DOCUMENTOS</b></h4>
+                    <h6 class="card-subtitle">Documentos asociados a las novedades</h6>
+
+                    <div class="row">
+                        <div class="row p-t-20">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Id Documento</label>
+                                    {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Id Novedad</label>
+                                    {{ Form::text('id_novedad', $documento->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
                         </div>
 
+                        <div class="row p-t-20">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Nombre</label></label>
+                                    {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Url Documento</label>
+                                    {{ Form::text('url', $documento->url, ['class' => 'form-control' . ($errors->has('url') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                        </div>  
+                        
+                        <div class="card-header bg-info">
+                            <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Creado</label>
+                                    {{ Form::text('created_at', $documento->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Actualizado</label>
+                                    {{ Form::text('updated_at', $documento->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                        </div>
+                        <!--/row-->
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Modificado</label>
+                                    {{ Form::text('usermod_at', $documento->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Estado</label>
+                                    {{ Form::text('status_at', $documento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </form>
     </section>
 @endsection

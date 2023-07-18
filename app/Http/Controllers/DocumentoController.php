@@ -20,6 +20,8 @@ class DocumentoController extends Controller
     public function __construct()
     {
         $this->queryFunctions = new QueryFunctions();
+
+        $this->middleware('web');
     }
 
     /**
@@ -74,7 +76,7 @@ class DocumentoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+   /*  public function create()
     {
         $documento = new Documento();
         $documento->id_documento = Sql::getMaxId('documentos', 'id_documento');
@@ -82,7 +84,18 @@ class DocumentoController extends Controller
         $documento->updated_at = date('Y-m-d h:i:s');
         $documento->status_at = 'A';
         return view('documento.create', compact('documento'));
-    }
+    } */
+    public function create()
+{
+    $documento = new Documento([
+        'id_documento' => Sql::getMaxId('documentos', 'id_documento'),
+        'usermod_at' => Auth::user()->id_usuario,
+        'updated_at' => date('Y-m-d h:i:s'),
+        'status_at' => 'A'
+    ]);
+    return view('documento.create', compact('documento'));
+}
+
 
     /**
      * Store a newly created resource in storage.
@@ -95,6 +108,7 @@ class DocumentoController extends Controller
         request()->validate(Documento::$rules);
         $documento = Documento::create($request->all());
         return redirect()->route('documentos.index')->with('success', 'Documento created successfully.');
+  
     }
 
     /**
@@ -118,7 +132,7 @@ class DocumentoController extends Controller
     public function edit($id_documento)
     {
         $documento = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
-        return view('documento.edit', compact('documento'));
+        return view('documento.edit', compact('documento'));  //con estas dos lineas lo que se está es recuperando la información
     }
 
     /**
@@ -130,6 +144,18 @@ class DocumentoController extends Controller
      */
     public function update(Request $request, $id_documento)
     {
+
+        $documento = Documento::findOrFail($id_documento);
+        $documento->update([
+            'id_documento' => $request->id_documento,
+            'id_novedad' => $request->id_novedad,
+            'nombre' => $request->nombre,
+            'url' => $request->url,
+            'usermod_at' => $request->usermod_at,
+            'status_at' => $request->status_at,
+            // Resto de los campos del documento
+        ]);
+
         request()->validate(Documento::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');

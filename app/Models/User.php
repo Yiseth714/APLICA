@@ -8,10 +8,39 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
+use Illuminate\Database\Eloquent\Model;
+
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
+
+    static $rules = [
+        'name' => 'required',
+        'id_usuario' => 'required',
+        // 'foto' => 'required',
+        'email' => 'required',
+        'password' => 'required',
+        'usermod_at' => 'required',
+        'status_at' => 'required',
+    ];
+
+    static $rulesupdate = [
+        'name' => 'required',
+        // 'id_usuario' => 'required',
+        // 'foto' => 'required',
+
+    ];
+
+    static $rulesUpdatePassword = [
+        'password' => 'required',
+        'password_confirmation' => 'required',
+        // 'id_usuario' => 'required',
+        // 'foto' => 'required',
+
+    ];
+
+    protected $perPage = 20;
     /**
      * The attributes that are mass assignable.
      *
@@ -19,8 +48,12 @@ class User extends Authenticatable
      */
     protected $fillable = [
         'name',
+        'id_usuario',
+        'foto',
         'email',
         'password',
+        'usermod_at',
+        'status_at'
     ];
 
     /**

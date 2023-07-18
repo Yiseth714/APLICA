@@ -4,6 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use PhpParser\Node\Expr\Print_;
+use Termwind\Components\Dd;
+
+use Illuminate\Support\Facades\Hash;
 
 /**
  * Class UserController
@@ -34,7 +39,7 @@ class UserController extends Controller
         $user = new User(); // Crear una nueva instancia del modelo User
         return view('user.create', compact('user'));
     }
-    
+
     /**
      * Store a newly created resource in storage.
      *
@@ -86,14 +91,49 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        request()->validate(User::$rules);
 
-        $user->update($request->all());
+        request()->validate(User::$rulesupdate);
+        $datosuser = request()->except('_token;');
 
-        return redirect()->route('users.index')
+        if ($request->hasFile('foto')) {
+            $datosuser['foto'] = $request->file('foto')->store('uploads', 'public');
+        }
+
+        // $user->update($request->all());
+        $user->update($datosuser);
+        // dd($request->all());
+
+        return redirect()->route('user.show', ['user' => Auth::user()])
             ->with('success', 'User updated successfully');
     }
 
+
+    public function updatePassword(Request $request, User $user)
+    {
+        $request->validate(User::$rulesUpdatePassword);
+
+        $user->password = bcrypt($request->input('password'));
+        $user->save();
+
+        return redirect()->route('user.show', ['user' => Auth::user()])
+            ->with('success', 'Password updated successfully');
+    }
+
+    /* public function updatePassword(Request $request, User $user)
+    {
+
+        request()->validate(User::$rulesUpdatePassword);
+        // $datosuser = request()->except('_token;');
+
+        
+
+        $user->update($request->all());
+        // $user->update($datosuser);
+        dd($request->all());
+
+        return redirect()->route('user.show', ['user' => Auth::user()])
+            ->with('success', 'User updated successfully');
+    } */
     /**
      * @param int $id
      * @return \Illuminate\Http\RedirectResponse

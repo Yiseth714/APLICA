@@ -1,39 +1,92 @@
-<div class="box box-info padding-1">
-    <div class="box-body">
-        
-        <div class="form-group">
-            {{ Form::label('Id') }}
-            {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_documento') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_documento', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('Novedad') }}
-            {{ Form::text('id_novedad', $documento->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_novedad', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('Nombre del Documento') }}
-            {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('nombre', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('Url') }}
-            {{ Form::text('url', $documento->url, ['class' => 'form-control' . ($errors->has('url') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('url', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('Modificado') }}
-            {{ Form::text('usermod_at', $documento->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('usermod_at', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('Estado') }}
-            {{ Form::text('status_at', $documento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('status_at', '<div class="invalid-feedback">:message</div>') !!}
+<div class="float-right">
+    <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i
+            class="fa fa-save"></i></button>
+    <a href="{{ route('documentos.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"
+        title="Regresar"><i class="fa fa-undo"></i></a>
+</div>
+
+<h4 class="card-title"><b>FORMULARIO DE DOCUMENTOS</b></h4>
+<h6 class="card-subtitle">Documentos asociados a las novedades de los usuarios</h6>
+
+<div class="row">
+
+    <div class="row p-t-20">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Id Docuemnto</label>
+                {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_documento') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('id_documento', '<div class="invalid-feedback">:message</div>') !!}
+            </div>
         </div>
 
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Novedad</label>
+                {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
+                OTRA TABLA --}}
+                {{ Form::text('id_novedad', $documento->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('id_novedad', '<div class="invalid-feedback">:message</div>') !!}
+            </div>
+        </div>
     </div>
-    <div class="box-footer mt20">
-        <button type="submit" class="btn btn-primary">{{ __('Aceptar') }}</button>
+
+    <div class="row p-t-20">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Nombre del Documento</label>
+                {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('nombre', '<div class="invalid-feedback">:message</div>') !!}
+            </div>
+        </div>
+    </div>
+
+    <div class="row p-t-20">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Url Documento</label>
+                <h6 class="card-title">(Carga acá tú documento)</h6>
+                <input type="file" id="input-file-now" class="dropify" name="file" />
+            </div>
+            
+           {{--  <div class="form-group">
+                <label>Url Documento</label>
+                <h6 class="card-title">(Carga acá tú documento)</h6>
+                <input type="file" id="input-file-now" class="dropify" />
+            </div> --}}
+        </div>
+    </div>
+
+    <div class="card-header bg-info">
+        <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Creado</label>
+                {{ Form::text('created_at', $documento->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Actualizado</label>
+                {{ Form::text('updated_at', $documento->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            </div>
+        </div>
+    </div>
+    <!--/row-->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Modificado</label>
+                {{ Form::text('usermod_at', $documento->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Estado</label>
+                {{ Form::text('status_at', $documento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            </div>
+        </div>
     </div>
 </div>

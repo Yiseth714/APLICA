@@ -32,6 +32,10 @@ Route::get('/', function () {
      return view('auth.login');
 });
 
+/* Route::get('/user', function () {
+     return view('user.index');
+});
+ */
 //Ruta de autenticación de usuario
 Auth::routes();
 
@@ -51,6 +55,7 @@ Route::post('updateStatusRole', [RoleController::class, 'updateStatus']);
 Route::post('updateStatusRope', [RolpermisoController::class, 'updateStatus']);
 Route::post('updateStatusTino', [TiponovedadeController::class, 'updateStatus']);
 Route::post('updateStatusUsua', [UsuarioController::class, 'updateStatus']);
+Route::post('updateStatusUsua', [UserController::class, 'updateStatus']);
 
 
 //Ruta para cada uno de los formularios
@@ -66,16 +71,16 @@ Route::resource('roles', RoleController::class)->middleware('auth');
 Route::resource('rolpermisos', RolpermisoController::class)->middleware('auth');
 Route::resource('tiponovedades', TiponovedadeController::class)->middleware('auth');
 Route::resource('usuarios', UsuarioController::class)->middleware('auth');
+Route::resource('user', UserController::class)->middleware('auth');
 
-Route::post('/usuarios/{id}/update-password', 'UserController@updatePassword')->name('usuarios.updatePassword');
+Route::patch('/user/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
 
-Route::resource('user', UserController::class);
 // Route::get('/user/create',[UserController::class,'create']);
-
 
 /* Route::get('/user', function () {
      return view('user.index');
 }); */
+
 
 
 

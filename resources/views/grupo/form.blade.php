@@ -9,66 +9,68 @@
 <h6 class="card-subtitle">Información de grupo</h6>
 
 
-<div class="row p-t-20">
-    <div class="col-md-6">
-        <div class="form-group">
-            <label>Id Grupo</label>
-            {{ Form::text('id_grupo', $grupo->id_grupo, ['class' => 'form-control' . ($errors->has('id_grupo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_grupo', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-    </div>
-
-    <div class="col-md-6">
-        <div class="form-group">
-            <label>Id Ficha</label>
-            {{ Form::text('id_ficha_academica', $grupo->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-    </div>
-</div>
-
 <div class="row">
-    <div class="col-md-12">
-        <div class="form-group row">
-            <label class="control-label text-left col-md-3">Id Usuario</label>
-            <div class="col-md-12">
-                {{ Form::text('id_usuario', $grupo->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_usuario', '<div class="invalid-feedback">:message</div>') !!}
+    <div class="row p-t-20">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Id Grupo</label>
+                {{ Form::text('id_grupo', $grupo->id_grupo, ['class' => 'form-control' . ($errors->has('id_grupo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('id_grupo', '<div class="invalid-feedback">:message</div>') !!}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Id Ficha</label>
+                {{ Form::text('id_ficha_academica', $grupo->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">:message</div>') !!}
             </div>
         </div>
     </div>
-</div>
 
-<div class="card-header bg-info">
-    <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
-</div>
-<hr>
-<div class="row">
-    <div class="col-md-6">
-        <div class="form-group">
-            <label>Creado</label>
-            {{ Form::text('created_at', $grupo->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+    <div class="row">
+        <div class="col-md-12">
+            <div class="form-group row">
+                <label class="control-label text-left col-md-3">Id Usuario</label>
+                <div class="col-md-12">
+                    {{ Form::text('id_usuario', $grupo->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                    {!! $errors->first('id_usuario', '<div class="invalid-feedback">:message</div>') !!}
+                </div>
+            </div>
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            <label>Actualizado</label>
-            {{ Form::text('updated_at', $grupo->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+
+    <div class="card-header bg-info">
+        <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+    </div>
+    <hr>
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Creado</label>
+                {{ Form::text('created_at', $grupo->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Actualizado</label>
+                {{ Form::text('updated_at', $grupo->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            </div>
         </div>
     </div>
-</div>
-<!--/row-->
-<div class="row">
-    <div class="col-md-6">
-        <div class="form-group">
-            <label>Modificado</label>
-            {{ Form::text('usermod_at', $grupo->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+    <!--/row-->
+    <div class="row">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Modificado</label>
+                {{ Form::text('usermod_at', $grupo->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            </div>
         </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            <label>Estado</label>
-            {{ Form::text('status_at', $grupo->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Estado</label>
+                {{ Form::text('status_at', $grupo->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            </div>
         </div>
     </div>
 </div>
