@@ -75,6 +75,7 @@ class UsuarioController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $usuario = new Usuario();
         $usuario->usermod_at = Auth::user()->id_usuario;
         $usuario->updated_at = date('Y-m-d h:i:s');
@@ -93,7 +94,7 @@ class UsuarioController extends Controller
     {
         request()->validate(Usuario::$rules);
         $usuario = Usuario::create($request->all());
-        return redirect()->route('usuarios.index')->with('success', 'Usuario created successfully.');
+        return redirect()->route('usuarios.index')->with('success', 'Usuario creado satisfactoriamente.');
     }
 
     /**
@@ -117,6 +118,7 @@ class UsuarioController extends Controller
      */
     public function edit($id_usuario)
     {
+        $titulo = '';
         $usuario = Usuario::where('id_usuario', '=', $id_usuario)->firstOrFail();
         $roles = Role::pluck('nombre', 'id_rol');
         return view('usuario.edit', compact('usuario', 'roles'));
@@ -137,7 +139,7 @@ class UsuarioController extends Controller
 
         $datosForm = request()->except(['_token', '_method']);
         Usuario::where('id_usuario', '=', $id_usuario)->update($datosForm);
-        return redirect()->route('usuarios.index')->with('success', 'Usuario updated successfully');
+        return redirect()->route('usuarios.index')->with('success', 'Usuario actualizado correctamente');
     }
 
     /**

@@ -25,6 +25,20 @@
                     <h4 class="card-title"><b>FORMULARIO DE USUARIOS</b></h4>
                     <h6 class="card-subtitle">Gestión de usuarios registrados en el sistema</h6>
 
+                    @if ($message = Session::get('success'))
+                        <div class="alert alert-success" id="success-message">
+                            <p>{{ $message }}</p>
+                        </div>
+                    @endif
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
+
+
                     <div class="table-responsive m-t-40">
                         <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">

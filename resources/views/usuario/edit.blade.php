@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@php
+    $titulo = 'FORMULARIO DE EDICIÓN DE USUARIO';
+@endphp
+
 @section('content')
     <section class="content container-fluid">
 

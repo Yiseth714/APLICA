@@ -9,7 +9,7 @@
                 <div class="card-body">
 
                     <div class="float-right">
-                        <a href="{{ route('roles.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i class="fa fa-undo"></i></a>
+                        <a href="{{ route('roles.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                         
                     </div>        
                     <h4 class="card-title"><b>FORMULARIO ROLES DE USUARIO</b></h4>

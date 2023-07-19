@@ -9,9 +9,9 @@
                 <div class="card-body">
 
                     <div class="float-right">
-                        <a href="{{ route('usuarios.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i class="fa fa-undo"></i></a>
-                        
+                        <a href="{{ route('usuarios.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                     </div>        
+                    
                     <h4 class="card-title"><b>FORMULARIO DE USUARIOS</b></h4>
                     <h6 class="card-subtitle">Gestión de usuarios registrados en el sistema</h6>
 

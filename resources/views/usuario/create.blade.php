@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@php
+    $titulo = 'FORMULARIO DE CREACIÓN DE USUARIO';
+@endphp
+
 @section('content')
     <section class="content container-fluid">
         <div class="row">

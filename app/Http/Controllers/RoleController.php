@@ -79,7 +79,7 @@ class RoleController extends Controller
     {
         request()->validate(Role::$rules);
         $role = Role::create($request->all());
-        return redirect()->route('roles.index')->with('success', 'Rol created successfully.');
+        return redirect()->route('roles.index')->with('success', 'Rol creado satisfactoriamente.');
     }
 
     /**
@@ -121,7 +121,7 @@ class RoleController extends Controller
         
         $datosForm = request()->except(['_token', '_method']);
         Role::where('id_rol', '=', $id_rol)->update($datosForm);
-        return redirect()->route('roles.index')->with('success', 'Rol updated successfully');
+        return redirect()->route('roles.index')->with('success', 'Rol actualizado correctamente');
     }
 
     /**
