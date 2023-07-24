@@ -13,7 +13,7 @@
     <div class="row p-t-20">
         <div class="col-md-6">
             <div class="form-group">
-                <label>Registro</label>
+                <label>Registro Rol</label>
                 {{ Form::text('id_rol', $role->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             </div>
         </div>
