@@ -161,7 +161,8 @@ class ProgramaController extends Controller
         return redirect()->route('programas.index')->with('success', 'Programa deleted successfully');
     }
 
-    public function updateStatus(){
+    public function updateStatus()
+    {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
             Programa::where('id_programa', '=', $id)->update(array('status_at' => 'B'));

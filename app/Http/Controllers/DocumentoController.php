@@ -40,7 +40,7 @@ class DocumentoController extends Controller
         $nombreDocumentoList = $this->queryFunctions->getNombreDocumento($class, $table);
 
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $id_documento      = isset($_GET['id_documento']) ? $_GET['id_documento'] : '';
         $id_novedad       = isset($_GET['id_novedad']) ? $_GET['id_novedad'] : '';
         $url      = isset($_GET['url']) ? $_GET['url'] : '';
@@ -88,7 +88,8 @@ class DocumentoController extends Controller
     public function create()
 {
     $documento = new Documento([
-        'id_documento' => Sql::getMaxId('documentos', 'id_documento'),
+        // con esta instrución se crea el # de registro por defecto
+        'id_documento' => Sql::getMaxId('documentos', 'id_documento'), 
         'usermod_at' => Auth::user()->id_usuario,
         'updated_at' => date('Y-m-d h:i:s'),
         'status_at' => 'A'
@@ -168,7 +169,7 @@ class DocumentoController extends Controller
 
         $datosForm = request()->except(['_token', '_method']);
         Documento::where('id_documento', '=', $id_documento)->update($datosForm);
-        return redirect()->route('documentos.index')->with('success', 'Documento updated successfully');
+        return redirect()->route('documentos.index')->with('success', 'Documento actualizado correctamente');
     }
 
     /**

@@ -17,6 +17,20 @@
                     <h4 class="card-title"><b>INFORMACIÓN DE TÚ REGISTRO</b></h4>
                     <h6 class="card-subtitle">Gestión de usuarios registrados en el sistema</h6>
 
+                    {{-- Mensaje flotante de actulización de algún registro --}}
+                    @if ($message = Session::get('success'))
+                        <div class="alert alert-success" id="success-message">
+                            <p>{{ $message }}</p>
+                        </div>
+                    @endif
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
+
                     <div class="row">
                         <!-- Row -->
                         <div class="row p-t-20">

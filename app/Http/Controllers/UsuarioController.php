@@ -37,12 +37,12 @@ class UsuarioController extends Controller
         $rolesList      = $this->queryFunctions->getRoles();
 
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $id_rol         = isset($_GET['id_rol']) ? $_GET['id_rol'] : '';
         $nombre         = isset($_GET['nombre']) ? $_GET['nombre'] : '';
         $apellido       = isset($_GET['apellido']) ? $_GET['apellido'] : '';
         $id_usuario     = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
-        /* $status_at      = !empty($status_at) ? $status_at : 'A'; */
+        // $status_at      = !empty($status_at) ? $status_at : 'A';
 
 
         $usuarios = $class::when($usermod_at, function ($query) use ($usermod_at) {
@@ -147,11 +147,11 @@ class UsuarioController extends Controller
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
-    public function destroy($id_usuario)
-    {
-        $usuario = Usuario::where('id_usuario', $id_usuario)->delete();
-        return redirect()->route('usuarios.index')->with('success', 'Usuario deleted successfully');
-    }
+    // public function destroy($id_usuario)
+    // {
+    //     $usuario = Usuario::where('id_usuario', $id_usuario)->delete();
+    //     return redirect()->route('usuarios.index')->with('success', 'Usuario deleted successfully');
+    // }
 
     public function updateStatus()
     {
@@ -159,5 +159,9 @@ class UsuarioController extends Controller
         if (!empty($id)) {
             Usuario::where('id_usuario', '=', $id)->update(array('status_at' => 'B'));
         }
+        return redirect()->route('usuarios.index')->with('success', 'Usuario Inactivado correctamente');
+
     }
 }
+
+

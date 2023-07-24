@@ -38,10 +38,10 @@ class RolpermisoController extends Controller
         $permisosList   = $this->queryFunctions->getrolPermisos();
 
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $id_rol         = isset($_GET['id_rol']) ? $_GET['id_rol'] : '';
         $id_permiso     = isset($_GET['id_permiso']) ? $_GET['id_permiso'] : '';
-       /*  $status_at      = !empty($status_at) ? $status_at : 'A'; */
+        // $status_at      = !empty($status_at) ? $status_at : 'A';
 
         $rolpermisos = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -63,6 +63,7 @@ class RolpermisoController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $rolpermiso = new Rolpermiso();
         //$rolpermiso->id = Sql::getMaxId('rolpermisos', 'id'); 
         $rolpermiso->usermod_at = Auth::user()->id_usuario;
@@ -106,6 +107,7 @@ class RolpermisoController extends Controller
      */
     public function edit($id)
     {
+        $titulo = '';
         $rolpermiso = Rolpermiso::where('id', '=', $id)->firstOrFail();
         $permisos = Permiso::pluck('nombre', 'id_permiso');
         $roles = Role::pluck('nombre', 'id_rol');
@@ -126,8 +128,8 @@ class RolpermisoController extends Controller
         request()->updated_at = date('Y-m-d h:i:s');
         
         $datosForm = request()->except(['_token','_method']);
-        Rolpermiso::where('id', '=', $id)->update($datosForm);
-        return redirect()->route('rolpermisos.index')->with('success', 'La relación del rol con el permiso updated successfully');
+        Rolpermiso::where('id', '=', $rolpermiso->id)->update($datosForm);
+        return redirect()->route('rolpermisos.index')->with('success', 'La relación Rol Permiso se ha actualizado correctamente');
     }
 
     /**
@@ -146,6 +148,8 @@ class RolpermisoController extends Controller
         if (!empty($id)) {
             Rolpermiso::where('id', '=', $id)->update(array('status_at' => 'B'));
         }
+        return redirect()->route('rolpermisos.index')->with('success', 'El Rol Permiso se ha inactivado');
+
     }
 
 }

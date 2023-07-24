@@ -15,12 +15,25 @@
                 <div class="card-body">
                     <div class="float-right">
                         <a href="{{ route('permisos.create') }}" class="btn btn-circle btn-info float-right"
-                            data-placement="left"><i class="fa fa-fw fa-file"></i></a>
+                            data-placement="left" title="Crear nuevo permiso"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO PERMISOS DEL SISTEMA</b></h4>
                     <h6 class="card-subtitle">Permisos de acceso y gestión de datos</h6>
+
+                    @if ($message = Session::get('success'))
+                        <div class="alert alert-success" id="success-message">
+                            <p>{{ $message }}</p>
+                        </div>
+                    @endif
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
 
                     <div class="table-responsive m-t-40">
                         <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
@@ -45,9 +58,16 @@
                                         <td>{{ $permiso->status_at }}</td>
                                         <td>
                                             <div style="text-align:right">
-                                                <a href="{{ route('permisos.show', $permiso->id_permiso) }}"><i class="fa fa-fw fa-eye" style="font-size:20px;color:#3374FF;"></i></a>
-                                                <a href="{{ route('permisos.edit', $permiso->id_permiso) }}"><i class="fa fa-fw fa-edit" style="font-size:20px;color:#4E9F1F;"></i></a>
-                                                <a href="" onClick="updateStatus('updateStatusPerm', {{$permiso->id_permiso}})"><i class="fa fa-fw fa-trash" style="font-size:20px;color:#C14061;"></i></a>                                     
+                                                <a href="{{ route('permisos.show', $permiso->id_permiso) }}"><i
+                                                        class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#3374FF;"></i></a>
+                                                <a href="{{ route('permisos.edit', $permiso->id_permiso) }}"><i
+                                                        class="fa fa-fw fa-edit"
+                                                        style="font-size:20px;color:#4E9F1F;"></i></a>
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusPerm', {{ $permiso->id_permiso }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
                                             </div>
                                         </td>
                                     </tr>

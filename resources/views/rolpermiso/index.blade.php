@@ -5,7 +5,7 @@
 @endphp
 
 @php
-    $status_at = 'Configurar-Permiso'
+    $status_at = 'Configurar-Permiso';
 @endphp
 
 @section('content')
@@ -21,6 +21,19 @@
 
                     <h4 class="card-title"><b>FORMULARIO DE ROLES Y PERMISOS</b></h4>
                     <h6 class="card-subtitle">Configuración de accesos y permsios del sistema</h6>
+
+                    @if ($message = Session::get('success'))
+                        <div class="alert alert-success" id="success-message">
+                            <p>{{ $message }}</p>
+                        </div>
+                    @endif
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
 
                     <div class="table-responsive m-t-40">
                         <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
@@ -45,9 +58,16 @@
                                         <td>{{ $rolpermiso->status_at }}</td>
                                         <td>
                                             <div style="text-align:right">
-                                                <a href="{{ route('rolpermisos.show', $rolpermiso->id) }}"><i class="fa fa-fw fa-eye" style="font-size:20px;color:#3374FF;"></i></a>
-                                                <a href="{{ route('rolpermisos.edit', $rolpermiso->id) }}"><i class="fa fa-fw fa-edit" style="font-size:20px;color:#4E9F1F;"></i></a>
-                                                <a href="" onClick="updateStatus('updateStatusRope', {{$rolpermiso->id}})"><i class="fa fa-fw fa-trash" style="font-size:20px;color:#C14061;"></i></a>                                     
+                                                <a href="{{ route('rolpermisos.show', $rolpermiso->id) }}"><i
+                                                        class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#3374FF;"></i></a>
+                                                <a href="{{ route('rolpermisos.edit', $rolpermiso->id) }}"><i
+                                                        class="fa fa-fw fa-edit"
+                                                        style="font-size:20px;color:#4E9F1F;"></i></a>
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusRope', {{ $rolpermiso->id }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
                                             </div>
                                         </td>
                                     </tr>

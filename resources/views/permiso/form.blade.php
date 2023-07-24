@@ -1,9 +1,9 @@
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i class="fa fa-save"></i></button>    
-    <a href="{{ route('permisos.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i class="fa fa-undo"></i></a>
+    <a href="{{ route('permisos.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
     
 </div>        
-<h4 class="card-title"><b>FORMULARIO PERMISOS DEL SISTEMA</b></h4>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Permisos de acceso y gestión de datos</h6>
 
 <div class="row">
@@ -26,13 +26,19 @@
     </div>
     <!--row-->
     <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-6">
             <div class="form-group row">
-                <label class="control-label text-left col-md-3">Descripción</label>
+                <label>Descripción</label>
                 <div class="col-md-12">
                     {{ Form::textarea('descripcion', $permiso->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
                     {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</div>') !!}
                 </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Estado</label>
+                {{ Form::text('status_at', $permiso->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             </div>
         </div>
     </div>
@@ -64,12 +70,6 @@
                 {{ Form::text('usermod_at', $permiso->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Estado</label>
-                {{ Form::text('status_at', $permiso->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
-        </div>
-    </div>
+   </div>
 
 </div>

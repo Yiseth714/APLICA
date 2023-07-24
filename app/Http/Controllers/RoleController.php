@@ -36,10 +36,11 @@ class RoleController extends Controller
         $rolesList      = $this->queryFunctions->getRoles();
 
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $id_rol         = isset($_GET['id_rol']) ? $_GET['id_rol'] : '';
         $descripcion    = isset($_GET['descripcion_rol']) ? $_GET['descripcion_rol'] : '';
-     /*    $status_at      = !empty($status_at) ? $status_at : 'A'; */
+        // $status_at      = !empty($status_at) ? $status_at : 'A';
+
 
         $roles = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -61,8 +62,10 @@ class RoleController extends Controller
      */
     public function create()
     {
+
+        $titulo = '';
         $role = new Role();
-        $role->id_rol = Sql::getMaxId('roles', 'id_rol'); 
+        $role->id_rol = Sql::getMaxId('roles', 'id_rol');
         $role->usermod_at = Auth::user()->id_usuario;
         $role->updated_at = date('Y-m-d h:i:s');
         $role->status_at = 'A';
@@ -102,6 +105,8 @@ class RoleController extends Controller
      */
     public function edit($id_rol)
     {
+
+        $titulo = '';
         $role = Role::where('id_rol', '=', $id_rol)->firstOrFail();
         return view('role.edit', compact('role'));
     }
@@ -118,7 +123,7 @@ class RoleController extends Controller
         request()->validate(Role::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
-        
+
         $datosForm = request()->except(['_token', '_method']);
         Role::where('id_rol', '=', $id_rol)->update($datosForm);
         return redirect()->route('roles.index')->with('success', 'Rol actualizado correctamente');
@@ -132,14 +137,15 @@ class RoleController extends Controller
     public function destroy($id_rol)
     {
         $role = Role::where('id_rol', $id_rol)->delete();
-        return redirect()->route('roles.index')->with('success', 'Rol deleted successfully');
+        return redirect()->route('roles.index')->with('success', 'El Rol se ha borrado correctamente');
     }
 
-    public function updateStatus(){
+    public function updateStatus()
+    {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
             Role::where('id_rol', '=', $id)->update(array('status_at' => 'B'));
         }
+        return redirect()->route('roles.index')->with('success', 'El Rol se inactivó correctamente');
     }
-
 }

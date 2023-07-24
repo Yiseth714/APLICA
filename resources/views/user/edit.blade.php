@@ -126,6 +126,7 @@
                     <h4 class="card-title"><b>EDITAR TÚ REGISTRO</b></h4>
                     <h6 class="card-subtitle">Acá puedes actualizar algunos datos de tu registro</h6>
 
+
                     <div class="row">
                         <!-- Row -->
                         <div class="row p-t-20">

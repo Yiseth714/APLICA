@@ -15,6 +15,7 @@
             <div class="form-group">
                 <label>Número de Identificación</label>
                 {{ Form::text('id_usuario', $usuario->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('id_usuario', '<div class="invalid-feedback">El número de documento es requerido</div>') !!}
             </div>
         </div>
 
@@ -22,7 +23,7 @@
             <div class="form-group">
                 <label>Perfil / Rol</label>
                 {{ Form::select('id_rol', $roles, $usuario->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_rol', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('id_rol', '<div class="invalid-feedback">El rol es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -32,7 +33,7 @@
             <div class="form-group">
                 <label>Nombre</label>
                 {{ Form::text('nombre', $usuario->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('nombre', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('nombre', '<div class="invalid-feedback">El nombre es requerido</div>') !!}
             </div>
         </div>
 
@@ -40,7 +41,7 @@
             <div class="form-group">
                 <label>Apellidos</label>
                 {{ Form::text('apellido', $usuario->apellido, ['class' => 'form-control' . ($errors->has('apellido') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('apellido', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('apellido', '<div class="invalid-feedback">El apellido es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -50,7 +51,7 @@
             <div class="form-group">
                 <label>Contacto</label>
                 {{ Form::text('telefono', $usuario->telefono, ['class' => 'form-control' . ($errors->has('telefono') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('telefono', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('telefono', '<div class="invalid-feedback">El número de contacto es requerido</div>') !!}
             </div>
         </div>
 
@@ -58,7 +59,7 @@
             <div class="form-group">
                 <label>Correo Electrónico</label>
                 {{ Form::text('correo', $usuario->correo, ['class' => 'form-control' . ($errors->has('correo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('correo', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('correo', '<div class="invalid-feedback">El correo electrónico es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -68,7 +69,7 @@
             <div class="form-group">
                 <label>Dirección de Residencia</label>
                 {{ Form::text('direccion', $usuario->direccion, ['class' => 'form-control' . ($errors->has('direccion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('direccion', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('direccion', '<div class="invalid-feedback">La dirección de residencia es requerida</div>') !!}
             </div>
         </div>
 
@@ -76,6 +77,7 @@
             <div class="form-group">
                 <label>Estado</label>
                 {{ Form::text('status_at', $usuario->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('status_at', '<div class="invalid-feedback">El estado es A y es requerido</div>') !!}
             </div>
         </div>
     </div>

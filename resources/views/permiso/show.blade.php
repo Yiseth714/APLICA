@@ -4,19 +4,21 @@
     <section class="content container-fluid">
 
         @includeif('partials.errors')
-        <form method="POST" action="{{ route('permisos.update', $permiso->id_permiso) }}"  permiso="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('permisos.update', $permiso->id_permiso) }}" permiso="form"
+            enctype="multipart/form-data">
             <div class="card ">
                 <div class="card-body">
 
                     <div class="float-right">
-                        <a href="{{ route('permisos.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i class="fa fa-undo"></i></a>
-                        
-                    </div>        
+                        <a href="{{ route('permisos.index') }}" class="btn btn-circle btn-info float-right mr-2"
+                            data-placement="left"><i class="fa fa-undo"></i></a>
+
+                    </div>
                     <h4 class="card-title"><b>FORMULARIO PERMISOS DEL SISTEMA</b></h4>
                     <h6 class="card-subtitle">Permisos de acceso y gestión de datos</h6>
 
                     <div class="row">
-                        <!-- Row -->               
+                        <!-- Row -->
                         <div class="row p-t-20">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -24,11 +26,11 @@
                                     {{ Form::text('id_permiso', $permiso->id_permiso, ['class' => 'form-control' . ($errors->has('id_permiso') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                                 </div>
                             </div>
-                                        
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Nombre</label>
-                                        {{ Form::text('nombre', $permiso->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('nombre', $permiso->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                                 </div>
                             </div>
                         </div>
@@ -43,7 +45,7 @@
                                 </div>
                             </div>
                         </div>
-                        
+
                         <!--/title table-->
                         <div class="card-header bg-info">
                             <h4 class="m-b-0 text-white">Datos de control para el registro</h4>

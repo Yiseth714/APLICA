@@ -59,7 +59,8 @@
                                         <td>{{ $role->status_at }}</td>
                                         <td>
                                             <div style="text-align:right">
-                                                <a href="{{ route('roles.show', $role->id_rol) }}"><i class="fa fa-fw fa-eye"
+                                                <a href="{{ route('roles.show', $role->id_rol) }}"><i
+                                                        class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#3374FF;"></i></a>
                                                 <a href="{{ route('roles.edit', $role->id_rol) }}"><i
                                                         class="fa fa-fw fa-edit"

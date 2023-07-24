@@ -65,6 +65,7 @@ class PermisoController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $permiso = new Permiso();
         $permiso->id_permiso = Sql::getMaxId('permisos', 'id_permiso'); 
         $permiso->usermod_at = Auth::user()->id_usuario;
@@ -83,7 +84,7 @@ class PermisoController extends Controller
     {
         request()->validate(Permiso::$rules);
         $permiso = Permiso::create($request->all());
-        return redirect()->route('permisos.index')->with('success', 'Permiso created successfully.');
+        return redirect()->route('permisos.index')->with('success', 'Permiso creado correctamente.');
     }
 
     /**
@@ -106,6 +107,7 @@ class PermisoController extends Controller
      */
     public function edit($id_permiso)
     {
+        $titulo = '';
         $permiso = Permiso::where('id_permiso', '=', $id_permiso)->firstOrFail();
         return view('permiso.edit', compact('permiso'));
     }
@@ -125,7 +127,7 @@ class PermisoController extends Controller
         
         $datosForm = request()->except(['_token', '_method']);
         Permiso::where('id_permiso', '=', $id_permiso)->update($datosForm);
-        return redirect()->route('permisos.index')->with('success', 'Permiso updated successfully');
+        return redirect()->route('permisos.index')->with('success', 'Permiso actualizado correctamente');
     }
 
     /**
@@ -144,5 +146,7 @@ class PermisoController extends Controller
         if (!empty($id)) {
             Permiso::where('id_permiso', '=', $id)->update(array('status_at' => 'B'));
         }
+        return redirect()->route('permisos.index')->with('success', 'El permiso se inactivó');
+
     }
 }

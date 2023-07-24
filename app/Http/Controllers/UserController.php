@@ -104,7 +104,7 @@ class UserController extends Controller
         // dd($request->all());
 
         return redirect()->route('user.show', ['user' => Auth::user()])
-            ->with('success', 'User updated successfully');
+            ->with('success', 'Usuario actulizado y guardado con éxito');
     }
 
 
@@ -120,25 +120,10 @@ class UserController extends Controller
         ]);
 
         return redirect()->route('user.show', ['user' => Auth::user()])
-            ->with('success', 'Password updated successfully');
+            ->with('success', 'Contraseña actualizada correctamente');
     }
 
-    /* public function updatePassword(Request $request, User $user)
-    {
-
-        request()->validate(User::$rulesUpdatePassword);
-        // $datosuser = request()->except('_token;');
-
-        
-
-        $user->update($request->all());
-        // $user->update($datosuser);
-        dd($request->all());
-
-        return redirect()->route('user.show', ['user' => Auth::user()])
-            ->with('success', 'User updated successfully');
-    } */
-    /**
+        /**
      * @param int $id
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
