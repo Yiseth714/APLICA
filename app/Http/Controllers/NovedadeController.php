@@ -45,7 +45,7 @@ class NovedadeController extends Controller
         $fichasAcademicasList       = $this->queryFunctions->getFichasNovedades($table1);
 
         $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $novedad            = isset($_GET['id_novedad']) ? $_GET['id_novedad'] : '';
         $tipo_novedad       = isset($_GET['id_tipo_novedad']) ? $_GET['id_tipo_novedad'] : '';
         $categorias         = isset($_GET['categoria']) ? $_GET['categoria'] : '';
@@ -134,10 +134,12 @@ class NovedadeController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $novedade = new Novedade();
         $novedade->id_novedad = Sql::getMaxId('novedades', 'id_novedad');
         $novedade->usermod_at = Auth::user()->id_usuario;
         $novedade->updated_at = date('Y-m-d h:i:s');
+        $novedade->status_at = 'A';
         $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
         $asistencia = Asistencia::pluck('id_ficha_academica', 'id_asistencia');
         return view('novedade.create', compact('novedade', 'tiponovedade', 'asistencia'));
@@ -153,7 +155,7 @@ class NovedadeController extends Controller
     {
         request()->validate(Novedade::$rules);
         $novedade = Novedade::create($request->all());
-        return redirect()->route('novedade.index')->with('success', 'Novedad created successfully.');
+        return redirect()->route('novedades.index')->with('success', 'Novedad creada correctamente.');
     }
 
     /**
@@ -176,6 +178,7 @@ class NovedadeController extends Controller
      */
     public function edit($id_novedad)
     {
+        $titulo = '';
         $novedade = Novedade::where('id_novedad', '=', $id_novedad)->firstOrFail();
         $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
         $asistencia = Asistencia::pluck('id_ficha_academica', 'id_asistencia');
@@ -197,7 +200,7 @@ class NovedadeController extends Controller
 
         $datosForm = request()->except(['_token', '_method']);
         Novedade::where('id_novedad', '=', $id_novedad)->update($datosForm);
-        return redirect()->route('novedades.index')->with('success', 'Novedad updated successfully');
+        return redirect()->route('novedades.index')->with('success', 'Novedad actualizada correctamente');
     }
 
     /**
@@ -217,5 +220,7 @@ class NovedadeController extends Controller
         if (!empty($id)) {
             Novedade::where('id_novedad', '=', $id)->update(array('status_at' => 'B'));
         }
+        return redirect()->route('novedades.index')->with('success', 'Novedad inactiva correctamente');
+
     }
 }

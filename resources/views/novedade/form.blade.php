@@ -5,7 +5,7 @@
         title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
 
-<h4 class="card-title"><b>FORMULARIO DE NOVEDADES</b></h4>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Novedades asociadas a los usuarios del sistema</h6>
 
 <div class="row">
@@ -94,7 +94,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Estado</label>
-                {{ Form::text('status_at', $novedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {{ Form::text('status_at', $novedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' =>  '', 'readOnly']) }}
             </div>
         </div>
     </div>
