@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 /**
  * Class Role
@@ -22,13 +23,13 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Role extends Model
 {
-    
+
     static $rules = [
-		'id_rol' => 'required',
-		'nombre' => 'required',
-		'descripcion' => 'required',
-		'usermod_at' => 'required',
-		'status_at' => 'required',
+        'id_rol' => 'required',
+        'nombre' => 'required',
+        'descripcion' => 'required',
+        'usermod_at' => 'required',
+        'status_at' => 'required',
     ];
 
     protected $perPage = 20;
@@ -38,7 +39,7 @@ class Role extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_rol','nombre','descripcion','usermod_at','status_at'];
+    protected $fillable = ['id_rol', 'nombre', 'descripcion', 'usermod_at', 'status_at'];
 
 
     /**
@@ -48,7 +49,7 @@ class Role extends Model
     {
         return $this->hasMany('App\Models\Rolpermiso', 'id_rol', 'id_rol');
     }
-    
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
@@ -56,6 +57,10 @@ class Role extends Model
     {
         return $this->hasMany('App\Models\Usuario', 'id_rol', 'id_rol');
     }
-    
+
+    public function permisos()
+    {
+        return $this->belongsToMany(Permiso::class, 'rolpermisos', 'id_rol', 'id_permiso');
+    }
 
 }

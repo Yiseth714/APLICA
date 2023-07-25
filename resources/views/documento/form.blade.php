@@ -15,7 +15,7 @@
             <div class="form-group">
                 <label>Id Docuemnto</label>
                 {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_documento') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_documento', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('id_documento', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 
@@ -25,7 +25,7 @@
                 {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
                 OTRA TABLA --}}
                 {{ Form::text('id_novedad', $documento->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_novedad', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('id_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -35,7 +35,7 @@
             <div class="form-group">
                 <label>Nombre del Documento</label>
                 {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('nombre', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>

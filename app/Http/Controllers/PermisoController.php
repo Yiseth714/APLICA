@@ -35,11 +35,10 @@ class PermisoController extends Controller
         $permisosList   = $this->queryFunctions->getPermisos();
 
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $nombre         = isset($_GET['permiso']) ? $_GET['permiso'] : '';
         $descripcion    = isset($_GET['descripcion_permiso']) ? $_GET['descripcion_permiso'] : '';
-        /* $status_at      = !empty($status_at) ? $status_at : 'A'; */
-
+       
         $permisos = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
         })

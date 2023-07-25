@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@php
+    $titulo = "FORMULARIO PARA LA CREACIÓN DE UNA NUEVA FICHA ACADÉMICA"
+@endphp
+
 @section('content')
     <section class="content container-fluid">
         <div class="row">

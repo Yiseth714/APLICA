@@ -39,7 +39,7 @@ class ProgramaController extends Controller
 
 
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $programa       = isset($_GET['nombre']) ? $_GET['nombre'] : '';
         $id_area        = isset($_GET['id_area']) ? $_GET['id_area'] : '';
         $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
@@ -81,6 +81,7 @@ class ProgramaController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $programa = new Programa();
         $programa->id_programa = Sql::getMaxId('programas', 'id_programa'); 
         $programa->usermod_at = Auth::user()->id_usuario;
@@ -126,6 +127,7 @@ class ProgramaController extends Controller
      */
     public function edit($id_programa)
     {
+        $titulo = '';
         $programa = Programa::where('id_programa', '=', $id_programa)->firstOrFail();
         $areas = Area::pluck('nombre', 'id_area');
         $usuarios = Usuario::pluck('nombre', 'id_usuario');
@@ -147,7 +149,7 @@ class ProgramaController extends Controller
         
         $datosForm = request()->except(['_token', '_method']);
         Programa::where('id_programa', '=', $id_programa)->update($datosForm);
-        return redirect()->route('programas.index')->with('success', 'Programa updated successfully');
+        return redirect()->route('programas.index')->with('success', 'Programa actualizado correctamente');
     }
 
     /**
@@ -155,11 +157,11 @@ class ProgramaController extends Controller
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
-    public function destroy($id_programa)
-    {
-        $programa = Programa::where('id_programa', $id_programa)->delete();
-        return redirect()->route('programas.index')->with('success', 'Programa deleted successfully');
-    }
+    // public function destroy($id_programa)
+    // {
+    //     $programa = Programa::where('id_programa', $id_programa)->delete();
+    //     return redirect()->route('programas.index')->with('success', 'Programa deleted successfully');
+    // }
 
     public function updateStatus()
     {
@@ -167,5 +169,6 @@ class ProgramaController extends Controller
         if (!empty($id)) {
             Programa::where('id_programa', '=', $id)->update(array('status_at' => 'B'));
         }
+        return redirect()->route('programas.index')->with('success', 'Programa inactivo correctamente');
     }
 }

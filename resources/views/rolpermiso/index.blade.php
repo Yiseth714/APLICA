@@ -15,7 +15,7 @@
                 <div class="card-body">
                     <div class="float-right">
                         <a href="{{ route('rolpermisos.create') }}" class="btn btn-circle btn-info float-right"
-                            data-placement="left"><i class="fa fa-fw fa-file"></i></a>
+                            data-placement="left" title="Crear nuevo rol permiso"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>
 

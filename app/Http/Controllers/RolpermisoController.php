@@ -65,11 +65,18 @@ class RolpermisoController extends Controller
     {
         $titulo = '';
         $rolpermiso = new Rolpermiso();
-        //$rolpermiso->id = Sql::getMaxId('rolpermisos', 'id'); 
+        $rolpermiso->id = Sql::getMaxId('rolpermisos', 'id');
         $rolpermiso->usermod_at = Auth::user()->id_usuario;
         $rolpermiso->updated_at = date('Y-m-d h:i:s');
         $rolpermiso->status_at = 'A';
-        return view('rolpermiso.create', compact('rolpermiso'));
+
+        $role = Role::where('id_rol', $rolpermiso->id_rol)->first();
+        $roles = Role::pluck('nombre', 'id_rol');
+        $permisos = Permiso::pluck('nombre', 'id_permiso');
+        
+        // dd($rolpermiso);
+
+        return view('rolpermiso.create', compact('rolpermiso', 'role', 'roles', 'permisos'));
     }
 
     /**
@@ -81,9 +88,11 @@ class RolpermisoController extends Controller
     public function store(Request $request)
     {
         request()->validate(Rolpermiso::$rules);
-        $rolpermiso = Rolpermiso::create($request->all());
-        return redirect()->route('rolpermisos.index')->with('success', 'La relación del rol con el permiso created successfully.');
+        $rolpermiso = Rolpermiso::create($request->all());       
+        return redirect()->route('rolpermisos.index')->with('success', 'La relación del rol con el permiso se ha creado satisfactoriamente.');
+        
     }
+ 
 
     /**
      * Display the specified resource.
@@ -96,7 +105,7 @@ class RolpermisoController extends Controller
         $rolpermiso = Rolpermiso::where('id', '=', $id)->firstOrFail();
         $permisos = Permiso::pluck('nombre', 'id_permiso');
         $roles = Role::pluck('nombre', 'id_rol');
-        return view('rolpermiso.show', compact('rolpermiso','permisos','roles'));
+        return view('rolpermiso.show', compact('rolpermiso', 'permisos', 'roles'));
     }
 
     /**
@@ -111,7 +120,11 @@ class RolpermisoController extends Controller
         $rolpermiso = Rolpermiso::where('id', '=', $id)->firstOrFail();
         $permisos = Permiso::pluck('nombre', 'id_permiso');
         $roles = Role::pluck('nombre', 'id_rol');
-        return view('rolpermiso.edit', compact('rolpermiso', 'roles', 'permisos'));
+
+        $role = Role::where('id_rol', $rolpermiso->id_rol)->first();
+
+
+        return view('rolpermiso.edit', compact('rolpermiso', 'role', 'roles', 'permisos'));
     }
 
     /**
@@ -126,8 +139,8 @@ class RolpermisoController extends Controller
         request()->validate(Rolpermiso::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
-        
-        $datosForm = request()->except(['_token','_method']);
+
+        $datosForm = request()->except(['_token', '_method']);
         Rolpermiso::where('id', '=', $rolpermiso->id)->update($datosForm);
         return redirect()->route('rolpermisos.index')->with('success', 'La relación Rol Permiso se ha actualizado correctamente');
     }
@@ -143,13 +156,12 @@ class RolpermisoController extends Controller
         return redirect()->route('rolpermisos.index')->with('success', 'La relación del rol con el permiso deleted successfully');
     }
 
-    public function updateStatus(){
+    public function updateStatus()
+    {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
             Rolpermiso::where('id', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('rolpermisos.index')->with('success', 'El Rol Permiso se ha inactivado');
-
     }
-
 }

@@ -29,7 +29,7 @@
                                 <div class="form-group">
                                     <label>Perfil / Rol</label>
                                     {{ Form::select('id_rol', $roles, $usuario->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
-                                    {!! $errors->first('id_rol', '<div class="invalid-feedback">:message</div>') !!}    
+                                    {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}    
                                 </div>
                             </div>
                         </div>
@@ -39,7 +39,7 @@
                                 <div class="form-group">
                                     <label>Nombre</label>
                                     {{ Form::text('nombre', $usuario->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                    {!! $errors->first('nombre', '<div class="invalid-feedback">:message</div>') !!}
+                                    {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
                                         
@@ -47,7 +47,7 @@
                                 <div class="form-group">
                                     <label>Apellidos</label>
                                     {{ Form::text('apellido', $usuario->apellido, ['class' => 'form-control' . ($errors->has('apellido') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                    {!! $errors->first('apellido', '<div class="invalid-feedback">:message</div>') !!}
+                                    {!! $errors->first('apellido', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
                         </div>
@@ -57,7 +57,7 @@
                                 <div class="form-group">
                                     <label>Contacto</label>
                                     {{ Form::text('telefono', $usuario->telefono, ['class' => 'form-control' . ($errors->has('telefono') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                    {!! $errors->first('telefono', '<div class="invalid-feedback">:message</div>') !!}
+                                    {!! $errors->first('telefono', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
                                         
@@ -65,7 +65,7 @@
                                 <div class="form-group">
                                     <label>Correo Electrónico</label>
                                     {{ Form::text('correo', $usuario->correo, ['class' => 'form-control' . ($errors->has('correo') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                    {!! $errors->first('correo', '<div class="invalid-feedback">:message</div>') !!}
+                                    {!! $errors->first('correo', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
                         </div>
@@ -75,7 +75,7 @@
                                 <div class="form-group">
                                     <label>Dirección de Residencia</label>
                                     {{ Form::text('direccion', $usuario->direccion, ['class' => 'form-control' . ($errors->has('direccion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                    {!! $errors->first('direccion', '<div class="invalid-feedback">:message</div>') !!}
+                                    {!! $errors->first('direccion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
                         </div>

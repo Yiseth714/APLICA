@@ -22,28 +22,19 @@
             <div class="form-group">
                 <label>Nombre</label>
                 {{ Form::text('nombre', $role->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('nombre', '<div class="invalid-feedback">El nombre es requerido</div>') !!}
+                {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
     <!--row-->
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-12">
             <div class="form-group row">
                 <label>Descripción</label>
                 <div class="col-md-12">
                     {{ Form::textarea('descripcion', $role->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
-                    {!! $errors->first('descripcion', '<div class="invalid-feedback">La descripción es requerida</div>') !!}
+                    {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                 </div>
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Estado <span style="color: red; font-weight: bold;">(A - Activo) / (B -
-                        Baja-Inactivo)</span></label>
-                {{ Form::text('status_at', $role->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('status_at', '<div class="invalid-feedback">El estado es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -75,7 +66,12 @@
                 {{ Form::text('usermod_at', $role->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             </div>
         </div>
-
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Estado</label>
+                {{ Form::text('status_at', $role->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readonly']) }}
+            </div>
+        </div>
     </div>
 
 </div>

@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@php
+    $titulo = 'FORMULARIO PARA LA CREACIÓN DE UN NUEVO PROGRAMA';
+@endphp
+
 @section('content')
     <section class="content container-fluid">
         <div class="row">
@@ -7,7 +11,8 @@
                 @includeif('partials.errors')
                 <div class="card card-default">
                     <div class="card-body">
-                        <form method="POST" action="{{ route('programas.store') }}"  role="form" enctype="multipart/form-data">
+                        <form method="POST" action="{{ route('programas.store') }}" role="form"
+                            enctype="multipart/form-data">
                             @csrf
                             @include('programa.form')
                         </form>
