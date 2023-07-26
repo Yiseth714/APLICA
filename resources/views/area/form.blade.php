@@ -4,7 +4,7 @@
     
 </div>        
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
-<h6 class="card-subtitle">Areas formativas de la Institución</h6>
+<h6 class="card-subtitle">Areas formativas</h6>
 
 <div class="row">
     <!-- Row -->               

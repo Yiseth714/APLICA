@@ -138,13 +138,7 @@
                 <!-- Sidebar navigation-->
                 <nav class="sidebar-nav">
                     <ul id="sidebarnav">
-                        <li class="user-profile"> {{-- <a class="has-arrow waves-effect waves-dark" href="#"
-                                aria-expanded="false"><img src="{{ asset('storage/' . Auth::user()->foto) }}"
-                                    alt="user" /><span class="hide-menu">
-                                    @foreach (explode(' ', Auth::user()->name) as $row[])
-                                    @endforeach
-                                    {{ __($row[0] . ' ' . $row[1]) }}
-                                </span></a> --}}
+                        <li class="user-profile"> 
                             <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false">
                                 @if (isset(Auth::user()->foto))
                                     <img src="{{ asset('storage/' . Auth::user()->foto) }}" alt="user" />
