@@ -5,7 +5,7 @@
         title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
 
-<h4 class="card-title"><b>FORMULARIO DE DOCUMENTOS</b></h4>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Documentos asociados a las novedades de los usuarios</h6>
 
 <div class="row">
@@ -13,9 +13,8 @@
     <div class="row p-t-20">
         <div class="col-md-6">
             <div class="form-group">
-                <label>Id Docuemnto</label>
-                {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_documento') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_documento', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                <label>Id Documento</label>
+                {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_documento') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}  
             </div>
         </div>
 
@@ -47,12 +46,6 @@
                 <h6 class="card-title">(Carga acá tú documento)</h6>
                 <input type="file" id="input-file-now" class="dropify" name="file" />
             </div>
-            
-           {{--  <div class="form-group">
-                <label>Url Documento</label>
-                <h6 class="card-title">(Carga acá tú documento)</h6>
-                <input type="file" id="input-file-now" class="dropify" />
-            </div> --}}
         </div>
     </div>
 

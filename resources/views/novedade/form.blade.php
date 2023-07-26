@@ -14,8 +14,8 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Id Novedad</label>
-                {{ Form::text('id_novedad', $novedade->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                {{ Form::text('id_novedad', $novedade->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                {{-- {!! $errors->first('id_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!} --}}
             </div>
         </div>
 

@@ -31,7 +31,7 @@
                                 <div class="form-group">
                                     <label>Programa</label>
                                     {{ Form::select('id_programa', $programas, $fichaacademica->id_programa, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
-                                    {!! $errors->first('id_programa', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                                    {{-- {!! $errors->first('id_programa', '<div class="invalid-feedback">Este campo es requerido</div>') !!} --}}
                                 </div>
                             </div>
                         </div>
@@ -41,7 +41,6 @@
                                 <div class="form-group">
                                     <label>Fecha Inicio</label>
                                     {{ Form::date('finicio', $fichaacademica->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                    {!! $errors->first('finicio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
 
@@ -49,7 +48,6 @@
                                 <div class="form-group">
                                     <label>Fecha Fin</label>
                                     {{ Form::date('ffin', $fichaacademica->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                    {!! $errors->first('ffin', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
                         </div>
@@ -60,7 +58,6 @@
                                     <label class="control-label text-left col-md-3">Descripción</label>
                                     <div class="col-md-12">
                                         {{ Form::text('descripcion', $fichaacademica->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                        {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                     </div>
                                 </div>
                             </div>

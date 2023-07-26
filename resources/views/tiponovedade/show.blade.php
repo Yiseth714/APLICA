@@ -18,8 +18,6 @@
                     <h6 class="card-subtitle">Tipos de Novedades relacionadas a la novedad</h6>
 
                     <div class="row">
-
-
                         <div class="row p-t-20">
                             <div class="col-md-6">
                                 <div class="form-group">
