@@ -42,7 +42,7 @@ class AsistenciaController extends Controller
         $horaFinList            = $this->queryFunctions->getHoraFinAsistencias($class, $table);
 
         $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $asistencia             = isset($_GET['id_asistencia']) ? $_GET['id_asistencia'] : '';
         $fecha_asistencia       = isset($_GET['fecha']) ? $_GET['fecha'] : '';
         $hora_ini_asistencia    = isset($_GET['hinicio']) ? $_GET['hinicio'] : '';
@@ -92,6 +92,7 @@ class AsistenciaController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $asistencia = new Asistencia();
         $asistencia->id_asistencia = Sql::getMaxId('asistencias', 'id_asistencia'); 
         $asistencia->usermod_at = Auth::user()->id_usuario;
@@ -110,7 +111,7 @@ class AsistenciaController extends Controller
     {
         request()->validate(Asistencia::$rules);
         $asistencia = Asistencia::create($request->all());
-        return redirect()->route('asistencias.index')->with('success', 'Asistencia created successfully.');
+        return redirect()->route('asistencias.index')->with('success', 'Asistencia creada correctamente.');
     }
 
     /**
@@ -133,6 +134,7 @@ class AsistenciaController extends Controller
      */
     public function edit($id_asistencia)
     {
+        $titulo = '';
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
         $id_ficha = $asistencia->id_ficha_academica;
         $data_group = Sql::getGroup($id_ficha);
@@ -154,7 +156,7 @@ class AsistenciaController extends Controller
         
         $datosForm = request()->except(['_token', '_method']);
         Asistencia::where('id_asistencia', '=', $id_asistencia)->update($datosForm);
-        return redirect()->route('asistencias.index')->with('success', 'Asistencia updated successfully');
+        return redirect()->route('asistencias.index')->with('success', 'Asistencia actualizada correctamente');
     }
 
     /**
@@ -173,6 +175,8 @@ class AsistenciaController extends Controller
         if (!empty($id)) {
             Asistencia::where('id_asistencia', '=', $id)->update(array('status_at' => 'B'));
         }
+        return redirect()->route('asistencias.index')->with('success', 'Asistencia inactiva correctamente');
+
     }
 
 }

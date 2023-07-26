@@ -37,7 +37,7 @@ class GrupoController extends Controller
         $usuariosList           = $this->queryFunctions->getUsuariosGrupos($class, $table);
 
         $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $grupo              = isset($_GET['id_grupo']) ? $_GET['id_grupo'] : '';
         $ficha_academica    = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
         $usuario_grupo      = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
@@ -70,6 +70,7 @@ class GrupoController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $grupo = new Grupo();
         $grupo->id_grupo = Sql::getMaxId('grupos', 'id_grupo'); 
         $grupo->usermod_at = Auth::user()->id_usuario;
@@ -88,7 +89,7 @@ class GrupoController extends Controller
     {
         request()->validate(Grupo::$rules);
         $grupo = Grupo::create($request->all());
-        return redirect()->route('grupos.index')->with('success', 'Grupo created successfully.');
+        return redirect()->route('grupos.index')->with('success', 'Grupo creado satisfactoriamente.');
     }
 
     /**
@@ -111,6 +112,7 @@ class GrupoController extends Controller
      */
     public function edit($id_grupo)
     {
+        $titulo = '';
         $grupo = Grupo::where('id_grupo', '=', $id_grupo)->firstOrFail();
         return view('grupo.edit', compact('grupo'));
     }
@@ -130,7 +132,7 @@ class GrupoController extends Controller
         
         $datosForm = request()->except(['_token','_method']);
         Grupo::where('id_grupo', '=', $id_grupo)->update($datosForm);
-        return redirect()->route('grupos.index')->with('success', 'Grupo updated successfully');
+        return redirect()->route('grupos.index')->with('success', 'Grupo actualizado correctamente');
     }
 
     /**
@@ -149,5 +151,7 @@ class GrupoController extends Controller
         if (!empty($id)) {
             Grupo::where('id_grupo', '=', $id)->update(array('status_at' => 'B'));
         }
+        return redirect()->route('grupos.index')->with('success', 'Grupo inactivo correctamente');
+
     }
 }

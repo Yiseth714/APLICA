@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@php
+    $titulo = "EDITAR GRUPO"
+@endphp
+
 @section('content')
     <section class="content container-fluid">
 

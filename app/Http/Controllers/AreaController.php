@@ -37,7 +37,7 @@ class AreaController extends Controller
 
         $areasList      = $this->queryFunctions->getAreas();
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $area           = isset($_GET['nombre']) ? $_GET['nombre'] : '';
         $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
         // $status_at      = !empty($status_at) ? $status_at : 'A';
@@ -72,6 +72,7 @@ class AreaController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $area = new Area();
         $area->id_area = Sql::getMaxId('areas', 'id_area'); 
         $area->usermod_at = Auth::user()->id_usuario;
@@ -91,7 +92,7 @@ class AreaController extends Controller
     {
         request()->validate(Area::$rules);
         $area = Area::create($request->all());
-        return redirect()->route('areas.index')->with('success', 'Area created successfully.');
+        return redirect()->route('areas.index')->with('success', 'Area creada correctamente.');
     }
 
     /**
@@ -115,6 +116,7 @@ class AreaController extends Controller
      */
     public function edit($id_area)
     {
+        $titulo = '';
         $area = Area::where('id_area', '=', $id_area)->firstOrFail();
         return view('area.edit', compact('area'));
     }
@@ -134,7 +136,7 @@ class AreaController extends Controller
 
         $datosForm = request()->except(['_token','_method']);
         Area::where('id_area', '=', $id_area)->update($datosForm);
-        return redirect()->route('areas.index')->with('success', 'Area updated successfully');
+        return redirect()->route('areas.index')->with('success', 'Area actualizada correctamente');
     }
 
     /**
@@ -154,6 +156,8 @@ class AreaController extends Controller
         if (!empty($id)) {
             Area::where('id_area', '=', $id)->update(array('status_at' => 'B'));
         }
+        return redirect()->route('areas.index')->with('success', 'Area inactiva correctamente');
+
     }
 
 }

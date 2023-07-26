@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@php
+    $titulo = "FORMULARIO PARA CREAR EL TIPO DE NOVEDAD"
+@endphp
+
 @section('content')
     <section class="content container-fluid">
         <div class="row">

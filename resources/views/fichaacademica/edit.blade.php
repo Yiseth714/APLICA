@@ -1,5 +1,9 @@
 @extends('layouts.app')
 
+@php
+    $titulo = "EDICIÓN DE LA FICHA ACADÉMICA"
+@endphp
+
 @section('content')
     <section class="content container-fluid">
 

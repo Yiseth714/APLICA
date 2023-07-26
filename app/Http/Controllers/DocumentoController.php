@@ -87,6 +87,7 @@ class DocumentoController extends Controller
     } */
     public function create()
 {
+    $titulo = '';
     $documento = new Documento([
         // con esta instrución se crea el # de registro por defecto
         'id_documento' => Sql::getMaxId('documentos', 'id_documento'), 
@@ -108,7 +109,7 @@ class DocumentoController extends Controller
     {
         request()->validate(Documento::$rules);
         $documento = Documento::create($request->all());
-        return redirect()->route('documentos.index')->with('success', 'Documento created successfully.');
+        return redirect()->route('documentos.index')->with('success', 'Documento creado correctamente.');
   
     }
 
@@ -132,6 +133,7 @@ class DocumentoController extends Controller
      */
     public function edit($id_documento)
     {
+        $titulo = '';
         $documento = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
         return view('documento.edit', compact('documento'));  //con estas dos lineas lo que se está es recuperando la información
     }
@@ -189,5 +191,7 @@ class DocumentoController extends Controller
         if (!empty($id)) {
             Documento::where('id_documento', '=', $id)->update(array('status_at' => 'B'));
         }
+        return redirect()->route('documentos.index')->with('success', 'Documento inactivo correctamente');
+
     }
 }

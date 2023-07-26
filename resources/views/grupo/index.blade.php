@@ -16,13 +16,26 @@
                 <div class="card-body">
                     <div class="float-right">
                         <a href="{{ route('grupos.create') }}" class="btn btn-circle btn-info float-right"
-                            data-placement="left"><i class="fa fa-fw fa-file"></i></a>
+                            data-placement="left" title="Crear nuevo grupo"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
-                       {{--  @include(view('filtrosview')) --}}
+                        {{--  @include(view('filtrosview')) --}}
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO GRUPOS DE USUARIOS</b></h4>
                     <h6 class="card-subtitle">Agrupación de usuarios vinculados a una ficha académica</h6>
+
+                    @if ($message = Session::get('success'))
+                        <div class="alert alert-success" id="success-message">
+                            <p>{{ $message }}</p>
+                        </div>
+                    @endif
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
 
                     <div class="table-responsive m-t-40">
                         <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
@@ -47,9 +60,16 @@
                                         <td>{{ $grupo->status_at }}</td>
                                         <td>
                                             <div style="text-align:right">
-                                                <a href="{{ route('grupos.show', $grupo->id_grupo) }}"><i class="fa fa-fw fa-eye" style="font-size:20px;color:#3374FF;"></i></a>
-                                                <a href="{{ route('grupos.edit', $grupo->id_grupo) }}"><i class="fa fa-fw fa-edit" style="font-size:20px;color:#4E9F1F;"></i></a>
-                                                <a href="" onClick="updateStatus('updateStatusGrup', {{$grupo->id_grupo}})"><i class="fa fa-fw fa-trash" style="font-size:20px;color:#C14061;"></i></a>
+                                                <a href="{{ route('grupos.show', $grupo->id_grupo) }}"><i
+                                                        class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#3374FF;"></i></a>
+                                                <a href="{{ route('grupos.edit', $grupo->id_grupo) }}"><i
+                                                        class="fa fa-fw fa-edit"
+                                                        style="font-size:20px;color:#4E9F1F;"></i></a>
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusGrup', {{ $grupo->id_grupo }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
                                             </div>
                                         </td>
                                     </tr>

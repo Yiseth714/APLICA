@@ -1,8 +1,8 @@
 <div class="float-right">
-    <a href="{{ route('asistencias.index') }}" class="btn btn-circle btn-info float-right mr-2"  data-placement="left"><i class="fa fa-undo"></i></a>
     <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i class="fa fa-save"></i></button>
+    <a href="{{ route('asistencias.index') }}" class="btn btn-circle btn-info float-right mr-2"  data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
 </div>        
-<h4 class="card-title"><b>FORMULARIO DE ASISTENCIA FORMATIVA</b></h4>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Registro de asistencia a los programas académicos</h6>
 
 <div class="row">
@@ -18,7 +18,7 @@
             <div class="form-group">
                 <label class="control-label">Ficha</label>
                 {{ Form::text('id_ficha_academica', $asistencia->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -28,14 +28,14 @@
             <div class="form-group">
                 <label class="control-label">Instructor</label>
                 {{ Form::text('instructor', $asistencia->instructor, ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('instructor', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('instructor', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
         <div class="col-md-6">
             <div class="form-group">
                 <label class="control-label">Fecha</label>
                 {{ Form::date('fecha', $asistencia->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
-                {!! $errors->first('fecha', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -45,21 +45,21 @@
             <div class="form-group">
                 <label class="control-label">Ambiente</label>
                 {{ Form::text('ambiente', $asistencia->ambiente, ['class' => 'form-control' . ($errors->has('ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('ambiente', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>    
         <div class="col-md-3">
             <div class="form-group">
                 <label class="control-label">Hora Inicio</label>
                 {{ Form::text('hinicio', $asistencia->hinicio, ['class' => 'form-control' . ($errors->has('hinicio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('hinicio', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('hinicio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
         <div class="col-md-3">
             <div class="form-group">
                 <label class="control-label">Hora Fin</label>
                 {{ Form::text('hfin', $asistencia->hfin, ['class' => 'form-control' . ($errors->has('hfin') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('hfin', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('hfin', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>

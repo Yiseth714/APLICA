@@ -3,7 +3,7 @@
     <a href="{{ route('programas.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i class="fa fa-undo"></i></a>
     
 </div>        
-<h4 class="card-title"><b>FORMULARIO DE PROGRAMAS</b></h4>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Programas formativos y de aprendizaje</h6>
 
 <div class="row">
@@ -20,7 +20,7 @@
             <div class="form-group">
                 <label>Area</label>
                     {{ Form::select('id_area', $areas, $programa->id_area, ['class' => 'form-control' . ($errors->has('id_area') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                    {!! $errors->first('id_area', '<div class="invalid-feedback">:message</div>') !!}
+                    {!! $errors->first('id_area', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -30,15 +30,15 @@
             <div class="form-group">
                 <label>Nombre</label>
                 {{ Form::text('nombre', $programa->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('nombre', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
                     
         <div class="col-md-6">
             <div class="form-group">
                 <label>Coordinador</label>
-                {{ Form::select('id_usuario', $usuarios, $programa->coordinador, ['class' => 'form-control' . ($errors->has('coordinador') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('coordinador', '<div class="invalid-feedback">:message</div>') !!}
+                {{ Form::select('coordinador', $usuarios, $programa->coordinador, ['class' => 'form-control' . ($errors->has('coordinador') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('coordinador', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -49,7 +49,7 @@
                 <label class="control-label text-left col-md-3">Descripción</label>
                 <div class="col-md-12">
                     {{ Form::text('descripcion', $programa->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                    {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</div>') !!}
+                    {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                 </div>
             </div>
         </div>

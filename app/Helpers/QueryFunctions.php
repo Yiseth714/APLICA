@@ -76,6 +76,11 @@ class QueryFunctions
         return Fichaacademica::select('finicio')->distinct()->get();
     }
 
+    public function getFechasFin()
+    {
+        return Fichaacademica::select('ffin')->distinct()->get();
+    }
+
     public function getGrupos()
     {
         return Grupo::all();

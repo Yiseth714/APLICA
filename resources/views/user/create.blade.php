@@ -68,7 +68,7 @@
                                 <div class="form-group">
                                     <label>Correo Electrónico</label>
                                     {{ Form::text('email', $user->email, ['class' => 'form-control' . ($errors->has('email') ? ' is-invalid' : ''), 'placeholder' => '', 'required' => 'required']) }}
-                                    {!! $errors->first('email', '<div class="invalid-feedback">:message</div>') !!}
+                                    {!! $errors->first('email', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
 

@@ -37,7 +37,7 @@
                         <div class="row p-t-20">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Nombre</label></label>
+                                    <label>Nombre</label>
                                     {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
@@ -48,8 +48,8 @@
                                     {{ Form::text('url', $documento->url, ['class' => 'form-control' . ($errors->has('url') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                        </div>  
-                        
+                        </div>
+
                         <div class="card-header bg-info">
                             <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                         </div>

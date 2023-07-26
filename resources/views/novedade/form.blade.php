@@ -5,7 +5,7 @@
         title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
 
-<h4 class="card-title"><b>FORMULARIO DE NOVEDADES</b></h4>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Novedades asociadas a los usuarios del sistema</h6>
 
 <div class="row">
@@ -14,8 +14,8 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Id Novedad</label>
-                {{ Form::text('id_novedad', $novedade->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_novedad', '<div class="invalid-feedback">:message</div>') !!}
+                {{ Form::text('id_novedad', $novedade->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                {{-- {!! $errors->first('id_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!} --}}
             </div>
         </div>
 
@@ -25,7 +25,7 @@
                 {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
                 OTRA TABLA --}}
                 {{ Form::select('id_tipo_novedad', $tiponovedade, $novedade->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_tipo_novedad', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('id_tipo_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -35,14 +35,14 @@
             <div class="form-group">
                 <label>Categoria</label>
                 {{ Form::text('categoria', $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('categoria', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
         <div class="col-md-6">
             <div class="form-group">
                 <label>Asistencia para el día</label>
                 {{ Form::text('id_asistencia', $novedade->id_asistencia, ['class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_asistencia', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('id_asistencia', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -52,7 +52,7 @@
             <div class="form-group">
                 <label>Usuario</label>
                 {{ Form::text('id_usuario', $novedade->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_usuario', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 
@@ -60,7 +60,7 @@
             <div class="form-group">
                 <label>Justificación</label>
                 {{ Form::text('justificacion', $novedade->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('justificacion', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('justificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -94,7 +94,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Estado</label>
-                {{ Form::text('status_at', $novedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {{ Form::text('status_at', $novedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' =>  '', 'readOnly']) }}
             </div>
         </div>
     </div>

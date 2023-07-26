@@ -39,7 +39,7 @@
                                 <div class="form-group">
                                     <label>Perfil / Rol</label>    
                                     {{ Form::select('id_rol', $roles, $rolpermiso->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
-                                    {!! $errors->first('id_rol', '<div class="invalid-feedback">:message</div>') !!}    
+                                    {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}    
                                 </div>
                             </div>
                             
@@ -47,7 +47,7 @@
                                 <div class="form-group row">
                                     <label>Permiso</label>
                                     {{ Form::select('id_permiso', $permisos, $rolpermiso->id_permiso, ['class' => 'form-control' . ($errors->has('id_permiso') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
-                                    {!! $errors->first('id_permiso', '<div class="invalid-feedback">:message</div>') !!}
+                                    {!! $errors->first('id_permiso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
                         </div>

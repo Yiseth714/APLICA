@@ -1,11 +1,10 @@
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i
             class="fa fa-save"></i></button>
-    <a href="{{ route('grupos.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i
-            class="fa fa-undo"></i></a>
+    <a href="{{ route('grupos.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
 
-<h4 class="card-title"><b>FORMULARIO DE GRUPOS DE FORMACIÓN</b></h4>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Información de grupo</h6>
 
 
@@ -15,7 +14,7 @@
             <div class="form-group">
                 <label>Id Grupo</label>
                 {{ Form::text('id_grupo', $grupo->id_grupo, ['class' => 'form-control' . ($errors->has('id_grupo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_grupo', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('id_grupo', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 
@@ -23,7 +22,7 @@
             <div class="form-group">
                 <label>Id Ficha</label>
                 {{ Form::text('id_ficha_academica', $grupo->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -34,7 +33,7 @@
                 <label class="control-label text-left col-md-3">Id Usuario</label>
                 <div class="col-md-12">
                     {{ Form::text('id_usuario', $grupo->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                    {!! $errors->first('id_usuario', '<div class="invalid-feedback">:message</div>') !!}
+                    {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                 </div>
             </div>
         </div>

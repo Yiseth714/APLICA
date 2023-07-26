@@ -62,7 +62,6 @@ class RoleController extends Controller
      */
     public function create()
     {
-
         $titulo = '';
         $role = new Role();
         $role->id_rol = Sql::getMaxId('roles', 'id_rol');

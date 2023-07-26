@@ -55,7 +55,7 @@ Route::post('updateStatusRole', [RoleController::class, 'updateStatus']);
 Route::post('updateStatusRope', [RolpermisoController::class, 'updateStatus']);
 Route::post('updateStatusTino', [TiponovedadeController::class, 'updateStatus']);
 Route::post('updateStatusUsua', [UsuarioController::class, 'updateStatus']);
-Route::post('updateStatusUsua', [UserController::class, 'updateStatus']);
+Route::post('updateStatusUser', [UserController::class, 'updateStatus']);
 
 
 //Ruta para cada uno de los formularios

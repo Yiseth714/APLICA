@@ -36,13 +36,17 @@ class FichaacademicaController extends Controller
         $fichasAcademicasList   = $this->queryFunctions->getFichas();
         $programasList          = $this->queryFunctions->getProgramas();
         $finicioList            = $this->queryFunctions->getFechasInicio();
-        
+        $ffinList               = $this->queryFunctions->getFechasFin();
+
         $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $finicio            = isset($_GET['finicio']) ? $_GET['finicio'] : '';
+        $ffin            = isset($_GET['ffin']) ? $_GET['ffin'] : '';
         $programa           = isset($_GET['id_programa']) ? $_GET['id_programa'] : '';
         $ficha_academica    = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
-       /*  $status_at          = !empty($status_at) ? $status_at : 'A'; */
+        $descripcion        = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
+
+        /*  $status_at          = !empty($status_at) ? $status_at : 'A'; */
 
 
         $fichaacademicas = $class::when($usermod_at, function ($query) use ($usermod_at) {
@@ -60,10 +64,16 @@ class FichaacademicaController extends Controller
             ->when($finicio, function ($query) use ($finicio) {
                 return $query->orWhere('finicio', $finicio);
             })
-    
+            ->when($ffin, function ($query) use ($ffin) {
+                return $query->orWhere('ffin', $ffin);
+            })
+            ->when($descripcion, function ($query) use ($descripcion) {
+                return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
+            })
+
             ->paginate();
 
-        return view('fichaacademica.index', compact('fichaacademicas', 'fichasAcademicasList', 'userModAtList', 'programasList', 'finicioList'))->with('i', (request()->input('page', 1) - 1) * $fichaacademicas->perPage());
+        return view('fichaacademica.index', compact('fichaacademicas', 'fichasAcademicasList', 'userModAtList', 'programasList', 'finicioList', 'ffinList'))->with('i', (request()->input('page', 1) - 1) * $fichaacademicas->perPage());
     }
 
     /**
@@ -73,8 +83,9 @@ class FichaacademicaController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $fichaacademica = new Fichaacademica();
-        $fichaacademica->id_ficha_academica = Sql::getMaxId('fichaacademicas', 'id_ficha_academica'); 
+        $fichaacademica->id_ficha_academica = Sql::getMaxId('fichaacademicas', 'id_ficha_academica');
         $fichaacademica->usermod_at = Auth::user()->id_usuario;
         $fichaacademica->updated_at = date('Y-m-d h:i:s');
         $fichaacademica->status_at = 'A';
@@ -92,7 +103,7 @@ class FichaacademicaController extends Controller
     {
         request()->validate(Fichaacademica::$rules);
         $fichaacademica = Fichaacademica::create($request->all());
-        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica created successfully.');
+        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica creada correctamente.');
     }
 
     /**
@@ -116,6 +127,7 @@ class FichaacademicaController extends Controller
      */
     public function edit($id_ficha_academica)
     {
+        $titulo = '';
         $fichaacademica = Fichaacademica::where('id_ficha_academica', '=', $id_ficha_academica)->firstOrFail();
         $programas = Programa::pluck('nombre', 'id_programa');
         return view('fichaacademica.edit', compact('fichaacademica', 'programas'));
@@ -133,10 +145,10 @@ class FichaacademicaController extends Controller
         request()->validate(Fichaacademica::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
-        
+
         $datosForm = request()->except(['_token', '_method']);
         Fichaacademica::where('id_ficha_academica', '=', $id_ficha_academica)->update($datosForm);
-        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica updated successfully');
+        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica actualizada correctamente');
     }
 
     /**
@@ -150,10 +162,12 @@ class FichaacademicaController extends Controller
         return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica deleted successfully');
     }
 
-    public function updateStatus(){
+    public function updateStatus()
+    {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
             Fichaacademica::where('id_ficha_academica', '=', $id)->update(array('status_at' => 'B'));
         }
+        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica inactiva correctamente');
     }
 }

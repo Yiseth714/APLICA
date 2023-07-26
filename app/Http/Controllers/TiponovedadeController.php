@@ -32,14 +32,14 @@ class TiponovedadeController extends Controller
         $class              = Tiponovedade::class;
         $table              = 'tiponovedades';
         $userModAtList      = $this->queryFunctions->getUsermodAt($class, $table);
-        $tipoNovedadList  = $this->queryFunctions->getTiponovedades();
+        $tipoNovedadList    = $this->queryFunctions->getTiponovedades();
 
-        $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : '';
-        $id_tipo_novedad   = isset($_GET['id_tipo_novedad']) ? $_GET['id_tipo_novedad'] : '';
-        $id_tipo_novedade   = isset($_GET['id_tipo_novedade']) ? $_GET['id_tipo_novedade'] : '';
+        $usermod_at                  = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at                   = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $tipo_novedad                = isset($_GET['nombre']) ? $_GET['nombre'] : '';
+        $id_tipo_novedad             = isset($_GET['id_tipo_novedad']) ? $_GET['id_tipo_novedad'] : '';
         $descripcion_tipo_novedad    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
-       /*  $status_at      = !empty($status_at) ? $status_at : 'A' */;
+            /*  $status_at      = !empty($status_at) ? $status_at : 'A' */;
 
         $tiponovedades = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -47,20 +47,20 @@ class TiponovedadeController extends Controller
             ->when($status_at, function ($query) use ($status_at) {
                 return $query->orWhere('status_at', $status_at);
             })
+            ->when($tipo_novedad, function ($query) use ($tipo_novedad) {
+                return $query->orWhere('nombre', $tipo_novedad);
+            })
             ->when($id_tipo_novedad, function ($query) use ($id_tipo_novedad) {
                 return $query->orWhere('id_tipo_novedad', $id_tipo_novedad);
             })
-            ->when($id_tipo_novedade, function ($query) use ($id_tipo_novedade) {
-                return $query->orWhere('id_tipo_novedad', $id_tipo_novedade);
-            })
             ->when($descripcion_tipo_novedad, function ($query) use ($descripcion_tipo_novedad) {
                 return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion_tipo_novedad . '%');
-            }) 
+            })
             ->paginate();
 
         return view('tiponovedade.index', compact('tiponovedades', 'userModAtList', 'tipoNovedadList'))->with('i', (request()->input('page', 1) - 1) * $tiponovedades->perPage());
     }
-    
+
 
     /**
      * Show the form for creating a new resource.
@@ -69,8 +69,9 @@ class TiponovedadeController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $tiponovedade = new Tiponovedade();
-        $tiponovedade->id_tipo_novedad = Sql::getMaxId('tiponovedades', 'id_tipo_novedad'); 
+        $tiponovedade->id_tipo_novedad = Sql::getMaxId('tiponovedades', 'id_tipo_novedad');
         $tiponovedade->usermod_at = Auth::user()->id_usuario;
         $tiponovedade->updated_at = date('Y-m-d h:i:s');
         $tiponovedade->status_at = 'A';
@@ -87,7 +88,7 @@ class TiponovedadeController extends Controller
     {
         request()->validate(Tiponovedade::$rules);
         $tiponovedade = Tiponovedade::create($request->all());
-        return redirect()->route('tiponovedades.index')->with('success', 'Tipo de novedad created successfully.');
+        return redirect()->route('tiponovedades.index')->with('success', 'Tipo de novedad creada correctamente.');
     }
 
     /**
@@ -110,6 +111,7 @@ class TiponovedadeController extends Controller
      */
     public function edit($id_tipo_novedad)
     {
+        $titulo = '';
         $tiponovedade = Tiponovedade::where('id_tipo_novedad', '=', $id_tipo_novedad)->firstOrFail();
         return view('tiponovedade.edit', compact('tiponovedade'));
     }
@@ -126,10 +128,10 @@ class TiponovedadeController extends Controller
         request()->validate(Tiponovedade::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
-        
-        $datosForm = request()->except(['_token','_method']);
+
+        $datosForm = request()->except(['_token', '_method']);
         Tiponovedade::where('id_tipo_novedad', '=', $id_tipo_novedad)->update($datosForm);
-        return redirect()->route('tiponovedades.index')->with('success', 'Tipo de novedad updated successfully');
+        return redirect()->route('tiponovedades.index')->with('success', 'Tipo de novedad actualizada correctamente');
     }
 
     /**
@@ -143,11 +145,13 @@ class TiponovedadeController extends Controller
         return redirect()->route('tiponovedades.index')->with('success', 'Tipo de novedad deleted successfully');
     }
 
-    public function updateStatus(){
+    public function updateStatus()
+    {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
             Tiponovedade::where('id_tipo_novedad', '=', $id)->update(array('status_at' => 'B'));
         }
-    }
+        return redirect()->route('tiponovedades.index')->with('success', 'Tipo de novedad inactiva correctamente');
 
+    }
 }

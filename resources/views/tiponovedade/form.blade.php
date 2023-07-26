@@ -1,13 +1,15 @@
 <div class="float-right">
-    <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i class="fa fa-save"></i></button>    
-    <a href="{{ route('tiponovedades.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
-    
-</div>        
-<h4 class="card-title"><b>FORMULARIO DE TIPOS DE NOVEDAD</b></h4>
+    <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i
+            class="fa fa-save"></i></button>
+    <a href="{{ route('tiponovedades.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"
+        title="Regresar"><i class="fa fa-undo"></i></a>
+
+</div>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Campos para la edición y creación de un tipo de novedad</h6>
 
 <div class="row">
-    <!-- Row -->               
+    <!-- Row -->
     <div class="row p-t-20">
         <div class="col-md-6">
             <div class="form-group">
@@ -15,12 +17,12 @@
                 {{ Form::text('id_tipo_novedad', $tiponovedade->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             </div>
         </div>
-                    
+
         <div class="col-md-6">
             <div class="form-group">
                 <label>Nombre</label>
-                     {{ Form::text('nombre', $tiponovedade->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('nombre', '<div class="invalid-feedback">:message</div>') !!}
+                {{ Form::text('nombre', $tiponovedade->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -30,6 +32,7 @@
             <div class="form-group">
                 <label>Descripción</label>
                 {{ Form::text('descripcion', $tiponovedade->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -84,27 +87,27 @@
         <div class="form-group">
             {{ Form::label('Id') }}
             {{ Form::text('id_tipo_novedad', $tiponovedade->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_tipo_novedad', '<div class="invalid-feedback">:message</div>') !!}
+            {!! $errors->first('id_tipo_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
         <div class="form-group">
             {{ Form::label('Nombre') }}
             {{ Form::text('nombre', $tiponovedade->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('nombre', '<div class="invalid-feedback">:message</div>') !!}
+            {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
         <div class="form-group">
             {{ Form::label('Descripción') }}
             {{ Form::text('descripcion', $tiponovedade->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</div>') !!}
+            {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
         <div class="form-group">
             {{ Form::label('Modificado') }}
             {{ Form::text('usermod_at', $tiponovedade->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('usermod_at', '<div class="invalid-feedback">:message</div>') !!}
+            {!! $errors->first('usermod_at', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
         <div class="form-group">
             {{ Form::label('Estado') }}
             {{ Form::text('status_at', $tiponovedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('status_at', '<div class="invalid-feedback">:message</div>') !!}
+            {!! $errors->first('status_at', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
 
     </div>

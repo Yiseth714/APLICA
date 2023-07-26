@@ -3,8 +3,8 @@
     <a href="{{ route('areas.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"><i class="fa fa-undo"></i></a>
     
 </div>        
-<h4 class="card-title"><b>FORMULARIO DE AREAS</b></h4>
-<h6 class="card-subtitle">Areas formativas de la Institución</h6>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
+<h6 class="card-subtitle">Areas formativas</h6>
 
 <div class="row">
     <!-- Row -->               
@@ -20,7 +20,7 @@
             <div class="form-group">
                 <label>Nombre</label>
                     {{ Form::text('nombre', $area->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                    {!! $errors->first('nombre', '<div class="invalid-feedback">:message</div>') !!}
+                    {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -31,7 +31,7 @@
                 <label class="control-label text-left col-md-3">Descripción</label>
                 <div class="col-md-12">
                     {{ Form::textarea('descripcion', $area->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
-                    {!! $errors->first('descripcion', '<div class="invalid-feedback">:message</div>') !!}
+                    {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                 </div>
             </div>
         </div>
