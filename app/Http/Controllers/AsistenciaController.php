@@ -8,6 +8,7 @@ use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Debug_Structure as st;
 
 /**
  * Class AsistenciaController
@@ -51,7 +52,6 @@ class AsistenciaController extends Controller
         $asistencia             = isset($_GET['id_asistencia']) ? $_GET['id_asistencia'] : '';
         $ficha_academica        = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
         /* $status_at              = !empty($status_at) ? $status_at : 'A'; */
-
         $asistencias = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
         })
@@ -134,7 +134,9 @@ class AsistenciaController extends Controller
     public function edit($id_asistencia)
     {
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
-        return view('asistencia.edit', compact('asistencia'));
+        $id_ficha = $asistencia->id_ficha_academica;
+        $data_group = Sql::getGroup($id_ficha);
+        return view('asistencia.edit', compact('asistencia', 'data_group'));
     }
 
     /**

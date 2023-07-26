@@ -82,42 +82,17 @@
                 </tr>
             </thead>
             <tbody >
-                <tr>
-                    <td>1</td>
-                    <td>Instructor</td>
-                    <td>Hernan Forero Sanchez</td>
-                    <td><input type="checkbox" id="md_checkbox_1" class="chk-col-teal" checked /><label for="md_checkbox_1"></td>
-                    <td><input type="checkbox" id="md_checkbox_2" class="chk-col-light-blue" checked /><label for="md_checkbox_2"></td>
-                    <td><input type="checkbox" id="md_checkbox_3" class="chk-col-orange" checked /><label for="md_checkbox_3"></label></td>
-                    <td><input type="checkbox" id="md_checkbox_4" class="chk-col-red" checked /><label for="md_checkbox_4"></label></td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Aprendiz</td>
-                    <td>Carolina Gomez Hincapie</td>
-                    <td><input type="checkbox" id="md_checkbox_5" class="chk-col-teal" checked /><label for="md_checkbox_5"></td>
-                    <td><input type="checkbox" id="md_checkbox_6" class="chk-col-light-blue" checked /><label for="md_checkbox_6"></td>
-                    <td><input type="checkbox" id="md_checkbox_7" class="chk-col-orange" checked /><label for="md_checkbox_7"></label></td>
-                    <td><input type="checkbox" id="md_checkbox_8" class="chk-col-red" checked /><label for="md_checkbox_8"></label></td>
-                </tr>
-                <tr>
-                    <td>3</td>
-                    <td>Aprendiz</td>
-                    <td>Jose Aurelio Quiceno</td>
-                    <td><input type="checkbox" id="md_checkbox_9" class="chk-col-teal" checked /><label for="md_checkbox_9"></td>
-                    <td><input type="checkbox" id="md_checkbox_10" class="chk-col-light-blue" checked /><label for="md_checkbox_10"></td>
-                    <td><input type="checkbox" id="md_checkbox_11" class="chk-col-orange" checked /><label for="md_checkbox_11"></label></td>
-                    <td><input type="checkbox" id="md_checkbox_12" class="chk-col-red" checked /><label for="md_checkbox_12"></label></td>
-                </tr>
-                <tr>
-                    <td>4</td>
-                    <td>Aprendiz</td>
-                    <td>Marco Antonio Ramirez</td>
-                    <td><input type="checkbox" id="md_checkbox_13" class="chk-col-teal" checked /><label for="md_checkbox_13"></td>
-                    <td><input type="checkbox" id="md_checkbox_14" class="chk-col-light-blue" checked /><label for="md_checkbox_14"></td>
-                    <td><input type="checkbox" id="md_checkbox_15" class="chk-col-orange" checked /><label for="md_checkbox_15"></label></td>
-                    <td><input type="checkbox" id="md_checkbox_16" class="chk-col-red" checked /><label for="md_checkbox_16"></label></td>
-                </tr>
+                @foreach ($data_group as $data)
+                    <tr>
+                        <td>1</td>
+                        <td>{{ $data->rol_name }}</td>
+                        <td>{{ $data->user_name }} {{$data->user_apel}}</td>
+                        <td><input type="checkbox" id="md_checkbox_1" class="chk-col-teal" /><label for="md_checkbox_1"></td>
+                        <td><input type="checkbox" id="md_checkbox_2" class="chk-col-light-blue" /><label for="md_checkbox_2"></td>
+                        <td><input type="checkbox" id="md_checkbox_3" class="chk-col-orange" /><label for="md_checkbox_3"></label></td>
+                        <td><input type="checkbox" id="md_checkbox_4" class="chk-col-red" /><label for="md_checkbox_4"></label></td>
+                    </tr>
+                @endforeach               
             </tbody>
         </table>
         </div>

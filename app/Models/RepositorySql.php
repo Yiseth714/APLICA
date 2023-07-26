@@ -18,4 +18,14 @@ class RepositorySql extends Model{
     static function getMaxId($table, $id){
         return $respose = DB::table($table)->max($id) + 1;
     }
+
+    static function getGroup($id_ficha){
+        return $respose = DB::table('grupos')
+                        ->join('usuarios as u', 'u.id_usuario', '=', 'grupos.id_usuario')
+                        ->join('roles as f', 'f.id_rol', '=', 'u.id_rol')
+                        ->where('grupos.id_ficha_academica', $id_ficha)
+                        ->select('f.nombre as rol_name', 'u.nombre as user_name', 'u.apellido as user_apel')
+                        ->get();
+    }
+
 }
