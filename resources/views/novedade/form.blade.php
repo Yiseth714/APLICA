@@ -34,9 +34,10 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Categoria</label>
-                {{ Form::text('categoria', $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {{ Form::select('categoria', ['E (Excusa)' => 'E (Excusa)', 'F (Falta)' => 'F (Falta)', 'R (Retraso)' => 'R (Retraso)', 'O (Observación)' => 'O (Observación)'], $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
+            
         </div>
         <div class="col-md-6">
             <div class="form-group">

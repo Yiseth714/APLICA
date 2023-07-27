@@ -44,8 +44,19 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Url Documento</label>
-                                    {{ Form::text('url', $documento->url, ['class' => 'form-control' . ($errors->has('url') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    <label>Documento</label>
+                                            <div class="d-flex align-items-center">
+                                                <a href="{{ asset('storage/uploads/documentos/' . $documento->urlFile) }}"
+                                                    target="_blank" class="mr-2">
+                                                    <i class="fa fa-folder-open"></i>
+                                                </a>
+                                                <span title="Haga clic para abrir el documento">
+                                                    <a href="{{ asset('storage/uploads/documentos/' . $documento->urlFile) }}"
+                                                        target="_blank">{{ $documento->nombre }}</a>
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
