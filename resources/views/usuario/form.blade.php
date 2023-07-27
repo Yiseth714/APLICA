@@ -14,10 +14,16 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Número de Identificación</label>
-                {{ Form::text('id_usuario', $usuario->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                @if(isset($usuario->id_usuario)) <!-- Verificamos si estamos en el formulario de edición -->
+                    {{ Form::text('id_usuario', $usuario->id_usuario, ['class' => 'form-control', 'readonly' => 'readonly']) }}
+                @else <!-- Si no, estamos en el formulario de creación y permitimos editar el campo -->
+                    {{ Form::text('id_usuario', $usuario->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                @endif
+        
                 {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
+        
 
         <div class="col-md-6">
             <div class="form-group">

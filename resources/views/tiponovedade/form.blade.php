@@ -14,7 +14,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Id Tipo Novedad</label>
-                {{ Form::text('id_tipo_novedad', $tiponovedade->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {{ Form::text('id_tipo_novedad', $tiponovedade->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             </div>
         </div>
 
