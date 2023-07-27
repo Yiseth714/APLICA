@@ -14,7 +14,7 @@
                             data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                     </div>
 
-                    <h4 class="card-title"><b>FORMULARIO DE DOCUMENTOS</b></h4>
+                    <h4 class="card-title"><b>FORMULARIO</b></h4>
                     <h6 class="card-subtitle">Documentos asociados a las novedades</h6>
 
                     <div class="row">
