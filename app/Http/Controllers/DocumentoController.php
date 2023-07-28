@@ -155,6 +155,9 @@ class DocumentoController extends Controller
         if ($request->hasFile('file')) {
             $urlFile = $request->file('file')->store('uploads/documentos', 'public');
         }
+        else {
+            $urlFile = $request->oldFile;
+        }
         $documento->update([
             'id_documento' => $request->id_documento,
             'id_novedad' => $request->id_novedad,
@@ -165,13 +168,14 @@ class DocumentoController extends Controller
             // Resto de los campos del documento
         ]);
 
+
         request()->validate(Documento::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 
         $datosForm = request()->except(['_token', '_method']);
         Documento::where('id_documento', '=', $id_documento)->update($datosForm);
-        return redirect()->route('documentos.index')->with('success', 'Documento actualizado correctamente');
+        return redirect()->route('documento.index')->with('success', 'Documento actualizado correctamente');
     }
 
     /**
