@@ -134,8 +134,9 @@ class DocumentoController extends Controller
     public function edit($id_documento)
     {
         $titulo = '';
+        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_novedad');;
         $documento = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
-        return view('documento.edit', compact('documento'));  //con estas dos lineas lo que se está es recuperando la información
+        return view('documento.edit', compact('documento', 'novedadList'));  //con estas dos lineas lo que se está es recuperando la información
     }
 
     /**
@@ -147,8 +148,7 @@ class DocumentoController extends Controller
      */
     public function update(Request $request, $id_documento)
     {
-
-        $documento = Documento::findOrFail($id_documento);
+        request()->validate(Documento::$rulesupdate);
         
         $urlFile = '';
 
@@ -158,24 +158,18 @@ class DocumentoController extends Controller
         else {
             $urlFile = $request->oldFile;
         }
-        $documento->update([
+        Documento::where('id_documento', '=', $id_documento)->update([
             'id_documento' => $request->id_documento,
             'id_novedad' => $request->id_novedad,
             'nombre' => $request->nombre,
             'url' => $urlFile,
-            'usermod_at' => $request->usermod_at,
+            'usermod_at' => Auth::user()->id_usuario,
             'status_at' => $request->status_at,
+            'updated_at' => date('Y-m-d h:i:s'),
             // Resto de los campos del documento
         ]);
 
-
-        request()->validate(Documento::$rules);
-        request()->usermod_at = Auth::user()->id_usuario;
-        request()->updated_at = date('Y-m-d h:i:s');
-
-        $datosForm = request()->except(['_token', '_method']);
-        Documento::where('id_documento', '=', $id_documento)->update($datosForm);
-        return redirect()->route('documento.index')->with('success', 'Documento actualizado correctamente');
+        return redirect()->route('documentos.index')->with('success', 'Documento actualizado correctamente');
     }
 
     /**

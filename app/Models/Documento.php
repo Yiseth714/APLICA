@@ -22,36 +22,41 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Documento extends Model
 {
-    
-    static $rules = [
-		'id_documento' => 'required',
-		'id_novedad' => 'required',
-		'nombre' => 'required',
-		'url' => 'required',
-		'usermod_at' => 'required',
-		'status_at' => 'required',
-    ];
 
-    protected $primaryKey = 'id_documento';
+  static $rules = [
+    'id_documento' => 'required',
+    'id_novedad' => 'required',
+    'nombre' => 'required',
+    'url' => 'required',
+    'usermod_at' => 'required',
+    'status_at' => 'required',
+  ];
 
 
-    protected $perPage = 20;
+  static $rulesupdate = [
+    'id_novedad' => 'required',
+    'nombre' => 'required',
+    // 'url' => 'required',
 
-    /**
-     * Attributes that should be mass-assignable.
-     *
-     * @var array
-     */
-    protected $fillable = ['id_documento','id_novedad','nombre','url','usermod_at','status_at'];
+  ];
+  protected $primaryKey = 'id_documento';
 
 
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
-     */
-    public function novedade()
-    {
-        return $this->hasOne('App\Models\Novedade', 'id_novedad', 'id_novedad');
-    }
-    
+  protected $perPage = 20;
 
+  /**
+   * Attributes that should be mass-assignable.
+   *
+   * @var array
+   */
+  protected $fillable = ['id_documento', 'id_novedad', 'nombre', 'url', 'usermod_at', 'status_at'];
+
+
+  /**
+   * @return \Illuminate\Database\Eloquent\Relations\HasOne
+   */
+  public function novedade()
+  {
+    return $this->hasOne('App\Models\Novedade', 'id_novedad', 'id_novedad');
+  }
 }

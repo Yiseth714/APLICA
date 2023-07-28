@@ -43,7 +43,7 @@
                                     <th><b>Id</b></th>
                                     <th><b>Novedad</b></th>
                                     <th><b>Nombre</b></th>
-                                    <th><b>Url</b></th>
+                                    {{-- <th><b>Url</b></th> --}}
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
                                     <th></th>
@@ -55,7 +55,7 @@
                                         <td><b>{{ $documento->id_documento }}</b></td>
                                         <td>{{ $documento->id_novedad }}</td>
                                         <td>{{ $documento->nombre }}</td>
-                                        <td>{{ $documento->url }}</td>
+                                        {{-- <td>{{ $documento->url }}</td> --}}
                                         <td>{{ $documento->usermod_at }}</td>
                                         <td>{{ $documento->status_at }}</td>
                                         <td>
