@@ -62,6 +62,12 @@
                                 </div>
                             </div>
                         </div>
+                        
+                        <!--/title table-->
+                        <div class="card-header bg-info">
+                            <h4 class="m-b-0 text-white">Listado de Personal Vinculado a al Ficha</h4>
+                        </div>
+                        <hr>
 
                         <!--/title table-->
                         <div class="card-header bg-info">

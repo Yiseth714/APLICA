@@ -25,7 +25,7 @@
     <!-- Style for the selects -->
     <link href="{{ asset('resources/lib/select2/css/select2.css') }}" rel="stylesheet">
 
-    <link rel="stylesheet" href="../assets/plugins/dropify/dist/css/dropify.min.css">
+    <link rel="stylesheet" href="{{ asset('assets/plugins/dropify/dist/css/dropify.min.css') }}">
     {{-- este se agregó para trnsformar url documento --}}
 
     <!-- Scripts -->
@@ -454,10 +454,10 @@
     <!-- ============================================================== -->
     <!-- Style switcher -->
     <!-- ============================================================== -->
-    <script src="../assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+    <script src="{{ asset('assets/plugins/styleswitcher/jQuery.style.switcher.js') }}"></script>
 
     {{-- este es el scrip para la url --}}
-    <script src="../assets/plugins/dropify/dist/js/dropify.min.js"></script>
+    <script src="{{ asset('assets/plugins/dropify/dist/js/dropify.min.js') }}"></script>
     <script>
         $(document).ready(function() {
             // Basic

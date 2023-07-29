@@ -12,6 +12,56 @@ $(document).ready(function(){
 
 });
 
+function validarCheck(id_cedula, id_check){
+    var status_chec = $(`#md_checkbox_${id_check}_${id_cedula}`).prop("checked");
+    
+    console.log(status_chec);
+    switch (id_check) {
+        case 'p':
+            var enable = true;
+            if (!status_chec) {
+                enable = false;
+            }
+            $(`#md_checkbox_r_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_e_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_f_${id_cedula}`).prop("disabled", enable);
+            break;
+        case 'r':
+            var enable = true;
+            if (!status_chec) {
+                enable = false;
+            }
+            $(`#md_checkbox_p_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_e_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_f_${id_cedula}`).prop("disabled", enable);
+            break;
+        case 'e':
+            var enable = true;
+            if (!status_chec) {
+                enable = false;
+            }
+            $(`#md_checkbox_p_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_r_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_f_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_f_${id_cedula}`).prop("checked", enable);
+            break;
+        case 'f':
+            var enable = true;
+            if (!status_chec) {
+                enable = false;
+            }
+            $(`#md_checkbox_p_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_r_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_e_${id_cedula}`).prop("disabled", enable);
+            // $(`#md_checkbox_f_${id_cedula}`).prop("checked", enable);
+            break;
+    
+        default:
+            break;
+    }
+
+}
+
 function updateStatus(route,id){
     $.ajax({
         url: route,
