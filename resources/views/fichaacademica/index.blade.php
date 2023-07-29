@@ -68,6 +68,10 @@
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#3374FF;"></i></a>
                                                 <a
+                                                    href="{{ route('fichaacademicas.import', $fichaacademica->id_ficha_academica) }}"><i
+                                                        class="fa fa-fw fa-table"
+                                                        style="font-size:20px;color:#BA704F;"></i></a>
+                                                <a
                                                     href="{{ route('fichaacademicas.edit', $fichaacademica->id_ficha_academica) }}"><i
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#4E9F1F;"></i></a>

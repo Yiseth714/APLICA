@@ -42,6 +42,7 @@ Auth::routes();
 //Ruta menu principal
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::post('getAreas', [AreaController::class, 'getAreas']);
+//Route::post('import', [FichaacademicaController::class, 'import']);
 
 Route::post('updateStatusArea', [AreaController::class, 'updateStatus']);
 Route::post('updateStatusAsis', [AsistenciaController::class, 'updateStatus']);
@@ -56,7 +57,6 @@ Route::post('updateStatusRope', [RolpermisoController::class, 'updateStatus']);
 Route::post('updateStatusTino', [TiponovedadeController::class, 'updateStatus']);
 Route::post('updateStatusUsua', [UsuarioController::class, 'updateStatus']);
 Route::post('updateStatusUser', [UserController::class, 'updateStatus']);
-
 
 //Ruta para cada uno de los formularios
 Route::resource('areas', AreaController::class)->middleware('auth');

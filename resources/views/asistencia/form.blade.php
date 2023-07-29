@@ -87,10 +87,10 @@
                         <td>1</td>
                         <td>{{ $data->rol_name }}</td>
                         <td>{{ $data->user_name }} {{$data->user_apel}}</td>
-                        <td><input type="checkbox" id="md_checkbox_1" class="chk-col-teal" /><label for="md_checkbox_1"></td>
-                        <td><input type="checkbox" id="md_checkbox_2" class="chk-col-light-blue" /><label for="md_checkbox_2"></td>
-                        <td><input type="checkbox" id="md_checkbox_3" class="chk-col-orange" /><label for="md_checkbox_3"></label></td>
-                        <td><input type="checkbox" id="md_checkbox_4" class="chk-col-red" /><label for="md_checkbox_4"></label></td>
+                        <td><input type="checkbox" id="md_checkbox_p_12345" onclick="validarCheck('12345', 'p');" class="chk-col-teal" /><label for="md_checkbox_p_12345"></td>
+                        <td><input type="checkbox" id="md_checkbox_r_12345" onclick="validarCheck('12345', 'r');" class="chk-col-light-blue" /><label for="md_checkbox_r_12345"></td>
+                        <td><input type="checkbox" id="md_checkbox_e_12345" onclick="validarCheck('12345', 'e');" class="chk-col-orange" /><label for="md_checkbox_e_12345"></label></td>
+                        <td><input type="checkbox" id="md_checkbox_f_12345" onclick="validarCheck('12345', 'f');" class="chk-col-red" /><label for="md_checkbox_f_12345"></label></td>
                     </tr>
                 @endforeach               
             </tbody>
