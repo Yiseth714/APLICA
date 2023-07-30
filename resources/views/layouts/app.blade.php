@@ -319,7 +319,10 @@
             <!-- footer -->
             <!-- ============================================================== -->
             <footer class="footer">
-                © 2023 Aplica Pro by Centro de Automatización Industrial SENNOVA
+                <div class="float-right mr-2" >
+                    <img src="{{ asset('assets/images/logospie.png') }}" class="dark-logo" />
+                </div>
+                © 2023 Aplica Pro by Centro de Automatización Industrial SENNOVA - Regional Caldas
             </footer>
             <!-- ============================================================== -->
             <!-- End footer -->
