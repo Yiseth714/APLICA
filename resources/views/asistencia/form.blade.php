@@ -66,7 +66,7 @@
        
     <!--/title table-->
     <hr>
-    <h4>Listado de usuarios asistentes prueba</h4>
+    <h4>Personal Asistente</h4>
     <div class="table-responsive">
         <div class="demo-checkbox">
         <table class="table color-table info-table" >
