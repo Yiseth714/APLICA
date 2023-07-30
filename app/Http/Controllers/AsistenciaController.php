@@ -123,7 +123,9 @@ class AsistenciaController extends Controller
     public function show($id_asistencia)
     {
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
-        return view('asistencia.show', compact('asistencia'));
+        $id_ficha = $asistencia->id_ficha_academica;
+        $data_group = Sql::getGroup($id_ficha);
+        return view('asistencia.show', compact('asistencia', 'data_group'));
     }
 
     /**
