@@ -26,7 +26,6 @@
     <link href="{{ asset('resources/lib/select2/css/select2.css') }}" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('assets/plugins/dropify/dist/css/dropify.min.css') }}">
-    {{-- este se agregó para trnsformar url documento --}}
 
     <!-- Scripts -->
     <script src="{{ asset('resources/lib/jQuery/jQuery-2.1.4.min.js') }}"></script>
@@ -93,15 +92,12 @@
                     <!-- ============================================================== -->
                     <ul class="navbar-nav mr-auto">
                         <!-- This is  -->
-                        <li class="nav-item"> <a class="nav-link nav-toggler hidden-md-up waves-effect waves-dark"
-                                href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
-                        <li class="nav-item"> <a class="nav-link sidebartoggler hidden-sm-down waves-effect waves-dark"
-                                href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
+                        <li class="nav-item"> <a class="nav-link nav-toggler hidden-md-up waves-effect waves-dark" href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
+                        <li class="nav-item"> <a class="nav-link sidebartoggler hidden-sm-down waves-effect waves-dark" href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
                         <li class="nav-item hidden-sm-down"></li>
                     </ul>
-                    <button class="btn btn-secondary waves-effect waves-light" type="button"><span class="btn-label"><i
-                                class="fa fa-user"></i></span>{{ Auth::user()->name }}</button>
-                    {{-- botón donde se muestra el nombre del usuario al lado derecho --}}
+                    <button class="btn btn-secondary waves-effect waves-light" type="button"><span class="btn-label"><i class="fa fa-user"></i></span>{{ Auth::user()->name }}</button>
+                    
                     <!-- ============================================================== -->
                     <!-- User profile and search -->
                     <!-- ============================================================== -->
@@ -110,16 +106,11 @@
                         <!-- Language -->
                         <!-- ============================================================== -->
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle waves-effect waves-dark" href=""
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i
-                                    class="flag-icon flag-icon-es"></i></a>
+                            <a class="nav-link dropdown-toggle waves-effect waves-dark" href="" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="flag-icon flag-icon-es"></i></a>
                             <div class="dropdown-menu dropdown-menu-right animated bounceInDown">
-                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-us"></i>
-                                    Ingles</a>
-                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-fr"></i>
-                                    Frances</a>
-                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-br"></i>
-                                    Portugues</a>
+                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-us"></i>Ingles</a>
+                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-fr"></i>Frances</a>
+                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-br"></i>Portugues</a>
                             </div>
                         </li>
 
@@ -158,52 +149,31 @@
                                 <li><a href="#">Mi Estado</a></li>
                                 <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Cuenta</a></li>
                                 <li><a href="#">Configuración</a></li>
-                                <li><a href="{{ route('logout') }}"
-                                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"></i>
-                                        Salir</a></li>
-                                <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                    class="d-none">
+                                <li><a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"></i>Salir</a></li>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                     @csrf
                                 </form>
                             </ul>
                         </li>
                         <li class="nav-devider"></li>
                         <li class="nav-small-cap">MODULOS DEL SISTEMA</li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-account"></i><span class="hide-menu">Gestión de
-                                    Usuarios</span></span></a>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-account"></i><span class="hide-menu">Gestión de Usuarios</span></span></a>
                             <ul aria-expanded="false" class="collapse">
-                                <li><a class="nav-link"
-                                        href="{{ route('usuarios.index') }}">{{ __('Usuarios') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('roles.index') }}">{{ __('Roles') }}</a>
-                                </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('permisos.index') }}">{{ __('Permisos') }}</a></li>
-                                <li><a class="nav-link"
-                                        href="{{ route('rolpermisos.index') }}">{{ __('Configurar Permiso') }}</a>
-                                </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('user.create', ['user' => Auth::user()]) }}">{{ __('Cuentas') }}</a>
-                                </li>
+                                <li><a class="nav-link" href="{{ route('usuarios.index') }}">{{ __('Usuarios') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('roles.index') }}">{{ __('Roles') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('permisos.index') }}">{{ __('Permisos') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('rolpermisos.index') }}">{{ __('Configurar Permiso') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('user.create', ['user' => Auth::user()]) }}">{{ __('Cuentas') }}</a></li>
                             </ul>
                         </li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-checkbox-marked-outline"></i><span
-                                    class="hide-menu">Asistencia</span></a>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-checkbox-marked-outline"></i><span class="hide-menu">Asistencia</span></a>
                             <ul aria-expanded="false" class="collapse">
-                                <li><a class="nav-link" href="{{ route('areas.index') }}">{{ __('Areas') }}</a>
-                                </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('programas.index') }}">{{ __('Programas') }}</a></li>
-                                <li><a class="nav-link"
-                                        href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a>
-                                </li>
-                                <li><a class="nav-link" href="{{ route('grupos.index') }}">{{ __('Grupos') }}</a>
-                                </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('asistencias.index') }}">{{ __('Asistencias') }}</a></li>
-                                <li><a href="#" class="has-arrow">Ausentismo</a>
-                                    <ul aria-expanded="false" class="collapse">
+                                <li><a class="nav-link" href="{{ route('areas.index') }}">{{ __('Areas') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('programas.index') }}">{{ __('Programas') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('grupos.index') }}">{{ __('Grupos') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('asistencias.index') }}">{{ __('Asistencias') }}</a></li>
+                                <li><a href="#" class="has-arrow">Ausentismo</a><ul aria-expanded="false" class="collapse">
                                         <li><a href="{{ route('novedades.index') }}">Novedades</a></li>
                                         <li><a href="{{ route('tiponovedades.index') }}">Tipo Novedad</a></li>
                                         <li><a href="{{ route('documentos.index') }}">Documentos</a></li>
@@ -211,24 +181,23 @@
                                 </li>
                             </ul>
                         </li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
+                            <ul aria-expanded="false" class="collapse">
+                                <li><a class="nav-link" href="#">Reglamento</a></li>
+                                <li><a class="nav-link" href="#">Agenda</a></li>
+                                <li><a class="nav-link" href="#">Comité</a></li>
+                                <li><a class="nav-link" href="#">Seguimiento</a></li>
+                                <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>
+                            </ul>
                         </li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento
-                                    Prácticas</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-weather-night"></i><span class="hide-menu">Horas
-                                    Nocturnas</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento Prácticas</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-weather-night"></i><span class="hide-menu">Horas Nocturnas</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
                             <ul aria-expanded="false" class="collapse">
                                 <li><a class="nav-link" href="#">{{ __('Manual de Usuario') }}</a></li>
-                                <ul>
+                            <ul>
                         </li>
                     </ul>
                 </nav>
