@@ -73,8 +73,8 @@
                 </div>
 
                 <div class="col-lg-12">
-                    <h4 class="card-title">{{ __('Hola '.$row[0].' has iniciado sesión') }}</h4>
-                    <h6 class="card-subtitle">Bienvenido(a)</h6>
+                    <h4 class="card-title"><b>{{ __('Hola '.$row[0].' has iniciado sesión') }}</b></h4>
+                    <h5 class="card-subtitle"><b>Bienvenido(a)</b></h5>
                     <div id="carouselExampleIndicators3" class="carousel slide" data-ride="carousel">
                         <ol class="carousel-indicators">
                             <li data-target="#carouselExampleIndicators3" data-slide-to="0" class="active"></li>

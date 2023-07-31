@@ -11,7 +11,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label class="control-label">Registro</label>
-                {{ Form::text('id_asistencia', $asistencia->id_asistencia, ['class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}    
+                {{ Form::text('id_asistencia', $asistencia->id_asistencia, ['id'=>'id_asistencia', 'class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}    
             </div>
         </div>
         <div class="col-md-6">
@@ -44,7 +44,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label class="control-label">Ambiente</label>
-                {{ Form::text('ambiente', $asistencia->ambiente, ['class' => 'form-control' . ($errors->has('ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {{ Form::text('ambiente', $asistencia->ambiente, ['id'=>'id_ambiente', 'class' => 'form-control' . ($errors->has('ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>    

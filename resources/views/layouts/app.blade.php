@@ -298,6 +298,7 @@
     <!-- end - This is for export functionality only -->
     <script>
         $(document).ready(function() {
+            absolute_route = "{{url('/')}}";
             $('#myTable').DataTable();
             $(document).ready(function() {
                 var table = $('#example').DataTable({
