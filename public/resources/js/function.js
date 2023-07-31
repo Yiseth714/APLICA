@@ -11,11 +11,10 @@ $(document).ready(function(){
     });
 
 });
-
+var absolute_route = '';
 function validarCheck(id_cedula, id_check){
     var status_chec = $(`#md_checkbox_${id_check}_${id_cedula}`).prop("checked");
     
-    console.log(status_chec);
     switch (id_check) {
         case 'p':
             var enable = true;
@@ -25,6 +24,7 @@ function validarCheck(id_cedula, id_check){
             $(`#md_checkbox_r_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_e_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_f_${id_cedula}`).prop("disabled", enable);
+            updateAsistence(id_cedula,id_check,enable);
             break;
         case 'r':
             var enable = true;
@@ -34,6 +34,7 @@ function validarCheck(id_cedula, id_check){
             $(`#md_checkbox_p_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_e_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_f_${id_cedula}`).prop("disabled", enable);
+            updateAsistence(id_cedula,id_check,enable);
             break;
         case 'e':
             var enable = true;
@@ -44,6 +45,7 @@ function validarCheck(id_cedula, id_check){
             $(`#md_checkbox_r_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_f_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_f_${id_cedula}`).prop("checked", enable);
+            updateAsistence(id_cedula,id_check,enable);
             break;
         case 'f':
             var enable = true;
@@ -53,6 +55,7 @@ function validarCheck(id_cedula, id_check){
             $(`#md_checkbox_p_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_r_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_e_${id_cedula}`).prop("disabled", enable);
+            updateAsistence(id_cedula,id_check,enable);
             // $(`#md_checkbox_f_${id_cedula}`).prop("checked", enable);
             break;
     
@@ -60,6 +63,26 @@ function validarCheck(id_cedula, id_check){
             break;
     }
 
+}
+
+function updateAsistence(id_cedula,id_check,check_status){
+    $.ajax({
+        url: absolute_route + '/updateAsistence',
+        type: 'POST',
+        data: {
+            id_asistencia:$("#id_asistencia").val(),
+            id_ambiente:$("#id_ambiente").val(),
+            id_cedula:id_cedula,
+            id_check:id_check,
+            check_status:check_status,
+        },
+        complete:function(){
+            // alert('termina');
+        },
+        error:function(){
+            console.log()
+        }
+    });
 }
 
 function updateStatus(route,id){

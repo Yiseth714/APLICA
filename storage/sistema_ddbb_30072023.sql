@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 07-07-2023 a las 13:19:03
+-- Tiempo de generación: 31-07-2023 a las 04:09:29
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.2.4
 
@@ -78,6 +78,25 @@ INSERT INTO `asistencias` (`id_asistencia`, `id_ficha_academica`, `fecha`, `hini
 -- --------------------------------------------------------
 
 --
+-- Estructura de tabla para la tabla `asistencias_read`
+--
+
+CREATE TABLE `asistencias_read` (
+  `id` int(11) NOT NULL,
+  `id_asistencia` int(11) NOT NULL,
+  `fecha_hora` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  `id_usuario` int(11) NOT NULL,
+  `id_ambiente` int(11) NOT NULL,
+  `participo` char(1) NOT NULL,
+  `retardo` char(1) NOT NULL,
+  `excusa` char(1) NOT NULL,
+  `falto` char(1) NOT NULL,
+  `nota` varchar(300) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
+
+-- --------------------------------------------------------
+
+--
 -- Estructura de tabla para la tabla `documentos`
 --
 
@@ -98,7 +117,7 @@ CREATE TABLE `documentos` (
 
 INSERT INTO `documentos` (`id_documento`, `id_novedad`, `nombre`, `url`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 (121, 100, 'Excusa1', 'Excusa1', 75084677, 'B', '2023-06-16 10:00:00', '2023-07-07 00:35:33'),
-(122, 101, 'Observacion1', 'Observacion1', 75084677, 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00'),
+(122, 101, 'Observacion1', 'uploads/documentos/NmSfDQ512jpFc5Of4eVW94G3vIEahQkC1e9Nc2zL.jpg', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-28 03:52:41'),
 (123, 102, 'Ausencia', 'Ausencia', 75084677, 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00'),
 (124, 103, 'Ausencia2', 'Ausencia2', 75084677, 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00');
 
@@ -145,13 +164,14 @@ INSERT INTO `fichaacademicas` (`id_ficha_academica`, `id_programa`, `finicio`, `
 (39, 75, '2023-06-16', '2023-06-16', 'MOTORES', 75084677, 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00'),
 (40, 76, '2023-06-16', '2023-06-16', 'ADSO', 75084677, 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00'),
 (41, 77, '2023-06-16', '2023-06-16', 'COCINA', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 16:06:00'),
-(42, 78, '2023-06-16', '2023-06-16', 'BORDADOS', 75084677, 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00'),
+(42, 78, '2023-06-16', '2023-06-16', 'BORDADOS', 75084677, 'B', '2023-06-16 10:00:00', '2023-07-26 07:58:18'),
 (43, 74, '2023-06-16', '2023-06-16', 'COCINA B?SICA', 75084677, 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00'),
 (44, 75, '2023-06-16', '2023-06-16', 'GIMNASIO', 75084677, 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00'),
 (45, 76, '2023-06-16', '2023-06-16', 'RECOLECCI?N', 75084677, 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00'),
 (46, 77, '2023-06-16', '2023-06-16', 'M?SICA', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 16:05:56'),
 (47, 77, '2023-06-15', '2023-07-30', 'Mecanica', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 16:05:52'),
-(48, 76, '2023-07-03', '2023-11-26', 'Prueba', 75084677, 'A', '2023-07-07 16:07:24', '2023-07-07 16:07:24');
+(48, 76, '2023-07-03', '2023-11-26', 'Prueba', 75084677, 'B', '2023-07-07 16:07:24', '2023-07-26 07:58:11'),
+(49, 78, '2023-08-01', '2023-12-22', 'Analisis y desarrolo de software', 75084677, 'A', '2023-07-26 07:58:02', '2023-07-26 07:58:02');
 
 -- --------------------------------------------------------
 
@@ -344,7 +364,7 @@ CREATE TABLE `programas` (
 INSERT INTO `programas` (`id_programa`, `id_area`, `nombre`, `descripcion`, `coordinador`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 (74, 64, 'Mecatrónica', 'Mecatrónica', 26781990, 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 10:44:34'),
 (75, 64, 'APS Tics', 'Redes y Comunicaciones', 26781990, 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 10:48:56'),
-(76, 64, 'Biométrica', 'Biométrica', 26781990, 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 10:46:49'),
+(76, 64, 'Biométrica', 'Biométrica', 26781990, 75084677, 'B', '2023-06-16 10:00:00', '2023-07-26 08:53:21'),
 (77, 64, 'Electrónica y Circuitos', 'Electrónica y Circuitos', 26781990, 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 10:47:33'),
 (78, 64, 'ADSI', 'Análisis y Programación de Software', 26781990, 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 10:49:20');
 
@@ -446,15 +466,16 @@ CREATE TABLE `users` (
   `remember_token` varchar(100) DEFAULT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
-  `id_usuario` int(11) NOT NULL
+  `id_usuario` int(11) NOT NULL,
+  `foto` longtext NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Volcado de datos para la tabla `users`
 --
 
-INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `id_usuario`) VALUES
-(1, 'Héctor Fabio Londoño Arbeláez', 'mgphector@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', '9EAq512Ed2fPVQ52MV8c55gwfqgmTgBhLCcYM9XLfM2b01uZa7wId7gzzkLx', '2023-06-17 10:11:36', '2023-06-17 10:11:36', 75084677);
+INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `id_usuario`, `foto`) VALUES
+(1, 'Héctor Fabio Londoño Arbeláez', 'mgphector@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', 'QsezHzXsP3WgyrQSXAsnSNg2HPpjpkjbg4iD7Rkd1CXS2Xny0wVekXHfFbsH', '2023-06-17 10:11:36', '2023-07-29 18:13:03', 75084677, 'uploads/imagenes/owt92z9EvZ1MRkzsVYuw2q3CqKehEjZra5ehKg9b.jpg');
 
 -- --------------------------------------------------------
 
@@ -468,7 +489,7 @@ CREATE TABLE `usuarios` (
   `nombre` varchar(100) NOT NULL,
   `apellido` varchar(100) NOT NULL,
   `correo` varchar(150) NOT NULL,
-  `telefono` int(11) NOT NULL,
+  `telefono` varchar(25) NOT NULL,
   `direccion` varchar(255) NOT NULL,
   `usermod_at` int(11) NOT NULL,
   `status_at` char(1) NOT NULL,
@@ -481,17 +502,17 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-(123456, 6, 'Marco Antonio', 'Gonzalez Malver', 'marco.antonio230@gmail.com', 310236581, 'Calle 48 nro 78B - 25 Buenavista', 75084677, 'A', '2023-07-07 09:04:02', '2023-07-07 09:04:45'),
-(10256789, 3, 'Carlos Andres', 'Duque Marin', 'duque03@gmail.com', 2147483647, 'CRA 18 54-41 Barrio Alamos', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 05:31:15'),
-(10566389, 4, 'Andres Mauricio', 'Ruiz Bedoya', 'andru45@gmail.com', 2147483647, 'CALLE 17 9-48 Barrio San Jose', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 08:59:53'),
-(15739076, 5, 'Sandra Milena', 'Giraldo Patiño', 'samisan@gmail.com', 2147483647, 'CRA 10 5-19 Barrio Villa Pilar', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 08:59:40'),
-(26781990, 2, 'Rodrigo', 'Ochoa Carmona', 'rodribur@gmail.com', 2147483647, 'CALLE 100 59-12 Barrio Carola', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 08:59:42'),
-(30318768, 3, 'Hector Fabian', 'Mora Garcia', 'hector@gmail.com', 2147483647, 'CALLE 45C 34-56 Barrio la Enea', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 09:07:15'),
-(64650789, 4, 'Deiner', 'Montaya Cubillos', 'deiner03@gmail.com', 2147483647, 'CALLE 100 54-12 Barrio San Jorge', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 08:59:45'),
-(70345666, 4, 'Andres Felipe', 'Durango Martinez', 'durango10@gmail.com', 2147483647, 'CALLE 45C 38-60 Barrio La Isabel', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 08:59:57'),
-(72875532, 4, 'Ana Marcela', 'Guzman Lopez', 'ana2098@gmail.com', 2147483647, 'CRA 25 24-16 Centro', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 08:59:56'),
-(75104566, 1, 'Juan Camilo', 'Arias Cardona', 'juanca@gmail.com', 2147483647, 'CALLE 10 8-14 Barrio Chipre', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 05:04:27'),
-(76652428, 6, 'Maria del Pilar', 'Cardenas Hincapie', 'osadacardenas@gmail.com', 2147483640, 'CRA 33 28-14 Barrio Chipre', 75084674, 'A', '2023-06-16 10:00:00', '2023-06-20 09:08:34');
+(10256789, 3, 'Carlos Andres', 'Duque Marin', 'duque03@gmail.com', '2147483647', 'CRA 18 54-41 Barrio Alamos', 75084677, 'B', '2023-06-16 10:00:00', '2023-07-07 05:31:15'),
+(10566389, 4, 'Andres Mauricio', 'Ruiz Bedoya', 'andru45@gmail.com', '2147483647', 'CALLE 17 9-48 Barrio San Jose', 75084677, 'B', '2023-06-16 10:00:00', '2023-07-07 08:59:53'),
+(15739076, 5, 'Sandra Milena', 'Giraldo Patiño', 'samisan@gmail.com', '2147483647', 'CRA 10 5-19 Barrio Villa Pilar', 75084677, 'B', '2023-06-16 10:00:00', '2023-07-07 08:59:40'),
+(26781990, 2, 'Rodrigo', 'Ochoa Carmona', 'rodribur@gmail.com', '2147483647', 'CALLE 100 59-12 Barrio Carola', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 08:59:42'),
+(30318768, 3, 'Hector Fabian', 'Mora Garcia', 'hector@gmail.com', '2147483647', 'CALLE 45C 34-56 Barrio la Enea', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 09:07:15'),
+(64650789, 4, 'Deiner', 'Montaya Cubillos', 'deiner03@gmail.com', '2147483647', 'CALLE 100 54-12 Barrio San Jorge', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 08:59:45'),
+(70345666, 4, 'Andres Felipe', 'Durango Martinez', 'durango10@gmail.com', '2147483647', 'CALLE 45C 38-60 Barrio La Isabel', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 08:59:57'),
+(72875532, 4, 'Ana Marcela', 'Guzman Lopez', 'ana2098@gmail.com', '2147483647', 'CRA 25 24-16 Centro', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 08:59:56'),
+(75084677, 6, 'Hector Fabio', 'Londoño Arbelaez', 'marco.antonio230@gmail.com', '310236581', 'Calle 48 nro 78B - 25 Buenavista', 75084677, 'A', '2023-07-07 09:04:02', '2023-07-22 00:42:35'),
+(75104566, 1, 'Juan Camilo', 'Arias Cardona', 'juanca@gmail.com', '2147483647', 'CALLE 10 8-14 Barrio Chipre', 75084677, 'A', '2023-06-16 10:00:00', '2023-07-07 05:04:27'),
+(76652428, 6, 'Maria del Pilar', 'Cardenas Hincapie', 'osadacardenas@gmail.com', '2147483640', 'CRA 33 28-14 Barrio Chipre', 75084674, 'A', '2023-06-16 10:00:00', '2023-06-20 09:08:34');
 
 --
 -- Índices para tablas volcadas
@@ -509,6 +530,12 @@ ALTER TABLE `areas`
 ALTER TABLE `asistencias`
   ADD PRIMARY KEY (`id_asistencia`),
   ADD KEY `fk_asistencia_ficha_academica` (`id_ficha_academica`);
+
+--
+-- Indices de la tabla `asistencias_read`
+--
+ALTER TABLE `asistencias_read`
+  ADD PRIMARY KEY (`id`);
 
 --
 -- Indices de la tabla `documentos`
@@ -623,6 +650,12 @@ ALTER TABLE `usuarios`
 --
 -- AUTO_INCREMENT de las tablas volcadas
 --
+
+--
+-- AUTO_INCREMENT de la tabla `asistencias_read`
+--
+ALTER TABLE `asistencias_read`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT de la tabla `failed_jobs`

@@ -102,6 +102,65 @@ class AsistenciaController extends Controller
     }
 
     /**
+     * 
+     * @return \Illuminate\Http\Response
+     */
+    public function createAsistence()
+    {
+        $data = $_POST;
+        $data_query = '';
+        $id_asistencia = $data['id_asistencia'];
+        $fecha_hora = date('Y-m-d h:i:s');
+        $id_usuario = $data['id_cedula'];
+        $id_ambiente = $data['id_ambiente'];
+        $participo = '0';
+        $retardo = '0';
+        $excusa = '0';
+        $falto = '0';
+
+        switch ($data['id_check']) {
+            case 'p':
+                $participo = '1';
+                break;
+            case 'r':
+                $retardo = '1';
+                break;
+            case 'e':
+                $excusa = '1';
+                $falto = '1';
+                break;
+            case 'f':
+                $falto = '1';
+                break;
+            default:
+                # code...
+                break;
+        }
+        
+        $nota = 'nota';
+
+        $data_query = [
+            'id_asistencia'=>$id_asistencia,
+            'fecha_hora'=>$fecha_hora,
+            'id_usuario'=>$id_usuario,
+            'id_ambiente'=>$id_ambiente,
+            'participo'=>$participo,
+            'retardo'=>$retardo,
+            'excusa'=>$excusa,
+            'falto'=>$falto,
+            'nota'=>$nota
+        ];
+
+       if ($data['check_status'] == 'true') {
+            Sql::createAsistence($data_query); 
+        }else{
+            Sql::deleteAsistence($data_query); 
+        
+        }
+        echo json_encode($data_query);
+    }
+
+    /**
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request $request

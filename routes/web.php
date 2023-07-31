@@ -42,6 +42,7 @@ Auth::routes();
 //Ruta menu principal
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 Route::post('getAreas', [AreaController::class, 'getAreas']);
+Route::post('updateAsistence', [AsistenciaController::class, 'createAsistence']);
 //Route::post('import', [FichaacademicaController::class, 'import']);
 
 Route::post('updateStatusArea', [AreaController::class, 'updateStatus']);

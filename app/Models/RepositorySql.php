@@ -28,4 +28,14 @@ class RepositorySql extends Model{
                         ->get();
     }
 
+    static function createAsistence(array $param){
+        return DB::table('asistencias_read')->insert($param);
+    }
+    static function deleteAsistence(array $param){
+        return DB::table('asistencias_read')
+        ->where('id_asistencia',$param['id_asistencia'])
+        ->where('id_usuario', $param['id_usuario'])
+        ->delete();
+    }
+
 }
