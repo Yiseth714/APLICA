@@ -6,6 +6,7 @@ use App\Models\Documento;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
+use App\Models\Novedade;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -76,27 +77,11 @@ class DocumentoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-   /*  public function create()
-    {
-        $documento = new Documento();
-        $documento->id_documento = Sql::getMaxId('documentos', 'id_documento');
-        $documento->usermod_at = Auth::user()->id_usuario;
-        $documento->updated_at = date('Y-m-d h:i:s');
-        $documento->status_at = 'A';
-        return view('documento.create', compact('documento'));
-    } */
+  
     public function create()
-{
-    $titulo = '';
-    $documento = new Documento([
-        // con esta instrución se crea el # de registro por defecto
-        'id_documento' => Sql::getMaxId('documentos', 'id_documento'), 
-        'usermod_at' => Auth::user()->id_usuario,
-        'updated_at' => date('Y-m-d h:i:s'),
-        'status_at' => 'A'
-    ]);
-    return view('documento.create', compact('documento'));
-}
+    {
+
+    }
 
 
     /**
@@ -110,7 +95,6 @@ class DocumentoController extends Controller
         request()->validate(Documento::$rules);
         $documento = Documento::create($request->all());
         return redirect()->route('documentos.index')->with('success', 'Documento creado correctamente.');
-  
     }
 
     /**
@@ -134,8 +118,8 @@ class DocumentoController extends Controller
     public function edit($id_documento)
     {
         $titulo = '';
-        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_novedad');;
         $documento = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
+        $novedadList = Novedade::pluck('justificacion', 'id_novedad');
         return view('documento.edit', compact('documento', 'novedadList'));  //con estas dos lineas lo que se está es recuperando la información
     }
 
@@ -149,20 +133,19 @@ class DocumentoController extends Controller
     public function update(Request $request, $id_documento)
     {
         request()->validate(Documento::$rulesupdate);
-        
+
         $urlFile = '';
 
         if ($request->hasFile('file')) {
             $urlFile = $request->file('file')->store('uploads/documentos', 'public');
-        }
-        else {
+        } else {
             $urlFile = $request->oldFile;
         }
         Documento::where('id_documento', '=', $id_documento)->update([
             'id_documento' => $request->id_documento,
             'id_novedad' => $request->id_novedad,
             'nombre' => $request->nombre,
-            'url' => $urlFile,
+            // 'url' => $urlFile,
             'usermod_at' => Auth::user()->id_usuario,
             'status_at' => $request->status_at,
             'updated_at' => date('Y-m-d h:i:s'),
@@ -190,6 +173,5 @@ class DocumentoController extends Controller
             Documento::where('id_documento', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('documentos.index')->with('success', 'Documento inactivo correctamente');
-
     }
 }

@@ -50,7 +50,7 @@
                                                     target="_blank" class="mr-2">
                                                     <i class="fa fa-folder-open"></i>
                                                 </a>
-                                                <span title="Haga clic para abrir el documento">
+                                                <span style="font-size: 1.4em;" title="Haga clic para abrir el documento">
                                                     <a href="{{ asset('storage/' . $documento->url) }}"
                                                         target="_blank">{{ $documento->nombre }}</a>
                                                 </span>

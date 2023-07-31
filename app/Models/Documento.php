@@ -32,6 +32,8 @@ class Documento extends Model
     'status_at' => 'required',
   ];
 
+  protected $perPage = 20;
+
 
   static $rulesupdate = [
     'id_novedad' => 'required',
@@ -42,7 +44,6 @@ class Documento extends Model
   protected $primaryKey = 'id_documento';
 
 
-  protected $perPage = 20;
 
   /**
    * Attributes that should be mass-assignable.

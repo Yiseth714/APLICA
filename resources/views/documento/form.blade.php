@@ -47,7 +47,7 @@
                 <input type="file" id="input-file-now" class="dropify" name="file" />
                 <input type="hidden" id="input-file-now" class="dropify" name="oldFile" value="{{ $documento->url }}" />
                 @if($documento->url)
-                <div class="mt-4">Archivo actual: <a href="{{ asset('storage/' . $documento->url) }}"
+                <div class="mt-4"><strong><span style="font-size: 1.4em;">Archivo actual:  </span></strong><a href="{{ asset('storage/' . $documento->url) }}"
                     target="_blank">{{ $documento->nombre }}</a></div>
                 @endif
             </div>
