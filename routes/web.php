@@ -41,10 +41,10 @@ Auth::routes();
 
 //Ruta menu principal
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+//Route::get('fichaacademicas/import', [FichaacademicaController::class, 'import'])->name('fichaacademicas.import');
+
 Route::post('getAreas', [AreaController::class, 'getAreas']);
 Route::post('updateAsistence', [AsistenciaController::class, 'createAsistence']);
-//Route::post('import', [FichaacademicaController::class, 'import']);
-
 Route::post('updateStatusArea', [AreaController::class, 'updateStatus']);
 Route::post('updateStatusAsis', [AsistenciaController::class, 'updateStatus']);
 Route::post('updateStatusDocu', [DocumentoController::class, 'updateStatus']);
@@ -75,6 +75,7 @@ Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
 
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
+Route::patch('/fichaacademicas/{id_ficha_academica}/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('fichaacademicas.import');
 
 // Route::get('/user/create',[UserController::class,'create']);
 
