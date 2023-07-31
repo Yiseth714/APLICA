@@ -46,12 +46,12 @@
                                 <div class="form-group">
                                     <label>Documento</label>
                                             <div class="d-flex align-items-center">
-                                                <a href="{{ asset('storage/uploads/documentos/' . $documento->urlFile) }}"
+                                                <a href="{{ asset('storage/' . $documento->url) }}"
                                                     target="_blank" class="mr-2">
                                                     <i class="fa fa-folder-open"></i>
                                                 </a>
-                                                <span title="Haga clic para abrir el documento">
-                                                    <a href="{{ asset('storage/uploads/documentos/' . $documento->urlFile) }}"
+                                                <span style="font-size: 1.4em;" title="Haga clic para abrir el documento">
+                                                    <a href="{{ asset('storage/' . $documento->url) }}"
                                                         target="_blank">{{ $documento->nombre }}</a>
                                                 </span>
                                             </div>

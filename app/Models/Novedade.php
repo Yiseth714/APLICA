@@ -61,10 +61,10 @@ class Novedade extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function documentos()
-    {
-        return $this->hasMany('App\Models\Documento', 'id_novedad', 'id_novedad');
-    }
+    // public function documentos()
+    // {
+    //     return $this->hasMany('App\Models\Documento', 'id_novedad', 'id_novedad');
+    // }
     
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
