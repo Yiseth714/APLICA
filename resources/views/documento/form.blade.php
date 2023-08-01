@@ -40,7 +40,7 @@
     </div>
 
     <div class="row p-t-20">
-        <div class="col-md-6">
+        {{-- <div class="col-md-6">
             <div class="form-group">
                 <label>Url Documento</label>
                 <h6 class="card-title">(Carga acá tú documento)</h6>
@@ -51,7 +51,26 @@
                     target="_blank">{{ $documento->nombre }}</a></div>
                 @endif
             </div>
+        </div> --}}
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Url Documento</label>
+                <h6 class="card-title">(Carga acá tú documento)</h6>
+                @if ($documento->url)
+                    <div class="mt-4">
+                        <strong><span style="font-size: 1.4em;">Archivo actual:  </span></strong>
+                        <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
+                    </div>
+                @endif
+                <div id="fileInputContainer">
+                    <input type="file" id="input-file-now" class="dropify file-input" name="file" />
+                </div>
+                @if ($documento->url)
+                    <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
+                @endif
+            </div>
         </div>
+        
     </div>
 
     <div class="card-header bg-info">
@@ -87,4 +106,20 @@
             </div>
         </div>
     </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const fileInput = document.querySelector('.file-input');
+            const oldFileInput = document.querySelector('[name="oldFile"]');
+    
+            if (oldFileInput && oldFileInput.value !== '') {
+                // Si hay una URL anterior, ocultamos el campo de entrada de archivo
+                fileInput.style.display = 'none';
+            } else {
+                // Si no hay URL anterior, ocultamos el campo de entrada de archivo
+                oldFileInput.style.display = 'none';
+            }
+        });
+    </script>
+    
 </div>
