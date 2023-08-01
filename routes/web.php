@@ -73,6 +73,9 @@ Route::resource('tiponovedades', TiponovedadeController::class)->middleware('aut
 Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
 
+// Ruta para enviar los datos del DF-14
+Route::post('fichaacademicas/formularioDf14', [FichaacademicaController::class, 'df14'])->name('fichaacademicas.formularioDf14');
+
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
 
 // Route::get('/user/create',[UserController::class,'create']);

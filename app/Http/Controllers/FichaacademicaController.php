@@ -9,6 +9,7 @@ use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 
 /**
  * Class FichaacademicaController
@@ -169,5 +170,20 @@ class FichaacademicaController extends Controller
             Fichaacademica::where('id_ficha_academica', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica inactiva correctamente');
+    }
+
+    // Metodo para traer el archivo de excel y añadir a la base de datos. 
+    public function df14(Request $request)
+    {
+        $request->validate([
+            'file' => 'required|mimes:xls,xlsx'
+        ]);
+        $archivo = $request->file('file');
+        $datosDf14 = Excel::toArray(null, $archivo)[0];
+        $coleccionDatos = collect($datosDf14);
+        
+
+
+        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica creada correctamente');
     }
 }
