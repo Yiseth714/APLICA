@@ -27,7 +27,7 @@ class Documento extends Model
     'id_documento' => 'required',
     'id_novedad' => 'required',
     'nombre' => 'required',
-    'url' => 'required',
+    'file' => 'required',
     'usermod_at' => 'required',
     'status_at' => 'required',
   ];

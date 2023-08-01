@@ -6,7 +6,6 @@ use App\Models\Documento;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
-use App\Models\Novedade;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -77,10 +76,18 @@ class DocumentoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-  
+    
     public function create()
     {
+        $titulo = '';
+        $documento = new Documento();
+        $documento->id_documento = Sql::getMaxId('documentos', 'id_documento');
+        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_novedad');
+        $documento->usermod_at = Auth::user()->id_usuario;
+        $documento->updated_at = date('Y-m-d h:i:s');
+        $documento->status_at = 'A';
 
+        return view('documento.create', compact('documento', 'novedadList'));
     }
 
 
@@ -92,8 +99,30 @@ class DocumentoController extends Controller
      */
     public function store(Request $request)
     {
+       
         request()->validate(Documento::$rules);
-        $documento = Documento::create($request->all());
+        // $documento = Documento::create($request->all());
+        // dd($request);
+
+        $urlFile = '';
+
+        if ($request->hasFile('file')) {
+            $urlFile = $request->file('file')->store('uploads/documentos', 'public');
+        } 
+        
+        Documento::create([
+            'id_documento' => $request->id_documento,
+            'id_novedad' => $request->id_novedad,
+            'nombre' => $request->nombre,
+            'url' => $urlFile,
+            'created_at' => Auth::user()->id_usuario,
+            'usermod_at' => Auth::user()->id_usuario,
+            'status_at' => $request->status_at,
+            'updated_at' => date('Y-m-d h:i:s'),
+
+            // Resto de los campos del documento
+        ]);
+
         return redirect()->route('documentos.index')->with('success', 'Documento creado correctamente.');
     }
 
@@ -118,8 +147,8 @@ class DocumentoController extends Controller
     public function edit($id_documento)
     {
         $titulo = '';
+        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_novedad');
         $documento = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
-        $novedadList = Novedade::pluck('justificacion', 'id_novedad');
         return view('documento.edit', compact('documento', 'novedadList'));  //con estas dos lineas lo que se está es recuperando la información
     }
 
@@ -145,7 +174,7 @@ class DocumentoController extends Controller
             'id_documento' => $request->id_documento,
             'id_novedad' => $request->id_novedad,
             'nombre' => $request->nombre,
-            // 'url' => $urlFile,
+            'url' => $urlFile,
             'usermod_at' => Auth::user()->id_usuario,
             'status_at' => $request->status_at,
             'updated_at' => date('Y-m-d h:i:s'),
