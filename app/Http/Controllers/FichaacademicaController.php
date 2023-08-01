@@ -135,6 +135,20 @@ class FichaacademicaController extends Controller
     }
 
     /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function import($id_ficha_academica)
+    {
+        $titulo = '';
+        $fichaacademica = Fichaacademica::where('id_ficha_academica', '=', $id_ficha_academica)->firstOrFail();
+        return view('fichaacademica.import', compact('fichaacademica', 'programas'));
+    }
+
+
+    /**
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request $request

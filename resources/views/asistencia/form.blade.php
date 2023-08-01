@@ -11,7 +11,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label class="control-label">Registro</label>
-                {{ Form::text('id_asistencia', $asistencia->id_asistencia, ['class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}    
+                {{ Form::text('id_asistencia', $asistencia->id_asistencia, ['id'=>'id_asistencia', 'class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}    
             </div>
         </div>
         <div class="col-md-6">
@@ -44,7 +44,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label class="control-label">Ambiente</label>
-                {{ Form::text('ambiente', $asistencia->ambiente, ['class' => 'form-control' . ($errors->has('ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {{ Form::text('ambiente', $asistencia->ambiente, ['id'=>'id_ambiente', 'class' => 'form-control' . ($errors->has('ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>    
@@ -66,31 +66,40 @@
        
     <!--/title table-->
     <hr>
-    <h4>Listado de usuarios asistentes prueba</h4>
+    <h4>Personal Asistente</h4>
     <div class="table-responsive">
         <div class="demo-checkbox">
         <table class="table color-table info-table" >
             <thead>
                 <tr>
-                    <th>#</th>
                     <th>Rol</th>
+                    <th>Id Usuario</th>
                     <th>Asistente</th>
                     <th>Participó</th>
                     <th>Retardo</th>
                     <th>Excusa</th>
                     <th>Faltó</th>
+                    <th>Nota</th>
                 </tr>
             </thead>
             <tbody >
                 @foreach ($data_group as $data)
+                    @php
+                        $chk_p  = 'md_checkbox_p_' . $data->id_usuario;
+                        $chk_r  = 'md_checkbox_r_' . $data->id_usuario;
+                        $chk_e  = 'md_checkbox_e_' . $data->id_usuario;
+                        $chk_f  = 'md_checkbox_f_' . $data->id_usuario;
+                        $nota   = 'md_nota_' . $data->id_usuario;
+                    @endphp
                     <tr>
-                        <td>1</td>
                         <td>{{ $data->rol_name }}</td>
-                        <td>{{ $data->user_name }} {{$data->user_apel}}</td>
-                        <td><input type="checkbox" id="md_checkbox_1" class="chk-col-teal" /><label for="md_checkbox_1"></td>
-                        <td><input type="checkbox" id="md_checkbox_2" class="chk-col-light-blue" /><label for="md_checkbox_2"></td>
-                        <td><input type="checkbox" id="md_checkbox_3" class="chk-col-orange" /><label for="md_checkbox_3"></label></td>
-                        <td><input type="checkbox" id="md_checkbox_4" class="chk-col-red" /><label for="md_checkbox_4"></label></td>
+                        <td>{{ $data->id_usuario }}</td>
+                        <td>{{ $data->user_name }} {{$data->user_apel}} </td>
+                        <td><input type="checkbox" id="{{ $chk_p }}" onclick="validarCheck({{ $data->id_usuario }}, 'p');" class="chk-col-teal" /><label for="{{ $chk_p }}"></td>
+                        <td><input type="checkbox" id="{{ $chk_r }}" onclick="validarCheck({{ $data->id_usuario }}, 'r');" class="chk-col-light-blue" /><label for="{{ $chk_r }}"></td>
+                        <td><input type="checkbox" id="{{ $chk_e }}" onclick="validarCheck({{ $data->id_usuario }}, 'e');" class="chk-col-orange" /><label for="{{ $chk_e }}"></label></td>
+                        <td><input type="checkbox" id="{{ $chk_f }}" onclick="validarCheck({{ $data->id_usuario }}, 'f');" class="chk-col-red" /><label for="{{ $chk_f }}"></label></td>
+                        <td><input type="text" class='form-control' id="{{ $nota }}"></td>
                     </tr>
                 @endforeach               
             </tbody>

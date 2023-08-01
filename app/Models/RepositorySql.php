@@ -24,8 +24,18 @@ class RepositorySql extends Model{
                         ->join('usuarios as u', 'u.id_usuario', '=', 'grupos.id_usuario')
                         ->join('roles as f', 'f.id_rol', '=', 'u.id_rol')
                         ->where('grupos.id_ficha_academica', $id_ficha)
-                        ->select('f.nombre as rol_name', 'u.nombre as user_name', 'u.apellido as user_apel')
+                        ->select('f.nombre as rol_name', 'u.id_usuario', 'u.nombre as user_name', 'u.apellido as user_apel')
                         ->get();
+    }
+
+    static function createAsistence(array $param){
+        return DB::table('asistencias_read')->insert($param);
+    }
+    static function deleteAsistence(array $param){
+        return DB::table('asistencias_read')
+        ->where('id_asistencia',$param['id_asistencia'])
+        ->where('id_usuario', $param['id_usuario'])
+        ->delete();
     }
 
 }

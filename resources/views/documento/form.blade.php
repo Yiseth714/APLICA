@@ -23,7 +23,7 @@
                 <label>Novedad</label>
                 {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
                 OTRA TABLA --}}
-                {{ Form::text('id_novedad', $documento->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {{ Form::select('id_novedad', $novedadList, $documento->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('id_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
@@ -45,6 +45,11 @@
                 <label>Url Documento</label>
                 <h6 class="card-title">(Carga acá tú documento)</h6>
                 <input type="file" id="input-file-now" class="dropify" name="file" />
+                <input type="hidden" id="input-file-now" class="dropify" name="oldFile" value="{{ $documento->url }}" />
+                @if($documento->url)
+                <div class="mt-4"><strong><span style="font-size: 1.4em;">Archivo actual:  </span></strong><a href="{{ asset('storage/' . $documento->url) }}"
+                    target="_blank">{{ $documento->nombre }}</a></div>
+                @endif
             </div>
         </div>
     </div>

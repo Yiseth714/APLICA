@@ -24,9 +24,10 @@
     <link href="{{ asset('resources/css/colors/default-dark.css') }}" id="theme" rel="stylesheet">
     <!-- Style for the selects -->
     <link href="{{ asset('resources/lib/select2/css/select2.css') }}" rel="stylesheet">
-
-    <link rel="stylesheet" href="../assets/plugins/dropify/dist/css/dropify.min.css">
-    {{-- este se agregó para trnsformar url documento --}}
+    <!-- Style for the carrusel -->
+    <link href="{{ asset('assets/plugins/prism/prism.css') }}" rel="stylesheet">
+    
+    <link rel="stylesheet" href="{{ asset('assets/plugins/dropify/dist/css/dropify.min.css') }}">
 
     <!-- Scripts -->
     <script src="{{ asset('resources/lib/jQuery/jQuery-2.1.4.min.js') }}"></script>
@@ -93,15 +94,12 @@
                     <!-- ============================================================== -->
                     <ul class="navbar-nav mr-auto">
                         <!-- This is  -->
-                        <li class="nav-item"> <a class="nav-link nav-toggler hidden-md-up waves-effect waves-dark"
-                                href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
-                        <li class="nav-item"> <a class="nav-link sidebartoggler hidden-sm-down waves-effect waves-dark"
-                                href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
+                        <li class="nav-item"> <a class="nav-link nav-toggler hidden-md-up waves-effect waves-dark" href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
+                        <li class="nav-item"> <a class="nav-link sidebartoggler hidden-sm-down waves-effect waves-dark" href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
                         <li class="nav-item hidden-sm-down"></li>
                     </ul>
-                    <button class="btn btn-secondary waves-effect waves-light" type="button"><span class="btn-label"><i
-                                class="fa fa-user"></i></span>{{ Auth::user()->name }}</button>
-                    {{-- botón donde se muestra el nombre del usuario al lado derecho --}}
+                    <button class="btn btn-secondary waves-effect waves-light" type="button"><span class="btn-label"><i class="fa fa-user"></i></span>{{ Auth::user()->name }}</button>
+                    
                     <!-- ============================================================== -->
                     <!-- User profile and search -->
                     <!-- ============================================================== -->
@@ -110,16 +108,11 @@
                         <!-- Language -->
                         <!-- ============================================================== -->
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle waves-effect waves-dark" href=""
-                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i
-                                    class="flag-icon flag-icon-es"></i></a>
+                            <a class="nav-link dropdown-toggle waves-effect waves-dark" href="" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="flag-icon flag-icon-es"></i></a>
                             <div class="dropdown-menu dropdown-menu-right animated bounceInDown">
-                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-us"></i>
-                                    Ingles</a>
-                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-fr"></i>
-                                    Frances</a>
-                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-br"></i>
-                                    Portugues</a>
+                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-us"></i>Ingles</a>
+                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-fr"></i>Frances</a>
+                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-br"></i>Portugues</a>
                             </div>
                         </li>
 
@@ -158,52 +151,31 @@
                                 <li><a href="#">Mi Estado</a></li>
                                 <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Cuenta</a></li>
                                 <li><a href="#">Configuración</a></li>
-                                <li><a href="{{ route('logout') }}"
-                                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"></i>
-                                        Salir</a></li>
-                                <form id="logout-form" action="{{ route('logout') }}" method="POST"
-                                    class="d-none">
+                                <li><a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"></i>Salir</a></li>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                     @csrf
                                 </form>
                             </ul>
                         </li>
                         <li class="nav-devider"></li>
                         <li class="nav-small-cap">MODULOS DEL SISTEMA</li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-account"></i><span class="hide-menu">Gestión de
-                                    Usuarios</span></span></a>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-account"></i><span class="hide-menu">Gestión de Usuarios</span></span></a>
                             <ul aria-expanded="false" class="collapse">
-                                <li><a class="nav-link"
-                                        href="{{ route('usuarios.index') }}">{{ __('Usuarios') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('roles.index') }}">{{ __('Roles') }}</a>
-                                </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('permisos.index') }}">{{ __('Permisos') }}</a></li>
-                                <li><a class="nav-link"
-                                        href="{{ route('rolpermisos.index') }}">{{ __('Configurar Permiso') }}</a>
-                                </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('user.create', ['user' => Auth::user()]) }}">{{ __('Cuentas') }}</a>
-                                </li>
+                                <li><a class="nav-link" href="{{ route('usuarios.index') }}">{{ __('Usuarios') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('roles.index') }}">{{ __('Roles') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('permisos.index') }}">{{ __('Permisos') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('rolpermisos.index') }}">{{ __('Configurar Permiso') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('user.create', ['user' => Auth::user()]) }}">{{ __('Cuentas') }}</a></li>
                             </ul>
                         </li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-checkbox-marked-outline"></i><span
-                                    class="hide-menu">Asistencia</span></a>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-checkbox-marked-outline"></i><span class="hide-menu">Asistencia</span></a>
                             <ul aria-expanded="false" class="collapse">
-                                <li><a class="nav-link" href="{{ route('areas.index') }}">{{ __('Areas') }}</a>
-                                </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('programas.index') }}">{{ __('Programas') }}</a></li>
-                                <li><a class="nav-link"
-                                        href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a>
-                                </li>
-                                <li><a class="nav-link" href="{{ route('grupos.index') }}">{{ __('Grupos') }}</a>
-                                </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('asistencias.index') }}">{{ __('Asistencias') }}</a></li>
-                                <li><a href="#" class="has-arrow">Ausentismo</a>
-                                    <ul aria-expanded="false" class="collapse">
+                                <li><a class="nav-link" href="{{ route('areas.index') }}">{{ __('Areas') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('programas.index') }}">{{ __('Programas') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('grupos.index') }}">{{ __('Grupos') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('asistencias.index') }}">{{ __('Asistencias') }}</a></li>
+                                <li><a href="#" class="has-arrow">Ausentismo</a><ul aria-expanded="false" class="collapse">
                                         <li><a href="{{ route('novedades.index') }}">Novedades</a></li>
                                         <li><a href="{{ route('tiponovedades.index') }}">Tipo Novedad</a></li>
                                         <li><a href="{{ route('documentos.index') }}">Documentos</a></li>
@@ -211,24 +183,23 @@
                                 </li>
                             </ul>
                         </li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
+                            <ul aria-expanded="false" class="collapse">
+                                <li><a class="nav-link" href="#">Reglamento</a></li>
+                                <li><a class="nav-link" href="#">Agenda</a></li>
+                                <li><a class="nav-link" href="#">Comité</a></li>
+                                <li><a class="nav-link" href="#">Seguimiento</a></li>
+                                <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>
+                            </ul>
                         </li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento
-                                    Prácticas</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-weather-night"></i><span class="hide-menu">Horas
-                                    Nocturnas</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento Prácticas</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-weather-night"></i><span class="hide-menu">Horas Nocturnas</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
                             <ul aria-expanded="false" class="collapse">
                                 <li><a class="nav-link" href="#">{{ __('Manual de Usuario') }}</a></li>
-                                <ul>
+                            <ul>
                         </li>
                     </ul>
                 </nav>
@@ -264,93 +235,15 @@
                 <!-- ============================================================== -->
                 <!-- Right sidebar -->
                 <!-- ============================================================== -->
-                <!-- .right-sidebar -->
-                <div class="right-sidebar">
-                    <div class="slimscrollright">
-                        <div class="rpanel-title"> Service Panel <span><i
-                                    class="ti-close right-side-toggle"></i></span> </div>
-                        <div class="r-panel-body">
-                            <ul id="themecolors" class="m-t-20">
-                                <li><b>With Light sidebar</b></li>
-                                <li><a href="javascript:void(0)" data-theme="default" class="default-theme">1</a>
-                                </li>
-                                <li><a href="javascript:void(0)" data-theme="green" class="green-theme">2</a></li>
-                                <li><a href="javascript:void(0)" data-theme="red" class="red-theme">3</a></li>
-                                <li><a href="javascript:void(0)" data-theme="blue" class="blue-theme">4</a></li>
-                                <li><a href="javascript:void(0)" data-theme="purple" class="purple-theme">5</a></li>
-                                <li><a href="javascript:void(0)" data-theme="megna" class="megna-theme">6</a></li>
-                                <li class="d-block m-t-30"><b>With Dark sidebar</b></li>
-                                <li><a href="javascript:void(0)" data-theme="default-dark"
-                                        class="default-dark-theme working">7</a></li>
-                                <li><a href="javascript:void(0)" data-theme="green-dark"
-                                        class="green-dark-theme">8</a></li>
-                                <li><a href="javascript:void(0)" data-theme="red-dark" class="red-dark-theme">9</a>
-                                </li>
-                                <li><a href="javascript:void(0)" data-theme="blue-dark"
-                                        class="blue-dark-theme">10</a></li>
-                                <li><a href="javascript:void(0)" data-theme="purple-dark"
-                                        class="purple-dark-theme">11</a></li>
-                                <li><a href="javascript:void(0)" data-theme="megna-dark"
-                                        class="megna-dark-theme ">12</a></li>
-                            </ul>
-                            <ul class="m-t-20 chatonline">
-                                <li><b>Chat option</b></li>
-                                <li>
-                                    <a href="javascript:void(0)"><img src="{{ asset('assets/images/users/1.jpg') }}"
-                                            alt="user-img" class="img-circle"> <span>Varun Dhavan <small
-                                                class="text-success">online</small></span></a>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0)"><img src="{{ asset('assets/images/users/2.jpg') }}"
-                                            alt="user-img" class="img-circle"> <span>Genelia Deshmukh <small
-                                                class="text-warning">Away</small></span></a>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0)"><img src="{{ asset('assets/images/users/3.jpg') }}"
-                                            alt="user-img" class="img-circle"> <span>Ritesh Deshmukh <small
-                                                class="text-danger">Busy</small></span></a>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0)"><img src="{{ asset('assets/images/users/4.jpg') }}"
-                                            alt="user-img" class="img-circle"> <span>Arijit Sinh <small
-                                                class="text-muted">Offline</small></span></a>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0)"><img src="{{ asset('assets/images/users/5.jpg') }}"
-                                            alt="user-img" class="img-circle"> <span>Govinda Star <small
-                                                class="text-success">online</small></span></a>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0)"><img src="{{ asset('assets/images/users/6.jpg') }}"
-                                            alt="user-img" class="img-circle"> <span>John Abraham<small
-                                                class="text-success">online</small></span></a>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0)"><img src="{{ asset('assets/images/users/7.jpg') }}"
-                                            alt="user-img" class="img-circle"> <span>Hritik Roshan<small
-                                                class="text-success">online</small></span></a>
-                                </li>
-                                <li>
-                                    <a href="javascript:void(0)"><img src="{{ asset('assets/images/users/8.jpg') }}"
-                                            alt="user-img" class="img-circle"> <span>Pwandeep rajan <small
-                                                class="text-success">online</small></span></a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <!-- ============================================================== -->
-                <!-- End Right sidebar -->
-                <!-- ============================================================== -->
-            </div>
-            <!-- ============================================================== -->
-            <!-- End Container fluid  -->
-            <!-- ============================================================== -->
+               
             <!-- ============================================================== -->
             <!-- footer -->
             <!-- ============================================================== -->
             <footer class="footer">
-                © 2023 Aplica Pro by Centro de Automatización Industrial SENNOVA
+                <div class="float-right mr-2" >
+                    <img src="{{ asset('assets/images/logospie.png') }}" class="dark-logo" />
+                </div>
+                © 2023 Aplica Pro by Centro de Automatización Industrial SENNOVA - Regional Caldas
             </footer>
             <!-- ============================================================== -->
             <!-- End footer -->
@@ -381,6 +274,7 @@
     <script src="{{ asset('assets/plugins/sparkline/jquery.sparkline.min.js') }}"></script>
     <!--Custom JavaScript -->
     <script src="{{ asset('resources/js/custom.min.js') }}"></script>
+    <script src="{{ asset('assets/plugins/prism/prism.js') }}"></script>
     <!-- Sweet-Alert  -->
     <script src="{{ asset('assets/plugins/sweetalert/sweetalert.min.js') }}"></script>
     <script src="{{ asset('assets/plugins/sweetalert/jquery.sweet-alert.custom.js') }}"></script>
@@ -404,6 +298,7 @@
     <!-- end - This is for export functionality only -->
     <script>
         $(document).ready(function() {
+            absolute_route = "{{url('/')}}";
             $('#myTable').DataTable();
             $(document).ready(function() {
                 var table = $('#example').DataTable({
@@ -454,10 +349,10 @@
     <!-- ============================================================== -->
     <!-- Style switcher -->
     <!-- ============================================================== -->
-    <script src="../assets/plugins/styleswitcher/jQuery.style.switcher.js"></script>
+    <script src="{{ asset('assets/plugins/styleswitcher/jQuery.style.switcher.js') }}"></script>
 
     {{-- este es el scrip para la url --}}
-    <script src="../assets/plugins/dropify/dist/js/dropify.min.js"></script>
+    <script src="{{ asset('assets/plugins/dropify/dist/js/dropify.min.js') }}"></script>
     <script>
         $(document).ready(function() {
             // Basic

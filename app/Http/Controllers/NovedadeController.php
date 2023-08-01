@@ -142,6 +142,8 @@ class NovedadeController extends Controller
         $novedade->status_at = 'A';
         $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
         $asistencia = Asistencia::pluck('id_ficha_academica', 'id_asistencia');
+
+        // dd($novedade);
         return view('novedade.create', compact('novedade', 'tiponovedade', 'asistencia'));
     }
 
