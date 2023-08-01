@@ -30,7 +30,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="form-group row">
-                <label class="control-label text-left col-md-3">Id Usuario</label>
+                <label class="control-label text-left col-md-5">Documento de identidad del usuario</label>
                 <div class="col-md-12">
                     {{ Form::text('id_usuario', $grupo->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                     {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}

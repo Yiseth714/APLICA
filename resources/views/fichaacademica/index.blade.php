@@ -17,6 +17,7 @@
                         <a href="{{ route('fichaacademicas.create') }}" class="btn btn-circle btn-info float-right"
                             data-placement="left" title="Crear nueva ficha"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
+                        {{-- <a href="{{ route('fichaacademicas.df14') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left" title="Cargar Df14"><i class="fa fa-book"></i></a> --}}
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO DE FICHAS ACADEMICAS</b></h4>
@@ -41,7 +42,7 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
+                                    <th><b>Id ficha</b></th>
                                     <th><b>Programa</b></th>
                                     <th><b>Inicio</b></th>
                                     <th><b>Fin</b></th>
