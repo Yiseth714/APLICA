@@ -196,8 +196,6 @@ class FichaacademicaController extends Controller
         $datosDf14 = Excel::toArray(null, $archivo)[0];
         $coleccionDatos = collect($datosDf14);
      
-
-
         return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica creada correctamente');
     }
 }
