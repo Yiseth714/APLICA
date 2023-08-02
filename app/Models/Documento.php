@@ -32,7 +32,7 @@ class Documento extends Model
     'status_at' => 'required',
   ];
 
-  protected $perPage = 20;
+  protected $perPage = 500;
 
 
   static $rulesupdate = [

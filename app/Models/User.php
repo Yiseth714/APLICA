@@ -40,7 +40,7 @@ class User extends Authenticatable
 
     ];
 
-    protected $perPage = 20;
+    protected $perPage = 500;
     /**
      * The attributes that are mass assignable.
      *
