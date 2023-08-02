@@ -14,6 +14,8 @@
             @csrf
             <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i
                 class="fa fa-save"></i></button>
+                <a href="{{ route('fichaacademicas.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"
+        title="Regresar"><i class="fa fa-undo"></i></a>
             <div class="row p-t-20">
                 <div class="col-md-6">
                     <div class="form-group">
