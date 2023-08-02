@@ -75,10 +75,10 @@ Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
 
 // Ruta para enviar los datos del DF-14
-Route::post('fichaacademicas/formularioDf14', [FichaacademicaController::class, 'df14'])->name('fichaacademicas.formularioDf14');
-
+Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
+Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->name('df14');
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
-Route::patch('/fichaacademicas/{id_ficha_academica}/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('fichaacademicas.import');
+
 
 // Route::get('/user/create',[UserController::class,'create']);
 

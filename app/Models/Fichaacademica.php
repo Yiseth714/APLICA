@@ -70,5 +70,6 @@ class Fichaacademica extends Model
         return $this->hasOne('App\Models\Programa', 'id_programa', 'id_programa');
     }
     
+    
 
 }
