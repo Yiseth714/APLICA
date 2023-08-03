@@ -64,10 +64,32 @@
                         </div>
                         
                         <!--/title table-->
-                        <div class="card-header bg-info">
-                            <h4 class="m-b-0 text-white">Listado de Personal Vinculado a al Ficha</h4>
-                        </div>
+                        <h4 class="card-title"><b>LISTADO DE PERSONAL VINCULADO</b></h4>
                         <hr>
+                        <div class="table-responsive">
+                            <div class="demo-checkbox">
+                            <table class="table color-table info-table" >
+                                <thead>
+                                    <tr>
+                                        <th>Rol</th>
+                                        <th>Número de Documento</th>
+                                        <th>Participante</th>
+                                    </tr>
+                                </thead>
+                                <tbody >
+                                @foreach ($data_group as $data)
+                                <tr>
+                                    <td>{{ $data->rol_name }}</td>
+                                    <td>{{ $data->id_usuario }}</td>
+                                    <td>{{ $data->user_name }} {{$data->user_apel}} </td>
+                                </tr>
+                                @endforeach                        
+                                </tbody>
+                            </table>
+                            </div>
+                        </div>
+
+
 
                         <!--/title table-->
                         <div class="card-header bg-info">

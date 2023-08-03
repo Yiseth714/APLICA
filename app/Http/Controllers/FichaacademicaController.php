@@ -117,7 +117,8 @@ class FichaacademicaController extends Controller
     {
         $fichaacademica = Fichaacademica::where('id_ficha_academica', '=', $id_ficha_academica)->firstOrFail();
         $programas = Programa::pluck('nombre', 'id_programa');
-        return view('fichaacademica.show', compact('fichaacademica', 'programas'));
+        $data_group = Sql::getGroupFicha($id_ficha_academica);
+        return view('fichaacademica.show', compact('fichaacademica', 'programas', 'data_group'));
     }
 
     /**
