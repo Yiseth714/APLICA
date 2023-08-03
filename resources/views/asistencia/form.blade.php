@@ -89,17 +89,36 @@
                         $chk_r  = 'md_checkbox_r_' . $data->id_usuario;
                         $chk_e  = 'md_checkbox_e_' . $data->id_usuario;
                         $chk_f  = 'md_checkbox_f_' . $data->id_usuario;
-                        $nota   = 'md_nota_' . $data->id_usuario;
+                        $nota   = 'md_nota_' . $data->id_usuario;                        
+                        $cheched_p = " disabled ";
+                        $cheched_r = " disabled ";
+                        $cheched_e = " disabled ";
+                        $cheched_f = " disabled ";
+                        if ($data->participo == '1')
+                            $cheched_p = " checked ";
+                        if ($data->retardo == '1')
+                            $cheched_r = " checked ";
+                        if ($data->excusa == '1')
+                            $cheched_e = " checked ";
+                        if ($data->falto == '1')
+                            $cheched_f = " checked ";
+
+                        if (empty($data->participo) && empty($data->retardo) && empty($data->excusa) && empty($data->falto)){
+                            $cheched_p = "";
+                            $cheched_r = "";
+                            $cheched_e = "";
+                            $cheched_f = "";
+                        }
                     @endphp
                     <tr>
                         <td>{{ $data->rol_name }}</td>
                         <td>{{ $data->id_usuario }}</td>
                         <td>{{ $data->user_name }} {{$data->user_apel}} </td>
-                        <td><input type="checkbox" id="{{ $chk_p }}" onclick="validarCheck({{ $data->id_usuario }}, 'p');" class="chk-col-teal" /><label for="{{ $chk_p }}"></td>
-                        <td><input type="checkbox" id="{{ $chk_r }}" onclick="validarCheck({{ $data->id_usuario }}, 'r');" class="chk-col-light-blue" /><label for="{{ $chk_r }}"></td>
-                        <td><input type="checkbox" id="{{ $chk_e }}" onclick="validarCheck({{ $data->id_usuario }}, 'e');" class="chk-col-orange" /><label for="{{ $chk_e }}"></label></td>
-                        <td><input type="checkbox" id="{{ $chk_f }}" onclick="validarCheck({{ $data->id_usuario }}, 'f');" class="chk-col-red" /><label for="{{ $chk_f }}"></label></td>
-                        <td><input type="text" class='form-control' id="{{ $nota }}"></td>
+                        <td><input type="checkbox" id="{{ $chk_p }}" onclick="validarCheck({{ $data->id_usuario }}, 'p');" class="chk-col-teal" {{$cheched_p}} /><label for="{{ $chk_p }}"></td>
+                        <td><input type="checkbox" id="{{ $chk_r }}" onclick="validarCheck({{ $data->id_usuario }}, 'r');" class="chk-col-light-blue" {{$cheched_r}} /><label for="{{ $chk_r }}"></td>
+                        <td><input type="checkbox" id="{{ $chk_e }}" onclick="validarCheck({{ $data->id_usuario }}, 'e');" class="chk-col-orange" {{$cheched_e}} /><label for="{{ $chk_e }}"></label></td>
+                        <td><input type="checkbox" id="{{ $chk_f }}" onclick="validarCheck({{ $data->id_usuario }}, 'f');" class="chk-col-red" {{$cheched_f}} /><label for="{{ $chk_f }}"></label></td>
+                        <td><input type="text" class='form-control'  onblur="updateNote({{ $data->id_usuario }});" id="{{ $nota }}"></td>
                     </tr>
                 @endforeach               
             </tbody>

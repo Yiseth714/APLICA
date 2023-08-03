@@ -45,6 +45,7 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 
 Route::post('getAreas', [AreaController::class, 'getAreas']);
 Route::post('updateAsistence', [AsistenciaController::class, 'createAsistence']);
+Route::post('updateNote', [AsistenciaController::class, 'createNote']);
 Route::post('updateStatusArea', [AreaController::class, 'updateStatus']);
 Route::post('updateStatusAsis', [AsistenciaController::class, 'updateStatus']);
 Route::post('updateStatusDocu', [DocumentoController::class, 'updateStatus']);
