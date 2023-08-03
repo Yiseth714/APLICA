@@ -98,7 +98,32 @@ class AsistenciaController extends Controller
         $asistencia->usermod_at = Auth::user()->id_usuario;
         $asistencia->updated_at = date('Y-m-d h:i:s');
         $asistencia->status_at = 'A';
-        return view('asistencia.create', compact('asistencia'));
+        $data_group = [];
+        return view('asistencia.create', compact('asistencia', 'data_group'));
+    }
+
+    
+    /**
+     * 
+     * @return \Illuminate\Http\Response
+     */
+    public function createNote()
+    {
+        $data = $_POST;
+        $data_query = '';
+        $id_asistencia = $data['id_asistencia'];
+        $id_usuario = $data['id_cedula'];
+        $nota = $data['value_note'];
+
+        $data_query = [
+            'id_asistencia'=>$id_asistencia,
+            'id_usuario'=>$id_usuario,
+            'nota'=>$nota
+        ];
+
+        Sql::updateAsistence($data_query); 
+
+        echo json_encode($data_query);
     }
 
     /**
@@ -137,7 +162,7 @@ class AsistenciaController extends Controller
                 break;
         }
         
-        $nota = 'nota';
+        $nota = '';
 
         $data_query = [
             'id_asistencia'=>$id_asistencia,
@@ -181,9 +206,18 @@ class AsistenciaController extends Controller
      */
     public function show($id_asistencia)
     {
+        
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
         $id_ficha = $asistencia->id_ficha_academica;
         $data_group = Sql::getGroup($id_ficha);
+        
+        /*
+        $data_group = [];
+        $data_group = Sql::getGroup($id_ficha);
+        if (!empty($data_group_valid)) {
+            $data_group = $data_group_valid;
+        }
+        */
         return view('asistencia.show', compact('asistencia', 'data_group'));
     }
 
