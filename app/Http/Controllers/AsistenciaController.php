@@ -79,7 +79,8 @@ class AsistenciaController extends Controller
             ->when($asistencia, function ($query) use ($asistencia) {
                 return $query->orWhere('id_asistencia', $asistencia);
             })
-
+            
+            ->where('status_at', 'A')
             ->paginate();
 
         return view('asistencia.index', compact('instructoresList', 'asistencias', 'fechasList', 'userModAtList', 'fichasAcademicasList', 'asistenciasList', 'horaInicioList', 'horaFinList', 'ambientesList'))->with('i', (request()->input('page', 1) - 1) * $asistencias->perPage());
@@ -125,6 +126,19 @@ class AsistenciaController extends Controller
 
         echo json_encode($data_query);
     }
+
+     /**
+     * Read QR the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function lectorqr()
+    {
+        $titulo = '';
+        return view('asistencia.lectorqr');
+    }
+
 
     /**
      * 

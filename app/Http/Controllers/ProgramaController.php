@@ -44,7 +44,7 @@ class ProgramaController extends Controller
         $id_area        = isset($_GET['id_area']) ? $_GET['id_area'] : '';
         $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
         $coordinador    = isset($_GET['coordinador']) ? $_GET['coordinador'] : '';
-       /*  $status_at      = !empty($status_at) ? $status_at : 'A'; */
+        /*  $status_at      = !empty($status_at) ? $status_at : 'A'; */
 
         $coordinadores = Usuario::where('id_rol', '=', '2')
             ->get();
@@ -69,7 +69,9 @@ class ProgramaController extends Controller
             })
             /* ->when($id_permiso, function ($query) use ($id_permiso) {
             return $query->orWhere('id_permiso', $id_permiso);
-        }) */->paginate();
+        }) */
+            ->where('status_at', 'A')
+            ->paginate();
 
         return view('programa.index', compact('programas', 'userModAtList', 'programasList', 'coordinadores', 'areasList'))->with('i', (request()->input('page', 1) - 1) * $programas->perPage());
     }
@@ -83,7 +85,7 @@ class ProgramaController extends Controller
     {
         $titulo = '';
         $programa = new Programa();
-        $programa->id_programa = Sql::getMaxId('programas', 'id_programa'); 
+        $programa->id_programa = Sql::getMaxId('programas', 'id_programa');
         $programa->usermod_at = Auth::user()->id_usuario;
         $programa->updated_at = date('Y-m-d h:i:s');
         $programa->status_at = 'A';
@@ -146,7 +148,7 @@ class ProgramaController extends Controller
         request()->validate(Programa::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
-        
+
         $datosForm = request()->except(['_token', '_method']);
         Programa::where('id_programa', '=', $id_programa)->update($datosForm);
         return redirect()->route('programas.index')->with('success', 'Programa actualizado correctamente');

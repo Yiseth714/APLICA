@@ -5,7 +5,7 @@
         @foreach ($gruposList as $item)
             <option value="{{ $item->id_usuario }}"
                 {{ isset($_GET['id_usuario']) && $_GET['id_usuario'] == $item->id_usuario ? 'selected' : '' }}>
-                {{ $item->id_usuario }}
+                ( {{ $item->id_usuario }} ) - {{ $item->usuario->nombre }} {{ $item->usuario->apellido }}
             </option>
         @endforeach
     </select>
