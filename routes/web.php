@@ -81,8 +81,8 @@ Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14']
 Route::get('/lectorqr', [AsistenciaController::class, 'lectorqr'])->middleware('auth')->name('lectorqr');
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
 
-
-
+Route::get('/get/grupos/usuarios',[GrupoController::class,'getUsuariosSelect2']);
+Route::get('/get/grupos/usuarios/id',[GrupoController::class,'getUsuarioSelect2']);
 
 
 
