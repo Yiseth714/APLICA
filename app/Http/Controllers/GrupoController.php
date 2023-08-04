@@ -6,6 +6,7 @@ use App\Models\Grupo;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
+use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -41,7 +42,7 @@ class GrupoController extends Controller
         $grupo              = isset($_GET['id_grupo']) ? $_GET['id_grupo'] : '';
         $ficha_academica    = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
         $usuario_grupo      = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
-      /*   $status_at          = !empty($status_at) ? $status_at : 'A'; */
+        /*   $status_at          = !empty($status_at) ? $status_at : 'A'; */
 
         $grupos = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -58,6 +59,8 @@ class GrupoController extends Controller
             ->when($usuario_grupo, function ($query) use ($usuario_grupo) {
                 return $query->orWhere('id_usuario', $usuario_grupo);
             })
+
+            ->where('status_at', 'A')
             ->paginate();
 
         return view('grupo.index', compact('grupos', 'userModAtList', 'gruposList', 'fichasAcademicasList', 'usuariosList'))->with('i', (request()->input('page', 1) - 1) * $grupos->perPage());
@@ -72,11 +75,15 @@ class GrupoController extends Controller
     {
         $titulo = '';
         $grupo = new Grupo();
-        $grupo->id_grupo = Sql::getMaxId('grupos', 'id_grupo'); 
+        $grupo->id_grupo = Sql::getMaxId('grupos', 'id_grupo');
         $grupo->usermod_at = Auth::user()->id_usuario;
         $grupo->updated_at = date('Y-m-d h:i:s');
         $grupo->status_at = 'A';
-        return view('grupo.create', compact('grupo'));
+
+        $usuarios = Usuario::where('id_usuario', $grupo->id_usuario)->first();
+        $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+        return view('grupo.create', compact('grupo', 'usuario_grupo', 'usuarios'));
     }
 
     /**
@@ -101,7 +108,11 @@ class GrupoController extends Controller
     public function show($id_grupo)
     {
         $grupo = Grupo::where('id_grupo', '=', $id_grupo)->firstOrFail();
-        return view('grupo.show', compact('grupo'));
+
+        $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
+        return view('grupo.show', compact('grupo', 'usuario_grupo'));
     }
 
     /**
@@ -110,12 +121,32 @@ class GrupoController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
+    // public function edit($id_grupo)
+    // {
+    //     $titulo = '';
+    //     $grupo = Grupo::where('id_grupo', '=', $id_grupo)->firstOrFail();
+
+    //     $usuario = Usuario::where('id_usuario', $grupo->id_usuario)->first();
+    //     $usuario_grupo = Usuario::pluck('nombre', 'id_usuario');
+
+    //     return view('grupo.edit', compact('grupo', 'usuario', 'usuario_grupo'));
+    // }
+
+
     public function edit($id_grupo)
     {
         $titulo = '';
         $grupo = Grupo::where('id_grupo', '=', $id_grupo)->firstOrFail();
-        return view('grupo.edit', compact('grupo'));
+
+        $usuarios = Usuario::where('id_usuario', $grupo->id_usuario)->first();
+
+        $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
+        return view('grupo.edit', compact('grupo', 'usuarios', 'usuario_grupo'));
     }
+
+
 
     /**
      * Update the specified resource in storage.
@@ -129,8 +160,8 @@ class GrupoController extends Controller
         request()->validate(Grupo::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
-        
-        $datosForm = request()->except(['_token','_method']);
+
+        $datosForm = request()->except(['_token', '_method']);
         Grupo::where('id_grupo', '=', $id_grupo)->update($datosForm);
         return redirect()->route('grupos.index')->with('success', 'Grupo actualizado correctamente');
     }
@@ -146,12 +177,49 @@ class GrupoController extends Controller
         return redirect()->route('grupos.index')->with('success', 'Grupo deleted successfully');
     }
 
-    public function updateStatus(){
+    public function updateStatus()
+    {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
             Grupo::where('id_grupo', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('grupos.index')->with('success', 'Grupo inactivo correctamente');
+    }
+
+    public function getUsuariosSelect2(Request $request)
+    {
+        $search = $request->input('q');
+        $data = Usuario::where('id_usuario', 'LIKE', '%' . $search . '%')
+
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('nombre', 'LIKE', '%' . $search . '%');
+            })
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('apellido', 'LIKE', '%' . $search . '%');
+            })
+
+            ->paginate(20);
+
+        // $data = Usuario::where('nombre', 'LIKE', '%' . $search . '%')->get();
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json($results);
+    }
+
+    public function getUsuarioSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Usuario::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
 
     }
 }
