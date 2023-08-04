@@ -21,9 +21,9 @@ return new class extends Migration
             $table->date('fecha');
             $table->char('hinicio',5);
             $table->char('hfin',5);
-            $table->integer('instructor');
+            $table->string('instructor',20);
             $table->string('ambiente',150);
-            $table->integer('usermod_at');
+            $table->string('usermod_at',20);
             $table->char('status_at',1);
             $table->timestamps();
 

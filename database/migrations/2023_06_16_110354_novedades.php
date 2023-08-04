@@ -20,9 +20,9 @@ return new class extends Migration
             $table->integer('id_tipo_novedad');
             $table->char('categoria',1);
             $table->integer('id_asistencia');
-            $table->integer('id_usuario');
+            $table->string('id_usuario',20);
             $table->string('justificacion',500);
-            $table->integer('usermod_at');
+            $table->string('usermod_at',20);
             $table->char('status_at',1);
             $table->timestamps();
 
