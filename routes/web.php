@@ -41,7 +41,6 @@ Auth::routes();
 
 //Ruta menu principal
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-//Route::get('fichaacademicas/import', [FichaacademicaController::class, 'import'])->name('fichaacademicas.import');
 
 Route::post('getAreas', [AreaController::class, 'getAreas']);
 Route::post('updateAsistence', [AsistenciaController::class, 'createAsistence']);
@@ -78,16 +77,9 @@ Route::resource('user', UserController::class)->middleware('auth');
 // Ruta para enviar los datos del DF-14
 Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
 Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->name('df14');
+
+Route::get('/lectorqr', [AsistenciaController::class, 'lectorqr'])->middleware('auth')->name('lectorqr');
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
-
-
-Route::get('/get/grupos/usuarios',[GrupoController::class,'getUsuariosSelect2']);
-Route::get('/get/grupos/usuarios/id',[GrupoController::class,'getUsuarioSelect2']);
-
-/* Route::get('/user', function () {
-     return view('user.index');
-}); */
-
 
 
 
