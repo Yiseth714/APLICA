@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('id');
             $table->integer('id_rol');
             $table->integer('id_permiso');
-            $table->integer('usermod_at');
+            $table->string('usermod_at',20);
             $table->char('status_at',1);
             $table->timestamps();
 

@@ -38,10 +38,6 @@
         </div>
     </div>
     
-    {{-- {{ Form::select('id_usuario', $usuario_grupo, $grupo->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-    {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!} --}}
-
-
     <div class="card-header bg-info">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
