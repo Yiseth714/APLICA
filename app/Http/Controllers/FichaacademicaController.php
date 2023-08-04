@@ -42,7 +42,7 @@ class FichaacademicaController extends Controller
         $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $finicio            = isset($_GET['finicio']) ? $_GET['finicio'] : '';
-        $ffin            = isset($_GET['ffin']) ? $_GET['ffin'] : '';
+        $ffin               = isset($_GET['ffin']) ? $_GET['ffin'] : '';
         $programa           = isset($_GET['id_programa']) ? $_GET['id_programa'] : '';
         $ficha_academica    = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
         $descripcion        = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
@@ -72,6 +72,7 @@ class FichaacademicaController extends Controller
                 return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
             })
 
+            ->where('status_at', 'A')
             ->paginate();
 
         return view('fichaacademica.index', compact('fichaacademicas', 'fichasAcademicasList', 'userModAtList', 'programasList', 'finicioList', 'ffinList'))->with('i', (request()->input('page', 1) - 1) * $fichaacademicas->perPage());

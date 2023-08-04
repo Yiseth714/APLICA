@@ -56,6 +56,8 @@ class TiponovedadeController extends Controller
             ->when($descripcion_tipo_novedad, function ($query) use ($descripcion_tipo_novedad) {
                 return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion_tipo_novedad . '%');
             })
+            
+            ->where('status_at', 'A')
             ->paginate();
 
         return view('tiponovedade.index', compact('tiponovedades', 'userModAtList', 'tipoNovedadList'))->with('i', (request()->input('page', 1) - 1) * $tiponovedades->perPage());

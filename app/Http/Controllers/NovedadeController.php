@@ -122,6 +122,7 @@ class NovedadeController extends Controller
             /* ->when($ficha_academica, function ($query) use ($ficha_academica) {
                 return $query->orWhere('fichaAcademica.nombre', $ficha_academica);
             }) */
+            ->where('status_at', 'A')
             ->paginate();
 
         return view('novedade.index', compact('fichasAcademicasList', 'usuariosList', 'asisteciasNovedadesList', 'categoriasNovedadesList', 'tipoNovedadList', 'novedades', 'novedadesList', 'userModAtList'))->with('i', (request()->input('page', 1) - 1) * $novedades->perPage());

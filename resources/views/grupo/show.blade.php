@@ -39,7 +39,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Id y Usuario</label>
-                                    {{ Form::text('usuario', $grupo->usuario->id_usuario . '  ' . $grupo->usuario->nombre, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), $errors->has('usuario') ? ' is-invalid' : '', 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('usuario', $grupo->usuario->id_usuario . '  ' . $grupo->usuario->nombre . ' ' . $grupo->usuario->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), $errors->has('usuario') ? ' is-invalid' : '', 'placeholder' => '', 'readOnly']) }}
                                 </div>
                             </div>
                         </div>

@@ -50,7 +50,10 @@ class RoleController extends Controller
             return $query->orWhere('id_rol', $id_rol);
         })->when($descripcion, function ($query) use ($descripcion) {
             return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
-        })->paginate();
+        })
+
+            ->where('status_at', 'A')
+            ->paginate();
 
         return view('role.index', compact('roles', 'userModAtList', 'rolesList'))->with('i', (request()->input('page', 1) - 1) * $roles->perPage());
     }

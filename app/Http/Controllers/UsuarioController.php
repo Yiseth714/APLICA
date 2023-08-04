@@ -48,7 +48,7 @@ class UsuarioController extends Controller
         $usuarios = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
         })
-           ->when($status_at, function ($query) use ($status_at) {
+            ->when($status_at, function ($query) use ($status_at) {
                 return $query->orWhere('status_at', $status_at);
             })
             ->when($id_rol, function ($query) use ($id_rol) {
@@ -63,7 +63,10 @@ class UsuarioController extends Controller
             ->when($id_usuario, function ($query) use ($id_usuario) {
                 return $query->orWhere('id_usuario', $id_usuario);
             })
+
+            ->where('status_at', 'A')
             ->paginate();
+    
 
         return view('usuario.index', compact('usuarios', 'userModAtList', 'rolesList'))->with('i', (request()->input('page', 1) - 1) * $usuarios->perPage());
     }
@@ -160,8 +163,5 @@ class UsuarioController extends Controller
             Usuario::where('id_usuario', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('usuarios.index')->with('success', 'Usuario Inactivado correctamente');
-
     }
 }
-
-

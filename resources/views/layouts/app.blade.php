@@ -26,7 +26,7 @@
     <link href="{{ asset('resources/lib/select2/css/select2.css') }}" rel="stylesheet">
     <!-- Style for the carrusel -->
     <link href="{{ asset('assets/plugins/prism/prism.css') }}" rel="stylesheet">
-    
+
     <link rel="stylesheet" href="{{ asset('assets/plugins/dropify/dist/css/dropify.min.css') }}">
 
     <!-- Scripts -->
@@ -94,12 +94,15 @@
                     <!-- ============================================================== -->
                     <ul class="navbar-nav mr-auto">
                         <!-- This is  -->
-                        <li class="nav-item"> <a class="nav-link nav-toggler hidden-md-up waves-effect waves-dark" href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
-                        <li class="nav-item"> <a class="nav-link sidebartoggler hidden-sm-down waves-effect waves-dark" href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
+                        <li class="nav-item"> <a class="nav-link nav-toggler hidden-md-up waves-effect waves-dark"
+                                href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
+                        <li class="nav-item"> <a class="nav-link sidebartoggler hidden-sm-down waves-effect waves-dark"
+                                href="javascript:void(0)"><i class="ti-menu"></i></a> </li>
                         <li class="nav-item hidden-sm-down"></li>
                     </ul>
-                    <button class="btn btn-secondary waves-effect waves-light" type="button"><span class="btn-label"><i class="fa fa-user"></i></span>{{ Auth::user()->name }}</button>
-                    
+                    <button class="btn btn-secondary waves-effect waves-light" type="button"><span class="btn-label"><i
+                                class="fa fa-user"></i></span>{{ Auth::user()->name }}</button>
+
                     <!-- ============================================================== -->
                     <!-- User profile and search -->
                     <!-- ============================================================== -->
@@ -108,11 +111,15 @@
                         <!-- Language -->
                         <!-- ============================================================== -->
                         <li class="nav-item dropdown">
-                            <a class="nav-link dropdown-toggle waves-effect waves-dark" href="" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i class="flag-icon flag-icon-es"></i></a>
+                            <a class="nav-link dropdown-toggle waves-effect waves-dark" href=""
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i
+                                    class="flag-icon flag-icon-es"></i></a>
                             <div class="dropdown-menu dropdown-menu-right animated bounceInDown">
                                 <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-us"></i>Ingles</a>
-                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-fr"></i>Frances</a>
-                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-br"></i>Portugues</a>
+                                <a class="dropdown-item" href="#"><i
+                                        class="flag-icon flag-icon-fr"></i>Frances</a>
+                                <a class="dropdown-item" href="#"><i
+                                        class="flag-icon flag-icon-br"></i>Portugues</a>
                             </div>
                         </li>
 
@@ -131,7 +138,7 @@
                 <!-- Sidebar navigation-->
                 <nav class="sidebar-nav">
                     <ul id="sidebarnav">
-                        <li class="user-profile"> 
+                        <li class="user-profile">
                             <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false">
                                 @if (isset(Auth::user()->foto))
                                     <img src="{{ asset('storage/' . Auth::user()->foto) }}" alt="user" />
@@ -151,31 +158,52 @@
                                 <li><a href="#">Mi Estado</a></li>
                                 <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Cuenta</a></li>
                                 <li><a href="#">Configuración</a></li>
-                                <li><a href="{{ route('logout') }}" onclick="event.preventDefault(); document.getElementById('logout-form').submit();"></i>Salir</a></li>
-                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                                <li><a href="{{ route('logout') }}"
+                                        onclick="event.preventDefault(); document.getElementById('logout-form').submit();"></i>Salir</a>
+                                </li>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST"
+                                    class="d-none">
                                     @csrf
                                 </form>
                             </ul>
                         </li>
                         <li class="nav-devider"></li>
                         <li class="nav-small-cap">MODULOS DEL SISTEMA</li>
-                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-account"></i><span class="hide-menu">Gestión de Usuarios</span></span></a>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-account"></i><span class="hide-menu">Gestión de
+                                    Usuarios</span></span></a>
                             <ul aria-expanded="false" class="collapse">
-                                <li><a class="nav-link" href="{{ route('usuarios.index') }}">{{ __('Usuarios') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('roles.index') }}">{{ __('Roles') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('permisos.index') }}">{{ __('Permisos') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('rolpermisos.index') }}">{{ __('Configurar Permiso') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('user.create', ['user' => Auth::user()]) }}">{{ __('Cuentas') }}</a></li>
+                                <li><a class="nav-link"
+                                        href="{{ route('usuarios.index') }}">{{ __('Usuarios') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('roles.index') }}">{{ __('Roles') }}</a>
+                                </li>
+                                <li><a class="nav-link"
+                                        href="{{ route('permisos.index') }}">{{ __('Permisos') }}</a></li>
+                                <li><a class="nav-link"
+                                        href="{{ route('rolpermisos.index') }}">{{ __('Configurar Permiso') }}</a>
+                                </li>
+                                <li><a class="nav-link"
+                                        href="{{ route('user.create', ['user' => Auth::user()]) }}">{{ __('Cuentas') }}</a>
+                                </li>
                             </ul>
                         </li>
-                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-checkbox-marked-outline"></i><span class="hide-menu">Asistencia</span></a>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-checkbox-marked-outline"></i><span
+                                    class="hide-menu">Asistencia</span></a>
                             <ul aria-expanded="false" class="collapse">
-                                <li><a class="nav-link" href="{{ route('areas.index') }}">{{ __('Areas') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('programas.index') }}">{{ __('Programas') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('grupos.index') }}">{{ __('Grupos') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('asistencias.index') }}">{{ __('Asistencias') }}</a></li>
-                                <li><a href="#" class="has-arrow">Ausentismo</a><ul aria-expanded="false" class="collapse">
+                                <li><a class="nav-link" href="{{ route('areas.index') }}">{{ __('Areas') }}</a>
+                                </li>
+                                <li><a class="nav-link"
+                                        href="{{ route('programas.index') }}">{{ __('Programas') }}</a></li>
+                                <li><a class="nav-link"
+                                        href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a>
+                                </li>
+                                <li><a class="nav-link" href="{{ route('grupos.index') }}">{{ __('Grupos') }}</a>
+                                </li>
+                                <li><a class="nav-link"
+                                        href="{{ route('asistencias.index') }}">{{ __('Asistencias') }}</a></li>
+                                <li><a href="#" class="has-arrow">Ausentismo</a>
+                                    <ul aria-expanded="false" class="collapse">
                                         <li><a href="{{ route('novedades.index') }}">Novedades</a></li>
                                         <li><a href="{{ route('tiponovedades.index') }}">Tipo Novedad</a></li>
                                         <li><a href="{{ route('documentos.index') }}">Documentos</a></li>
@@ -183,7 +211,8 @@
                                 </li>
                             </ul>
                         </li>
-                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
                             <ul aria-expanded="false" class="collapse">
                                 <li><a class="nav-link" href="#">Reglamento</a></li>
                                 <li><a class="nav-link" href="#">Agenda</a></li>
@@ -192,14 +221,21 @@
                                 <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>
                             </ul>
                         </li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento Prácticas</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-weather-night"></i><span class="hide-menu">Horas Nocturnas</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento
+                                    Prácticas</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-weather-night"></i><span class="hide-menu">Horas
+                                    Nocturnas</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
                             <ul aria-expanded="false" class="collapse">
                                 <li><a class="nav-link" href="#">{{ __('Manual de Usuario') }}</a></li>
-                            <ul>
+                                <ul>
                         </li>
                     </ul>
                 </nav>
@@ -235,142 +271,162 @@
                 <!-- ============================================================== -->
                 <!-- Right sidebar -->
                 <!-- ============================================================== -->
-               
+
+                <!-- ============================================================== -->
+                <!-- footer -->
+                <!-- ============================================================== -->
+                <footer class="footer">
+                    <div class="float-right mr-2">
+                        <img src="{{ asset('assets/images/logo-footer.png') }}" class="dark-logo" />
+                    </div>
+                    © 2023 Aplica Pro by Centro de Automatización Industrial SENNOVA - Regional Caldas
+                </footer>
+                <!-- ============================================================== -->
+                <!-- End footer -->
+                <!-- ============================================================== -->
+            </div>
             <!-- ============================================================== -->
-            <!-- footer -->
-            <!-- ============================================================== -->
-            <footer class="footer">
-                <div class="float-right mr-2" >
-                    <img src="{{ asset('assets/images/logo-footer.png') }}" class="dark-logo" />
-                </div>
-                © 2023 Aplica Pro by Centro de Automatización Industrial SENNOVA - Regional Caldas
-            </footer>
-            <!-- ============================================================== -->
-            <!-- End footer -->
+            <!-- End Page wrapper  -->
             <!-- ============================================================== -->
         </div>
         <!-- ============================================================== -->
-        <!-- End Page wrapper  -->
+        <!-- End Wrapper -->
         <!-- ============================================================== -->
-    </div>
-    <!-- ============================================================== -->
-    <!-- End Wrapper -->
-    <!-- ============================================================== -->
-    <!-- ============================================================== -->
-    <!-- All Jquery -->
-    <!-- ============================================================== -->
-    <script src="{{ asset('assets/plugins/jquery/jquery.min.js') }}"></script>
-    <!-- Bootstrap tether Core JavaScript -->
-    <script src="{{ asset('assets/plugins/bootstrap/js/popper.min.js') }}"></script>
-    <script src="{{ asset('assets/plugins/bootstrap/js/bootstrap.min.js') }}"></script>
-    <!-- slimscrollbar scrollbar JavaScript -->
-    <script src="{{ asset('resources/js/perfect-scrollbar.jquery.min.js') }}"></script>
-    <!--Wave Effects -->
-    <script src="{{ asset('resources/js/waves.js') }}"></script>
-    <!--Menu sidebar -->
-    <script src="{{ asset('resources/js/sidebarmenu.js') }}"></script>
-    <!--stickey kit -->
-    <script src="{{ asset('assets/plugins/sticky-kit-master/dist/sticky-kit.min.js') }}"></script>
-    <script src="{{ asset('assets/plugins/sparkline/jquery.sparkline.min.js') }}"></script>
-    <!--Custom JavaScript -->
-    <script src="{{ asset('resources/js/custom.min.js') }}"></script>
-    <script src="{{ asset('assets/plugins/prism/prism.js') }}"></script>
-    <!-- Sweet-Alert  -->
-    <script src="{{ asset('assets/plugins/sweetalert/sweetalert.min.js') }}"></script>
-    <script src="{{ asset('assets/plugins/sweetalert/jquery.sweet-alert.custom.js') }}"></script>
+        <!-- ============================================================== -->
+        <!-- All Jquery -->
+        <!-- ============================================================== -->
+        <script src="{{ asset('assets/plugins/jquery/jquery.min.js') }}"></script>
+        <!-- Bootstrap tether Core JavaScript -->
+        <script src="{{ asset('assets/plugins/bootstrap/js/popper.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/bootstrap/js/bootstrap.min.js') }}"></script>
+        <!-- slimscrollbar scrollbar JavaScript -->
+        <script src="{{ asset('resources/js/perfect-scrollbar.jquery.min.js') }}"></script>
+        <!--Wave Effects -->
+        <script src="{{ asset('resources/js/waves.js') }}"></script>
+        <!--Menu sidebar -->
+        <script src="{{ asset('resources/js/sidebarmenu.js') }}"></script>
+        <!--stickey kit -->
+        <script src="{{ asset('assets/plugins/sticky-kit-master/dist/sticky-kit.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/sparkline/jquery.sparkline.min.js') }}"></script>
+        <!--Custom JavaScript -->
+        <script src="{{ asset('resources/js/custom.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/prism/prism.js') }}"></script>
+        <!-- Sweet-Alert  -->
+        <script src="{{ asset('assets/plugins/sweetalert/sweetalert.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/sweetalert/jquery.sweet-alert.custom.js') }}"></script>
 
-    <!-- ============================================================== -->
-    <!-- Style switcher -->
-    <!-- ============================================================== -->
-    <script src="{{ asset('assets/plugins/styleswitcher/jQuery.style.switcher.js') }}"></script>
-    <script src="{{ asset('resources/lib/select2/js/select2.js') }}"></script>
-    <script src="{{ asset('resources/js/function.js') }}"></script>
-    <!-- This is data table -->
-    <script src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}"></script>
-    <!-- start - This is for export functionality only -->
-    <script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
-    <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
-    <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
-    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
-    <!-- end - This is for export functionality only -->
-    <script>
-        $(document).ready(function() {
-            absolute_route = "{{url('/')}}";
-            $('#myTable').DataTable();
+        <!-- ============================================================== -->
+        <!-- Style switcher -->
+        <!-- ============================================================== -->
+        <script src="{{ asset('assets/plugins/styleswitcher/jQuery.style.switcher.js') }}"></script>
+        <script src="{{ asset('resources/lib/select2/js/select2.js') }}"></script>
+        <script src="{{ asset('resources/js/function.js') }}"></script>
+        <!-- This is data table -->
+        <script src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}"></script>
+        <!-- start - This is for export functionality only -->
+        <script src="https://cdn.datatables.net/buttons/1.2.2/js/dataTables.buttons.min.js"></script>
+        <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.flash.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/2.5.0/jszip.min.js"></script>
+        <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/pdfmake.min.js"></script>
+        <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
+        <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
+        <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+
+        {{-- <script src="https://select2.org/getting-started/installation"></script> --}}
+        <!-- end - This is for export functionality only -->
+        <script>
             $(document).ready(function() {
-                var table = $('#example').DataTable({
-                    "columnDefs": [{
-                        "visible": false,
-                        "targets": 2
-                    }],
-                    "order": [
-                        [2, 'asc']
-                    ],
-                    "displayLength": 25,
-                    "drawCallback": function(settings) {
-                        var api = this.api();
-                        var rows = api.rows({
-                            page: 'current'
-                        }).nodes();
-                        var last = null;
-                        api.column(2, {
-                            page: 'current'
-                        }).data().each(function(group, i) {
-                            if (last !== group) {
-                                $(rows).eq(i).before(
-                                    '<tr class="group"><td colspan="5">' + group +
-                                    '</td></tr>');
-                                last = group;
-                            }
-                        });
-                    }
-                });
-                // Order by the grouping
-                $('#example tbody').on('click', 'tr.group', function() {
-                    var currentOrder = table.order()[0];
-                    if (currentOrder[0] === 2 && currentOrder[1] === 'asc') {
-                        table.order([2, 'desc']).draw();
-                    } else {
-                        table.order([2, 'asc']).draw();
-                    }
+                absolute_route = "{{ url('/') }}";
+                $('#myTable').DataTable();
+                $(document).ready(function() {
+                    var table = $('#example').DataTable({
+                        "columnDefs": [{
+                            "visible": false,
+                            "targets": 2
+                        }],
+                        "order": [
+                            [2, 'asc']
+                        ],
+                        "displayLength": 25,
+                        "drawCallback": function(settings) {
+                            var api = this.api();
+                            var rows = api.rows({
+                                page: 'current'
+                            }).nodes();
+                            var last = null;
+                            api.column(2, {
+                                page: 'current'
+                            }).data().each(function(group, i) {
+                                if (last !== group) {
+                                    $(rows).eq(i).before(
+                                        '<tr class="group"><td colspan="5">' + group +
+                                        '</td></tr>');
+                                    last = group;
+                                }
+                            });
+                        }
+                    });
+                    // Order by the grouping
+                    $('#example tbody').on('click', 'tr.group', function() {
+                        var currentOrder = table.order()[0];
+                        if (currentOrder[0] === 2 && currentOrder[1] === 'asc') {
+                            table.order([2, 'desc']).draw();
+                        } else {
+                            table.order([2, 'asc']).draw();
+                        }
+                    });
                 });
             });
-        });
-        $('#example23').DataTable({
-            dom: 'Bfrtip',
-            buttons: [
-                'copy', 'csv', 'excel', 'pdf', 'print'
-            ]
-        });
-    </script>
-    <!-- ============================================================== -->
-    <!-- Style switcher -->
-    <!-- ============================================================== -->
-    <script src="{{ asset('assets/plugins/styleswitcher/jQuery.style.switcher.js') }}"></script>
+            $('#example23').DataTable({
+                dom: 'Bfrtip',
+                buttons: [
+                    'copy', 'csv', 'excel', 'pdf', 'print'
+                ]
+            });
+        </script>
+        <!-- ============================================================== -->
+        <!-- Style switcher -->
+        <!-- ============================================================== -->
+        <script src="{{ asset('assets/plugins/styleswitcher/jQuery.style.switcher.js') }}"></script>
 
-    {{-- este es el scrip para la url --}}
-    <script src="{{ asset('assets/plugins/dropify/dist/js/dropify.min.js') }}"></script>
-    <script>
-        $(document).ready(function() {
-            // Basic
-            $('.dropify').dropify();
+        {{-- este es el scrip para la url --}}
+        <script src="{{ asset('assets/plugins/dropify/dist/js/dropify.min.js') }}"></script>
+        <script>
+            $(document).ready(function() {
+                // Basic
+                $('.dropify').dropify();
 
-            // Translated
-            $('.dropify-fr').dropify({
-                messages: {
-                    default: 'Glissez-déposez un fichier ici ou cliquez',
-                    replace: 'Glissez-déposez un fichier ou cliquez pour remplacer',
-                    remove: 'Supprimer',
-                    error: 'Désolé, le fichier trop volumineux'
+                // Translated
+                $('.dropify-fr').dropify({
+                    messages: {
+                        default: 'Glissez-déposez un fichier ici ou cliquez',
+                        replace: 'Glissez-déposez un fichier ou cliquez pour remplacer',
+                        remove: 'Supprimer',
+                        error: 'Désolé, le fichier trop volumineux'
+                    }
+                });
+
+                // Resto del código de configuración e inicialización de eventos
+            });
+        </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                // Encuentra el label dentro del div con id "example23_filter"
+                var label = document.querySelector('#example23_filter label');
+
+                if (label) {
+                    // Almacena el campo de búsqueda original
+                    var searchInput = label.querySelector('input[type="search"]');
+
+                    // Reemplaza solo el texto actual "Search" por "Buscar" en el label
+                    label.textContent = "Buscar: ";
+
+                    // Vuelve a agregar el campo de búsqueda al label
+                    label.appendChild(searchInput);
                 }
             });
-
-            // Resto del código de configuración e inicialización de eventos
-        });
-    </script>
+        </script>
 </body>
 
 </html>
