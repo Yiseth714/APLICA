@@ -127,6 +127,19 @@ class AsistenciaController extends Controller
         echo json_encode($data_query);
     }
 
+     /**
+     * Read QR the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function lectorqr()
+    {
+        $titulo = '';
+        return view('asistencia.lectorqr');
+    }
+
+
     /**
      * 
      * @return \Illuminate\Http\Response
