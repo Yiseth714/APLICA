@@ -185,7 +185,7 @@ class FichaacademicaController extends Controller
         }
         return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica inactiva correctamente');
     }
-    
+
 
     // Metodo para traer el archivo de excel y añadir a la base de datos. 
     public function df14(Request $request)
@@ -195,8 +195,10 @@ class FichaacademicaController extends Controller
         ]);
         $archivo = $request->file('file');
         $datosDf14 = Excel::toArray(null, $archivo)[0];
-        $coleccionDatos = collect($datosDf14);
-     
+        $datosDf14 = array_slice($datosDf14, 5);
+
+
+
         return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica creada correctamente');
     }
 }
