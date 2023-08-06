@@ -9,7 +9,9 @@ use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
+use PhpParser\Node\Stmt\TryCatch;
 
 /**
  * Class FichaacademicaController
@@ -191,15 +193,45 @@ class FichaacademicaController extends Controller
     // Metodo para traer el archivo de excel y añadir a la base de datos. 
     public function df14(Request $request)
     {
-        $request->validate([
-            'file' => 'required|mimes:xls,xlsx'
-        ]);
-        $archivo = $request->file('file');
-        $datosDf14 = Excel::toArray(null, $archivo)[0];
-        $datosDf14 = array_slice($datosDf14, 5);
+ 
+            // El metodo validate me permite validar si el archivo es un archivo de excel, de no ser asi no continua con el proceso
+            $request->validate([
+                'file' => 'required|mimes:xls,xlsx'
+            ]);
 
+            //convierto el archivo de excel en array y elimino las primeras 5 filas 
+            $archivo = $request->file('file');
+            $datosDf14 = Excel::toArray(null, $archivo)[0];
+            $datosDf14 = array_slice($datosDf14, 5);
+            
+            // Eliminino los datos que hay dento de la tabla para subir los nuevos datos
+            DB::table('ficha_import')->truncate();
 
-
-        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica creada correctamente');
+            // Actualizo la tabla con los datos del DF-14 
+            foreach ($datosDf14 as $fila) {
+                DB::table('ficha_import')->insert([
+                    'CODIGO_SEDE' => $fila[0],
+                    'SEDE' => $fila[1],
+                    'CODIGO_REGIONAL' => $fila[2],
+                    'REGIONAL' => $fila[3],
+                    'FICHA' => $fila[4],
+                    'ESTADO_FICHA' => $fila[5],
+                    'CODIGO_PROGRAMA' => $fila[6],
+                    'VERSION_PROGRANA' => $fila[7],
+                    'PROGRAMA' => $fila[8],
+                    'NIVEL_DE_FORMACION' => $fila[9],
+                    'TIPO_DOCUMENTO' => $fila[10],
+                    'NUMERO_DOCUMENTO' => $fila[11],
+                    'NOMBRE' => $fila[12],
+                    'PRIMER_APELLIDO' => $fila[13],
+                    'SEGUNDO_APELLIDO' => $fila[14],
+                    'ESTADO_APRENDIZ' => $fila[15],
+                    'IDENTIFICADOR_CONVENIO' => $fila[16],
+                    'AMPLIACION_COVERTURA' => $fila[17],
+                    'CONVENIO' => $fila[18]
+                ]);
+            }
+            return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica creada correctamente');
+       
     }
 }
