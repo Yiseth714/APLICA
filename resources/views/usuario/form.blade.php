@@ -71,7 +71,7 @@
     </div>
     <!--row-->
     <div class="row p-t-20">
-        <div class="col-md-6">
+        <div class="col-md-12">
             <div class="form-group">
                 <label>Dirección de Residencia</label>
                 {{ Form::text('direccion', $usuario->direccion, ['class' => 'form-control' . ($errors->has('direccion') ? ' is-invalid' : ''), 'placeholder' => '']) }}

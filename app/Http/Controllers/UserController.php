@@ -16,6 +16,18 @@ use Illuminate\Support\Facades\Hash;
  */
 class UserController extends Controller
 {
+    
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function profile()
+    {
+        $users = User::paginate();
+        return view('user.profile', compact('users'));
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -30,13 +42,29 @@ class UserController extends Controller
     }
 
     /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index1()
+    {
+        $users = User::paginate();
+
+        return view('user.index1', compact('users'))->with('i', (request()->input('page', 1) - 1) * $users->perPage());
+    }
+
+    /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
      */
     public function create()
     {
-        $user = new User(); // Crear una nueva instancia del modelo User
+        $titulo = '';
+        $user = new User(); 
+        $user->usermod_at = Auth::user()->id_usuario;
+        $user->updated_at = date('Y-m-d h:i:s');
+     
         return view('user.create', compact('user'));
     }
 

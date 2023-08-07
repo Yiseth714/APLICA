@@ -22,8 +22,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Tipo Novedad</label>
-                {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
-                OTRA TABLA --}}
+                {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE OTRA TABLA --}}
                 {{ Form::select('id_tipo_novedad', $tiponovedade, $novedade->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('id_tipo_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
@@ -34,7 +33,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Categoria</label>
-                {{ Form::select('categoria', ['E (Excusa)' => 'E (Excusa)', 'F (Falta)' => 'F (Falta)', 'R (Retraso)' => 'R (Retraso)', 'O (Observación)' => 'O (Observación)'], $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {{ Form::select('categoria', ['E' => 'E (Excusa)', 'F' => 'F (Falta)', 'R' => 'R (Retraso)', 'O' => 'O (Observación)'], $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
             
@@ -49,23 +48,32 @@
     </div>
 
     <div class="row p-t-20">
-        <div class="col-md-6">
+        <div class="col-md-12">
             <div class="form-group">
-                <label>Usuario</label>
-                {{ Form::text('id_usuario', $novedade->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                <label>Id de usuario y nombre completo</label>
+                <select id="id_usuario_select2" class="form-control" name="id_usuario" data-default="{{ $novedade->id_usuario }}" style="width: 100%"></select>
+                {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!} 
             </div>
         </div>
-
-        <div class="col-md-6">
+    </div>
+    <div class="row p-t-20">
+        <div class="col-md-12">
             <div class="form-group">
                 <label>Justificación</label>
-                {{ Form::text('justificacion', $novedade->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {{ Form::textarea('justificacion', $novedade->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('justificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
-
+    <div class="row p-t-20">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Adjuntar documento</label>
+                <h6 class="card-title">(Carga acá tú documento)</h6>
+            </div>
+        </div>
+        
+    </div>
     <div class="card-header bg-info">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
@@ -99,5 +107,48 @@
             </div>
         </div>
     </div>
+
+    <script>
+        $(document).ready(function() {
+            // Initialize Select2
+            $('#id_usuario_select2').select2({
+                placeholder: 'Buscar un usuario por cédula o nombre',
+                ajax: {
+                    url: '{{url('get/grupos/usuarios')}}',
+                    dataType: 'json',
+                    delay: 250,
+
+                    data: function (params) {
+                    return {
+                        q: params.term // Send the search query as 'q' parameter to the server
+                    };
+                },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+
+            });
+
+            var defaultValue = $('#id_usuario_select2').data('default');
+            if (defaultValue) {
+                // Fetch the text for the default value from the server
+                $.ajax({
+                    url: '{{ url('get/grupos/usuarios/id') }}',
+                    dataType: 'json',
+                    data: { id: defaultValue },
+                    success: function (data) {
+                        if (data && data.text) {
+                            var option = new Option(data.text, data.id, true, true);
+                            $('#id_usuario_select2').append(option).trigger('change');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
 </div>
 

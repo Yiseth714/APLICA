@@ -154,7 +154,7 @@
 
 
                             <ul aria-expanded="false" class="collapse">
-                                <li><a href="#">Mi Perfil </a></li>
+                                <li><a href="{{ route('users.profile') }}">Mi Perfil </a></li>
                                 <li><a href="#">Mi Estado</a></li>
                                 <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Cuenta</a></li>
                                 <li><a href="#">Configuración</a></li>
@@ -173,18 +173,20 @@
                                     class="mdi mdi-account"></i><span class="hide-menu">Gestión de
                                     Usuarios</span></span></a>
                             <ul aria-expanded="false" class="collapse">
+                                <!--  href="{{ route('user.create', ['user' => Auth::user()]) }}">{{ __('Cuentas de Acceso') }}</a> -->
+                                <li><a class="nav-link"
+                                        href="{{ route('users.index1') }}">{{ __('Cuentas de Acceso') }}</a>
+                                </li>
                                 <li><a class="nav-link"
                                         href="{{ route('usuarios.index') }}">{{ __('Usuarios') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('roles.index') }}">{{ __('Roles') }}</a>
+                                <li><a class="nav-link" href="{{ route('roles.index') }}">{{ __('Pefiles y Roles') }}</a>
                                 </li>
                                 <li><a class="nav-link"
                                         href="{{ route('permisos.index') }}">{{ __('Permisos') }}</a></li>
                                 <li><a class="nav-link"
                                         href="{{ route('rolpermisos.index') }}">{{ __('Configurar Permiso') }}</a>
                                 </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('user.create', ['user' => Auth::user()]) }}">{{ __('Cuentas') }}</a>
-                                </li>
+                                
                             </ul>
                         </li>
                         <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
@@ -277,7 +279,7 @@
                 <!-- ============================================================== -->
                 <footer class="footer">
                     <div class="float-right mr-2">
-                        <img src="{{ asset('assets/images/logo-footer.png') }}" class="dark-logo" />
+                        <img src="{{ asset('assets/images/logos-footer.png') }}" class="dark-logo" />
                     </div>
                     © 2023 Aplica Pro by Centro de Automatización Industrial SENNOVA - Regional Caldas
                 </footer>
