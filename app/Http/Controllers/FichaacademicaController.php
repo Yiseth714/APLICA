@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpParser\Node\Stmt\TryCatch;
 
+use function PHPUnit\Framework\isEmpty;
+
 /**
  * Class FichaacademicaController
  * @package App\Http\Controllers
@@ -193,45 +195,85 @@ class FichaacademicaController extends Controller
     // Metodo para traer el archivo de excel y añadir a la base de datos. 
     public function df14(Request $request)
     {
- 
-            // El metodo validate me permite validar si el archivo es un archivo de excel, de no ser asi no continua con el proceso
-            $request->validate([
-                'file' => 'required|mimes:xls,xlsx'
+
+        // El metodo validate me permite validar si el archivo es un archivo de excel, de no ser asi no continua con el proceso
+        $request->validate([
+            'file' => 'required|mimes:xls,xlsx'
+        ]);
+
+        // Convierto el archivo de excel en array y elimino las primeras 5 filas 
+        $archivo = $request->file('file');
+        $datosDf14 = Excel::toArray(null, $archivo)[0];
+        $datosDf14 = array_slice($datosDf14, 5);
+
+        // Eliminino los datos que hay dento de la tabla para subir los nuevos datos
+        DB::table('ficha_import')->truncate();
+
+        // DB::table('usuarios')->truncate();
+        // DB::table('areas')->truncate();
+        // DB::table('programas')->truncate();
+        // DB::table('fichaacademicas')->truncate();
+        // DB::table('grupos')->truncate();
+
+        // Actualizo la tabla con los datos del DF-14 
+        foreach ($datosDf14 as $fila) {
+            DB::table('ficha_import')->insert([
+                'CODIGO_SEDE' => $fila[0],
+                'SEDE' => $fila[1],
+                'CODIGO_REGIONAL' => $fila[2],
+                'REGIONAL' => $fila[3],
+                'FICHA' => $fila[4],
+                'ESTADO_FICHA' => $fila[5],
+                'CODIGO_PROGRAMA' => $fila[6],
+                'VERSION_PROGRANA' => $fila[7],
+                'PROGRAMA' => $fila[8],
+                'NIVEL_DE_FORMACION' => $fila[9],
+                'TIPO_DOCUMENTO' => $fila[10],
+                'NUMERO_DOCUMENTO' => $fila[11],
+                'NOMBRE' => $fila[12],
+                'PRIMER_APELLIDO' => $fila[13],
+                'SEGUNDO_APELLIDO' => $fila[14],
+                'ESTADO_APRENDIZ' => $fila[15],
+                'IDENTIFICADOR_CONVENIO' => $fila[16],
+                'AMPLIACION_COVERTURA' => $fila[17],
+                'CONVENIO' => $fila[18]
             ]);
+        }
 
-            //convierto el archivo de excel en array y elimino las primeras 5 filas 
-            $archivo = $request->file('file');
-            $datosDf14 = Excel::toArray(null, $archivo)[0];
-            $datosDf14 = array_slice($datosDf14, 5);
-            
-            // Eliminino los datos que hay dento de la tabla para subir los nuevos datos
-            DB::table('ficha_import')->truncate();
+        // Convertir datos a minuscula
+        DB::statement("UPDATE ficha_import SET SEDE = LOWER(SEDE)");
+        DB::statement("UPDATE ficha_import SET REGIONAL = LOWER(REGIONAL)");
+        DB::statement("UPDATE ficha_import SET ESTADO_FICHA = LOWER(ESTADO_FICHA)");
+        DB::statement("UPDATE ficha_import SET PROGRAMA = LOWER(PROGRAMA)");
+        DB::statement("UPDATE ficha_import SET NIVEL_DE_FORMACION = LOWER(NIVEL_DE_FORMACION)");
+        DB::statement("UPDATE ficha_import SET TIPO_DOCUMENTO = LOWER(TIPO_DOCUMENTO)");
+        DB::statement("UPDATE ficha_import SET NOMBRE = LOWER(NOMBRE)");
+        DB::statement("UPDATE ficha_import SET PRIMER_APELLIDO = LOWER(PRIMER_APELLIDO)");
+        DB::statement("UPDATE ficha_import SET SEGUNDO_APELLIDO = LOWER(SEGUNDO_APELLIDO)");
+        DB::statement("UPDATE ficha_import SET ESTADO_APRENDIZ = LOWER(ESTADO_APRENDIZ)");
 
-            // Actualizo la tabla con los datos del DF-14 
-            foreach ($datosDf14 as $fila) {
-                DB::table('ficha_import')->insert([
-                    'CODIGO_SEDE' => $fila[0],
-                    'SEDE' => $fila[1],
-                    'CODIGO_REGIONAL' => $fila[2],
-                    'REGIONAL' => $fila[3],
-                    'FICHA' => $fila[4],
-                    'ESTADO_FICHA' => $fila[5],
-                    'CODIGO_PROGRAMA' => $fila[6],
-                    'VERSION_PROGRANA' => $fila[7],
-                    'PROGRAMA' => $fila[8],
-                    'NIVEL_DE_FORMACION' => $fila[9],
-                    'TIPO_DOCUMENTO' => $fila[10],
-                    'NUMERO_DOCUMENTO' => $fila[11],
-                    'NOMBRE' => $fila[12],
-                    'PRIMER_APELLIDO' => $fila[13],
-                    'SEGUNDO_APELLIDO' => $fila[14],
-                    'ESTADO_APRENDIZ' => $fila[15],
-                    'IDENTIFICADOR_CONVENIO' => $fila[16],
-                    'AMPLIACION_COVERTURA' => $fila[17],
-                    'CONVENIO' => $fila[18]
-                ]);
+        $ids_usuarios = DB::table('usuarios')->pluck('id_usuario');
+        $documentoId = DB::table('ficha_import')->where('ESTADO_FICHA', 'en proceso')->orWhere('ESTADO_FICHA', 'en formacion')->pluck('NUMERO_DOCUMENTO');
+        
+
+        // Guardo los documentos que no existen en una variable 
+        $idNoExsistente = $documentoId->diff($ids_usuarios);
+        $existentes = $documentoId->intersect($ids_usuarios);
+
+        if (!empty($existentes)) {
+            // Cambio el estado de los usuarios existentes que estan en 
+            foreach ($existentes as $usuarioExistente) {
+                DB::statement("UPDATE usuarios SET status_at = 'A' WHERE id_usuario = $usuarioExistente");
             }
-            return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica creada correctamente');
-       
+        }
+        
+        if (!empty($idNoExsistente)) {
+            foreach ($idNoExsistente as  $usuarioNuevo) {
+                DB::statement("INSERT INTO usuarios ( id_usuario, id_rol, nombre, apellido, correo, telefono, direccion, usermod_at, status_at, created_at, updated_at)
+                SELECT NUMERO_DOCUMENTO , 4 , NOMBRE, CONCAT(PRIMER_APELLIDO, ' ', SEGUNDO_APELLIDO) APELLIDO, 'camilo@lopez', '13232', 'el palermo', '75084677', 'A', now(), now() FROM ficha_import WHERE NUMERO_DOCUMENTO = $usuarioNuevo");
+            }
+        }
+
+        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica creada correctamente');
     }
 }
