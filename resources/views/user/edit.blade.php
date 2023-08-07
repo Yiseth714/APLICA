@@ -156,7 +156,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Carga una fotografía (opcional)</label>
-                                    <input type="file" name="foto" id="foto" class="@error('foto') is-invalid @enderror">
+                                    <input type="file" name="foto" id="foto" class="dropify">
+                                    
                                     @error('foto')
                                         <span class="invalid-feedback" role="alert">
                                             <strong>{{ $message }}</strong>
