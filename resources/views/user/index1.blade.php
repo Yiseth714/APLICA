@@ -14,8 +14,9 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="" class="btn btn-circle btn-info float-right" data-placement="left"
+                        <a href="{{ route('user.create') }}" class="btn btn-circle btn-info float-right" data-placement="left"
                             title="Crear nueva área"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO DE CUENTAS DE ACCESO</b></h4>

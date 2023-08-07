@@ -1,4 +1,5 @@
 @extends('layouts.app')
+
 @section('content')
     <section class="content container-fluid">
 
@@ -9,16 +10,16 @@
             <div class="card">
                 <div class="card-body">
 
-                    <div class="float-right">
-                        <a href="{{ route('usuarios.index') }}" class="btn btn-circle btn-info float-right mr-2"
-                            title="Regresar" data-placement="left"><i class="fa fa-undo"></i></a>
-                    </div>
 
                     <div class="float-right">
                         <button type="submit" class="btn btn-circle btn-info float-right mr-2" value="Guardar" title="Guardar"
                             data-placement="left">
                             <i class="fa fa-save"></i>
                         </button>
+                    </div>
+                    <div class="float-right">
+                        <a href="{{ route('users.index1') }}" class="btn btn-circle btn-info float-right mr-2"
+                            title="Regresar" data-placement="left"><i class="fa fa-undo"></i></a>
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO DE CUENTAS DEL SISTEMA</b></h4>
@@ -30,35 +31,14 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Id Cuenta</label>
-                                    {{ Form::text('id', $user->id, ['class' => 'form-control' . ($errors->has('id') ? ' is-invalid' : ''), 'placeholder' => '', 'required' => 'required']) }}
+                                    {{ Form::text('id', $user->id, ['class' => 'form-control' . ($errors->has('id') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Nombre usuario de la cuenta</label>
+                                    <label>Nombre del titular de la cuenta</label>
                                     {{ Form::text('name', $user->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), 'placeholder' => '', 'required' => 'required']) }}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row p-t-20">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Id Usuario de la cuenta</label>
-                                    {{ Form::text('id_usuario', $user->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'required' => 'required']) }}
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Fotografía usuario</label>
-                                    <input type="file" name="foto" id="foto"
-                                        class="@error('foto') is-invalid @enderror">
-                                    @error('foto')
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-                                    @enderror
                                 </div>
                             </div>
                         </div>
