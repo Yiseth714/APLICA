@@ -16,6 +16,18 @@ use Illuminate\Support\Facades\Hash;
  */
 class UserController extends Controller
 {
+    
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function profile()
+    {
+        $users = User::paginate();
+        return view('user.profile', compact('users'));
+    }
+
     /**
      * Display a listing of the resource.
      *
