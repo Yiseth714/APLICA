@@ -60,7 +60,11 @@ class UserController extends Controller
      */
     public function create()
     {
-        $user = new User(); // Crear una nueva instancia del modelo User
+        $titulo = '';
+        $user = new User(); 
+        $user->usermod_at = Auth::user()->id_usuario;
+        $user->updated_at = date('Y-m-d h:i:s');
+     
         return view('user.create', compact('user'));
     }
 
