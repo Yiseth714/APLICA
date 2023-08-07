@@ -32,10 +32,6 @@ Route::get('/', function () {
      return view('auth.login');
 });
 
-/* Route::get('/user', function () {
-     return view('user.index');
-});
- */
 //Ruta de autenticación de usuario
 Auth::routes();
 
@@ -77,6 +73,8 @@ Route::resource('user', UserController::class)->middleware('auth');
 // Ruta para enviar los datos del DF-14
 Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
 Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->name('df14');
+
+Route::get('/index1', [UserController::class, 'index1'])->middleware('auth')->name('users.index1');
 
 Route::get('/lectorqr', [AsistenciaController::class, 'lectorqr'])->middleware('auth')->name('lectorqr');
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');

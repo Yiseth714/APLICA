@@ -19,14 +19,20 @@
 
         <div class="col-md-6">
             <div class="form-group">
-                <label>Perfil / Rol</label>
-                {{ Form::select('id_rol', $roles, $rolpermiso->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                <label></label>
             </div>
         </div>
     </div>
     <!--row-->
     <div class="row p-t-20">
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Perfil / Rol</label>
+                {{ Form::select('id_rol', $roles, $rolpermiso->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+
         <div class="col-md-6">
             <div class="form-group">
                 <label>Permiso</label>

@@ -77,8 +77,6 @@ class RolpermisoController extends Controller
         $roles = Role::pluck('nombre', 'id_rol');
         $permisos = Permiso::pluck('nombre', 'id_permiso');
 
-        // dd($rolpermiso);
-
         return view('rolpermiso.create', compact('rolpermiso', 'role', 'roles', 'permisos'));
     }
 
