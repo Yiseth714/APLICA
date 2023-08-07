@@ -154,7 +154,7 @@
 
 
                             <ul aria-expanded="false" class="collapse">
-                                <li><a href="#">Mi Perfil </a></li>
+                                <li><a href="{{ route('users.profile') }}">Mi Perfil </a></li>
                                 <li><a href="#">Mi Estado</a></li>
                                 <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Cuenta</a></li>
                                 <li><a href="#">Configuración</a></li>
@@ -178,7 +178,7 @@
                                         href="{{ route('users.index1') }}">{{ __('Cuentas de Acceso') }}</a>
                                 </li>
                                 <li><a class="nav-link"
-                                        href="{{ route('usuarios.index') }}">{{ __('Datos de Usuarios') }}</a></li>
+                                        href="{{ route('usuarios.index') }}">{{ __('Usuarios') }}</a></li>
                                 <li><a class="nav-link" href="{{ route('roles.index') }}">{{ __('Pefiles y Roles') }}</a>
                                 </li>
                                 <li><a class="nav-link"
