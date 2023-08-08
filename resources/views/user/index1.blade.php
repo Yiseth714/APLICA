@@ -15,7 +15,7 @@
                 <div class="card-body">
                     <div class="float-right">
                         <a href="{{ route('user.create') }}" class="btn btn-circle btn-info float-right" data-placement="left"
-                            title="Crear nueva área"><i class="fa fa-fw fa-file"></i></a>
+                            title="Crear nueva cuenta"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>
 
@@ -34,7 +34,7 @@
                             });
                         }, 5000);
                     </script>
-                    
+
                     <div class="table-responsive m-t-40">
                         <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">
@@ -43,6 +43,7 @@
                                     <th><b>Id</b></th>
                                     <th><b>Cuenta</b></th>
                                     <th><b>Usuario</b></th>
+                                    <th><b>Documento Identidad</b></th>
                                     <th><b>Creado</b></th>
                                     <th><b>Modificado</b></th>
                                     <th></th>
@@ -54,19 +55,16 @@
                                         <td><b>{{ $user->id }}</b></td>
                                         <td>{{ $user->email }}</td>
                                         <td>{{ $user->name }}</td>
+                                        <td>{{ $user->id_usuario }}</td>
                                         <td>{{ $user->created_at }}</td>
                                         <td>{{ $user->updated_at }}</td>
                                         <td>
                                             <div style="text-align:right">
-                                                <a href=""><i
-                                                        class="fa fa-fw fa-eye"
+                                                <a href="{{ route('users.show1', $user->id) }}"><i class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#3374FF;"></i></a>
-                                                <a href=""><i
-                                                        class="fa fa-fw fa-edit"
+                                                <a href="{{ route('users.edit1', $user->id) }}"><i class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#4E9F1F;"></i></a>
-                                                <a href=""
-                                                    onClick=""><i
-                                                        class="fa fa-fw fa-trash"
+                                                <a href="" onClick=""><i class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>
                                         </td>

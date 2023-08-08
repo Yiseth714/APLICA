@@ -169,76 +169,84 @@
                         </li>
                         <li class="nav-devider"></li>
                         <li class="nav-small-cap">MODULOS DEL SISTEMA</li>
-                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-account"></i><span class="hide-menu">Gestión de
-                                    Usuarios</span></span></a>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false">
+                                <i class="mdi mdi-account"></i><span class="hide-menu">Gestión de Usuarios</span></a>
                             <ul aria-expanded="false" class="collapse">
-                                <!--  href="{{ route('user.create', ['user' => Auth::user()]) }}">{{ __('Cuentas de Acceso') }}</a> -->
+
                                 <li><a class="nav-link"
                                         href="{{ route('users.index1') }}">{{ __('Cuentas de Acceso') }}</a>
                                 </li>
                                 <li><a class="nav-link"
-                                        href="{{ route('usuarios.index') }}">{{ __('Usuarios') }}</a></li>
-                                <li><a class="nav-link" href="{{ route('roles.index') }}">{{ __('Pefiles y Roles') }}</a>
+                                        href="{{ route('usuarios.index') }}">{{ __('Usuarios') }}</a>
                                 </li>
                                 <li><a class="nav-link"
-                                        href="{{ route('permisos.index') }}">{{ __('Permisos') }}</a></li>
+                                        href="{{ route('roles.index') }}">{{ __('Pefiles y Roles') }}</a>
+                                </li>
+                                <li><a class="nav-link"
+                                        href="{{ route('permisos.index') }}">{{ __('Permisos') }}</a>
+                                </li>
                                 <li><a class="nav-link"
                                         href="{{ route('rolpermisos.index') }}">{{ __('Configurar Permiso') }}</a>
                                 </li>
-                                
+
                             </ul>
                         </li>
+
                         <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                     class="mdi mdi-checkbox-marked-outline"></i><span
                                     class="hide-menu">Asistencia</span></a>
                             <ul aria-expanded="false" class="collapse">
-                                <li><a class="nav-link" href="{{ route('areas.index') }}">{{ __('Areas') }}</a>
+
+                                <li><a href="{{ route('areas.index') }}">{{ __('Areas') }}</a></li>
+
+                                <li><a href="{{ route('programas.index') }}">{{ __('Programas') }}</a></li>
+
+                                <li><a href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a>
                                 </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('programas.index') }}">{{ __('Programas') }}</a></li>
-                                <li><a class="nav-link"
-                                        href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a>
-                                </li>
-                                <li><a class="nav-link" href="{{ route('grupos.index') }}">{{ __('Grupos') }}</a>
-                                </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('asistencias.index') }}">{{ __('Asistencias') }}</a></li>
-                                <li><a href="#" class="has-arrow">Ausentismo</a>
-                                    <ul aria-expanded="false" class="collapse">
-                                        <li><a href="{{ route('novedades.index') }}">Novedades</a></li>
-                                        <li><a href="{{ route('tiponovedades.index') }}">Tipo Novedad</a></li>
-                                        <li><a href="{{ route('documentos.index') }}">Documentos</a></li>
-                                    </ul>
-                                </li>
+
+                                <li><a href="{{ route('grupos.index') }}">{{ __('Grupos') }}</a></li>
+
+                                <li><a href="{{ route('asistencias.index') }}">{{ __('Asistencias') }}</a></li>
+
                             </ul>
-                        </li>
+
                         <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
+                                    class="mdi mdi-close-circle-outline"></i><span
+                                    class="hide-menu">Ausentismo</span></a>
                             <ul aria-expanded="false" class="collapse">
-                                <li><a class="nav-link" href="#">Reglamento</a></li>
-                                <li><a class="nav-link" href="#">Agenda</a></li>
-                                <li><a class="nav-link" href="#">Comité</a></li>
-                                <li><a class="nav-link" href="#">Seguimiento</a></li>
-                                <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>
-                            </ul>
+                                <li><a href="{{ route('novedades.index') }}">Novedades</a></li>
+                                <li><a href="{{ route('tiponovedades.index') }}">Tipo Novedad</a></li>
+                                <li><a href="{{ route('documentos.index') }}">Documentos</a></li>
+
                         </li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento
-                                    Prácticas</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-weather-night"></i><span class="hide-menu">Horas
-                                    Nocturnas</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
-                            <ul aria-expanded="false" class="collapse">
-                                <li><a class="nav-link" href="#">{{ __('Manual de Usuario') }}</a></li>
-                                <ul>
-                        </li>
+                    </ul>
+                    </li>
+                    <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
+                        <ul aria-expanded="false" class="collapse">
+                            <li><a class="nav-link" href="#">Reglamento</a></li>
+                            <li><a class="nav-link" href="#">Agenda</a></li>
+                            <li><a class="nav-link" href="#">Comité</a></li>
+                            <li><a class="nav-link" href="#">Seguimiento</a></li>
+                            <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>
+                        </ul>
+                    </li>
+                    <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento
+                                Prácticas</span></a></li>
+                    <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                class="mdi mdi-weather-night"></i><span class="hide-menu">Horas
+                                Nocturnas</span></a></li>
+                    <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a></li>
+                    <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
+                    <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
+                        <ul aria-expanded="false" class="collapse">
+                            <li><a class="nav-link" href="#">{{ __('Manual de Usuario') }}</a></li>
+                            <ul>
+                    </li>
                     </ul>
                 </nav>
                 <!-- End Sidebar navigation -->
@@ -429,6 +437,29 @@
                 }
             });
         </script>
+
+        <script>
+            document.addEventListener("DOMContentLoaded", function() {
+                // Encuentra el div con id "example23_info"
+                var infoDiv = document.querySelector('#example23_info');
+
+                if (infoDiv) {
+                    // Obtiene el texto actual en el div
+                    var infoText = infoDiv.textContent;
+
+                    // Divide el texto en partes para obtener la información necesaria
+                    var parts = infoText.split(' ');
+                    // var entriesText = parts[5]; // "entries"
+
+                    // Traducción personalizada de "Showing" a "Mostrando"
+                    var translatedText = "Mostrando " + parts[1] + " al " + parts[3] + " de " + parts[5] + " entradas ";
+
+                    // Actualiza el contenido del div con el texto traducido
+                    infoDiv.textContent = translatedText;
+                }
+            });
+        </script>
+
 </body>
 
 </html>

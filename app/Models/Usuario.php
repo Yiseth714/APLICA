@@ -27,6 +27,8 @@ use Illuminate\Database\Eloquent\Model;
 class Usuario extends Model
 {
 
+    protected $table = 'usuarios';
+    
     static $rules = [
         'id_usuario' => 'required',
         'id_rol' => 'required',

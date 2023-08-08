@@ -69,10 +69,15 @@ Route::resource('rolpermisos', RolpermisoController::class)->middleware('auth');
 Route::resource('tiponovedades', TiponovedadeController::class)->middleware('auth');
 Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
+Route::resource('users', UserController::class)->middleware('auth');
 
 // Ruta para enviar los datos del DF-14
 Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
 Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->name('df14');
+
+Route::get('/show1/{id}', [UserController::class, 'show1'])->middleware('auth')->name('users.show1');
+Route::get('/edit1/{id}', [UserController::class, 'edit1'])->middleware('auth')->name('users.edit1');
+Route::put('/users/user/{id}/update-cuenta', [UserController::class, 'updateCuenta'])->middleware('auth')->name('users.updateCuenta');
 
 Route::get('/index1', [UserController::class, 'index1'])->middleware('auth')->name('users.index1');
 Route::get('/profile', [UserController::class, 'profile'])->middleware('auth')->name('users.profile');

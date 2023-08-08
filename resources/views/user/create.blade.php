@@ -31,14 +31,14 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Id Cuenta</label>
-                                    {{ Form::text('id', $user->id, ['class' => 'form-control' . ($errors->has('id') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('id', $users->id_usuario, ['class' => 'form-control' . ($errors->has('id') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Nombre del titular de la cuenta</label>
-                                    {{ Form::text('name', $user->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), 'placeholder' => '', 'required' => 'required']) }}
+                                    {{ Form::text('name', $users->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), 'placeholder' => '', 'required' => 'required']) }}
                                 </div>
                             </div>
                         </div>
@@ -47,7 +47,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Correo Electrónico</label>
-                                    {{ Form::text('email', $user->email, ['class' => 'form-control' . ($errors->has('email') ? ' is-invalid' : ''), 'placeholder' => '', 'required' => 'required']) }}
+                                    {{ Form::text('email', $users->email, ['class' => 'form-control' . ($errors->has('email') ? ' is-invalid' : ''), 'placeholder' => '', 'required' => 'required']) }}
                                     {!! $errors->first('email', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
