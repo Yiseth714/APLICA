@@ -252,6 +252,7 @@ class FichaacademicaController extends Controller
         // Guarda los elementos que existen en una variable  
         $existentes = $documentoId->intersect($ids_usuarios);
 
+
         if (!empty($existentes)) {
             // Cambio el estado de los usuarios existentes
             foreach ($existentes as $usuarioExistente) {
@@ -309,8 +310,8 @@ class FichaacademicaController extends Controller
                     SELECT DISTINCT CODIGO_PROGRAMA, CODIGO_SEDE, PROGRAMA, PROGRAMA, 'nini', '75084677', 'A', now(), now() FROM ficha_import WHERE CODIGO_PROGRAMA = $nuevo_programa");
             }
         }
-       
-        
+
+
         if (!empty($programa_existentes)) {
             foreach ($programa_existentes as $programa_existente) {
                 DB::statement("UPDATE programas SET status_at = 'A' WHERE id_programa = $programa_existente");
@@ -353,7 +354,7 @@ class FichaacademicaController extends Controller
                         SELECT 0, B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
                         FROM ficha_import A
                         INNER JOIN fichaacademicas B ON B.id_ficha_academica = A.FICHA
-                        WHERE A.ESTADO_APRENDIZ = 'Formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = $id_usuario_grupo ");
+                        WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = $id_usuario_grupo ");
         }
 
 
