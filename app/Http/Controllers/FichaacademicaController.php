@@ -347,13 +347,13 @@ class FichaacademicaController extends Controller
         }
 
 
-
+        // Creacion de grupos ##############################################
         foreach ($idNoExsistente as $id_usuario_grupo) {
             DB::statement("INSERT INTO grupos (id_grupo, id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
                         SELECT 0, B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
                         FROM ficha_import A
                         INNER JOIN fichaacademicas B ON B.id_ficha_academica = A.FICHA
-                        WHERE A.ESTADO_APRENDIZ = 'Formacion', B.status_at = 'A', A.NUMERO_DOCUMENTO = $id_usuario_grupo ");
+                        WHERE A.ESTADO_APRENDIZ = 'Formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = $id_usuario_grupo ");
         }
 
 
