@@ -1,0 +1,75 @@
+@extends('layouts.app')
+
+@section('content')
+    <section class="content container-fluid">
+
+        @includeif('partials.errors')
+        <form method="POST" action="{{ route('users.show1', $user->id) }}" role="form" enctype="multipart/form-data">
+            <div class="card ">
+                <div class="card-body">
+
+                    <div class="float-right">
+                        <a href="{{ route('users.index1') }}" class="btn btn-circle btn-info float-right mr-2"
+                            data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
+                    </div>
+
+                    <h4 class="card-title"><b>CUENTA DE ACCESO AL SISTEMA</b></h4>
+                    <h6 class="card-subtitle">Datos de tu cuenta de acceso</h6>
+
+                    <div class="row">
+
+                        <div class="row p-t-20">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Id Cuenta</label>
+                                    {{ Form::text('id', $user->id, ['class' => 'form-control' . ($errors->has('id') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Documento Identidad</label>
+                                    {{ Form::text('id_usuario', $user->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row p-t-20">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Usuario</label>
+                                    {{ Form::text('name', $user->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), $errors->has('name') ? ' is-invalid' : '', 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Cuenta (correo electrónico)</label>
+                                    {{ Form::text('email', $user->email, ['class' => 'form-control' . ($errors->has('email') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-header bg-info">
+                        <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Creado</label>
+                                {{ Form::text('created_at', $user->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Actualizado</label>
+                                {{ Form::text('updated_at', $user->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </form>
+    </section>
+@endsection

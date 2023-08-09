@@ -26,27 +26,31 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Usuario extends Model
 {
+
+    protected $table = 'usuarios';
     
     static $rules = [
-		'id_usuario' => 'required',
-		'id_rol' => 'required',
-		'nombre' => 'required',
-		'apellido' => 'required',
-		'correo' => 'required',
-		'telefono' => 'required',
-		'direccion' => 'required',
-		'usermod_at' => 'required',
-		'status_at' => 'required',
+        'id_usuario' => 'required',
+        'id_rol' => 'required',
+        'nombre' => 'required',
+        'apellido' => 'required',
+        'correo' => 'required',
+        'telefono' => 'required',
+        'direccion' => 'required',
+        'usermod_at' => 'required',
+        'status_at' => 'required',
     ];
 
-    protected $perPage = 20;
+    protected $perPage = 500;
+
+    protected $primaryKey = 'id_usuario';
 
     /**
      * Attributes that should be mass-assignable.
      *
      * @var array
      */
-    protected $fillable = ['id_usuario','id_rol','nombre','apellido','correo','telefono','direccion','usermod_at','status_at'];
+    protected $fillable = ['id_usuario', 'id_rol', 'nombre', 'apellido', 'correo', 'telefono', 'direccion', 'usermod_at', 'status_at'];
 
 
     /**
@@ -56,7 +60,7 @@ class Usuario extends Model
     {
         return $this->hasMany('App\Models\Grupo', 'id_usuario', 'id_usuario');
     }
-    
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
@@ -64,6 +68,4 @@ class Usuario extends Model
     {
         return $this->hasOne('App\Models\Role', 'id_rol', 'id_rol');
     }
-    
-
 }

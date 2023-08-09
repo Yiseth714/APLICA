@@ -65,6 +65,24 @@ function validarCheck(id_cedula, id_check){
 
 }
 
+function updateNote(id_cedula){
+    $.ajax({
+        url: absolute_route + '/updateNote',
+        type: 'POST',
+        data: {
+            id_asistencia:$("#id_asistencia").val(),
+            value_note:$(`#md_nota_${id_cedula}`).val(),
+            id_cedula:id_cedula,
+        },
+        complete:function(){
+            // alert('termina');
+        },
+        error:function(){
+            console.log()
+        }
+    });
+}
+
 function updateAsistence(id_cedula,id_check,check_status){
     $.ajax({
         url: absolute_route + '/updateAsistence',

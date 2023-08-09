@@ -14,8 +14,10 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
+                        
                         <a href="{{ route('fichaacademicas.create') }}" class="btn btn-circle btn-info float-right"
                             data-placement="left" title="Crear nueva ficha"><i class="fa fa-fw fa-file"></i></a>
+                            <a href="{{route('importDf14')}}" class="btn btn-circle btn-info float-right mr-2" data-placement="left" title="Cargar Df14"><i class="fa fa-upload"></i></a>
                         @include('general.filtros.index')
                     </div>
 
@@ -37,11 +39,11 @@
 
 
                     <div class="table-responsive m-t-40">
-                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                        <table  id="example23" class="display nowrap table table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
+                                    <th><b>Id ficha</b></th>
                                     <th><b>Programa</b></th>
                                     <th><b>Inicio</b></th>
                                     <th><b>Fin</b></th>
@@ -51,7 +53,7 @@
                                     <th></th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody >
                                 @foreach ($fichaacademicas as $fichaacademica)
                                     <tr>
                                         <td><b>{{ $fichaacademica->id_ficha_academica }}</b></td>
@@ -67,10 +69,7 @@
                                                     href="{{ route('fichaacademicas.show', $fichaacademica->id_ficha_academica) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#3374FF;"></i></a>
-                                                <a
-                                                    href="{{ route('fichaacademicas.import', $fichaacademica->id_ficha_academica) }}"><i
-                                                        class="fa fa-fw fa-table"
-                                                        style="font-size:20px;color:#BA704F;"></i></a>
+
                                                 <a
                                                     href="{{ route('fichaacademicas.edit', $fichaacademica->id_ficha_academica) }}"><i
                                                         class="fa fa-fw fa-edit"

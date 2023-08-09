@@ -14,7 +14,6 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-
     static $rules = [
         'name' => 'required',
         'id_usuario' => 'required',
@@ -40,7 +39,12 @@ class User extends Authenticatable
 
     ];
 
-    protected $perPage = 20;
+    static $rulesUpdateCuenta = [
+        'name' => 'required',
+        'email' => 'required',
+
+    ];
+    protected $perPage = 500;
     /**
      * The attributes that are mass assignable.
      *
@@ -75,4 +79,15 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    //Con esta función traemos los campos(datos) que necesitamos de la tabla usuarios
+    public function usuario()
+    {
+        return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
+    }
+
+        public function updateCuenta(array $datos)
+        {
+            $this->updateCuenta($datos);
+        }
 }

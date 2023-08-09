@@ -3,6 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\RepositorySql as Sql;
+use App\Helpers\QueryFunctions;
+use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use PhpParser\Node\Expr\Print_;
@@ -16,6 +19,18 @@ use Illuminate\Support\Facades\Hash;
  */
 class UserController extends Controller
 {
+
+    /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function profile()
+    {
+        $users = User::paginate();
+        return view('user.profile', compact('users'));
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -30,14 +45,31 @@ class UserController extends Controller
     }
 
     /**
+     * Display a listing of the resource.
+     *
+     * @return \Illuminate\Http\Response
+     */
+    public function index1()
+    {
+        $users = User::paginate();
+
+        return view('user.index1', compact('users'))->with('i', (request()->input('page', 1) - 1) * $users->perPage());
+    }
+
+    /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
      */
     public function create()
     {
-        $user = new User(); // Crear una nueva instancia del modelo User
-        return view('user.create', compact('user'));
+        $titulo = '';
+        $users = new User();
+        $users->id_programa = Sql::getMaxId('users', 'id_usuario');
+        $users->usermod_at = Auth::user()->id_usuario;
+        $users->updated_at = date('Y-m-d h:i:s');
+
+        return view('user.create', compact('users'));
     }
 
     /**
@@ -69,6 +101,19 @@ class UserController extends Controller
         return view('user.show', compact('user'));
     }
 
+    public function show1($id)
+    {
+        $user = User::findOrFail($id);
+
+        return view('user.show1', compact('user'));
+    }
+
+    public function edit1($id)
+    {
+        $user = User::find($id);
+
+        return view('user.edit1', compact('user'));
+    }
     /**
      * Show the form for editing the specified resource.
      *
@@ -91,7 +136,7 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-
+        //
         request()->validate(User::$rulesupdate);
         $datosuser = request()->except('_token;');
 
@@ -105,6 +150,19 @@ class UserController extends Controller
 
         return redirect()->route('user.show', ['user' => Auth::user()])
             ->with('success', 'Usuario actulizado y guardado con éxito');
+    }
+
+    public function updateCuenta(Request $request, User $id)
+    {
+        $request->validate(User::$rulesUpdateCuenta);
+        $datos = request()->except('_token');
+        // dd($datos);
+        if ($request->hasFile('foto')) {
+            $datos['foto'] = $request->file('foto')->store('uploads/imagenes', 'public');
+        }
+        $id->update($datos);
+
+        return redirect()->route('users.index1', ['user' => Auth::user()])->with('success', 'Usuario actualizado y guardado con éxito');
     }
 
 
@@ -123,7 +181,7 @@ class UserController extends Controller
             ->with('success', 'Contraseña actualizada correctamente');
     }
 
-        /**
+    /**
      * @param int $id
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception

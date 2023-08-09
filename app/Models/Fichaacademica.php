@@ -36,7 +36,7 @@ class Fichaacademica extends Model
 		'status_at' => 'required',
     ];
 
-    protected $perPage = 20;
+    protected $perPage = 500;
 
     /**
      * Attributes that should be mass-assignable.
@@ -69,6 +69,7 @@ class Fichaacademica extends Model
     {
         return $this->hasOne('App\Models\Programa', 'id_programa', 'id_programa');
     }
+    
     
 
 }

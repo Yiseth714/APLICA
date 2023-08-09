@@ -35,7 +35,7 @@ class Programa extends Model
 		'status_at' => 'required',
     ];
 
-    protected $perPage = 20;
+    protected $perPage = 500;
 
     /**
      * Attributes that should be mass-assignable.

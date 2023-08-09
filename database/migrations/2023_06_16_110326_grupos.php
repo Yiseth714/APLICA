@@ -18,8 +18,8 @@ return new class extends Migration
             $table->engine="InnoDB";
             $table->integer('id_grupo');
             $table->integer('id_ficha_academica');
-            $table->integer('id_usuario');
-            $table->integer('usermod_at');
+            $table->string('id_usuario',20);
+            $table->string('usermod_at',20);
             $table->char('status_at',1);
             $table->timestamps();
 

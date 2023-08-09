@@ -30,7 +30,7 @@
     </div>
 
     <div class="row p-t-20">
-        <div class="col-md-6">
+        <div class="col-md-12">
             <div class="form-group">
                 <label>Nombre del Documento</label>
                 {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
@@ -40,19 +40,7 @@
     </div>
 
     <div class="row p-t-20">
-        {{-- <div class="col-md-6">
-            <div class="form-group">
-                <label>Url Documento</label>
-                <h6 class="card-title">(Carga acá tú documento)</h6>
-                <input type="file" id="input-file-now" class="dropify" name="file" />
-                <input type="hidden" id="input-file-now" class="dropify" name="oldFile" value="{{ $documento->url }}" />
-                @if($documento->url)
-                <div class="mt-4"><strong><span style="font-size: 1.4em;">Archivo actual:  </span></strong><a href="{{ asset('storage/' . $documento->url) }}"
-                    target="_blank">{{ $documento->nombre }}</a></div>
-                @endif
-            </div>
-        </div> --}}
-        <div class="col-md-6">
+        <div class="col-md-12">
             <div class="form-group">
                 <label>Url Documento</label>
                 <h6 class="card-title">(Carga acá tú documento)</h6>

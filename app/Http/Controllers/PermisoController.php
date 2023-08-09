@@ -51,6 +51,8 @@ class PermisoController extends Controller
             ->when($descripcion, function ($query) use ($descripcion) {
                 return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
             })
+            
+            ->where('status_at', 'A')
             ->paginate();
 
         return view('permiso.index', compact('permisos', 'userModAtList', 'permisosList'))->with('i', (request()->input('page', 1) - 1) * $permisos->perPage());

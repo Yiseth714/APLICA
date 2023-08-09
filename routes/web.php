@@ -33,19 +33,15 @@ Route::get('/', function () {
      return view('auth.login');
 });
 
-/* Route::get('/user', function () {
-     return view('user.index');
-});
- */
 //Ruta de autenticación de usuario
 Auth::routes();
 
 //Ruta menu principal
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-//Route::get('fichaacademicas/import', [FichaacademicaController::class, 'import'])->name('fichaacademicas.import');
 
 Route::post('getAreas', [AreaController::class, 'getAreas']);
 Route::post('updateAsistence', [AsistenciaController::class, 'createAsistence']);
+Route::post('updateNote', [AsistenciaController::class, 'createNote']);
 Route::post('updateStatusArea', [AreaController::class, 'updateStatus']);
 Route::post('updateStatusAsis', [AsistenciaController::class, 'updateStatus']);
 Route::post('updateStatusDocu', [DocumentoController::class, 'updateStatus']);
@@ -77,21 +73,21 @@ Route::resource('rolpermisos', RolpermisoController::class)->middleware('auth');
 Route::resource('tiponovedades', TiponovedadeController::class)->middleware('auth');
 Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
+Route::resource('users', UserController::class)->middleware('auth');
 
-Route::resource('comites', ComiteController::class)->middleware('auth');
 
+Route::get('/show1/{id}', [UserController::class, 'show1'])->middleware('auth')->name('users.show1');
+Route::get('/edit1/{id}', [UserController::class, 'edit1'])->middleware('auth')->name('users.edit1');
+Route::put('/users/user/{id}/update-cuenta', [UserController::class, 'updateCuenta'])->middleware('auth')->name('users.updateCuenta');
+
+Route::get('/index1', [UserController::class, 'index1'])->middleware('auth')->name('users.index1');
+Route::get('/profile', [UserController::class, 'profile'])->middleware('auth')->name('users.profile');
+
+Route::get('/lectorqr', [AsistenciaController::class, 'lectorqr'])->middleware('auth')->name('lectorqr');
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
-Route::patch('/fichaacademicas/{id_ficha_academica}/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('fichaacademicas.import');
 
-// Route::get('/user/create',[UserController::class,'create']);
-
-/* Route::get('/user', function () {
-     return view('user.index');
-}); */
-
-
-
-
+Route::get('/get/grupos/usuarios',[GrupoController::class,'getUsuariosSelect2']);
+Route::get('/get/grupos/usuarios/id',[GrupoController::class,'getUsuarioSelect2']);
 
 
 

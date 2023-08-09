@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('usuarios', function (Blueprint $table) {
             
             $table->engine="InnoDB";
-            $table->integer('id_usuario');
+            $table->string('id_usuario',20);
             $table->integer('id_rol');
             $table->string('nombre',100);
             $table->string('apellido',100);
@@ -24,7 +24,7 @@ return new class extends Migration
             $table->integer('telefono');
             $table->string('direccion',255);
             $table->string('foto');
-            $table->integer('usermod_at');
+            $table->string('usermod_at',20);
             $table->char('status_at',1);
             $table->timestamps();
 

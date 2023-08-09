@@ -1,24 +1,21 @@
 @extends('layouts.app')
 
 @php
-    $titulo = "IMPORTAR FICHA ACADEMICA DESDE FD14"
+    $titulo = "IMPORTAR FICHA ACADEMICA DESDE DF-14"
 @endphp
 
 @section('content')
     <section class="content container-fluid">
-
-        @includeif('partials.errors')
-        
-        @csrf
-        {{ method_field('PATCH') }}
-        <form action="{{route('fichaacademicas.import', $fichaacademica->id_ficha_academica)}}" method="POST"  enctype="multipart/form-data">
+        <form action="{{route('df14')}}" method="POST"  enctype="multipart/form-data">
             <div class="card-header bg-info">
                 <h4 class="m-b-0 text-white">Crear ficha a través del DF-14</h4>
             </div>
             <br>
-            
+            @csrf
             <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i
                 class="fa fa-save"></i></button>
+                <a href="{{ route('fichaacademicas.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"
+        title="Regresar"><i class="fa fa-undo"></i></a>
             <div class="row p-t-20">
                 <div class="col-md-6">
                     <div class="form-group">
@@ -28,8 +25,6 @@
                     </div>
                 </div>
             </div>
-            
         </form>
-
     </section>
 @endsection

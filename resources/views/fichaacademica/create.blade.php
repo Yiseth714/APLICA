@@ -10,11 +10,12 @@
             <div class="col-md-12">
                 @includeif('partials.errors')
                 <div class="card card-default">
-                    <div class="card-body">
+                    <div class="card-body"> 
                         <form method="POST" action="{{ route('fichaacademicas.store') }}"  role="form" enctype="multipart/form-data">
                             @csrf
-                            @include('fichaacademica.form')
+                            @include('fichaacademica.form')    
                         </form>
+                        <br>
                     </div>
                 </div>
             </div>

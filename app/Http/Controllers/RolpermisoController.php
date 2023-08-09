@@ -51,7 +51,10 @@ class RolpermisoController extends Controller
             return $query->orWhere('id_rol', $id_rol);
         })->when($id_permiso, function ($query) use ($id_permiso) {
             return $query->orWhere('id_permiso', $id_permiso);
-        })->paginate();
+        })
+
+            ->where('status_at', 'A')
+            ->paginate();
 
         return view('rolpermiso.index', compact('rolpermisos', 'userModAtList', 'rolesList', 'permisosList'))->with('i', (request()->input('page', 1) - 1) * $rolpermisos->perPage());
     }
@@ -73,8 +76,6 @@ class RolpermisoController extends Controller
         $role = Role::where('id_rol', $rolpermiso->id_rol)->first();
         $roles = Role::pluck('nombre', 'id_rol');
         $permisos = Permiso::pluck('nombre', 'id_permiso');
-        
-        // dd($rolpermiso);
 
         return view('rolpermiso.create', compact('rolpermiso', 'role', 'roles', 'permisos'));
     }
@@ -88,11 +89,10 @@ class RolpermisoController extends Controller
     public function store(Request $request)
     {
         request()->validate(Rolpermiso::$rules);
-        $rolpermiso = Rolpermiso::create($request->all());       
+        $rolpermiso = Rolpermiso::create($request->all());
         return redirect()->route('rolpermisos.index')->with('success', 'La relación del rol con el permiso se ha creado satisfactoriamente.');
-        
     }
- 
+
 
     /**
      * Display the specified resource.
