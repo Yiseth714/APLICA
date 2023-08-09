@@ -231,16 +231,16 @@ class FichaacademicaController extends Controller
         }
 
         // Convertir datos a minuscula
-        DB::statement("UPDATE ficha_import SET SEDE = LOWER(SEDE)");
-        DB::statement("UPDATE ficha_import SET REGIONAL = LOWER(REGIONAL)");
-        DB::statement("UPDATE ficha_import SET ESTADO_FICHA = LOWER(ESTADO_FICHA)");
-        DB::statement("UPDATE ficha_import SET PROGRAMA = LOWER(PROGRAMA)");
-        DB::statement("UPDATE ficha_import SET NIVEL_DE_FORMACION = LOWER(NIVEL_DE_FORMACION)");
-        DB::statement("UPDATE ficha_import SET TIPO_DOCUMENTO = LOWER(TIPO_DOCUMENTO)");
-        DB::statement("UPDATE ficha_import SET NOMBRE = LOWER(NOMBRE)");
-        DB::statement("UPDATE ficha_import SET PRIMER_APELLIDO = LOWER(PRIMER_APELLIDO)");
-        DB::statement("UPDATE ficha_import SET SEGUNDO_APELLIDO = LOWER(SEGUNDO_APELLIDO)");
-        DB::statement("UPDATE ficha_import SET ESTADO_APRENDIZ = LOWER(ESTADO_APRENDIZ)");
+        DB::statement("UPDATE ficha_import SET SEDE = ucwords(strtolower(SEDE))");
+        DB::statement("UPDATE ficha_import SET REGIONAL = ucwords(strtolower(REGIONAL))");
+        DB::statement("UPDATE ficha_import SET ESTADO_FICHA = ucwords(strtolower(ESTADO_FICHA))");
+        DB::statement("UPDATE ficha_import SET PROGRAMA = ucwords(strtolower(PROGRAMA))");
+        DB::statement("UPDATE ficha_import SET NIVEL_DE_FORMACION = ucwords(strtolower(NIVEL_DE_FORMACION))");
+        DB::statement("UPDATE ficha_import SET TIPO_DOCUMENTO = ucwords(strtolower(TIPO_DOCUMENTO))");
+        DB::statement("UPDATE ficha_import SET NOMBRE = ucwords(strtolower(NOMBRE))");
+        DB::statement("UPDATE ficha_import SET PRIMER_APELLIDO = ucwords(strtolower(PRIMER_APELLIDO))");
+        DB::statement("UPDATE ficha_import SET SEGUNDO_APELLIDO = ucwords(strtolower(SEGUNDO_APELLIDO))");
+        DB::statement("UPDATE ficha_import SET ESTADO_APRENDIZ = ucwords(strtolower(ESTADO_APRENDIZ))");
 
 
         // insertar usuarios ##############################################################################
