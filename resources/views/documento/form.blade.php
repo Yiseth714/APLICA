@@ -57,8 +57,7 @@
                     <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
                 @endif
             </div>
-        </div>
-        
+        </div>  
     </div>
 
     <div class="card-header bg-info">

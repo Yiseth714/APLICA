@@ -4,6 +4,7 @@ namespace App\Helpers;
 
 use App\Models\Area;
 use App\Models\Asistencia;
+use App\Models\Comite;
 use App\Models\Fichaacademica;
 use App\Models\Grupo;
 use App\Models\Novedade;
@@ -174,5 +175,10 @@ class QueryFunctions
     public function getNombreDocumento()
     {
         return Documento::all();
+    }
+
+    public function getComites()
+    {
+        return Comite::all();
     }
 }
