@@ -75,7 +75,6 @@ Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
 Route::resource('users', UserController::class)->middleware('auth');
 
-// Ruta para enviar los datos del DF-14
 Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
 Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->name('df14');
 
