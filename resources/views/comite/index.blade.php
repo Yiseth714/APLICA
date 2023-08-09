@@ -1,84 +1,90 @@
 @extends('layouts.app')
 
-@php
-    $filtro = 'Comites';
-@endphp
-
-@php
-    $status_at = 'Comites';
-@endphp
+@section('template_title')
+    Comite
+@endsection
 
 @section('content')
-    <div class="row">
-        <div class="col-12">
-            <div class="card">
-                <div class="card-body">
-                    <div class="float-right">
-                        <a href="{{ route('comites.create') }}" class="btn btn-circle btn-info float-right"
-                            data-placement="left" title="Crear Comite"><i class="fa fa-fw fa-file"></i></a>
-                        @include('general.filtros.index')
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+
+                            <span id="card_title">
+                                {{ __('Comite') }}
+                            </span>
+
+                             <div class="float-right">
+                                <a href="{{ route('comites.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
+                                  {{ __('Create New') }}
+                                </a>
+                              </div>
+                        </div>
                     </div>
-
-                    <h4 class="card-title"><b>FORMULARIO DE COMITES</b></h4>
-                    <h6 class="card-subtitle">Registro de un nuevo comité vinculado a un usuario</h6>
-
                     @if ($message = Session::get('success'))
-                        <div class="alert alert-success" id="success-message">
+                        <div class="alert alert-success">
                             <p>{{ $message }}</p>
                         </div>
                     @endif
-                    <script>
-                        setTimeout(function() {
-                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
-                                element.style.display = 'none';
-                            });
-                        }, 5000);
-                    </script>
 
-                    <div class="table-responsive m-t-40">
-                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
-                            cellspacing="0" width="100%">
-                            <thead>
-                                <tr>
-                                    <th><b>Id</b></th>
-                                    <th><b>Inicio</b></th>
-                                    <th><b>Fin</b></th>
-                                    {{-- <th><b>Url</b></th> --}}
-                                    <th><b>Descargos</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach ($comites as $comite)
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover">
+                                <thead class="thead">
                                     <tr>
-                                        <td><b>{{ $comite->id_comite }}</b></td>
-                                        <td>{{ $comite->finicio }}</td>
-                                        <td>{{ $comite->ffin }}</td>
-                                        <td>{{ $comite->descargos }}</td>
-                                        {{-- <td>{{ $comite->url }}</td> --}}
-                                        <td>{{ $comite->usermod_at }}</td>
-                                        <td>{{ $comite->status_at }}</td>
-                                        <td>
-                                            <div style="text-align:right">
-                                                <a href="{{ route('comites.show', $comite->id_comite) }}"><i
-                                                        class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#3374FF;"></i></a>
-                                                <a href="{{ route('comites.edit', $comite->id_comite) }}"><i
-                                                        class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#4E9F1F;"></i></a>
-                                                <a href=""
-                                                    onClick="updateStatus('updateStatusComi', {{ $comite->id_comite }})"><i
-                                                        class="fa fa-fw fa-trash"
-                                                        style="font-size:20px;color:#C14061;"></i></a>
-                                            </div>
-                                        </td>
+                                        <th>No</th>
+                                        
+										<th>Id Comite</th>
+										<th>Finicio</th>
+										<th>Ffin</th>
+										<th>Descargos</th>
+										<th>Id Tipo Decision</th>
+										<th>Decision</th>
+										<th>Apelacion</th>
+										<th>Id Estado Comite</th>
+										<th>Id Motivo Citacion</th>
+										<th>Usermod At</th>
+										<th>Status At</th>
+
+                                        <th></th>
                                     </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    @foreach ($comites as $comite)
+                                        <tr>
+                                            <td>{{ ++$i }}</td>
+                                            
+											<td>{{ $comite->id_comite }}</td>
+											<td>{{ $comite->finicio }}</td>
+											<td>{{ $comite->ffin }}</td>
+											<td>{{ $comite->descargos }}</td>
+											<td>{{ $comite->id_tipo_decision }}</td>
+											<td>{{ $comite->decision }}</td>
+											<td>{{ $comite->apelacion }}</td>
+											<td>{{ $comite->id_estado_comite }}</td>
+											<td>{{ $comite->id_motivo_citacion }}</td>
+											<td>{{ $comite->usermod_at }}</td>
+											<td>{{ $comite->status_at }}</td>
+
+                                            <td>
+                                                <form action="{{ route('comites.destroy',$comite->id) }}" method="POST">
+                                                    <a class="btn btn-sm btn-primary " href="{{ route('comites.show',$comite->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
+                                                    <a class="btn btn-sm btn-success" href="{{ route('comites.edit',$comite->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
+                {!! $comites->links() !!}
             </div>
         </div>
     </div>

@@ -1,106 +1,73 @@
 @extends('layouts.app')
 
+@section('template_title')
+    {{ $comite->name ?? "{{ __('Show') Comite" }}
+@endsection
+
 @section('content')
     <section class="content container-fluid">
-
-        @includeif('partials.errors')
-        <form method="POST" action="{{ route('comites.update', $area->id_area) }}" role="form"
-            enctype="multipart/form-data">
-            <div class="card ">
-                <div class="card-body">
-
-                    <div class="float-right">
-                        <a href="{{ route('areas.index') }}" class="btn btn-circle btn-info float-right mr-2"
-                            data-placement="left"><i class="fa fa-undo"></i></a>
-
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header">
+                        <div class="float-left">
+                            <span class="card-title">{{ __('Show') }} Comite</span>
+                        </div>
+                        <div class="float-right">
+                            <a class="btn btn-primary" href="{{ route('comites.index') }}"> {{ __('Back') }}</a>
+                        </div>
                     </div>
-                    <h4 class="card-title"><b>FORMULARIO DE AREAS</b></h4>
-                    <h6 class="card-subtitle">Areas formativas de la Institución</h6>
 
-                    <div class="row">
-                        <!-- Row -->
-                        <div class="row p-t-20">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Id Comité</label>
-                                    {{ Form::text('id_comite', $comite->id_comite, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Fecha Inicio</label>
-                                    {{ Form::date('finicio', $comite->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                </div>
-                            </div>
+                    <div class="card-body">
+                        
+                        <div class="form-group">
+                            <strong>Id Comite:</strong>
+                            {{ $comite->id_comite }}
                         </div>
-
-                        <div class="row p-t-20">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Fecha Fin</label>
-                                    {{ Form::date('ffin', $comite->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Descargos</label>
-                                    {{ Form::text('descargos', $comite->descargos, ['class' => 'form-control' . ($errors->has('descargos') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                </div>
-                            </div>
+                        <div class="form-group">
+                            <strong>Finicio:</strong>
+                            {{ $comite->finicio }}
                         </div>
-                        <!--row-->
-                        {{-- <div class="row">
-                            <div class="col-md-12">
-                                <div class="form-group row">
-                                    <label class="control-label text-left col-md-3">Descripción</label>
-                                    <div class="col-md-12">
-                                        {{ Form::textarea('descripcion', $area->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly', 'style' => 'width:100%; height:100px;']) }}
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="form-group">
+                            <strong>Ffin:</strong>
+                            {{ $comite->ffin }}
                         </div>
-
-                        <!--/title table-->
-                        <div class="card-header bg-info">
-                            <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+                        <div class="form-group">
+                            <strong>Descargos:</strong>
+                            {{ $comite->descargos }}
                         </div>
-                        <hr>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Creado</label>
-                                    {{ Form::text('created_at', $area->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Actualizado</label>
-                                    {{ Form::text('updated_at', $area->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                </div>
-                            </div>
+                        <div class="form-group">
+                            <strong>Id Tipo Decision:</strong>
+                            {{ $comite->id_tipo_decision }}
                         </div>
-                        <!--/row-->
-                        <div class="row">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Modificado</label>
-                                    {{ Form::text('usermod_at', $area->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Estado</label>
-                                    {{ Form::text('status_at', $area->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                </div>
-                            </div>
-                        </div> --}}
+                        <div class="form-group">
+                            <strong>Decision:</strong>
+                            {{ $comite->decision }}
+                        </div>
+                        <div class="form-group">
+                            <strong>Apelacion:</strong>
+                            {{ $comite->apelacion }}
+                        </div>
+                        <div class="form-group">
+                            <strong>Id Estado Comite:</strong>
+                            {{ $comite->id_estado_comite }}
+                        </div>
+                        <div class="form-group">
+                            <strong>Id Motivo Citacion:</strong>
+                            {{ $comite->id_motivo_citacion }}
+                        </div>
+                        <div class="form-group">
+                            <strong>Usermod At:</strong>
+                            {{ $comite->usermod_at }}
+                        </div>
+                        <div class="form-group">
+                            <strong>Status At:</strong>
+                            {{ $comite->status_at }}
+                        </div>
 
                     </div>
                 </div>
             </div>
-        </form>
-
+        </div>
     </section>
 @endsection

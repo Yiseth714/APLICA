@@ -1,124 +1,64 @@
-<div class="float-right">
-    <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i
-            class="fa fa-save"></i></button>
-    <a href="{{ route('comites.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"
-        title="Regresar"><i class="fa fa-undo"></i></a>
-</div>
-
-<h4 class="card-title"><b>{{ $titulo }}</b></h4>
-<h6 class="card-subtitle">Comites asociados a los usuarios</h6>
-
-<div class="row">
-
-    <div class="row p-t-20">
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Id Comite</label>
-                {{ Form::text('id_comite', $documento->id_comite, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}  
-            </div>
+<div class="box box-info padding-1">
+    <div class="box-body">
+        
+        <div class="form-group">
+            {{ Form::label('id_comite') }}
+            {{ Form::text('id_comite', $comite->id_comite, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => 'Id Comite']) }}
+            {!! $errors->first('id_comite', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+        <div class="form-group">
+            {{ Form::label('finicio') }}
+            {{ Form::text('finicio', $comite->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'Finicio']) }}
+            {!! $errors->first('finicio', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+        <div class="form-group">
+            {{ Form::label('ffin') }}
+            {{ Form::text('ffin', $comite->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'Ffin']) }}
+            {!! $errors->first('ffin', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+        <div class="form-group">
+            {{ Form::label('descargos') }}
+            {{ Form::text('descargos', $comite->descargos, ['class' => 'form-control' . ($errors->has('descargos') ? ' is-invalid' : ''), 'placeholder' => 'Descargos']) }}
+            {!! $errors->first('descargos', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+        <div class="form-group">
+            {{ Form::label('id_tipo_decision') }}
+            {{ Form::text('id_tipo_decision', $comite->id_tipo_decision, ['class' => 'form-control' . ($errors->has('id_tipo_decision') ? ' is-invalid' : ''), 'placeholder' => 'Id Tipo Decision']) }}
+            {!! $errors->first('id_tipo_decision', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+        <div class="form-group">
+            {{ Form::label('decision') }}
+            {{ Form::text('decision', $comite->decision, ['class' => 'form-control' . ($errors->has('decision') ? ' is-invalid' : ''), 'placeholder' => 'Decision']) }}
+            {!! $errors->first('decision', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+        <div class="form-group">
+            {{ Form::label('apelacion') }}
+            {{ Form::text('apelacion', $comite->apelacion, ['class' => 'form-control' . ($errors->has('apelacion') ? ' is-invalid' : ''), 'placeholder' => 'Apelacion']) }}
+            {!! $errors->first('apelacion', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+        <div class="form-group">
+            {{ Form::label('id_estado_comite') }}
+            {{ Form::text('id_estado_comite', $comite->id_estado_comite, ['class' => 'form-control' . ($errors->has('id_estado_comite') ? ' is-invalid' : ''), 'placeholder' => 'Id Estado Comite']) }}
+            {!! $errors->first('id_estado_comite', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+        <div class="form-group">
+            {{ Form::label('id_motivo_citacion') }}
+            {{ Form::text('id_motivo_citacion', $comite->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => 'Id Motivo Citacion']) }}
+            {!! $errors->first('id_motivo_citacion', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+        <div class="form-group">
+            {{ Form::label('usermod_at') }}
+            {{ Form::text('usermod_at', $comite->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => 'Usermod At']) }}
+            {!! $errors->first('usermod_at', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+        <div class="form-group">
+            {{ Form::label('status_at') }}
+            {{ Form::text('status_at', $comite->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => 'Status At']) }}
+            {!! $errors->first('status_at', '<div class="invalid-feedback">:message</div>') !!}
         </div>
 
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Novedad</label>
-                {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
-                OTRA TABLA --}}
-                {{ Form::select('id_novedad', $novedadList, $documento->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
-        </div>
     </div>
-
-    <div class="row p-t-20">
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Nombre del Documento</label>
-                {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
-        </div>
+    <div class="box-footer mt20">
+        <button type="submit" class="btn btn-primary">{{ __('Submit') }}</button>
     </div>
-
-    <div class="row p-t-20">
-        {{-- <div class="col-md-6">
-            <div class="form-group">
-                <label>Url Documento</label>
-                <h6 class="card-title">(Carga acá tú documento)</h6>
-                <input type="file" id="input-file-now" class="dropify" name="file" />
-                <input type="hidden" id="input-file-now" class="dropify" name="oldFile" value="{{ $documento->url }}" />
-                @if($documento->url)
-                <div class="mt-4"><strong><span style="font-size: 1.4em;">Archivo actual:  </span></strong><a href="{{ asset('storage/' . $documento->url) }}"
-                    target="_blank">{{ $documento->nombre }}</a></div>
-                @endif
-            </div>
-        </div> --}}
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Url Documento</label>
-                <h6 class="card-title">(Carga acá tú documento)</h6>
-                @if ($documento->url)
-                    <div class="mt-4">
-                        <strong><span style="font-size: 1.4em;">Archivo actual:  </span></strong>
-                        <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
-                    </div>
-                @endif
-                <div id="fileInputContainer">
-                    <input type="file" id="input-file-now" class="dropify file-input" name="file" />
-                </div>
-                @if ($documento->url)
-                    <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
-                @endif
-            </div>
-        </div>  
-    </div>
-
-    <div class="card-header bg-info">
-        <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
-    </div>
-    <hr>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Creado</label>
-                {{ Form::text('created_at', $documento->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Actualizado</label>
-                {{ Form::text('updated_at', $documento->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
-        </div>
-    </div>
-    <!--/row-->
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Modificado</label>
-                {{ Form::text('usermod_at', $documento->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Estado</label>
-                {{ Form::text('status_at', $documento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
-        </div>
-    </div>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function () {
-            const fileInput = document.querySelector('.file-input');
-            const oldFileInput = document.querySelector('[name="oldFile"]');
-    
-            if (oldFileInput && oldFileInput.value !== '') {
-                // Si hay una URL anterior, ocultamos el campo de entrada de archivo
-                fileInput.style.display = 'none';
-            } else {
-                // Si no hay URL anterior, ocultamos el campo de entrada de archivo
-                oldFileInput.style.display = 'none';
-            }
-        });
-    </script>
-    
 </div>

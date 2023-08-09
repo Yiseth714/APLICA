@@ -11,14 +11,13 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::dropIfExists('agendas');
-        Schema::create('agendas', function (Blueprint $table) {
+        Schema::dropIfExists('partes');
+        Schema::create('partes', function (Blueprint $table) {
 
             $table->engine = "InnoDB";
-            $table->integer('id_agenda');
+            $table->integer('id_parte');
             $table->integer('id_comite');
-            $table->date('fecha');
-            $table->char('hora');
+            $table->integer('id_usuario');
             $table->integer('usermod_at');
             $table->char('status_at', 1);
             $table->timestamps();
@@ -30,6 +29,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('agendas');
+        Schema::dropIfExists('parte');
     }
 };
