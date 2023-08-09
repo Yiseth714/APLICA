@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AsistenciaController;
+use App\Http\Controllers\ComiteController;
 use App\Http\Controllers\DocumentoController;
 use App\Http\Controllers\FichaacademicaController;
 use App\Http\Controllers\FiltrosController;
@@ -55,6 +56,9 @@ Route::post('updateStatusTino', [TiponovedadeController::class, 'updateStatus'])
 Route::post('updateStatusUsua', [UsuarioController::class, 'updateStatus']);
 Route::post('updateStatusUser', [UserController::class, 'updateStatus']);
 
+Route::post('updateStatusComi', [ComiteController::class, 'updateStatus']);
+
+
 //Ruta para cada uno de los formularios
 Route::resource('areas', AreaController::class)->middleware('auth');
 Route::resource('asistencias', AsistenciaController::class)->middleware('auth');
@@ -71,9 +75,6 @@ Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
 Route::resource('users', UserController::class)->middleware('auth');
 
-// Ruta para enviar los datos del DF-14
-Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
-Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->name('df14');
 
 Route::get('/show1/{id}', [UserController::class, 'show1'])->middleware('auth')->name('users.show1');
 Route::get('/edit1/{id}', [UserController::class, 'edit1'])->middleware('auth')->name('users.edit1');

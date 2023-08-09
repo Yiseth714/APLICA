@@ -1,0 +1,109 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+/**
+ * Class Comite
+ *
+ * @property $id_comite
+ * @property $finicio
+ * @property $ffin
+ * @property $descargos
+ * @property $id_tipo_decision
+ * @property $decision
+ * @property $apelacion
+ * @property $id_estado_comite
+ * @property $id_motivo_citacion
+ * @property $usermod_at
+ * @property $status_at
+ * @property $created_at
+ * @property $updated_at
+ *
+ * @property Agenda[] $agendas
+ * @property Estadocomite $estadocomite
+ * @property Motivocitacione $motivocitacione
+ * @property Planmejoramiento[] $planmejoramientos
+ * @property Tipodecisione $tipodecisione
+ * @property Trazacomite[] $trazacomites
+ * @package App
+ * @mixin \Illuminate\Database\Eloquent\Builder
+ */
+class Comite extends Model
+{
+    
+    static $rules = [
+		'id_comite' => 'required',
+		'finicio' => 'required',
+		'ffin' => 'required',
+		'descargos' => 'required',
+		'id_tipo_decision' => 'required',
+		'decision' => 'required',
+		'apelacion' => 'required',
+		'id_estado_comite' => 'required',
+		'id_motivo_citacion' => 'required',
+		'usermod_at' => 'required',
+		'status_at' => 'required',
+    ];
+
+    protected $perPage = 20;
+
+    /**
+     * Attributes that should be mass-assignable.
+     *
+     * @var array
+     */
+    protected $fillable = ['id_comite','finicio','ffin','descargos','id_tipo_decision','decision','apelacion','id_estado_comite','id_motivo_citacion','usermod_at','status_at'];
+
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function agendas()
+    {
+        return $this->hasMany('App\Models\Agenda', 'id_comite', 'id_comite');
+    }
+    
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function estadocomite()
+    {
+        return $this->hasOne('App\Models\Estadocomite', 'id_estado_comite', 'id_estado_comite');
+    }
+    
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function motivocitacione()
+    {
+        return $this->hasOne('App\Models\Motivocitacione', 'id_motivo_citacion', 'id_motivo_citacion');
+    }
+    
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function planmejoramientos()
+    {
+        return $this->hasMany('App\Models\Planmejoramiento', 'id_comite', 'id_comite');
+    }
+    
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function tipodecisione()
+    {
+        return $this->hasOne('App\Models\Tipodecisione', 'id_tipo_decision', 'id_tipo_decision');
+    }
+    
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function trazacomites()
+    {
+        return $this->hasMany('App\Models\Trazacomite', 'id_comite', 'id_comite');
+    }
+    
+
+}
