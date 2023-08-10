@@ -9,7 +9,7 @@
 
     <div class="modal fade" id="Modal1" tabindex="-1" aria-labelledby="userFilterModalLabel" aria-hidden="true">
         <div class="modal-dialog">
-            <form action="" class="row" method="GET">
+            <form action="" class="row" method="HEAD">
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title" id="userFilterModalLabel">
@@ -37,6 +37,10 @@
                                 <strong>{{ __('FILTRO DE TIPO DE NOVEDAD') }}</strong>
                             @elseif($filtro == 'Documentos')
                                 <strong>{{ __('FILTRO DE DOCUMENTOS') }}</strong>
+                            @elseif($filtro == 'agendas')
+                                <strong>{{ __('FILTRO DE AGENDAS') }}</strong>
+                            @elseif($filtro == 'reglamentos')
+                                <strong>{{ __('FILTRO DE REGLAMENTOS') }}</strong>
                             @endif
                         </h5>
                         <button type="button" class="btn-close" data-dismiss="modal" aria-label="Cerrar"></button>
@@ -125,6 +129,20 @@
                             @include('general.filtros.filtro-id_novedad')
                             @include('general.filtros.filtro-nombre_documento')
                             @include('general.filtros.filtro-url_documento')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Agendas')
+                            @include('general.filtros.filtro-id_agenda')
+                            @include('general.filtros.filtro-id_comite')
+                            @include('general.filtros.filtro-fecha_agenda')
+                            @include('general.filtros.filtro-hora_agenda')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Reglamentos')
+                            @include('general.filtros.filtro-id_reglamento')
+                            @include('general.filtros.filtro-capitulo_reglamento')
+                            @include('general.filtros.filtro-articulo_reglamento')
+                            @include('general.filtros.filtro-descripcion_reglamento')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @endif

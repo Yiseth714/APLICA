@@ -74,4 +74,4 @@
     </div>
 @endsection --}}
 
-Mostrar
+Mostrar todo

@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AgendaController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AsistenciaController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\GrupoController;
 use App\Http\Controllers\NovedadeController;
 use App\Http\Controllers\PermisoController;
 use App\Http\Controllers\ProgramaController;
+use App\Http\Controllers\ReglamentoController;
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RolpermisoController;
 use App\Http\Controllers\TiponovedadeController;
@@ -57,6 +59,8 @@ Route::post('updateStatusUsua', [UsuarioController::class, 'updateStatus']);
 Route::post('updateStatusUser', [UserController::class, 'updateStatus']);
 
 Route::post('updateStatusComi', [ComiteController::class, 'updateStatus']);
+Route::post('updateStatusAgen', [AgendaController::class, 'updateStatus']);
+Route::post('updateStatusRegla', [ReglamentoController::class, 'updateStatus']);
 
 
 //Ruta para cada uno de los formularios
@@ -74,6 +78,11 @@ Route::resource('tiponovedades', TiponovedadeController::class)->middleware('aut
 Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
 Route::resource('users', UserController::class)->middleware('auth');
+
+//Rutas para formularios comité
+Route::resource('agendas', AgendaController::class)->middleware('auth');
+Route::resource('reglamentos', ReglamentoController::class)->middleware('auth');
+
 
 Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
 Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->name('df14');

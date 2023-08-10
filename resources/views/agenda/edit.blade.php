@@ -1,31 +1,22 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ __('Update') }} Agenda
-@endsection
+@php
+    $titulo = 'EDITAR AGENDA';
+@endphp
 
 @section('content')
     <section class="content container-fluid">
-        <div class="">
-            <div class="col-md-12">
 
-                @includeif('partials.errors')
-
-                <div class="card card-default">
-                    <div class="card-header">
-                        <span class="card-title">{{ __('Update') }} Agenda</span>
-                    </div>
-                    <div class="card-body">
-                        <form method="POST" action="{{ route('agendas.update', $agenda->id) }}"  role="form" enctype="multipart/form-data">
-                            {{ method_field('PATCH') }}
-                            @csrf
-
-                            @include('agenda.form')
-
-                        </form>
-                    </div>
+        @includeif('partials.errors')
+        <form method="POST" action="{{ route('agendas.update', $agenda->id_agenda) }}"  role="form" enctype="multipart/form-data">
+            <div class="card ">
+                <div class="card-body">
+                    @csrf
+                    {{ method_field('PATCH') }}
+                    @include('agenda.form')
                 </div>
             </div>
-        </div>
+        </form>
+
     </section>
 @endsection

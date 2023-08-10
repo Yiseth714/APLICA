@@ -1,80 +1,87 @@
 @extends('layouts.app')
 
-@section('template_title')
-    Agenda
-@endsection
+@php
+    $filtro = 'Agendas';
+@endphp
+
+@php
+    $status_at = 'Agendas';
+@endphp
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-
-                            <span id="card_title">
-                                {{ __('Agenda') }}
-                            </span>
-
-                             <div class="float-right">
-                                <a href="{{ route('agendas.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
-                                  {{ __('Create New') }}
-                                </a>
-                              </div>
-                        </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="float-right">
+                        <a href="{{ route('agendas.create') }}" class="btn btn-circle btn-info float-right"
+                            data-placement="left" title="Crear nueva agenda"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
                     </div>
+
+                    <h4 class="card-title"><b>FORMULARIO DE AGENDAS</b></h4>
+                    <h6 class="card-subtitle">Agendas para los comités de evaluación y seguimiento</h6>
+
                     @if ($message = Session::get('success'))
-                        <div class="alert alert-success">
+                        <div class="alert alert-success" id="success-message">
                             <p>{{ $message }}</p>
                         </div>
                     @endif
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
 
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead class="thead">
+                    <div class="table-responsive m-t-40">
+                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                            cellspacing="0" width="100%">
+                            <thead>
+
+                                <tr>
+                                    <th>Id Agenda</th>
+                                    <th>Id Comite</th>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Modificado</th>
+                                    <th>Estado</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($agendas as $agenda)
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Agenda</th>
-										<th>Id Comite</th>
-										<th>Fecha</th>
-										<th>Hora</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
+                                        {{-- <td>{{ ++$i }}</td> --}}
 
-                                        <th></th>
+                                        <td>{{ $agenda->id_agenda }}</td>
+                                        <td>{{ $agenda->id_comite }}</td>
+                                        <td>{{ $agenda->fecha }}</td>
+                                        <td>{{ $agenda->hora }}</td>
+                                        <td>{{ $agenda->usermod_at }}</td>
+                                        <td>{{ $agenda->status_at }}</td>
+
+                                        <td>
+                                            <div style="text-align:right">
+                                                <a href="{{ route('agendas.show', $agenda->id_agenda) }}"><i
+                                                        class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#3374FF;"></i></a>
+                                                <a href="{{ route('agendas.edit', $agenda->id_agenda) }}"><i
+                                                        class="fa fa-fw fa-edit"
+                                                        style="font-size:20px;color:#4E9F1F;"></i></a>
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusAgen', {{ $agenda->id_agenda }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
+                                            </div>
+                                        </td>
                                     </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($agendas as $agenda)
-                                        <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $agenda->id_agenda }}</td>
-											<td>{{ $agenda->id_comite }}</td>
-											<td>{{ $agenda->fecha }}</td>
-											<td>{{ $agenda->hora }}</td>
-											<td>{{ $agenda->usermod_at }}</td>
-											<td>{{ $agenda->status_at }}</td>
-
-                                            <td>
-                                                <form action="{{ route('agendas.destroy',$agenda->id) }}" method="POST">
-                                                    <a class="btn btn-sm btn-primary " href="{{ route('agendas.show',$agenda->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
-                                                    <a class="btn btn-sm btn-success" href="{{ route('agendas.edit',$agenda->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-                {!! $agendas->links() !!}
             </div>
         </div>
     </div>
