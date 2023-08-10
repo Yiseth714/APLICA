@@ -3,7 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Agenda;
+use App\Models\RepositorySql as Sql;
+use App\Helpers\QueryFunctions;
+use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Debug_Structure as st;
+use App\Models\Comite;
 
 /**
  * Class AgendaController
@@ -11,6 +17,12 @@ use Illuminate\Http\Request;
  */
 class AgendaController extends Controller
 {
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
     /**
      * Display a listing of the resource.
      *
@@ -18,9 +30,44 @@ class AgendaController extends Controller
      */
     public function index()
     {
-        $agendas = Agenda::paginate();
+        $class = Agenda::class;
+        $table = 'agendas';
+        $agendasList            = $this->queryFunctions->getAgendas();
+        $comitesList            = $this->queryFunctions->getComitesAgendas($class, $table);
+        $fechasList             = $this->queryFunctions->getFechasAgendas($class, $table);
+        $horasList              = $this->queryFunctions->getHorasAgendas($class, $table);
+        $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
 
-        return view('agenda.index', compact('agendas'))
+        $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $agenda                 = isset($_GET['id_agenda']) ? $_GET['id_agenda'] : '';
+        $comite                 = isset($_GET['id_comite']) ? $_GET['id_comite'] : '';
+        $fecha_agenda           = isset($_GET['fecha']) ? $_GET['fecha'] : '';
+        $hora_agenda            = isset($_GET['hora']) ? $_GET['hora'] : '';
+
+        $agendas = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($comite, function ($query) use ($comite) {
+                return $query->orWhere('id_comite', $comite);
+            })
+            ->when($agenda, function ($query) use ($agenda) {
+                return $query->orWhere('id_agenda', $agenda);
+            })
+            ->when($fecha_agenda, function ($query) use ($fecha_agenda) {
+                return $query->orWhere('fecha', $fecha_agenda);
+            })
+            ->when($hora_agenda, function ($query) use ($hora_agenda) {
+                return $query->orWhere('hora', $hora_agenda);
+            })
+
+            ->where('status_at', 'A')
+            ->paginate();
+
+        return view('agenda.index', compact('agendas', 'agendasList', 'comitesList', 'fechasList', 'horasList', 'userModAtList'))
             ->with('i', (request()->input('page', 1) - 1) * $agendas->perPage());
     }
 
@@ -31,8 +78,15 @@ class AgendaController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $agenda = new Agenda();
-        return view('agenda.create', compact('agenda'));
+        $agenda->id_agenda = Sql::getMaxId('agendas', 'id_agenda');
+        $agenda->usermod_at = Auth::user()->id_usuario;
+        $agenda->updated_at = date('Y-m-d h:i:s');
+        $agenda->status_at = 'A';
+        $comites = Comite::pluck('id_comite');
+
+        return view('agenda.create', compact('agenda', 'comites'));
     }
 
     /**
@@ -48,7 +102,7 @@ class AgendaController extends Controller
         $agenda = Agenda::create($request->all());
 
         return redirect()->route('agendas.index')
-            ->with('success', 'Agenda created successfully.');
+            ->with('success', 'Agenda creada correctamente.');
     }
 
     /**
@@ -57,12 +111,15 @@ class AgendaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id_agenda)
     {
-        $agenda = Agenda::find($id);
+        // st::rlog($id_agenda);
+        $agenda = Agenda::where('id_agenda', '=', $id_agenda)->firstOrFail();
+        $comites = Comite::pluck('id_comite');
 
-        return view('agenda.show', compact('agenda'));
+        return view('agenda.show', compact('agenda', 'comites'));
     }
+
 
     /**
      * Show the form for editing the specified resource.
@@ -70,11 +127,13 @@ class AgendaController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id_agenda)
     {
-        $agenda = Agenda::find($id);
+        $titulo = '';
+        $agenda = Agenda::where('id_agenda', '=', $id_agenda)->firstOrFail();
+        $comites = Comite::pluck('id_comite');
 
-        return view('agenda.edit', compact('agenda'));
+        return view('agenda.edit', compact('agenda', 'comites'));
     }
 
     /**
@@ -84,26 +143,37 @@ class AgendaController extends Controller
      * @param  Agenda $agenda
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Agenda $agenda)
+    public function update(Request $request, $id_agenda)
     {
         request()->validate(Agenda::$rules);
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
 
-        $agenda->update($request->all());
+        $datosForm = request()->except(['_token', '_method']);
+        Agenda::where('id_agenda', '=', $id_agenda)->update($datosForm);
 
         return redirect()->route('agendas.index')
-            ->with('success', 'Agenda updated successfully');
+            ->with('success', 'Agenda actualizada correctamente');
     }
+
 
     /**
      * @param int $id
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
-    public function destroy($id)
+    public function destroy($id_agenda)
     {
-        $agenda = Agenda::find($id)->delete();
+        Agenda::where('id_agenda', '=', $id_agenda)->update(array('status_at' => 'B'));
+        return redirect()->route('agendas.index')->with('success', 'Area deleted successfully');
+    }
 
-        return redirect()->route('agendas.index')
-            ->with('success', 'Agenda deleted successfully');
+    public function updateStatus()
+    {
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            Agenda::where('id_agenda', '=', $id)->update(array('status_at' => 'B'));
+        }
+        return redirect()->route('agendas.index')->with('success', 'Agenda inactiva correctamente');
     }
 }

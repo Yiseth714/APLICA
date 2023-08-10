@@ -12,6 +12,8 @@
             {{ $status_at == 'Novedades' ? 'Estado de la novedad' : '' }}
             {{ $status_at == 'Tipo-Novedad' ? 'Estado del tipo de novedad' : '' }}
             {{ $status_at == 'Documentos' ? 'Estado del documento' : '' }}
+            {{ $status_at == 'Agendas' ? 'Estado de la agenda' : '' }}
+            {{ $status_at == 'Reglamentos' ? 'Estado del reglamento' : '' }}
         </strong></label>
     <select class="form-control" id="filtro-status_at" name="status_at">
         <option value="">Seleccione un estado</option>

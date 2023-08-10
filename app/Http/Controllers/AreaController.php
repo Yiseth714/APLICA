@@ -105,7 +105,7 @@ class AreaController extends Controller
      */
     public function show($id_area)
     {
-        st::rlog($id_area);
+        // st::rlog($id_area);
         $area = Area::where('id_area', '=', $id_area)->firstOrFail();
         return view('area.show', compact('area'));
     }

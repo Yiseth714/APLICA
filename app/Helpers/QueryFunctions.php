@@ -2,6 +2,7 @@
 
 namespace App\Helpers;
 
+use App\Models\Agenda;
 use App\Models\Area;
 use App\Models\Asistencia;
 use App\Models\Comite;
@@ -12,6 +13,7 @@ use App\Models\TipoNovedade;
 use App\Models\Documento;
 use App\Models\Permiso;
 use App\Models\Programa;
+use App\Models\Reglamento;
 use App\Models\Role;
 use App\Models\Rolpermiso;
 use App\Models\Usuario;
@@ -180,5 +182,40 @@ class QueryFunctions
     public function getComites()
     {
         return Comite::all();
+    }
+
+    public function getAgendas()
+    {
+        return Agenda::all();
+    }
+
+    public function getComitesAgendas($class, $table)
+    {
+        return Agenda::select('id_comite')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getFechasAgendas($class, $table)
+    {
+        return Agenda::select('fecha')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getHorasAgendas($class, $table)
+    {
+        return Agenda::select('hora')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getReglamentos()
+    {
+        return Reglamento::all();
+    }
+
+    public function getCapitulosReglamentos($class, $table)
+    {
+        return Reglamento::select('capitulo')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getArticulosReglamentos($class, $table)
+    {
+        return Reglamento::select('articulo')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
 }

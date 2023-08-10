@@ -1,53 +1,43 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ $agenda->name ?? "{{ __('Show') Agenda" }}
-@endsection
-
 @section('content')
     <section class="content container-fluid">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div class="float-left">
-                            <span class="card-title">{{ __('Show') }} Agenda</span>
-                        </div>
-                        <div class="float-right">
-                            <a class="btn btn-primary" href="{{ route('agendas.index') }}"> {{ __('Back') }}</a>
-                        </div>
+
+        @includeif('partials.errors')
+        <form method="POST" action="{{ route('agendas.update', $agenda->id_agenda) }}" role="form"
+            enctype="multipart/form-data">
+            <div class="card ">
+                <div class="card-body">
+
+                    <div class="float-right">
+                        <a href="{{ route('agendas.index') }}" class="btn btn-circle btn-info float-right mr-2"
+                            data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                     </div>
 
-                    <div class="card-body">
-                        
-                        <div class="form-group">
-                            <strong>Id Agenda:</strong>
-                            {{ $agenda->id_agenda }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Id Comite:</strong>
-                            {{ $agenda->id_comite }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Fecha:</strong>
-                            {{ $agenda->fecha }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Hora:</strong>
-                            {{ $agenda->hora }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Usermod At:</strong>
-                            {{ $agenda->usermod_at }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Status At:</strong>
-                            {{ $agenda->status_at }}
+                    <h4 class="card-title"><b>FORMULARIO DE AGENDAS</b></h4>
+                    <h6 class="card-subtitle">Agendas para los comités de evaluación y seguimiento</h6>
+
+                    <div class="row">
+                        <!-- Row -->
+                        <div class="row p-t-20">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Código Agenda</label>
+                                    {{ Form::text('id_agenda', $agenda->id_agenda, ['class' => 'form-control' . ($errors->has('id_agenda') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Id comité</label>
+                                    {{ Form::select('id_comite', $comite, $agenda->id_comite, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
                         </div>
 
                     </div>
                 </div>
             </div>
-        </div>
+        </form>
     </section>
 @endsection

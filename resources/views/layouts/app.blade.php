@@ -208,24 +208,25 @@
 
                                 <li><a href="{{ route('asistencias.index') }}">{{ __('Asistencias') }}</a></li>
 
+
+
+                                <li><a class="has-arrow waves-effect waves-dark" href="#"
+                                        aria-expanded="false"><span
+                                            class="hide-menu">Ausentismo</span></a>
+                                    <ul aria-expanded="false" class="collapse">
+                                        <li><a href="{{ route('novedades.index') }}">Novedades</a></li>
+                                        <li><a href="{{ route('tiponovedades.index') }}">Tipo Novedad</a></li>
+                                        <li><a href="{{ route('documentos.index') }}">Documentos</a></li>
+
+                                </li>
                             </ul>
-
-                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-close-circle-outline"></i><span
-                                    class="hide-menu">Ausentismo</span></a>
-                            <ul aria-expanded="false" class="collapse">
-                                <li><a href="{{ route('novedades.index') }}">Novedades</a></li>
-                                <li><a href="{{ route('tiponovedades.index') }}">Tipo Novedad</a></li>
-                                <li><a href="{{ route('documentos.index') }}">Documentos</a></li>
-
-                        </li>
                     </ul>
                     </li>
                     <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                 class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
                         <ul aria-expanded="false" class="collapse">
-                            <li><a class="nav-link" href="#">Reglamento</a></li>
-                            <li><a class="nav-link" href="#">Agenda</a></li>
+                            <li><a href="{{ route('reglamentos.index') }}">{{ __('Reglamento') }}</a></li>
+                            <li><a href="{{ route('agendas.index') }}">{{ __('Agenda') }}</a></li>
                             <li><a class="nav-link" href="#">Comité</a></li>
                             <li><a class="nav-link" href="#">Seguimiento</a></li>
                             <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>

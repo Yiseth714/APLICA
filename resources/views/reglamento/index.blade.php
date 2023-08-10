@@ -1,80 +1,88 @@
 @extends('layouts.app')
 
-@section('template_title')
-    Reglamento
-@endsection
+@php
+    $filtro = 'Reglamentos';
+@endphp
+
+@php
+    $status_at = 'Reglamentos';
+@endphp
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-
-                            <span id="card_title">
-                                {{ __('Reglamento') }}
-                            </span>
-
-                             <div class="float-right">
-                                <a href="{{ route('reglamentos.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
-                                  {{ __('Create New') }}
-                                </a>
-                              </div>
-                        </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="float-right">
+                        <a href="{{ route('reglamentos.create') }}" class="btn btn-circle btn-info float-right"
+                            data-placement="left" title="Crear nuevo reglamento"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
                     </div>
+
+                    <h4 class="card-title"><b>FORMULARIO DE REGLAMENTOS</b></h4>
+                    <h6 class="card-subtitle">Normas que regulan los derechos y deberes del aprendiz</h6>
+
                     @if ($message = Session::get('success'))
-                        <div class="alert alert-success">
+                        <div class="alert alert-success" id="success-message">
                             <p>{{ $message }}</p>
                         </div>
                     @endif
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
 
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead class="thead">
+                    <div class="table-responsive m-t-40">
+                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                            cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    {{-- <th>No</th> --}}
+                                    <th>Id Reglamento</th>
+                                    <th>Capitulo</th>
+                                    <th>Articulo</th>
+                                    <th>Descripcion</th>
+                                    <th>Modificado</th>
+                                    <th>Estado</th>
+
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($reglamentos as $reglamento)
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Reglamento</th>
-										<th>Capitulo</th>
-										<th>Articulo</th>
-										<th>Descripcion</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
+                                        {{-- <td>{{ ++$i }}</td> --}}
 
-                                        <th></th>
+                                        <td>{{ $reglamento->id_reglamento }}</td>
+                                        <td>{{ $reglamento->capitulo }}</td>
+                                        <td>{{ $reglamento->articulo }}</td>
+                                        <td>{{ $reglamento->descripcion }}</td>
+                                        <td>{{ $reglamento->usermod_at }}</td>
+                                        <td>{{ $reglamento->status_at }}</td>
+
+                                        <td>
+                                            <div style="text-align:right">
+                                                <a href="{{ route('reglamentos.show', $reglamento->id_reglamento) }}"><i
+                                                        class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#3374FF;"></i></a>
+                                                <a href="{{ route('reglamentos.edit', $reglamento->id_reglamento) }}"><i
+                                                        class="fa fa-fw fa-edit"
+                                                        style="font-size:20px;color:#4E9F1F;"></i></a>
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusRegla', {{ $reglamento->id_reglamento }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
+                                            </div>
+                                        </td>
                                     </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($reglamentos as $reglamento)
-                                        <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $reglamento->id_reglamento }}</td>
-											<td>{{ $reglamento->capitulo }}</td>
-											<td>{{ $reglamento->articulo }}</td>
-											<td>{{ $reglamento->descripcion }}</td>
-											<td>{{ $reglamento->usermod_at }}</td>
-											<td>{{ $reglamento->status_at }}</td>
-
-                                            <td>
-                                                <form action="{{ route('reglamentos.destroy',$reglamento->id) }}" method="POST">
-                                                    <a class="btn btn-sm btn-primary " href="{{ route('reglamentos.show',$reglamento->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
-                                                    <a class="btn btn-sm btn-success" href="{{ route('reglamentos.edit',$reglamento->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-                {!! $reglamentos->links() !!}
             </div>
         </div>
     </div>
