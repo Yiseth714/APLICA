@@ -14,7 +14,7 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="{{ route('usuarios.create') }}" class="btn btn-circle btn-info float-right" title="Crear nuevo usuario"
+                        <a href="{{ route('usuarios.create') }}" class="btn btn-circle btn-success float-right" title="Crear nuevo usuario"
                             data-placement="left"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                         <!--este incluye el modal creado en la carpeta filtros-->

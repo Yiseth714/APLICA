@@ -9,7 +9,7 @@
                 <div class="card-body">
 
                     <div class="float-right">
-                        <a href="{{ route('user.edit', $user->id) }}" class="btn btn-circle btn-info float-right mr-2"
+                        <a href="{{ route('user.edit', $user->id) }}" class="btn btn-circle btn-success float-right mr-2"
                             title="Editar" data-placement="left"><i class="fa fa-edit"></i></a>
                     </div>
 

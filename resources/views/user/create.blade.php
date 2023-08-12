@@ -12,13 +12,13 @@
 
 
                     <div class="float-right">
-                        <button type="submit" class="btn btn-circle btn-info float-right mr-2" value="Guardar" title="Guardar"
+                        <button type="submit" class="btn btn-circle btn-success float-right mr-2" value="Guardar" title="Guardar"
                             data-placement="left">
                             <i class="fa fa-save"></i>
                         </button>
                     </div>
                     <div class="float-right">
-                        <a href="{{ route('users.index1') }}" class="btn btn-circle btn-info float-right mr-2"
+                        <a href="{{ route('users.index1') }}" class="btn btn-circle btn-success float-right mr-2"
                             title="Regresar" data-placement="left"><i class="fa fa-undo"></i></a>
                     </div>
 

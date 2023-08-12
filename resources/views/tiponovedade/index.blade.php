@@ -14,7 +14,7 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="{{ route('tiponovedades.create') }}" class="btn btn-circle btn-info float-right"
+                        <a href="{{ route('tiponovedades.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="left" title="Crear tipo de novedad"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>

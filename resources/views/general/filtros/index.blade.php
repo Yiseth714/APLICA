@@ -1,9 +1,9 @@
 <span class="filtros-view">
-    <button type="button" data-toggle="modal" data-target="#Modal1" class="btn btn-circle btn-info float-right mr-2"
+    <button type="button" data-toggle="modal" data-target="#Modal1" class="btn btn-circle btn-success float-right mr-2"
         title="Busqueda avanzada">
         <i class="fa fa-search" aria-hidden="true"></i>
     </button>
-    <a href="{{ route(Route::currentRouteName()) }}" class="btn btn-circle btn-info float-right mr-2" title="Limpiar">
+    <a href="{{ route(Route::currentRouteName()) }}" class="btn btn-circle btn-success float-right mr-2" title="Limpiar">
         <i class="fa fa-undo"></i>
     </a>
 

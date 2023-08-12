@@ -7,14 +7,14 @@
 @section('content')
     <section class="content container-fluid">
         <form action="{{route('df14')}}" method="POST"  enctype="multipart/form-data">
-            <div class="card-header bg-info">
+            <div class="card-header bg-success">
                 <h4 class="m-b-0 text-white">Crear ficha a través del DF-14</h4>
             </div>
             <br>
             @csrf
-            <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i
+            <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
                 class="fa fa-save"></i></button>
-                <a href="{{ route('fichaacademicas.index') }}" class="btn btn-circle btn-info float-right mr-2" data-placement="left"
+                <a href="{{ route('fichaacademicas.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
         title="Regresar"><i class="fa fa-undo"></i></a>
             <div class="row p-t-20">
                 <div class="col-md-6">

@@ -15,7 +15,7 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="{{ route('asistencias.create') }}" class="btn btn-circle btn-info float-right"
+                        <a href="{{ route('asistencias.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="left" title="Crear nueva asistencia"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>
