@@ -1,6 +1,19 @@
 @extends('layouts.app')
 
 @section('content')
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="row page-titles">
+    <div class="col-md-12 align-self-center">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+            <li class="breadcrumb-item">Asistencia</li>
+            <li class="breadcrumb-item active">Fichas Académicas</li>
+        </ol>
+    </div>
+</div>
+<!-- ============================================================== -->
     <section class="content container-fluid">
 
         @includeif('partials.errors')

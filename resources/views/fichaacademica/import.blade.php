@@ -5,6 +5,19 @@
 @endphp
 
 @section('content')
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="row page-titles">
+    <div class="col-md-12 align-self-center">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+            <li class="breadcrumb-item">Asistencia</li>
+            <li class="breadcrumb-item active">Fichas Académicas</li>
+        </ol>
+    </div>
+</div>
+<!-- ============================================================== -->
     <section class="content container-fluid">
         <form action="{{route('df14')}}" method="POST"  enctype="multipart/form-data">
             <div class="card-header bg-success">

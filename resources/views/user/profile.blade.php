@@ -9,7 +9,19 @@
 @endphp
 
 @section('content')
-    
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="row page-titles">
+    <div class="col-md-12 align-self-center">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+            <li class="breadcrumb-item">Gestión de Usuario</li>
+            <li class="breadcrumb-item active">Mi Perfil</li>
+        </ol>
+    </div>
+</div>
+
 <!-- ============================================================== -->
 <!-- Start Page Content -->
 <!-- ============================================================== -->
