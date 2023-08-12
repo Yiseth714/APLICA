@@ -10,6 +10,10 @@ $(document).ready(function(){
         route:'inicio'
     });
 
+    startCamera();
+    $("#save_note").on('click', function(){
+        updateNote(id_usuario_active);
+    })
 });
 var absolute_route = '';
 function validarCheck(id_cedula, id_check){
@@ -65,17 +69,50 @@ function validarCheck(id_cedula, id_check){
 
 }
 
-function updateNote(id_cedula){
+var id_usuario_active = '';
+function openModalNote(id_cedula){
+    id_usuario_active = id_cedula;
+    $.ajax({
+        url: absolute_route + '/getNoteId',
+        type: 'POST',
+        dataType: 'json',
+        data: {
+            id_asistencia:$("#id_asistencia").val(),
+            id_cedula:id_cedula,
+        },
+        complete:function(data){
+            // console.log(data.detail);
+            // alert('termina');
+        },
+        error:function(){
+            console.log()
+        }
+    }).done((data)=>{
+        $("#nota_md").val(data.detail);
+    });
+}
+
+function updateNote(id_cedula=''){
     $.ajax({
         url: absolute_route + '/updateNote',
         type: 'POST',
         data: {
             id_asistencia:$("#id_asistencia").val(),
-            value_note:$(`#md_nota_${id_cedula}`).val(),
+            value_note:$(`#nota_md`).val(),
             id_cedula:id_cedula,
         },
         complete:function(){
-            // alert('termina');
+            /*
+            $.toast({
+                heading: 'Registro de nota',
+                text: 'Registro de nota terminó exitoso',
+                position: 'top-right',
+                loaderBg:'#ff6849',
+                icon: 'success',
+                hideAfter: 3500, 
+                stack: 6
+              });
+              */
         },
         error:function(){
             console.log()
@@ -93,6 +130,7 @@ function updateAsistence(id_cedula,id_check,check_status){
             id_cedula:id_cedula,
             id_check:id_check,
             check_status:check_status,
+            flag_check:true
         },
         complete:function(){
             // alert('termina');
@@ -101,6 +139,54 @@ function updateAsistence(id_cedula,id_check,check_status){
             console.log()
         }
     });
+}
+
+function startCamera(){
+    let scanner = new Instascan.Scanner({
+        video: document.getElementById('preview')
+      });
+      scanner.addListener('scan', function(content) {
+        $.ajax({
+            url: absolute_route + '/updateAsistence',
+            type: 'POST',
+            data: {
+                id_asistencia:$("#id_asistencia").val(),
+                id_ambiente:$("#id_ambiente").val(),
+                id_cedula: content,
+                flag_qr: true
+            },
+            complete:function(){
+                $.toast({
+                    heading: 'Registro de asistencia',
+                    text: 'Registro a traves de QR exitoso',
+                    position: 'top-right',
+                    loaderBg:'#ff6849',
+                    icon: 'success',
+                    hideAfter: 3500, 
+                    stack: 6
+                  });
+            },
+            error:function(){
+                $.toast({
+                    heading: 'Registro de asistencia',
+                    text: 'Falló al momento de leer el QR',
+                    position: 'top-right',
+                    loaderBg:'#ff6849',
+                    icon: 'error',
+                    hideAfter: 3500
+                    
+                  });
+            }
+        });
+
+      });
+      Instascan.Camera.getCameras().then(cameras => {
+        if(cameras.length > 0){
+          scanner.start(cameras [0]);
+        }else{
+          console.error("No existe el usuario");
+        }
+      });
 }
 
 function updateStatus(route,id){
@@ -158,3 +244,5 @@ function startSelect2(options){
         }
     });
 }
+
+

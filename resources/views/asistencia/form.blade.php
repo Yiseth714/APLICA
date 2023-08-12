@@ -1,8 +1,48 @@
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i class="fa fa-save"></i></button>
-    <a href="{{ route('lectorqr')}}" class="btn btn-circle btn-info float-right mr-2" data-placement="left" title="Lector QR"><i class="fa fa-qrcode"></i></a>
+    <button type="button" id="qr_button" class="btn btn-circle btn-info float-right mr-2" data-toggle="modal" data-target="#exampleModal" data-whatever="@mdo" ><i class="fa fa-qrcode"></i></button>
     <a href="{{ route('asistencias.index') }}" class="btn btn-circle btn-info float-right mr-2"  data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
-</div>        
+</div> 
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel1">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="exampleModalLabel1">Lector de código QR</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <video id="preview"></video>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="note_modal" tabindex="-1" role="dialog" aria-labelledby="note_modal1">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="note_modal1">Registrar Nota de Asistencia</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label">Describa aqui su anotación</label>
+                        {{ Form::textarea('md_nota', '', ['id'=>'nota_md', 'class' => 'form-control', 'placeholder' => '']) }}    
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-info" id="save_note">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Registro de asistencia a los programas académicos</h6>
 
@@ -119,7 +159,7 @@
                         <td><input type="checkbox" id="{{ $chk_r }}" onclick="validarCheck({{ $data->id_usuario }}, 'r');" class="chk-col-light-blue" {{$cheched_r}} /><label for="{{ $chk_r }}"></td>
                         <td><input type="checkbox" id="{{ $chk_e }}" onclick="validarCheck({{ $data->id_usuario }}, 'e');" class="chk-col-orange" {{$cheched_e}} /><label for="{{ $chk_e }}"></label></td>
                         <td><input type="checkbox" id="{{ $chk_f }}" onclick="validarCheck({{ $data->id_usuario }}, 'f');" class="chk-col-red" {{$cheched_f}} /><label for="{{ $chk_f }}"></label></td>
-                        <td><input type="text" class='form-control'  onblur="updateNote({{ $data->id_usuario }});" id="{{ $nota }}"></td>
+                        <td><button type="button" id="qr_button" class="btn btn-info" data-toggle="modal" data-target="#note_modal" data-whatever="@mdo" onclick="openModalNote({{ $data->id_usuario }});" >Nota</button></td>
                     </tr>
                 @endforeach               
             </tbody>

@@ -127,19 +127,7 @@ class AsistenciaController extends Controller
         echo json_encode($data_query);
     }
 
-     /**
-     * Read QR the form for editing the specified resource.
-     *
-     * @param  int $id
-     * @return \Illuminate\Http\Response
-     */
-    public function lectorqr()
-    {
-        $titulo = '';
-        return view('asistencia.lectorqr');
-    }
-
-
+  
     /**
      * 
      * @return \Illuminate\Http\Response
@@ -156,49 +144,74 @@ class AsistenciaController extends Controller
         $retardo = '0';
         $excusa = '0';
         $falto = '0';
-
-        switch ($data['id_check']) {
-            case 'p':
-                $participo = '1';
-                break;
-            case 'r':
-                $retardo = '1';
-                break;
-            case 'e':
-                $excusa = '1';
-                $falto = '1';
-                break;
-            case 'f':
-                $falto = '1';
-                break;
-            default:
-                # code...
-                break;
-        }
-        
         $nota = '';
+        if (isset($data['flag_check'])) {
 
-        $data_query = [
-            'id_asistencia'=>$id_asistencia,
-            'fecha_hora'=>$fecha_hora,
-            'id_usuario'=>$id_usuario,
-            'id_ambiente'=>$id_ambiente,
-            'participo'=>$participo,
-            'retardo'=>$retardo,
-            'excusa'=>$excusa,
-            'falto'=>$falto,
-            'nota'=>$nota
-        ];
-
-       if ($data['check_status'] == 'true') {
-            Sql::createAsistence($data_query); 
-        }else{
-            Sql::deleteAsistence($data_query); 
+            switch ($data['id_check']) {
+                case 'p':
+                    $participo = '1';
+                    break;
+                case 'r':
+                    $retardo = '1';
+                    break;
+                case 'e':
+                    $excusa = '1';
+                    $falto = '1';
+                    break;
+                case 'f':
+                    $falto = '1';
+                    break;
+                default:
+                    # code...
+                    break;
+            }
         
+            $data_query = [
+                'id_asistencia'=>$id_asistencia,
+                'fecha_hora'=>$fecha_hora,
+                'id_usuario'=>$id_usuario,
+                'id_ambiente'=>$id_ambiente,
+                'participo'=>$participo,
+                'retardo'=>$retardo,
+                'excusa'=>$excusa,
+                'falto'=>$falto,
+                'nota'=>$nota
+            ];
+
+            if ($data['check_status'] == 'true') {
+                Sql::createAsistence($data_query); 
+            }else{
+                Sql::deleteAsistence($data_query); 
+            
+            }
+        }elseif(isset($data['flag_qr'])){
+            $data_query = [
+                'id_asistencia'=>$id_asistencia,
+                'fecha_hora'=>$fecha_hora,
+                'id_usuario'=>$id_usuario,
+                'id_ambiente'=>$id_ambiente,
+                'participo'=>'1',
+                'retardo'=>$retardo,
+                'excusa'=>$excusa,
+                'falto'=>$falto,
+                'nota'=>$nota
+            ];
+            Sql::createAsistence($data_query); 
         }
         echo json_encode($data_query);
     }
 
+    public function getNoteIdUser(){
+        $data = $_POST;
+        $id_asistencia = $data['id_asistencia'];
+        $id_usuario = $data['id_cedula'];
+        $data_group = Sql::getNoteIdUser($id_asistencia, $id_usuario);
+        $data_res['detail']=[];
+        if (!empty($data_group)) {
+            $data_res['detail'] = $data_group[0]->nota;
+        }
+        echo json_encode($data_res, JSON_PRETTY_PRINT);
+    }
     /**
      * Store a newly created resource in storage.
      *
@@ -224,14 +237,7 @@ class AsistenciaController extends Controller
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
         $id_ficha = $asistencia->id_ficha_academica;
         $data_group = Sql::getGroup($id_ficha);
-        
-        /*
-        $data_group = [];
-        $data_group = Sql::getGroup($id_ficha);
-        if (!empty($data_group_valid)) {
-            $data_group = $data_group_valid;
-        }
-        */
+
         return view('asistencia.show', compact('asistencia', 'data_group'));
     }
 

@@ -26,6 +26,8 @@
     <link href="{{ asset('resources/lib/select2/css/select2.css') }}" rel="stylesheet">
     <!-- Style for the carrusel -->
     <link href="{{ asset('assets/plugins/prism/prism.css') }}" rel="stylesheet">
+    <!-- toast CSS -->
+    <link href="{{ asset('assets/plugins/toast-master/css/jquery.toast.css') }}" rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('assets/plugins/dropify/dist/css/dropify.min.css') }}">
 
@@ -325,13 +327,18 @@
         <!-- Sweet-Alert  -->
         <script src="{{ asset('assets/plugins/sweetalert/sweetalert.min.js') }}"></script>
         <script src="{{ asset('assets/plugins/sweetalert/jquery.sweet-alert.custom.js') }}"></script>
+        <!-- Toast-Alert  -->
+        <script src="{{ asset('assets/plugins/toast-master/js/jquery.toast.js') }}"></script>
+        <script src="{{ asset('resources/js/toastr.js') }}"></script>
 
         <!-- ============================================================== -->
         <!-- Style switcher -->
         <!-- ============================================================== -->
         <script src="{{ asset('assets/plugins/styleswitcher/jQuery.style.switcher.js') }}"></script>
         <script src="{{ asset('resources/lib/select2/js/select2.js') }}"></script>
+        <script src="{{ asset('resources/js/instascan.min.js') }}"></script>
         <script src="{{ asset('resources/js/function.js') }}"></script>
+        <!-- <script src="{{ asset('resources/js/jquery-3.3.1.js') }}"></script> -->
         <!-- This is data table -->
         <script src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}"></script>
         <!-- start - This is for export functionality only -->

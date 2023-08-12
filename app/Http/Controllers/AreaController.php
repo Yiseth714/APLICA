@@ -40,8 +40,7 @@ class AreaController extends Controller
         $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $area           = isset($_GET['nombre']) ? $_GET['nombre'] : '';
         $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
-        // $status_at      = !empty($status_at) ? $status_at : 'A';
-
+        
         $areas = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
         })
@@ -62,12 +61,7 @@ class AreaController extends Controller
         return view('area.index', compact('areas', 'userModAtList', 'areasList'))->with('i', (request()->input('page', 1) - 1) * $areas->perPage());
     }
 
-    public function getAreas()
-    {
-        // return del repositorio de query
-    }
-
-    /**
+     /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
