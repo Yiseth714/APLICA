@@ -9,8 +9,8 @@
                 <div class="card-body">
 
                     <div class="float-right">
-                        <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i class="fa fa-save"></i></button>
-                        <a href="{{ route('asistencias.index') }}" class="btn btn-circle btn-info float-right mr-2"  data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
+                        <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i class="fa fa-save"></i></button>
+                        <a href="{{ route('asistencias.index') }}" class="btn btn-circle btn-success float-right mr-2"  data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                     </div>        
                     <h4 class="card-title"><b>FORMULARIO DE ASISTENCIAS</b></h4>
                     <h6 class="card-subtitle">Registro de asistencia a los programas académicos</h6>
@@ -79,10 +79,10 @@
                                         <th>Rol</th>
                                         <th>Id Usuario</th>
                                         <th>Asistente</th>
-                                        <th>Participó</th>
+                                        <th>Asistío</th>
                                         <th>Retardo</th>
                                         <th>Excusa</th>
-                                        <th>Faltó</th>
+                                        <th>No Asistío</th>
                                         <th>Nota</th>
                                     </tr>
                                 </thead>
@@ -125,7 +125,7 @@
                         </div>
                                     
                         <!--/title table-->
-                        <div class="card-header bg-info">
+                        <div class="card-header bg-success">
                             <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                         </div>
                         <hr>

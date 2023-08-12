@@ -14,7 +14,7 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="{{ route('comites.create') }}" class="btn btn-circle btn-info float-right"
+                        <a href="{{ route('comites.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="left" title="Crear Comite"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>

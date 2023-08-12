@@ -1,7 +1,7 @@
 <div class="float-right">
-    <button type="submit" class="btn btn-circle btn-info float-right mr-2" title="Guardar"><i class="fa fa-save"></i></button>
-    <button type="button" id="qr_button" class="btn btn-circle btn-info float-right mr-2" data-toggle="modal" data-target="#exampleModal" data-whatever="@mdo" ><i class="fa fa-qrcode"></i></button>
-    <a href="{{ route('asistencias.index') }}" class="btn btn-circle btn-info float-right mr-2"  data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
+    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i class="fa fa-save"></i></button>
+    <button type="button" id="qr_button" class="btn btn-circle btn-success float-right mr-2" data-toggle="modal" data-target="#exampleModal" data-whatever="@mdo" ><i class="fa fa-qrcode"></i></button>
+    <a href="{{ route('asistencias.index') }}" class="btn btn-circle btn-success float-right mr-2"  data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
 </div> 
 
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel1">
@@ -12,7 +12,7 @@
                 <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
             </div>
             <div class="modal-body">
-                <video id="preview"></video>
+                <center><video id="preview"></video></center>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
@@ -110,16 +110,16 @@
     <h4>Personal Asistente</h4>
     <div class="table-responsive">
         <div class="demo-checkbox">
-        <table class="table color-table info-table" >
+        <table class="table color-table success-table" >
             <thead>
                 <tr>
                     <th>Rol</th>
                     <th>Id Usuario</th>
                     <th>Asistente</th>
-                    <th>Participó</th>
+                    <th>Asistío</th>
                     <th>Retardo</th>
                     <th>Excusa</th>
-                    <th>Faltó</th>
+                    <th>No Asistío</th>
                     <th>Nota</th>
                 </tr>
             </thead>
@@ -159,7 +159,7 @@
                         <td><input type="checkbox" id="{{ $chk_r }}" onclick="validarCheck({{ $data->id_usuario }}, 'r');" class="chk-col-light-blue" {{$cheched_r}} /><label for="{{ $chk_r }}"></td>
                         <td><input type="checkbox" id="{{ $chk_e }}" onclick="validarCheck({{ $data->id_usuario }}, 'e');" class="chk-col-orange" {{$cheched_e}} /><label for="{{ $chk_e }}"></label></td>
                         <td><input type="checkbox" id="{{ $chk_f }}" onclick="validarCheck({{ $data->id_usuario }}, 'f');" class="chk-col-red" {{$cheched_f}} /><label for="{{ $chk_f }}"></label></td>
-                        <td><button type="button" id="qr_button" class="btn btn-info" data-toggle="modal" data-target="#note_modal" data-whatever="@mdo" onclick="openModalNote({{ $data->id_usuario }});" >Nota</button></td>
+                        <td><button type="button" id="qr_button" class="btn btn-success" data-toggle="modal" data-target="#note_modal" data-whatever="@mdo" onclick="openModalNote({{ $data->id_usuario }});" >Nota</button></td>
                     </tr>
                 @endforeach               
             </tbody>
@@ -168,7 +168,7 @@
     </div>
                 
     <!--/title table-->
-    <div class="card-header bg-info">
+    <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
     <hr>

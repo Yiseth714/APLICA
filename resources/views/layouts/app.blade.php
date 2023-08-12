@@ -115,14 +115,8 @@
                         <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle waves-effect waves-dark" href=""
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i
-                                    class="flag-icon flag-icon-es"></i></a>
-                            <div class="dropdown-menu dropdown-menu-right animated bounceInDown">
-                                <a class="dropdown-item" href="#"><i class="flag-icon flag-icon-us"></i>Ingles</a>
-                                <a class="dropdown-item" href="#"><i
-                                        class="flag-icon flag-icon-fr"></i>Frances</a>
-                                <a class="dropdown-item" href="#"><i
-                                        class="flag-icon flag-icon-br"></i>Portugues</a>
-                            </div>
+                                    class="flag-icon flag-icon-co"></i></a>
+                            
                         </li>
 
                 </div>
@@ -290,7 +284,7 @@
                 <!-- ============================================================== -->
                 <footer class="footer">
                     <div class="float-right mr-2">
-                        <img src="{{ asset('assets/images/logos-footer.png') }}" class="dark-logo" />
+                        <img src="{{ asset('assets/images/logo-footer.png') }}" class="dark-logo" />
                     </div>
                     © 2023 Aplica Pro by Centro de Automatización Industrial SENNOVA - Regional Caldas
                 </footer>

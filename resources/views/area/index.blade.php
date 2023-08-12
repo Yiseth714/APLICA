@@ -14,7 +14,7 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="{{ route('areas.create') }}" class="btn btn-circle btn-info float-right" data-placement="left"
+                        <a href="{{ route('areas.create') }}" class="btn btn-circle btn-success float-right" data-placement="left"
                             title="Crear nueva área"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>

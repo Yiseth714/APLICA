@@ -10,7 +10,7 @@
                 <div class="card-body">
 
                     <div class="float-right">
-                        <a href="{{ route('areas.index') }}" class="btn btn-circle btn-info float-right mr-2"
+                        <a href="{{ route('areas.index') }}" class="btn btn-circle btn-success float-right mr-2"
                             data-placement="left"><i class="fa fa-undo"></i></a>
 
                     </div>
@@ -63,7 +63,7 @@
                         </div>
 
                         <!--/title table-->
-                        <div class="card-header bg-info">
+                        <div class="card-header bg-success">
                             <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                         </div>
                         <hr>

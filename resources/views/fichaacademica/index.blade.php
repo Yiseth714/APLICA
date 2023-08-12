@@ -15,9 +15,9 @@
                 <div class="card-body">
                     <div class="float-right">
                         
-                        <a href="{{ route('fichaacademicas.create') }}" class="btn btn-circle btn-info float-right"
+                        <a href="{{ route('fichaacademicas.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="left" title="Crear nueva ficha"><i class="fa fa-fw fa-file"></i></a>
-                            <a href="{{route('importDf14')}}" class="btn btn-circle btn-info float-right mr-2" data-placement="left" title="Cargar Df14"><i class="fa fa-upload"></i></a>
+                            <a href="{{route('importDf14')}}" class="btn btn-circle btn-success float-right mr-2" data-placement="left" title="Cargar Df14"><i class="fa fa-upload"></i></a>
                         @include('general.filtros.index')
                     </div>
 
