@@ -62,10 +62,10 @@
                                             <div style="text-align:right">
                                                 <a href="{{ route('documentos.show', $documento->id_documento) }}"><i
                                                         class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#3374FF;"></i></a>
+                                                        style="font-size:20px;color:#20c997;"></i></a>
                                                 <a href="{{ route('documentos.edit', $documento->id_documento) }}"><i
                                                         class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#4E9F1F;"></i></a>
+                                                        style="font-size:20px;color:#20c997;"></i></a>
                                                 <a href=""
                                                     onClick="updateStatus('updateStatusDocu', {{ $documento->id_documento }})"><i
                                                         class="fa fa-fw fa-trash"
