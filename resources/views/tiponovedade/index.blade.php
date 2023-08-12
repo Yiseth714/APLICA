@@ -60,10 +60,10 @@
                                             <div style="text-align:right">
                                                 <a href="{{ route('tiponovedades.show', $tiponovedade->id_tipo_novedad) }}"><i
                                                         class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#3374FF;"></i></a>
+                                                        style="font-size:20px;color:#20c997;"></i></a>
                                                 <a href="{{ route('tiponovedades.edit', $tiponovedade->id_tipo_novedad) }}"><i
                                                         class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#4E9F1F;"></i></a>
+                                                        style="font-size:20px;color:#20c997;"></i></a>
                                                 <a href=""
                                                     onClick="updateStatus('updateStatusTino', {{ $tiponovedade->id_tipo_novedad }})"><i
                                                         class="fa fa-fw fa-trash"
