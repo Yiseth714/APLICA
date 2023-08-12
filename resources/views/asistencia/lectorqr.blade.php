@@ -20,7 +20,8 @@
                         <h6 class="card-title">(QR)</h6>
 
                        
-
+                        <video id="preview"></video>
+                        
                     </div>
                 </div>
             </div>

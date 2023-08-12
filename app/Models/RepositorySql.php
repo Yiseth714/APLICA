@@ -19,6 +19,14 @@ class RepositorySql extends Model{
         return $respose = DB::table($table)->max($id) + 1;
     }
 
+    static function getNoteIdUser($id_asistencia, $id_usuario){
+        return $respose = DB::table('asistencias_read')
+                        ->where('id_asistencia', $id_asistencia)
+                        ->where('id_usuario', $id_usuario)
+                        ->select('nota')
+                        ->get();
+    }
+
     static function getGroup($id_ficha){
         return $respose = DB::table('grupos')
                         ->join('usuarios as u', 'u.id_usuario', '=', 'grupos.id_usuario')
