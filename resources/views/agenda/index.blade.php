@@ -79,10 +79,10 @@
                                             <div style="text-align:right">
                                                 <a href="{{ route('agendas.show', $agenda->id_agenda) }}"><i
                                                         class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('agendas.edit', $agenda->id_agenda) }}"><i
                                                         class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
                                                     onClick="updateStatus('updateStatusAgen', {{ $agenda->id_agenda }})"><i
                                                         class="fa fa-fw fa-trash"

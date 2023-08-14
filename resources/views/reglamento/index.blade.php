@@ -80,10 +80,10 @@
                                             <div style="text-align:right">
                                                 <a href="{{ route('reglamentos.show', $reglamento->id_reglamento) }}"><i
                                                         class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('reglamentos.edit', $reglamento->id_reglamento) }}"><i
                                                         class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
                                                     onClick="updateStatus('updateStatusRegla', {{ $reglamento->id_reglamento }})"><i
                                                         class="fa fa-fw fa-trash"

@@ -63,10 +63,10 @@
                                             <div style="text-align:right">
                                                 <a href="{{ route('comites.show', $comite->id_comite) }}"><i
                                                         class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('comites.edit', $comite->id_comite) }}"><i
                                                         class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
                                                     onClick="updateStatus('updateStatusComi', {{ $comite->id_comite }})"><i
                                                         class="fa fa-fw fa-trash"
