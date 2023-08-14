@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
+use Illuminate\Support\Facades\Redirect;
 
 /**
  * Class FichaacademicaController
@@ -188,177 +189,153 @@ class FichaacademicaController extends Controller
     }
 
 
-    // Metodo para traer el archivo de excel y añadir a la base de datos. 
+    // Metodo para traer el archivo de excel y añadir a la base de datos todos los registros. 
     public function df14(Request $request)
     {
 
-        // El metodo validate me permite validar si el archivo es un archivo de excel, de no ser asi no continua con el proceso
-        $request->validate([
-            'file' => 'required|mimes:xls,xlsx'
-        ]);
-
-        // Convierto el archivo de excel en array y elimino las primeras 5 filas 
-        $archivo = $request->file('file');
-        $datosDf14 = Excel::toArray(null, $archivo)[0];
-        $datosDf14 = array_slice($datosDf14, 5);
-
-        // Eliminino los datos que hay dento de la tabla para subir los nuevos datos
-        DB::table('ficha_import')->truncate();
-
-        // Actualizo la tabla con los datos del DF-14 
-        foreach ($datosDf14 as $fila) {
-            DB::table('ficha_import')->insert([
-                'CODIGO_SEDE' => $fila[0],
-                'SEDE' => $fila[1],
-                'CODIGO_REGIONAL' => $fila[2],
-                'REGIONAL' => $fila[3],
-                'FICHA' => $fila[4],
-                'ESTADO_FICHA' => $fila[5],
-                'CODIGO_PROGRAMA' => $fila[6],
-                'VERSION_PROGRANA' => $fila[7],
-                'PROGRAMA' => $fila[8],
-                'NIVEL_DE_FORMACION' => $fila[9],
-                'TIPO_DOCUMENTO' => $fila[10],
-                'NUMERO_DOCUMENTO' => $fila[11],
-                'NOMBRE' => $fila[12],
-                'PRIMER_APELLIDO' => $fila[13],
-                'SEGUNDO_APELLIDO' => $fila[14],
-                'ESTADO_APRENDIZ' => $fila[15],
-                'IDENTIFICADOR_CONVENIO' => $fila[16],
-                'AMPLIACION_COVERTURA' => $fila[17],
-                'CONVENIO' => $fila[18]
+        try {
+            // El metodo validate me permite validar si el archivo es un archivo de excel, de no ser asi no continua con el proceso
+            $request->validate([
+                'file' => 'required|mimes:xls,xlsx'
             ]);
-        }
-
-        // Convertir datos a minuscula
-        DB::statement("UPDATE ficha_import SET SEDE = LOWER(SEDE)");
-        DB::statement("UPDATE ficha_import SET REGIONAL = LOWER(REGIONAL)");
-        DB::statement("UPDATE ficha_import SET ESTADO_FICHA = LOWER(ESTADO_FICHA)");
-        DB::statement("UPDATE ficha_import SET PROGRAMA = LOWER(PROGRAMA)");
-        DB::statement("UPDATE ficha_import SET NIVEL_DE_FORMACION = LOWER(NIVEL_DE_FORMACION)");
-        DB::statement("UPDATE ficha_import SET TIPO_DOCUMENTO = LOWER(TIPO_DOCUMENTO)");
-        DB::statement("UPDATE ficha_import SET NOMBRE = LOWER(NOMBRE)");
-        DB::statement("UPDATE ficha_import SET PRIMER_APELLIDO = LOWER(PRIMER_APELLIDO)");
-        DB::statement("UPDATE ficha_import SET SEGUNDO_APELLIDO = LOWER(SEGUNDO_APELLIDO)");
-        DB::statement("UPDATE ficha_import SET ESTADO_APRENDIZ = LOWER(ESTADO_APRENDIZ)");
-
-
-        // insertar usuarios ##############################################################################
-
-        $ids_usuarios = DB::table('usuarios')->pluck('id_usuario');
-        $documentoId = DB::table('ficha_import')->where('ESTADO_FICHA', 'en ejecucion')->orWhere('ESTADO_FICHA', 'creada')->pluck('NUMERO_DOCUMENTO');
-        // Guardo los documentos que no existen en una variable 
-        $idNoExsistente = $documentoId->diff($ids_usuarios);
-        // Guarda los elementos que existen en una variable  
-        $existentes = $documentoId->intersect($ids_usuarios);
-
-
-        if (!empty($existentes)) {
-            // Cambio el estado de los usuarios existentes
-            foreach ($existentes as $usuarioExistente) {
-                DB::statement("UPDATE usuarios SET status_at = 'A' WHERE id_usuario = $usuarioExistente");
+            // Convierto el archivo de excel en array y elimino las primeras 5 filas 
+            $archivo = $request->file('file');
+            $datosDf14 = Excel::toArray(null, $archivo)[0];
+            $datosDf14 = array_slice($datosDf14, 5);
+            // Eliminino los datos que hay dento de la tabla para subir los nuevos datos
+            DB::table('ficha_import')->truncate();
+            // Actualizo la tabla con los datos del DF-14 
+            foreach ($datosDf14 as $fila) {
+                DB::table('ficha_import')->insert([
+                    'CODIGO_SEDE' => $fila[0],
+                    'SEDE' => $fila[1],
+                    'CODIGO_REGIONAL' => $fila[2],
+                    'REGIONAL' => $fila[3],
+                    'FICHA' => $fila[4],
+                    'ESTADO_FICHA' => $fila[5],
+                    'CODIGO_PROGRAMA' => $fila[6],
+                    'VERSION_PROGRANA' => $fila[7],
+                    'PROGRAMA' => $fila[8],
+                    'NIVEL_DE_FORMACION' => $fila[9],
+                    'TIPO_DOCUMENTO' => $fila[10],
+                    'NUMERO_DOCUMENTO' => $fila[11],
+                    'NOMBRE' => $fila[12],
+                    'PRIMER_APELLIDO' => $fila[13],
+                    'SEGUNDO_APELLIDO' => $fila[14],
+                    'ESTADO_APRENDIZ' => $fila[15],
+                    'IDENTIFICADOR_CONVENIO' => $fila[16],
+                    'AMPLIACION_COVERTURA' => $fila[17],
+                    'CONVENIO' => $fila[18]
+                ]);
             }
-        }
+            // Convertir datos a minuscula
+            DB::statement("UPDATE ficha_import SET SEDE = LOWER(SEDE)");
+            DB::statement("UPDATE ficha_import SET REGIONAL = LOWER(REGIONAL)");
+            DB::statement("UPDATE ficha_import SET ESTADO_FICHA = LOWER(ESTADO_FICHA)");
+            DB::statement("UPDATE ficha_import SET PROGRAMA = LOWER(PROGRAMA)");
+            DB::statement("UPDATE ficha_import SET NIVEL_DE_FORMACION = LOWER(NIVEL_DE_FORMACION)");
+            DB::statement("UPDATE ficha_import SET TIPO_DOCUMENTO = LOWER(TIPO_DOCUMENTO)");
+            DB::statement("UPDATE ficha_import SET NOMBRE = LOWER(NOMBRE)");
+            DB::statement("UPDATE ficha_import SET PRIMER_APELLIDO = LOWER(PRIMER_APELLIDO)");
+            DB::statement("UPDATE ficha_import SET SEGUNDO_APELLIDO = LOWER(SEGUNDO_APELLIDO)");
+            DB::statement("UPDATE ficha_import SET ESTADO_APRENDIZ = LOWER(ESTADO_APRENDIZ)");
 
-        if (!empty($idNoExsistente)) {
-            foreach ($idNoExsistente as  $usuarioNuevo) {
-                DB::statement("INSERT INTO usuarios ( id_usuario, id_rol, nombre, apellido, correo, telefono, direccion, usermod_at, status_at, created_at, updated_at)
-                SELECT NUMERO_DOCUMENTO , 4 , NOMBRE, CONCAT(PRIMER_APELLIDO, ' ', SEGUNDO_APELLIDO) APELLIDO, 'camilo@lopez', '13232', 'el palermo', '75084677', 'A', now(), now() FROM ficha_import WHERE NUMERO_DOCUMENTO = $usuarioNuevo");
+            ///////// insertar usuarios /////////////////////////////////////////////////////////////////////////
+            $ids_usuarios = DB::table('usuarios')->pluck('id_usuario');
+            $documentoId = DB::table('ficha_import')->where('ESTADO_FICHA', 'en ejecucion')->orWhere('ESTADO_FICHA', 'creada')->pluck('NUMERO_DOCUMENTO');
+            // Guardo los documentos que no existen en una variable 
+            $idNoExsistente = $documentoId->diff($ids_usuarios);
+            // Guarda los elementos que existen en una variable  
+            $existentes = $documentoId->intersect($ids_usuarios);
+            if (!empty($existentes)) {
+                // Cambio el estado de los usuarios existentes
+                foreach ($existentes as $usuarioExistente) {
+                    DB::statement("UPDATE usuarios SET status_at = 'A' WHERE id_usuario = $usuarioExistente");
+                }
             }
-        }
+            if (!empty($idNoExsistente)) {
+                foreach ($idNoExsistente as  $usuarioNuevo) {
+                    DB::statement("INSERT INTO usuarios ( id_usuario, id_rol, nombre, apellido, correo, telefono, direccion, usermod_at, status_at, created_at, updated_at)
+                SELECT NUMERO_DOCUMENTO , 4 , NOMBRE, CONCAT(PRIMER_APELLIDO, ' ', SEGUNDO_APELLIDO) APELLIDO, 'correo institucional', '13232', 'lugar de residencia', '75084677', 'A', now(), now() FROM ficha_import WHERE NUMERO_DOCUMENTO = $usuarioNuevo");
+                }
+            }
 
-
-
-        // insertar area ##################################################################################
-        $id_area = DB::table('areas')->distinct()->pluck('id_area');
-        $id_sede = DB::table('ficha_import')->where('ESTADO_FICHA', 'creada')->distinct()->pluck('CODIGO_SEDE');
-        // Guardo las sedes que no existen en la base de datos segun el id del area
-        $sedes_no_exsistente = $id_sede->diff($id_area);
-        // Guarda los elementos que existen en una variable  
-        $sedes_existentes = $id_sede->intersect($id_area);
-
-        if (!empty($sedes_no_exsistente)) {
-            foreach ($sedes_no_exsistente as $nueva_sede) {
-                DB::statement("INSERT INTO areas(id_area, nombre, descripcion, usermod_at, status_at, created_at, updated_at) 
+            /////////// Insertar area ///////////////////////////////////////////////////////////////////////////
+            $id_area = DB::table('areas')->distinct()->pluck('id_area');
+            $id_sede = DB::table('ficha_import')->where('ESTADO_FICHA', 'creada')->distinct()->pluck('CODIGO_SEDE');
+            // Guardo las sedes que no existen en la base de datos segun el id del area
+            $sedes_no_exsistente = $id_sede->diff($id_area);
+            // Guarda los elementos que existen en una variable  
+            $sedes_existentes = $id_sede->intersect($id_area);
+            if (!empty($sedes_no_exsistente)) {
+                foreach ($sedes_no_exsistente as $nueva_sede) {
+                    DB::statement("INSERT INTO areas(id_area, nombre, descripcion, usermod_at, status_at, created_at, updated_at) 
                     SELECT DISTINCT CODIGO_SEDE, SEDE, SEDE, '75084677', 'A', now(), now() FROM ficha_import WHERE CODIGO_SEDE = $nueva_sede");
+                }
             }
-        }
-
-        if (!empty($sedes_existentes)) {
-            foreach ($sedes_existentes as $sede_existente) {
-                DB::statement("UPDATE areas SET status_at = 'A' WHERE id_area = $sede_existente");
+            if (!empty($sedes_existentes)) {
+                foreach ($sedes_existentes as $sede_existente) {
+                    DB::statement("UPDATE areas SET status_at = 'A' WHERE id_area = $sede_existente");
+                }
             }
-        }
-
-
-        // programa ###################################################################################
-        $id_programa = DB::table('programas')->pluck('id_programa');
-        $id_programa_df14 = DB::table('ficha_import')
-            ->whereIn('ESTADO_FICHA', ['en ejecucion', 'creada'])
-            ->select('CODIGO_PROGRAMA')
-            ->distinct()
-            ->pluck('CODIGO_PROGRAMA');
-
-        // Guardo llos programas que no existen en la base de datos segun el id 
-        $programa_no_exsistente = $id_programa_df14->diff($id_programa);
-        // Guarda los elementos que existen en una variable  
-        $programa_existentes = $id_programa_df14->intersect($id_programa);
-
-        if (!empty($programa_no_exsistente)) {
-            foreach ($programa_no_exsistente as $nuevo_programa) {
-                DB::statement("INSERT INTO programas (id_programa, id_area, nombre, descripcion, coordinador,usermod_at, status_at, created_at, updated_at)
+            $id_programa = DB::table('programas')->pluck('id_programa');
+            $id_programa_df14 = DB::table('ficha_import')
+                ->whereIn('ESTADO_FICHA', ['en ejecucion', 'creada'])
+                ->select('CODIGO_PROGRAMA')
+                ->distinct()
+                ->pluck('CODIGO_PROGRAMA');
+            // Guardo llos programas que no existen en la base de datos segun el id 
+            $programa_no_exsistente = $id_programa_df14->diff($id_programa);
+            // Guarda los elementos que existen en una variable  
+            $programa_existentes = $id_programa_df14->intersect($id_programa);
+            if (!empty($programa_no_exsistente)) {
+                foreach ($programa_no_exsistente as $nuevo_programa) {
+                    DB::statement("INSERT INTO programas (id_programa, id_area, nombre, descripcion, coordinador,usermod_at, status_at, created_at, updated_at)
                     SELECT DISTINCT CODIGO_PROGRAMA, CODIGO_SEDE, PROGRAMA, PROGRAMA, 'nini', '75084677', 'A', now(), now() FROM ficha_import WHERE CODIGO_PROGRAMA = $nuevo_programa");
+                }
             }
-        }
-
-
-        if (!empty($programa_existentes)) {
-            foreach ($programa_existentes as $programa_existente) {
-                DB::statement("UPDATE programas SET status_at = 'A' WHERE id_programa = $programa_existente");
+            if (!empty($programa_existentes)) {
+                foreach ($programa_existentes as $programa_existente) {
+                    DB::statement("UPDATE programas SET status_at = 'A' WHERE id_programa = $programa_existente");
+                }
             }
-        }
 
-
-
-
-        // ficha #################################################################
-        $id_ficha_academica = DB::table('fichaacademicas')->pluck('id_ficha_academica');
-        $id_ficha_df14 = DB::table('ficha_import')
-            ->whereIn('ESTADO_FICHA', ['en ejecucion', 'creada'])
-            ->select('FICHA')
-            ->distinct()
-            ->pluck('FICHA');
-
-        // Guardo las fichas que no existen en ua variable
-        $ficha_no_exsistente = $id_ficha_df14->diff($id_ficha_academica);
-        // Guarda los elementos que existen en una variable  
-        $ficha_existentes = $id_ficha_df14->intersect($id_ficha_academica);
-
-        if (!empty($ficha_no_exsistente)) {
-            foreach ($ficha_no_exsistente as $nueva_ficha) {
-                DB::statement("INSERT INTO fichaacademicas (id_ficha_academica, id_programa, finicio, ffin, descripcion, usermod_at, status_at, created_at, updated_at)
+            //////////////////////// Insertar ficha y grupo //////////////////////////////////////////////////////////////
+            $id_ficha_academica = DB::table('fichaacademicas')->pluck('id_ficha_academica');
+            $id_ficha_df14 = DB::table('ficha_import')
+                ->whereIn('ESTADO_FICHA', ['en ejecucion', 'creada'])
+                ->select('FICHA')
+                ->distinct()
+                ->pluck('FICHA');
+            // Guardo las fichas que no existen en ua variable
+            $ficha_no_exsistente = $id_ficha_df14->diff($id_ficha_academica);
+            // Guarda los elementos que existen en una variable  
+            $ficha_existentes = $id_ficha_df14->intersect($id_ficha_academica);
+            if (!empty($ficha_no_exsistente)) {
+                foreach ($ficha_no_exsistente as $nueva_ficha) {
+                    // Sentencia SQL para la cracion de una nueva ficha dentro del sistema.
+                    DB::statement("INSERT INTO fichaacademicas (id_ficha_academica, id_programa, finicio, ffin, descripcion, usermod_at, status_at, created_at, updated_at)
                     SELECT DISTINCT FICHA, CODIGO_PROGRAMA, now(), now(), PROGRAMA, '75084677', 'A', now(), now()  FROM ficha_import WHERE FICHA = $nueva_ficha");
+                    // traigo todos los aprendices de la ficha que creé y los almaceno en una colleccion
+                    $aprendices_ficha_nueva = DB::table("ficha_import")->where('FICHA', $nueva_ficha)->pluck('NUMERO_DOCUMENTO');
+                    foreach ($aprendices_ficha_nueva as $id_usuario_grupo) {
+                        DB::statement("INSERT INTO grupos (id_grupo, id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
+                                    SELECT 0, B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
+                                    FROM ficha_import A
+                                    INNER JOIN fichaacademicas B ON B.id_ficha_academica = A.FICHA
+                                    WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = $id_usuario_grupo ");
+                    }
+                }
             }
-        }
-
-        if (!empty($ficha_existentes)) {
-            foreach ($ficha_existentes as $ficha_existente) {
-                DB::statement("UPDATE fichaacademicas SET status_at = 'A' WHERE id_ficha_academica  = $ficha_existente");
+            if (!empty($ficha_existentes)) {
+                foreach ($ficha_existentes as $ficha_existente) {
+                    DB::statement("UPDATE fichaacademicas SET status_at = 'A' WHERE id_ficha_academica  = $ficha_existente");
+                }
             }
+            
+            return redirect()->route('fichaacademicas.index')->with('success', 'Actualización de formato DF-14 exitos');
+        } catch (\Throwable $th) {
+            return redirect::back()->with('error', 'Error al cargar DF-14' . $th->getMessage())->withInput();
         }
-
-
-        // Creacion de grupos ##############################################
-        foreach ($idNoExsistente as $id_usuario_grupo) {
-            DB::statement("INSERT INTO grupos (id_grupo, id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
-                        SELECT 0, B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
-                        FROM ficha_import A
-                        INNER JOIN fichaacademicas B ON B.id_ficha_academica = A.FICHA
-                        WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = $id_usuario_grupo ");
-        }
-
-
-
-        return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica creada correctamente');
     }
 }
