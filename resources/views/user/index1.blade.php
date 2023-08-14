@@ -74,9 +74,9 @@
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('users.show1', $user->id) }}"><i class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('users.edit1', $user->id) }}"><i class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href="" onClick=""><i class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>

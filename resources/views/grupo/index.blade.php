@@ -75,10 +75,10 @@
                                             <div style="text-align:right">
                                                 <a href="{{ route('grupos.show', $grupo->id_grupo) }}"><i
                                                         class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('grupos.edit', $grupo->id_grupo) }}"><i
                                                         class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
                                                     onClick="updateStatus('updateStatusGrup', {{ $grupo->id_grupo }})"><i
                                                         class="fa fa-fw fa-trash"
