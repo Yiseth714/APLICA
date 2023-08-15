@@ -68,7 +68,7 @@
                                     <tr>
                                         <td><b>{{ $grupo->id_grupo }}</b></td>
                                         <td>{{ $grupo->id_ficha_academica }}</td>
-                                        <td>{{ $grupo->id_usuario }}</td>
+                                        <td>{{ $grupo->usuario->id_usuario }} - {{ $grupo->usuario->nombre }} {{ $grupo->usuario->apellido }} </td>
                                         <td>{{ $grupo->usermod_at }}</td>
                                         <td>{{ $grupo->status_at }}</td>
                                         <td>
