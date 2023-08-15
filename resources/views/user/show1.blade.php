@@ -1,19 +1,19 @@
 @extends('layouts.app')
 
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
-            <li class="breadcrumb-item">Gestión de Usuario</li>
-            <li class="breadcrumb-item active">Cuentas</li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+                <li class="breadcrumb-item">Gestión de Usuario</li>
+                <li class="breadcrumb-item active">Cuentas</li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
+    <!-- ============================================================== -->
     <section class="content container-fluid">
 
         @includeif('partials.errors')
@@ -77,6 +77,20 @@
                             <div class="form-group">
                                 <label>Actualizado</label>
                                 {{ Form::text('updated_at', $user->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Modificado</label>
+                                {{ Form::text('usermod_at', $user->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label>Estado</label>
+                                {{ Form::text('status_at', $user->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                             </div>
                         </div>
                     </div>

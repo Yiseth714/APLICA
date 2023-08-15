@@ -15,6 +15,7 @@ class User extends Authenticatable
     use HasApiTokens, HasFactory, Notifiable;
 
     static $rules = [
+        'id' => 'required',
         'name' => 'required',
         'id_usuario' => 'required',
         // 'foto' => 'required',
@@ -51,6 +52,7 @@ class User extends Authenticatable
      * @var array<int, string>
      */
     protected $fillable = [
+        'id',
         'name',
         'id_usuario',
         'foto',

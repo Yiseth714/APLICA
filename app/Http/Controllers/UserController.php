@@ -38,7 +38,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        $users = User::paginate();
+        $users = User::where('status_at', 'A')->paginate();
 
         return view('user.index', compact('users'))
             ->with('i', (request()->input('page', 1) - 1) * $users->perPage());
@@ -51,7 +51,7 @@ class UserController extends Controller
      */
     public function index1()
     {
-        $users = User::paginate();
+        $users = User::where('status_at', 'A')->paginate();
 
         return view('user.index1', compact('users'))->with('i', (request()->input('page', 1) - 1) * $users->perPage());
     }
@@ -65,8 +65,9 @@ class UserController extends Controller
     {
         $titulo = '';
         $users = new User();
-        $users->id = Sql::getMaxId('users', 'id_usuario');
+        $users->id = Sql::getMaxId('users', 'id');
         $users->usermod_at = Auth::user()->id_usuario;
+        $users->status_at = 'A';
         $users->updated_at = date('Y-m-d h:i:s');
 
         return view('user.create', compact('users'));
@@ -80,10 +81,10 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        $users = $request->all();
         request()->validate(User::$rules);
+        $users = User::create($users);
 
-        $users = User::create($request->all());
-        dd($users);
         return redirect()->route('users.index1')
             ->with('success', 'Usuario creado correctamente.');
     }
@@ -192,5 +193,14 @@ class UserController extends Controller
 
         return redirect()->route('users.index')
             ->with('success', 'User deleted successfully');
+    }
+
+    public function updateStatus()
+    {
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            User::where('id_usuario', '=', $id)->update(array('status_at' => 'B'));
+        }
+        return redirect()->route('usuarios.index')->with('success', 'Usuario Inactivado correctamente');
     }
 }

@@ -9,26 +9,26 @@
 @endphp
 
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
-            <li class="breadcrumb-item">Gestión de Usuario</li>
-            <li class="breadcrumb-item active">Cuentas</li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+                <li class="breadcrumb-item">Gestión de Usuario</li>
+                <li class="breadcrumb-item active">Cuentas</li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
+    <!-- ============================================================== -->
     <div class="row">
         <div class="col-12">
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="{{ route('user.create') }}" class="btn btn-circle btn-success float-right" data-placement="left"
-                            title="Crear nueva cuenta"><i class="fa fa-fw fa-file"></i></a>
+                        <a href="{{ route('user.create') }}" class="btn btn-circle btn-success float-right"
+                            data-placement="left" title="Crear nueva cuenta"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>
 
@@ -77,7 +77,9 @@
                                                         style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('users.edit1', $user->id) }}"><i class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
-                                                <a href="" onClick=""><i class="fa fa-fw fa-trash"
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusUser', {{ $user->id }})"><i
+                                                        class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>
                                         </td>
