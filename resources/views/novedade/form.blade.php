@@ -41,7 +41,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Asistencia para el día</label>
-                {{ Form::text('id_asistencia', $novedade->id_asistencia, ['class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {{ Form::date('id_asistencia', $novedade->id_asistencia, ['class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('id_asistencia', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
