@@ -3,7 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Comite;
+use App\Models\RepositorySql as Sql;
+use App\Helpers\QueryFunctions;
+use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Debug_Structure as st;
 
 /**
  * Class ComiteController
@@ -11,6 +16,12 @@ use Illuminate\Http\Request;
  */
 class ComiteController extends Controller
 {
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
     /**
      * Display a listing of the resource.
      *
@@ -18,9 +29,69 @@ class ComiteController extends Controller
      */
     public function index()
     {
-        $comites = Comite::paginate();
+        $class = Comite::class;
+        $table = 'comites';
+        $comitesList            = $this->queryFunctions->getAgendas();
+        $finicioList            = $this->queryFunctions->getFechaInicioComites($class, $table);
+        $ffinList               = $this->queryFunctions->getFechaFinComites($class, $table);
+        $descargosList          = $this->queryFunctions->getDescargosComites($class, $table);
+        $idTipoDecisionesList   = $this->queryFunctions->getIdTipoDecisionComites($class, $table);
+        $decisionesList         = $this->queryFunctions->getDecisionComites($class, $table);
+        $apelacionList          = $this->queryFunctions->getApelacionComites($class, $table);
+        $idEstadoList           = $this->queryFunctions->getIdEstadoComites($class, $table);
+        $idMotivoCitacionList   = $this->queryFunctions->getIdMotivoCitacionComites($class, $table);
+        $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
 
-        return view('comite.index', compact('comites'))
+        $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $comite                 = isset($_GET['id_comite']) ? $_GET['id_comite'] : '';
+        $finicio                = isset($_GET['finicio']) ? $_GET['finicio'] : '';
+        $ffin                   = isset($_GET['ffin']) ? $_GET['ffin'] : '';
+        $descargos              = isset($_GET['descargos']) ? $_GET['descargos'] : '';
+        $id_tipo_decision       = isset($_GET['id_tipo_decision']) ? $_GET['id_tipo_decision'] : '';
+        $decision               = isset($_GET['decision']) ? $_GET['decision'] : '';
+        $apelacion              = isset($_GET['apelacion']) ? $_GET['apelacion'] : '';
+        $id_estado_comite       = isset($_GET['id_estado_comite']) ? $_GET['id_estado_comite'] : '';
+        $id_motivo_citacion     = isset($_GET['id_motivo_citacion']) ? $_GET['id_motivo_citacion'] : '';
+
+        $comites = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($comite, function ($query) use ($comite) {
+                return $query->orWhere('id_comite', $comite);
+            })
+            ->when($finicio, function ($query) use ($finicio) {
+                return $query->orWhere('finicio', $finicio);
+            })
+            ->when($ffin, function ($query) use ($ffin) {
+                return $query->orWhere('ffin', $ffin);
+            })
+            ->when($descargos, function ($query) use ($descargos) {
+                return $query->orWhere('descargos', $descargos);
+            })
+            ->when($id_tipo_decision, function ($query) use ($id_tipo_decision) {
+                return $query->orWhere('id_tipo_decision', $id_tipo_decision);
+            })
+            ->when($decision, function ($query) use ($decision) {
+                return $query->orWhere('decision', $decision);
+            })
+            ->when($apelacion, function ($query) use ($apelacion) {
+                return $query->orWhere('apelacion', $apelacion);
+            })
+            ->when($id_estado_comite, function ($query) use ($id_estado_comite) {
+                return $query->orWhere('id_estado_comite', $id_estado_comite);
+            })
+            ->when($id_motivo_citacion, function ($query) use ($id_motivo_citacion) {
+                return $query->orWhere('id_motivo_citacion', $id_motivo_citacion);
+            })
+
+            ->where('status_at', 'A')
+            ->paginate();
+
+        return view('comite.index', compact('comites', 'finicioList', 'comitesList', 'ffinList', 'descargosList', 'userModAtList', 'idTipoDecisionesList', 'decisionesList', 'apelacionList', 'idEstadoList', 'idMotivoCitacionList'))
             ->with('i', (request()->input('page', 1) - 1) * $comites->perPage());
     }
 

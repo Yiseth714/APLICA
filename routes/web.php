@@ -91,6 +91,7 @@ Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14']
 Route::get('/show1/{id}', [UserController::class, 'show1'])->middleware('auth')->name('users.show1');
 Route::get('/edit1/{id}', [UserController::class, 'edit1'])->middleware('auth')->name('users.edit1');
 Route::put('/users/user/{id}/update-cuenta', [UserController::class, 'updateCuenta'])->middleware('auth')->name('users.updateCuenta');
+// Route::post('/users/user/{id}/storeCuenta', [UserController::class, 'storeCuenta'])->middleware('auth')->name('users.storeCuenta');
 
 Route::get('/index1', [UserController::class, 'index1'])->middleware('auth')->name('users.index1');
 Route::get('/profile', [UserController::class, 'profile'])->middleware('auth')->name('users.profile');

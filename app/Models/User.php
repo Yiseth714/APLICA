@@ -86,8 +86,10 @@ class User extends Authenticatable
         return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
     }
 
-        public function updateCuenta(array $datos)
-        {
-            $this->updateCuenta($datos);
-        }
+    public function updateCuenta(array $datos)
+    {
+        $this->updateCuenta($datos);
+    }
+
+    
 }

@@ -65,7 +65,7 @@ class UserController extends Controller
     {
         $titulo = '';
         $users = new User();
-        $users->id_programa = Sql::getMaxId('users', 'id_usuario');
+        $users->id = Sql::getMaxId('users', 'id_usuario');
         $users->usermod_at = Auth::user()->id_usuario;
         $users->updated_at = date('Y-m-d h:i:s');
 
@@ -82,10 +82,10 @@ class UserController extends Controller
     {
         request()->validate(User::$rules);
 
-        $user = User::create($request->all());
-
-        return redirect()->route('users.index')
-            ->with('success', 'User created successfully.');
+        $users = User::create($request->all());
+        dd($users);
+        return redirect()->route('users.index1')
+            ->with('success', 'Usuario creado correctamente.');
     }
 
     /**
@@ -106,14 +106,14 @@ class UserController extends Controller
         $user = User::findOrFail($id);
 
         return view('user.show1', compact('user'));
-    }
+    }  //Función anclada al formulario show1
 
     public function edit1($id)
     {
         $user = User::find($id);
 
         return view('user.edit1', compact('user'));
-    }
+    }  //Función anclada al formulario edit1
     /**
      * Show the form for editing the specified resource.
      *

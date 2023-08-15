@@ -1,89 +1,38 @@
 @extends('layouts.app')
 
+@php
+    $titulo = 'FORMULARIO DE CREACIÓN DE UNA CUENTA';
+@endphp
+
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
-            <li class="breadcrumb-item">Gestión de Usuario</li>
-            <li class="breadcrumb-item active">Cuentas</li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+                <li class="breadcrumb-item">Gestión de Usuario</li>
+                <li class="breadcrumb-item active">Cuentas</li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
+    <!-- ============================================================== -->
     <section class="content container-fluid">
+        <div class="row">
+            <div class="col-md-12">
+                @includeif('partials.errors')
+                <div class="card card-default">
+                    <div class="card-body">
+                        <form method="POST" action="{{ route('user.store') }}" role="form"
+                            enctype="multipart/form-data">
+                            @csrf
+                            @include('user.form')
+                        </form>
 
-        @includeif('partials.errors')
-
-        <form method="POST" action="{{ url('/user') }}" role="form" enctype="multipart/form-data">
-            @csrf
-            <div class="card">
-                <div class="card-body">
-
-
-                    <div class="float-right">
-                        <button type="submit" class="btn btn-circle btn-success float-right mr-2" value="Guardar" title="Guardar"
-                            data-placement="left">
-                            <i class="fa fa-save"></i>
-                        </button>
-                    </div>
-                    <div class="float-right">
-                        <a href="{{ route('users.index1') }}" class="btn btn-circle btn-success float-right mr-2"
-                            title="Regresar" data-placement="left"><i class="fa fa-undo"></i></a>
-                    </div>
-
-                    <h4 class="card-title"><b>FORMULARIO DE CUENTAS DEL SISTEMA</b></h4>
-                    <h6 class="card-subtitle">Gestión de registro de cuentas en el sistema</h6>
-
-                    <div class="row">
-                        <!-- Row -->
-                        <div class="row p-t-20">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Id Cuenta</label>
-                                    {{ Form::text('id', $users->id_usuario, ['class' => 'form-control' . ($errors->has('id') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                                </div>
-                            </div>
-
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Nombre del titular de la cuenta</label>
-                                    {{ Form::text('name', $users->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), 'placeholder' => '', 'required' => 'required']) }}
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="row p-t-20">
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Correo Electrónico</label>
-                                    {{ Form::text('email', $users->email, ['class' => 'form-control' . ($errors->has('email') ? ' is-invalid' : ''), 'placeholder' => '', 'required' => 'required']) }}
-                                    {!! $errors->first('email', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-                                </div>
-                            </div>
-
-
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label for="password">{{ __('Contraseña') }}</label>
-                                    <input id="password" type="password"
-                                        class="form-control @error('password') is-invalid @enderror" name="password"
-                                        required autocomplete="new-password">
-
-                                    @error('password')
-                                        <span class="invalid-feedback" role="alert">
-                                            <strong>{{ $message }}</strong>
-                                        </span>
-                                    @enderror
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
-        </form>
+        </div>
     </section>
 @endsection

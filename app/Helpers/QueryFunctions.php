@@ -78,11 +78,16 @@ class QueryFunctions
     {
         return Fichaacademica::select('finicio')->distinct()->get();
     }
-
+    
     public function getFechasFin()
     {
         return Fichaacademica::select('ffin')->distinct()->get();
     }
+    
+    public function getFichasNovedades($table1)
+    {
+        return Fichaacademica::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }    // ORGANIZAR FILTRO DE FICHAS
 
     public function getGrupos()
     {
@@ -164,10 +169,6 @@ class QueryFunctions
         return Novedade::select('justificacion')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
     
-    public function getFichasNovedades($table1)
-    {
-        return Fichaacademica::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }    // ORGANIZAR FILTRO DE FICHAS
 
     public function getUrl()
     {
@@ -177,11 +178,6 @@ class QueryFunctions
     public function getNombreDocumento()
     {
         return Documento::all();
-    }
-
-    public function getComites()
-    {
-        return Comite::all();
     }
 
     public function getAgendas()
@@ -217,5 +213,50 @@ class QueryFunctions
     public function getArticulosReglamentos($class, $table)
     {
         return Reglamento::select('articulo')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getComites()
+    {
+        return Comite::all();
+    }
+
+    public function getFechaInicioComites()
+    {
+        return Comite::select('finicio');
+    }
+
+    public function getFechaFinComites()
+    {
+        return Comite::select('ffin');
+    }
+
+    public function getDescargosComites()
+    {
+        return Comite::select('descargos');
+    }
+
+    public function getIdTipoDecisionComites()
+    {
+        return Comite::select('id_tipo_decision');
+    }
+
+    public function getDecisionComites()
+    {
+        return Comite::select('decision');
+    }
+
+    public function getApelacionComites()
+    {
+        return Comite::select('apelacion');
+    }
+
+    public function getIdEstadoComites()
+    {
+        return Comite::select('id_estado_comite');
+    }
+
+    public function getIdMotivoCitacionComites()
+    {
+        return Comite::select('id_motivo_citacion');
     }
 }
