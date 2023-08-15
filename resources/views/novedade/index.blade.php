@@ -60,7 +60,6 @@
                                     <th><b>Ficha</b></th>
                                     <th><b>Asistencia</b></th>
                                     <th><b>Usuario</b></th>
-                                    <th><b>Justificacion</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
                                     <th></th>
@@ -96,17 +95,16 @@
                                         <td>{{ $novedade->asistencia->id_ficha_academica }}</td>
                                         <td>{{ $novedade->asistencia->fecha }}</td>
                                         <td>{{ $novedade->id_usuario }}</td>
-                                        <td>{{ $novedade->justificacion }}</td>
                                         <td>{{ $novedade->usermod_at }}</td>
                                         <td>{{ $novedade->status_at }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('novedades.show', $novedade->id_novedad) }}"><i
                                                         class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('novedades.edit', $novedade->id_novedad) }}"><i
                                                         class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
                                                     onClick="updateStatus('updateStatusNove', {{ $novedade->id_novedad }})"><i
                                                         class="fa fa-fw fa-trash"
