@@ -331,6 +331,7 @@ class FichaacademicaController extends Controller
                     DB::statement("UPDATE fichaacademicas SET status_at = 'A' WHERE id_ficha_academica  = $ficha_existente");
                 }
             }
+
             return redirect()->route('fichaacademicas.index')->with('success', 'Actualización de formato DF-14 exitos');
         } catch (\Throwable $th) {
             return redirect::back()->with('error', 'Error al cargar DF-14' . $th->getMessage())->withInput();
