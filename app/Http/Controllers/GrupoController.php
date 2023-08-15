@@ -37,6 +37,9 @@ class GrupoController extends Controller
         $gruposList             = $this->queryFunctions->getGrupos();
         $usuariosList           = $this->queryFunctions->getUsuariosGrupos($class, $table);
 
+        $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+        ->pluck('nombre_completo', 'id_usuario');
+
         $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $grupo              = isset($_GET['id_grupo']) ? $_GET['id_grupo'] : '';
