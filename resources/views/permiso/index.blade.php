@@ -73,10 +73,10 @@
                                             <div style="text-align:right">
                                                 <a href="{{ route('permisos.show', $permiso->id_permiso) }}"><i
                                                         class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('permisos.edit', $permiso->id_permiso) }}"><i
                                                         class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
                                                     onClick="updateStatus('updateStatusPerm', {{ $permiso->id_permiso }})"><i
                                                         class="fa fa-fw fa-trash"

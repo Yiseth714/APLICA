@@ -56,7 +56,6 @@
                                     <th><b>Id</b></th>
                                     <th><b>Area</b></th>
                                     <th><b>Programa</b></th>
-                                    <th><b>Descripción</b></th>
                                     <th><b>Coordinador</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
@@ -69,7 +68,6 @@
                                         <td><b>{{ $programa->id_programa }}<b></td>
                                         <td>{{ $programa->area->nombre }}</td>
                                         <td>{{ $programa->nombre }}</td>
-                                        <td>{{ $programa->descripcion }}</td>
                                         <td>{{ $programa->coordinador }}</td>
                                         <td>{{ $programa->usermod_at }}</td>
                                         <td>{{ $programa->status_at }}</td>
@@ -77,10 +75,10 @@
                                             <div style="text-align:right">
                                                 <a href="{{ route('programas.show', $programa->id_programa) }}"><i
                                                         class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('programas.edit', $programa->id_programa) }}"><i
                                                         class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
                                                     onClick="updateStatus('updateStatusProg', {{ $programa->id_programa }})"><i
                                                         class="fa fa-fw fa-trash"

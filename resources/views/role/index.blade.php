@@ -74,10 +74,10 @@
                                             <div style="text-align:right">
                                                 <a href="{{ route('roles.show', $role->id_rol) }}"><i
                                                         class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('roles.edit', $role->id_rol) }}"><i
                                                         class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#20c997;"></i></a>
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
                                                     onClick="updateStatus('updateStatusRole', {{ $role->id_rol }})"><i
                                                         class="fa fa-fw fa-trash"

@@ -31,7 +31,7 @@ class Grupo extends Model
 		'status_at' => 'required',
     ];
 
-    protected $perPage = 500;
+    protected $perPage = 200;
 
     /**
      * Attributes that should be mass-assignable.
