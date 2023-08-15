@@ -36,6 +36,7 @@ class Novedade extends Model
 		'id_asistencia' => 'required',
 		'id_usuario' => 'required',
 		'justificacion' => 'required',
+        'file' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
@@ -47,7 +48,7 @@ class Novedade extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_novedad','id_tipo_novedad','categoria','id_asistencia','id_usuario','justificacion','usermod_at','status_at'];
+    protected $fillable = ['id_novedad','id_tipo_novedad','categoria','id_asistencia','id_usuario','justificacion','url','usermod_at','status_at'];
 
 
     /**

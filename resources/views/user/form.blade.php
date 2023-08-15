@@ -13,17 +13,15 @@
     <div class="row p-t-20">
         <div class="col-md-6">
             <div class="form-group">
+                <label>Id Cuenta</label>
+                {{ Form::text('id', $users->id, ['class' => 'form-control' . ($errors->has('id') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
                 <label>Id Usuario</label>
                 {{ Form::text('id_usuario', $users->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Nombre del titular de la cuenta</label>
-                {{ Form::text('name', $users->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('name', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
@@ -31,12 +29,21 @@
     <div class="row p-t-20">
         <div class="col-md-6">
             <div class="form-group">
+                <label>Nombre del titular de la cuenta</label>
+                {{ Form::text('name', $users->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('name', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="form-group">
                 <label>Correo Electrónico</label>
                 {{ Form::text('email', $users->email, ['class' => 'form-control' . ($errors->has('email') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('email', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
+    </div>
 
+    <div class="row p-t-20">
         <div class="col-md-6">
             <div class="form-group">
                 <label for="password">{{ __('Contraseña') }}</label>
