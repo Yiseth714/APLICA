@@ -60,7 +60,6 @@
                                     <th><b>Programa</b></th>
                                     <th><b>Inicio</b></th>
                                     <th><b>Fin</b></th>
-                                    <th><b>Descripción</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
                                     <th></th>
@@ -73,7 +72,6 @@
                                         <td>{{ $fichaacademica->programa->nombre }}</td>
                                         <td>{{ $fichaacademica->finicio }}</td>
                                         <td>{{ $fichaacademica->ffin }}</td>
-                                        <td>{{ $fichaacademica->descripcion }}</td>
                                         <td>{{ $fichaacademica->usermod_at }}</td>
                                         <td>{{ $fichaacademica->status_at }}</td>
                                         <td>

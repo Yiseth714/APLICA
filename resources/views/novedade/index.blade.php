@@ -60,7 +60,6 @@
                                     <th><b>Ficha</b></th>
                                     <th><b>Asistencia</b></th>
                                     <th><b>Usuario</b></th>
-                                    <th><b>Justificacion</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
                                     <th></th>
@@ -96,7 +95,6 @@
                                         <td>{{ $novedade->asistencia->id_ficha_academica }}</td>
                                         <td>{{ $novedade->asistencia->fecha }}</td>
                                         <td>{{ $novedade->id_usuario }}</td>
-                                        <td>{{ $novedade->justificacion }}</td>
                                         <td>{{ $novedade->usermod_at }}</td>
                                         <td>{{ $novedade->status_at }}</td>
                                         <td>
