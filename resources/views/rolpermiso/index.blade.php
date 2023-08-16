@@ -17,7 +17,7 @@
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
             <li class="breadcrumb-item"><strong>Gestión de Usuarios</strong></li>
-            <li class="breadcrumb-item active">Configuración Permiso</li>
+            <li class="breadcrumb-item active"><strong>Configuración Permiso</strong></li>
         </ol>
     </div>
 </div>

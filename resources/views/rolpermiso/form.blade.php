@@ -9,7 +9,7 @@
 
 <div class="row">
     <!-- Row -->
-    <div class="row p-t-20">
+    {{-- <div class="row p-t-20"> --}}
         <div class="col-md-6">
             <div class="form-group">
                 <label>Registro</label>
@@ -22,9 +22,9 @@
                 <label></label>
             </div>
         </div>
-    </div>
+    {{-- </div> --}}
     <!--row-->
-    <div class="row p-t-20">
+    {{-- <div class="row p-t-20"> --}}
         <div class="col-md-6">
             <div class="form-group">
                 <label>Perfil / Rol</label>
@@ -40,7 +40,7 @@
                 {!! $errors->first('id_permiso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div> 
-    </div>
+    {{-- </div> --}}
 
 
     <!--/title table-->
@@ -48,7 +48,7 @@
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
     <hr>
-    <div class="row">
+    {{-- <div class="row"> --}}
         <div class="col-md-6">
             <div class="form-group">
                 <label>Creado</label>
@@ -61,9 +61,9 @@
                 {{ Form::text('updated_at', $rolpermiso->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             </div>
         </div>
-    </div>
+    {{-- </div> --}}
     <!--/row-->
-    <div class="row">
+    {{-- <div class="row"> --}}
         <div class="col-md-6">
             <div class="form-group">
                 <label>Modificado</label>
@@ -76,6 +76,6 @@
                 {{ Form::text('status_at', $rolpermiso->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             </div>
         </div>
-    </div>
+    {{-- </div> --}}
 </div>
 
