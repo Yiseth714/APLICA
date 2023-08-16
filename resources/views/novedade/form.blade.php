@@ -30,7 +30,7 @@
     </div>
 
     <div class="row p-t-20">
-        <div class="col-md-6">
+        <div class="col-md-4">
             <div class="form-group">
                 <label>Categoria</label>
                 {{ Form::select('categoria', ['E' => 'E (Excusa)', 'F' => 'F (Falta)', 'R' => 'R (Retraso)', 'O' => 'O (Observación)'], $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
@@ -38,11 +38,17 @@
             </div>
             
         </div>
-        <div class="col-md-6">
+        <div class="col-md-4">
+            <div class="form-group">
+                <label>Ficha</label>
+                <input type="text" class="form-control" id="id_ficha_academica" name="id_ficha_academica" value="" />
+            </div>
+            
+        </div>
+        <div class="col-md-4">
             <div class="form-group">
                 <label>Asistencia para el día</label>
-                {{ Form::date('id_asistencia', $novedade->id_asistencia, ['class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_asistencia', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                <input type="date" class="form-control" id="fechadia" name="fechadia" value="" />
             </div>
         </div>
     </div>
@@ -85,7 +91,6 @@
             </div>
         </div>  
     </div>
-    
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>

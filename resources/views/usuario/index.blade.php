@@ -58,9 +58,6 @@
                                     <th><b>Rol</b></th>
                                     <th><b>Nombre</b></th>
                                     <th><b>Apellidos</b></th>
-                                    <th><b>Correo</b></th>
-                                    <th><b>Telefono</b></th>
-                                    <th><b>Direccion</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
                                     <th></th>
@@ -73,9 +70,6 @@
                                         <td>{{ $usuario->role->nombre }}</td>
                                         <td>{{ $usuario->nombre }}</td>
                                         <td>{{ $usuario->apellido }}</td>
-                                        <td>{{ $usuario->correo }}</td>
-                                        <td>{{ $usuario->telefono }}</td>
-                                        <td>{{ $usuario->direccion }}</td>
                                         <td>{{ $usuario->usermod_at }}</td>
                                         <td>{{ $usuario->status_at }}</td>
                                         <td>
