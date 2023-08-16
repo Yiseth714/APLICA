@@ -321,18 +321,35 @@ class FichaacademicaController extends Controller
                         DB::statement("INSERT INTO grupos (id_grupo, id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
                                     SELECT 0, B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
                                     FROM ficha_import A
-                                    INNER JOIN fichaacademicas B ON B.id_ficha_academica = A.FICHA
+                                    INNER JOIN fichaacademicas B ON B.id_ficha_academica = $nueva_ficha
                                     WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = $id_usuario_grupo ");
                     }
                 }
             }
+
             if (!empty($ficha_existentes)) {
                 foreach ($ficha_existentes as $ficha_existente) {
-                    DB::statement("UPDATE fichaacademicas SET status_at = 'A' WHERE id_ficha_academica  = $ficha_existente");
+                    // En esta variable almaceno los aprendices del import que estan en el sistema y los posibles nuevos integrantes 
+                    $aprendices_ficha_existente_import = DB::table("ficha_import")->where('FICHA', $ficha_existente)->pluck('NUMERO_DOCUMENTO');
+                    
+                    // traigo los aprendices de la ficha ya existente
+                    $aprendices_ficha_existente_sistema = DB::table("grupos")->where('id_ficha_academica', $ficha_existente)->distinct()->pluck('id_usuario');
+                    // traigo la diferencia entre estas dos fichas en funcion de los aprendices para solo añadir al grupo los aprendices que quedan como nuevos en la ficha.
+                    $aprendices_nuevos = $aprendices_ficha_existente_import ->diff($aprendices_ficha_existente_sistema);
+                    if (!empty($aprendices_nuevos)) {
+                        foreach ($aprendices_nuevos as $id_usuario_nuevo_grupo_existente) {
+                            DB::statement(" REPLACE INTO grupos (id_grupo, id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
+                                    SELECT 0, B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
+                                    FROM ficha_import A
+                                    INNER JOIN fichaacademicas B ON B.id_ficha_academica = $ficha_existente
+                                    WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = $id_usuario_nuevo_grupo_existente" );
+                        }
+                    }
                 }
             }
             return redirect()->route('fichaacademicas.index')->with('success', 'Actualización de formato DF-14 exitos');
         } catch (\Throwable $th) {
+            dd($th);
             return redirect::back()->with('error', 'Error al cargar DF-14' . $th->getMessage())->withInput();
         }
     }
