@@ -11,14 +11,14 @@
 <div class="row page-titles">
     <div class="col-md-12 align-self-center">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
-            <li class="breadcrumb-item">Gestión de Usuarios</li>
-            <li class="breadcrumb-item active">Usuarios</li>
+            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+            <li class="breadcrumb-item"><strong>Gestión de Usuarios</strong></li>
+            <li class="breadcrumb-item active"><strong>Usuarios</strong></li></li>
         </ol>
     </div>
 </div>
 <!-- ============================================================== -->
-    <section class="content container-fluid">
+    {{-- <section class="content container-fluid"> --}}
         <div class="row">
             <div class="col-md-12">
                 @includeif('partials.errors')
@@ -32,5 +32,5 @@
                 </div>
             </div>
         </div>
-    </section>
+    {{-- </section> --}}
 @endsection
