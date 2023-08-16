@@ -95,61 +95,6 @@ class NovedadeController extends Controller
         return view('novedade.index', compact('fichasAcademicasList', 'usuariosList', 'asisteciasNovedadesList', 'categoriasNovedadesList', 'tipoNovedadList', 'novedades', 'novedadesList', 'userModAtList'))->with('i', (request()->input('page', 1) - 1) * $novedades->perPage());
     }
 
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    // public function create()
-    // {
-    //     $titulo = '';
-    //     $novedade = new Novedade();
-    //     $documento->url = 'url';
-    //     $novedade->id_novedad = Sql::getMaxId('novedades', 'id_novedad');
-    //     $novedade->usermod_at = Auth::user()->id_usuario;
-    //     $novedade->updated_at = date('Y-m-d h:i:s');
-    //     $novedade->status_at = 'A';
-    //     $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
-    //     $asistencia = Asistencia::pluck('id_ficha_academica', 'id_asistencia');
-
-    //     // dd($novedade);
-    //     return view('novedade.create', compact('novedade', 'tiponovedade', 'asistencia', 'documento'));
-    // }
-
-    // /**
-    //  * Store a newly created resource in storage.
-    //  *
-    //  * @param  \Illuminate\Http\Request $request
-    //  * @return \Illuminate\Http\Response
-    //  */
-    // public function store(Request $request)
-    // {
-    //     $urlFile = '';
-
-    //     if ($request->hasFile('file')) {
-    //         $urlFile = $request->file('file')->store('uploads/documentos', 'public');
-    //     } 
-
-    //     Novedade::create([
-    //         'id_novedad' => $request->id_novedad,
-    //         'id_tipo_novedad' => $request->id_tipo_novedad,
-    //         'categoria' => $request->categoria,
-    //         'id_asistencia' => $request->id_asistencia,
-    //         'id_usuario' => $request->id_usuario,
-    //         'justificacion' => $request->justificacion,
-    //         'url' => $urlFile,
-    //         'created_at' => Auth::user()->id_usuario,
-    //         'usermod_at' => Auth::user()->id_usuario,
-    //         'status_at' => $request->status_at,
-    //         'updated_at' => date('Y-m-d h:i:s'),
-
-    //         // Resto de los campos del documento
-    //     ]);
-    //     // request()->validate(Novedade::$rules);
-    //     // $novedade = Novedade::create($request->all());
-    //     return redirect()->route('novedades.index')->with('success', 'Novedad creada correctamente.');
-    // }
-
     public function create()
     {
         $titulo = '';
@@ -206,7 +151,11 @@ class NovedadeController extends Controller
     public function show($id_novedad)
     {
         $novedade = Novedade::where('id_novedad', '=', $id_novedad)->firstOrFail();
-        return view('novedade.show', compact('novedade'));
+
+        $asis_nove = Asistencia::selectRaw("CONCAT(id_asistencia, ' - ', fecha, ' ', hinicio, ' / ', hfin) AS asistenciaDia, id_asistencia")
+            ->pluck('asistenciaDia', 'id_asistencia');
+
+        return view('novedade.show', compact('novedade', 'asis_nove'));
     }
 
     /**
@@ -221,7 +170,8 @@ class NovedadeController extends Controller
         $novedade = Novedade::where('id_novedad', '=', $id_novedad)->firstOrFail();
         $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
         $asistencia = Asistencia::pluck('id_ficha_academica', 'id_asistencia');
-        return view('novedade.edit', compact('novedade', 'tiponovedade', 'asistencia'));
+        $documento = Documento::pluck('url', 'id_documento');
+        return view('novedade.edit', compact('novedade', 'tiponovedade', 'asistencia', 'documento'));
     }
 
     /**
