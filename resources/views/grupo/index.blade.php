@@ -16,7 +16,7 @@
 <div class="row page-titles">
     <div class="col-md-12 align-self-center">
         <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
             <li class="breadcrumb-item">Asistencia</li>
             <li class="breadcrumb-item active">Grupos</li>
         </ol>
@@ -68,7 +68,7 @@
                                     <tr>
                                         <td><b>{{ $grupo->id_grupo }}</b></td>
                                         <td>{{ $grupo->id_ficha_academica }}</td>
-                                        <td>{{ $grupo->id_usuario }}</td>
+                                        <td>{{ $grupo->usuario->id_usuario }} - {{ $grupo->usuario->nombre }} {{ $grupo->usuario->apellido }} </td>
                                         <td>{{ $grupo->usermod_at }}</td>
                                         <td>{{ $grupo->status_at }}</td>
                                         <td>

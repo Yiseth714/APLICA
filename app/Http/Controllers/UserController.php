@@ -36,13 +36,13 @@ class UserController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
-    {
-        $users = User::where('status_at', 'A')->paginate();
+    // public function index()
+    // {
+    //     $users = User::where('status_at', 'A')->paginate();
 
-        return view('user.index', compact('users'))
-            ->with('i', (request()->input('page', 1) - 1) * $users->perPage());
-    }
+    //     return view('user.index', compact('users'))
+    //         ->with('i', (request()->input('page', 1) - 1) * $users->perPage());
+    // }
 
     /**
      * Display a listing of the resource.
@@ -199,7 +199,7 @@ class UserController extends Controller
     {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
-            User::where('id_usuario', '=', $id)->update(array('status_at' => 'B'));
+            User::where('id', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('usuarios.index')->with('success', 'Usuario Inactivado correctamente');
     }
