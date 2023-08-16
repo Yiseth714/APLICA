@@ -18,7 +18,7 @@
     </div>
 </div>
 <!-- ============================================================== -->
-    <section class="content container-fluid">
+    {{-- <section class="content container-fluid"> --}}
 
         @includeif('partials.errors')
         <form method="POST" action="{{ route('rolpermisos.update', $rolpermiso->id) }}"  role="form" enctype="multipart/form-data">
@@ -31,5 +31,5 @@
             </div>
         </form>
 
-    </section>
+    {{-- </section> --}}
 @endsection

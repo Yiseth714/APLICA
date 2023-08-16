@@ -142,7 +142,7 @@
 
                     <div class="row">
                         <!-- Row -->
-                        <div class="row p-t-20">
+                        {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Correo Electrónico</label>
@@ -156,9 +156,9 @@
                                     {{ Form::text('id_usuario', $user->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                                 </div>
                             </div>
-                        </div>
+                        {{-- </div> --}}
 
-                        <div class="row p-t-20">
+                        {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Nombre y Apellidos</label>
@@ -178,7 +178,7 @@
                                     @enderror
                                 </div>
                             </div>
-                        </div>
+                        {{-- </div> --}}
 
                     </div>
                 </div>
@@ -202,7 +202,7 @@
 
                     <div class="row">
                         <!-- Row -->
-                        <div class="row p-t-20">
+                        {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Nueva Contraseña (opcional)</label>
@@ -216,12 +216,11 @@
                                     <input type="password" name="password_confirmation" class="form-control">
                                 </div>
                             </div>
-                        </div>
+                        {{-- </div> --}}
                     </div>
                 </div>
             </div>
         </form>
-
     </section>
 @endsection
 

@@ -31,9 +31,7 @@
                             data-placement="left"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                         <!--este incluye el modal creado en la carpeta filtros-->
-
                     </div>
-
 
                     <h4 class="card-title"><b>FORMULARIO DE USUARIOS</b></h4>
                     <h6 class="card-subtitle">Gestión de usuarios registrados en el sistema</h6>
