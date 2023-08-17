@@ -12,13 +12,13 @@
     <div class="col-md-12 align-self-center">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item">Asistencia</li>
-            <li class="breadcrumb-item active">Grupos</li>
+            <li class="breadcrumb-item"><strong>Asistencia</strong></li>
+            <li class="breadcrumb-item active"><strong>Grupos</strong></li>
         </ol>
     </div>
 </div>
 <!-- ============================================================== -->
-    <section class="content container-fluid">
+    {{-- <section class="content container-fluid"> --}}
 
         @includeif('partials.errors')
         <form method="POST" action="{{ route('grupos.update', $grupo->id_grupo) }}" role="form"
@@ -31,7 +31,6 @@
                 </div>
             </div>
         </form>
-
-    </section>
+    {{-- </section> --}}
 @endsection
 

@@ -17,31 +17,31 @@
             </div>
         </div>
 
-        <div class="col-md-6">
-            <div class="form-group">
-                <label></label>
+        {{-- </div> --}}
+        <!--row-->
+        {{-- <div class="row p-t-20"> --}}
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Perfil / Rol</label>
+                    {{ Form::select('id_rol', $roles, $rolpermiso->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                    {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                </div>
             </div>
-        </div>
-    {{-- </div> --}}
-    <!--row-->
-    {{-- <div class="row p-t-20"> --}}
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Perfil / Rol</label>
-                {{ Form::select('id_rol', $roles, $rolpermiso->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label>Permiso</label>
+                    {{ Form::select('id_permiso', $permisos, $rolpermiso->id_permiso, ['class' => 'form-control' . ($errors->has('id_permiso') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                    {!! $errors->first('id_permiso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                </div>
+            </div> 
+            {{-- </div> --}}
+            
+            <div class="col-md-6">
+                <div class="form-group">
+                    <label></label>
+                </div>
             </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Permiso</label>
-                {{ Form::select('id_permiso', $permisos, $rolpermiso->id_permiso, ['class' => 'form-control' . ($errors->has('id_permiso') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_permiso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
-        </div> 
-    {{-- </div> --}}
-
 
     <!--/title table-->
     <div class="card-header bg-success">
