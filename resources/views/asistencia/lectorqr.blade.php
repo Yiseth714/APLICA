@@ -19,7 +19,6 @@
                         <label> Coloca el codigo QR que aparece en tu carnet frente a la camara de lectura</label>
                         <h6 class="card-title">(QR)</h6>
 
-                       
                         <video id="preview"></video>
                         
                     </div>

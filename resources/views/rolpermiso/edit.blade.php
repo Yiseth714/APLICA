@@ -13,13 +13,12 @@
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
             <li class="breadcrumb-item"><strong>Gestión de Usuarios</strong></li>
-            <li class="breadcrumb-item active">Configuración Permiso</li>
+            <li class="breadcrumb-item active"><strong>Configuración Permiso</strong></li>
         </ol>
     </div>
 </div>
 <!-- ============================================================== -->
-    <section class="content container-fluid">
-
+    {{-- <section class="content container-fluid"> --}}
         @includeif('partials.errors')
         <form method="POST" action="{{ route('rolpermisos.update', $rolpermiso->id) }}"  role="form" enctype="multipart/form-data">
             <div class="card ">
@@ -31,5 +30,5 @@
             </div>
         </form>
 
-    </section>
+    {{-- </section> --}}
 @endsection
