@@ -12,13 +12,13 @@
     <div class="col-md-12 align-self-center">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item">Asistencia</li>
-            <li class="breadcrumb-item active">Fichas Académicas</li>
+            <li class="breadcrumb-item"><strong>Asistencia</strong></li>
+            <li class="breadcrumb-item active"><strong>Fichas Académicas</strong></li>
         </ol>
     </div>
 </div>
 <!-- ============================================================== -->
-    <section class="content container-fluid">
+    {{-- <section class="content container-fluid"> --}}
         <div class="row">
             <div class="col-md-12">
                 @includeif('partials.errors')
@@ -33,5 +33,5 @@
                 </div>
             </div>
         </div>
-    </section>
+    {{-- </section> --}}
 @endsection

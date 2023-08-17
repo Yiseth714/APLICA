@@ -9,28 +9,28 @@
 @endphp
 
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item">Asistencia</li>
-            <li class="breadcrumb-item active">Fichas Académicas</li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item">Asistencia</li>
+                <li class="breadcrumb-item active">Fichas Académicas</li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
+    <!-- ============================================================== -->
     <div class="row">
         <div class="col-12">
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        
                         <a href="{{ route('fichaacademicas.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="left" title="Crear nueva ficha"><i class="fa fa-fw fa-file"></i></a>
-                            <a href="{{route('importDf14')}}" class="btn btn-circle btn-success float-right mr-2" data-placement="left" title="Cargar Df14"><i class="fa fa-upload"></i></a>
+                        <a href="{{ route('importDf14') }}" class="btn btn-circle btn-success float-right mr-2"
+                            data-placement="left" title="Cargar Df14"><i class="fa fa-upload"></i></a>
                         @include('general.filtros.index')
                     </div>
 
@@ -52,7 +52,7 @@
 
 
                     <div class="table-responsive m-t-40">
-                        <table  id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
@@ -65,7 +65,7 @@
                                     <th></th>
                                 </tr>
                             </thead>
-                            <tbody >
+                            <tbody>
                                 @foreach ($fichaacademicas as $fichaacademica)
                                     <tr>
                                         <td><b>{{ $fichaacademica->id_ficha_academica }}</b></td>

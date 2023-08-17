@@ -9,6 +9,7 @@ use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
+use App\Models\Usuario;
 
 /**
  * Class AsistenciaController
@@ -79,7 +80,7 @@ class AsistenciaController extends Controller
             ->when($asistencia, function ($query) use ($asistencia) {
                 return $query->orWhere('id_asistencia', $asistencia);
             })
-            
+
             ->where('status_at', 'A')
             ->paginate();
 
@@ -95,15 +96,20 @@ class AsistenciaController extends Controller
     {
         $titulo = '';
         $asistencia = new Asistencia();
-        $asistencia->id_asistencia = Sql::getMaxId('asistencias', 'id_asistencia'); 
+        $asistencia->id_asistencia = Sql::getMaxId('asistencias', 'id_asistencia');
         $asistencia->usermod_at = Auth::user()->id_usuario;
         $asistencia->updated_at = date('Y-m-d h:i:s');
         $asistencia->status_at = 'A';
         $data_group = [];
-        return view('asistencia.create', compact('asistencia', 'data_group'));
+
+        $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
+        return view('asistencia.create', compact('asistencia', 'data_group', 'instructores'));
     }
 
-    
+
     /**
      * 
      * @return \Illuminate\Http\Response
@@ -117,17 +123,17 @@ class AsistenciaController extends Controller
         $nota = $data['value_note'];
 
         $data_query = [
-            'id_asistencia'=>$id_asistencia,
-            'id_usuario'=>$id_usuario,
-            'nota'=>$nota
+            'id_asistencia' => $id_asistencia,
+            'id_usuario' => $id_usuario,
+            'nota' => $nota
         ];
 
-        Sql::updateAsistence($data_query); 
+        Sql::updateAsistence($data_query);
 
         echo json_encode($data_query);
     }
 
-  
+
     /**
      * 
      * @return \Illuminate\Http\Response
@@ -165,48 +171,48 @@ class AsistenciaController extends Controller
                     # code...
                     break;
             }
-        
+
             $data_query = [
-                'id_asistencia'=>$id_asistencia,
-                'fecha_hora'=>$fecha_hora,
-                'id_usuario'=>$id_usuario,
-                'id_ambiente'=>$id_ambiente,
-                'participo'=>$participo,
-                'retardo'=>$retardo,
-                'excusa'=>$excusa,
-                'falto'=>$falto,
-                'nota'=>$nota
+                'id_asistencia' => $id_asistencia,
+                'fecha_hora' => $fecha_hora,
+                'id_usuario' => $id_usuario,
+                'id_ambiente' => $id_ambiente,
+                'participo' => $participo,
+                'retardo' => $retardo,
+                'excusa' => $excusa,
+                'falto' => $falto,
+                'nota' => $nota
             ];
 
             if ($data['check_status'] == 'true') {
-                Sql::createAsistence($data_query); 
-            }else{
-                Sql::deleteAsistence($data_query); 
-            
+                Sql::createAsistence($data_query);
+            } else {
+                Sql::deleteAsistence($data_query);
             }
-        }elseif(isset($data['flag_qr'])){
+        } elseif (isset($data['flag_qr'])) {
             $data_query = [
-                'id_asistencia'=>$id_asistencia,
-                'fecha_hora'=>$fecha_hora,
-                'id_usuario'=>$id_usuario,
-                'id_ambiente'=>$id_ambiente,
-                'participo'=>'1',
-                'retardo'=>$retardo,
-                'excusa'=>$excusa,
-                'falto'=>$falto,
-                'nota'=>$nota
+                'id_asistencia' => $id_asistencia,
+                'fecha_hora' => $fecha_hora,
+                'id_usuario' => $id_usuario,
+                'id_ambiente' => $id_ambiente,
+                'participo' => '1',
+                'retardo' => $retardo,
+                'excusa' => $excusa,
+                'falto' => $falto,
+                'nota' => $nota
             ];
-            Sql::createAsistence($data_query); 
+            Sql::createAsistence($data_query);
         }
         echo json_encode($data_query);
     }
 
-    public function getNoteIdUser(){
+    public function getNoteIdUser()
+    {
         $data = $_POST;
         $id_asistencia = $data['id_asistencia'];
         $id_usuario = $data['id_cedula'];
         $data_group = Sql::getNoteIdUser($id_asistencia, $id_usuario);
-        $data_res['detail']=[];
+        $data_res['detail'] = [];
         if (!empty($data_group)) {
             $data_res['detail'] = $data_group[0]->nota;
         }
@@ -233,12 +239,17 @@ class AsistenciaController extends Controller
      */
     public function show($id_asistencia)
     {
-        
+
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
         $id_ficha = $asistencia->id_ficha_academica;
         $data_group = Sql::getGroup($id_ficha);
 
-        return view('asistencia.show', compact('asistencia', 'data_group'));
+        $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
+
+        return view('asistencia.show', compact('asistencia', 'data_group', 'instructores'));
     }
 
     /**
@@ -253,7 +264,12 @@ class AsistenciaController extends Controller
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
         $id_ficha = $asistencia->id_ficha_academica;
         $data_group = Sql::getGroup($id_ficha);
-        return view('asistencia.edit', compact('asistencia', 'data_group'));
+
+        $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
+        return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores'));
     }
 
     /**
@@ -268,7 +284,7 @@ class AsistenciaController extends Controller
         request()->validate(Asistencia::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
-        
+
         $datosForm = request()->except(['_token', '_method']);
         Asistencia::where('id_asistencia', '=', $id_asistencia)->update($datosForm);
         return redirect()->route('asistencias.index')->with('success', 'Asistencia actualizada correctamente');
@@ -285,13 +301,39 @@ class AsistenciaController extends Controller
         return redirect()->route('asistencias.index')->with('success', 'Asistencia deleted successfully');
     }
 
-    public function updateStatus(){
+    public function updateStatus()
+    {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
             Asistencia::where('id_asistencia', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('asistencias.index')->with('success', 'Asistencia inactiva correctamente');
-
     }
 
+    // public function getInstructoresSelect2(Request $request)
+    // {
+    //     $search = $request->input('q');
+
+    //     $data = Usuario::where('id_rol', 3) // ID del rol de instructor
+    //         ->where(function ($query) use ($search) {
+    //             $query->where('id_usuario', 'LIKE', '%' . $search . '%')
+    //                 ->orWhere('nombre', 'LIKE', '%' . $search . '%')
+    //                 ->orWhere('apellido', 'LIKE', '%' . $search . '%');
+    //         })
+    //         ->paginate(20);
+
+    //     // Resto del código ...
+    // }
+
+    // public function getInstructorSelect2(Request $request)
+    // {
+    //     $id = $request->input('id');
+    //     $item = Usuario::find($id);
+
+    //     if ($item) {
+    //         return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]);
+    //     }
+
+    //     return response()->json(null);
+    // }
 }

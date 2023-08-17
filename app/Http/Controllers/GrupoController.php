@@ -86,6 +86,7 @@ class GrupoController extends Controller
         $usuarios = Usuario::where('id_usuario', $grupo->id_usuario)->first();
         $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
+            
         return view('grupo.create', compact('grupo', 'usuario_grupo', 'usuarios'));
     }
 
