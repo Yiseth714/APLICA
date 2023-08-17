@@ -308,8 +308,32 @@ class FichaacademicaController extends Controller
                 ->pluck('FICHA');
             // Guardo las fichas que no existen en ua variable
             $ficha_no_exsistente = $id_ficha_df14->diff($id_ficha_academica);
-            // Guarda los elementos que existen en una variable  
-            $ficha_existentes = $id_ficha_df14->intersect($id_ficha_academica);
+            if (!empty($id_ficha_academica)) {
+                foreach ($id_ficha_academica as $ficha_existente) {
+                    // En esta variable almaceno los aprendices del import que estan en el sistema y los posibles nuevos integrantes
+                    $aprendices_ficha_existente_import = DB::table("ficha_import")->where('FICHA', $ficha_existente)->distinct()->pluck('NUMERO_DOCUMENTO');
+                    //traigo los aprendices de la ficha ya existente
+                    $aprendices_ficha_existente_sistema = DB::table("grupos")->where('id_ficha_academica', $ficha_existente)->distinct()->pluck('id_usuario');
+                    // traigo la diferencia entre estas dos fichas en funcion de los aprendices para solo añadir al grupo los aprendices que quedan como nuevos en la ficha.
+                    $aprendices_nuevos = $aprendices_ficha_existente_import->diff($aprendices_ficha_existente_sistema);
+                    if (!empty($aprendices_nuevos)) {
+                        foreach ($aprendices_nuevos as $id_usuario_nuevo_grupo_existente) {
+                            $exists = DB::table('grupos')
+                                ->where('id_usuario', $id_usuario_nuevo_grupo_existente)
+                                ->where('id_ficha_academica', $ficha_existente)
+                                ->exists();
+                            if (!$exists) {
+                                DB::statement("INSERT INTO grupos (id_grupo, id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
+                                SELECT 0, B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
+                                FROM ficha_import A
+                                INNER JOIN fichaacademicas B ON B.id_ficha_academica = A.FICHA
+                                WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = $id_usuario_nuevo_grupo_existente");
+                            }
+                        }
+                    }
+                }
+            }
+
             if (!empty($ficha_no_exsistente)) {
                 foreach ($ficha_no_exsistente as $nueva_ficha) {
                     // Sentencia SQL para la cracion de una nueva ficha dentro del sistema.
@@ -317,6 +341,7 @@ class FichaacademicaController extends Controller
                     SELECT DISTINCT FICHA, CODIGO_PROGRAMA, now(), now(), PROGRAMA, '75084677', 'A', now(), now()  FROM ficha_import WHERE FICHA = $nueva_ficha");
                     // traigo todos los aprendices de la ficha que creé y los almaceno en una colleccion
                     $aprendices_ficha_nueva = DB::table("ficha_import")->where('FICHA', $nueva_ficha)->pluck('NUMERO_DOCUMENTO');
+
                     foreach ($aprendices_ficha_nueva as $id_usuario_grupo) {
                         DB::statement("INSERT INTO grupos (id_grupo, id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
                                     SELECT 0, B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
@@ -326,13 +351,9 @@ class FichaacademicaController extends Controller
                     }
                 }
             }
-            if (!empty($ficha_existentes)) {
-                foreach ($ficha_existentes as $ficha_existente) {
-                    DB::statement("UPDATE fichaacademicas SET status_at = 'A' WHERE id_ficha_academica  = $ficha_existente");
-                }
-            }
             return redirect()->route('fichaacademicas.index')->with('success', 'Actualización de formato DF-14 exitos');
         } catch (\Throwable $th) {
+            dd($th);
             return redirect::back()->with('error', 'Error al cargar DF-14' . $th->getMessage())->withInput();
         }
     }
