@@ -9,6 +9,9 @@ use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
+use App\Models\Estadocomite;
+use App\Models\Motivocitacione;
+use App\Models\Tipodecisione;
 
 /**
  * Class ComiteController
@@ -36,7 +39,7 @@ class ComiteController extends Controller
         $ffinList               = $this->queryFunctions->getFechaFinComites($class, $table);
         $descargosList          = $this->queryFunctions->getDescargosComites($class, $table);
         $idTipoDecisionesList   = $this->queryFunctions->getIdTipoDecisionComites($class, $table);
-        $decisionesList         = $this->queryFunctions->getDecisionComites($class, $table);
+        $decisionList           = $this->queryFunctions->getDecisionComites($class, $table);
         $apelacionList          = $this->queryFunctions->getApelacionComites($class, $table);
         $idEstadoList           = $this->queryFunctions->getIdEstadoComites($class, $table);
         $idMotivoCitacionList   = $this->queryFunctions->getIdMotivoCitacionComites($class, $table);
@@ -91,7 +94,7 @@ class ComiteController extends Controller
             ->where('status_at', 'A')
             ->paginate();
 
-        return view('comite.index', compact('comites', 'finicioList', 'comitesList', 'ffinList', 'descargosList', 'userModAtList', 'idTipoDecisionesList', 'decisionesList', 'apelacionList', 'idEstadoList', 'idMotivoCitacionList'))
+        return view('comite.index', compact('comites', 'finicioList', 'comitesList', 'ffinList', 'descargosList', 'userModAtList', 'idTipoDecisionesList', 'decisionList', 'apelacionList', 'idEstadoList', 'idMotivoCitacionList'))
             ->with('i', (request()->input('page', 1) - 1) * $comites->perPage());
     }
 
@@ -102,8 +105,16 @@ class ComiteController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $comite = new Comite();
-        return view('comite.create', compact('comite'));
+        $comite->id_comite = Sql::getMaxId('comites', 'id_comite');
+        $comite->usermod_at = Auth::user()->id_usuario;
+        $comite->updated_at = date('Y-m-d h:i:s');
+        $comite->status_at = 'A';
+        $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
+        $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
+        $motivocitaciones = Motivocitacione::pluck('justificacion', 'id_motivo_citacion');
+        return view('comite.create', compact('comite', 'tipodecisiones', 'motivocitaciones', 'estadocomites'));
     }
 
     /**
