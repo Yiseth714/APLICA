@@ -39,7 +39,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Código Ficha</label>
-                                    {{ Form::text('id_ficha_academica', $fichaacademica->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('id_ficha_academica', $fichaacademica->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
 
@@ -56,14 +56,14 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Fecha Inicio</label>
-                                    {{ Form::date('finicio', $fichaacademica->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::date('finicio', $fichaacademica->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Fecha Fin</label>
-                                    {{ Form::date('ffin', $fichaacademica->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::date('ffin', $fichaacademica->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             {{-- </div> --}}
@@ -73,7 +73,7 @@
                                 <div class="form-group row">
                                     <label class="control-label text-left col-md-3">Descripción</label>
                                     <div class="col-md-12">
-                                        {{ Form::text('descripcion', $fichaacademica->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                        {{ Form::text('descripcion', $fichaacademica->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                     </div>
                                 </div>
                             </div>
@@ -117,13 +117,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Creado</label>
-                                    {{ Form::text('created_at', $fichaacademica->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('created_at', $fichaacademica->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Actualizado</label>
-                                    {{ Form::text('updated_at', $fichaacademica->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('updated_at', $fichaacademica->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             {{-- </div> --}}
@@ -132,13 +132,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Modificado</label>
-                                    {{ Form::text('usermod_at', $fichaacademica->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('usermod_at', $fichaacademica->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Estado</label>
-                                    {{ Form::text('status_at', $fichaacademica->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('status_at', $fichaacademica->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             {{-- </div> --}}

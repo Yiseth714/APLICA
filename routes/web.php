@@ -83,6 +83,7 @@ Route::resource('users', UserController::class)->middleware('auth');
 //Rutas para formularios comité
 Route::resource('agendas', AgendaController::class)->middleware('auth');
 Route::resource('reglamentos', ReglamentoController::class)->middleware('auth');
+Route::resource('comites', ComiteController::class)->middleware('auth');
 
 
 Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');

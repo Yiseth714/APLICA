@@ -1,44 +1,32 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ __('Update') }} Comite
-@endsection
+@php
+    $titulo = 'EDITAR COMITÉ';
+@endphp
 
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item">Comité Organizador</li>
-            <li class="breadcrumb-item active">Comité</li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Comité Organizador</strong></li>
+                <li class="breadcrumb-item active"><strong>Comité</strong></li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
-    <section class="content container-fluid">
-        <div class="">
-            <div class="col-md-12">
-
-                @includeif('partials.errors')
-
-                <div class="card card-default">
-                    <div class="card-header">
-                        <span class="card-title">{{ __('Update') }} Comite</span>
-                    </div>
-                    <div class="card-body">
-                        <form method="POST" action="{{ route('comites.update', $comite->id) }}"  role="form" enctype="multipart/form-data">
-                            {{ method_field('PATCH') }}
-                            @csrf
-
-                            @include('comite.form')
-
-                        </form>
-                    </div>
-                </div>
+    <!-- ============================================================== -->
+    @includeif('partials.errors')
+    <form method="POST" action="{{ route('comites.update', $comite->id_comite) }}" role="form"
+        enctype="multipart/form-data">
+        <div class="card ">
+            <div class="card-body">
+                @csrf
+                {{ method_field('PATCH') }}
+                @include('comite.form')
             </div>
         </div>
-    </section>
+    </form>
 @endsection

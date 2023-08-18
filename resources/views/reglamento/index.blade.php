@@ -16,8 +16,8 @@
     <div class="col-md-12 align-self-center">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item">Comité Organizador</li>
-            <li class="breadcrumb-item active">Reglamento</li>
+            <li class="breadcrumb-item"><strong>Comité Organizador</strong></li>
+            <li class="breadcrumb-item active"><strong>Reglamento</strong></li>
         </ol>
     </div>
 </div>

@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ __('Create') }} Comite
-@endsection
+@php
+    $titulo = "FORMULARIO PARA LA CREACIÓN DE UN NUEVO COMITÉ"
+@endphp
 
 @section('content')
 <!-- ============================================================== -->
@@ -12,32 +12,25 @@
     <div class="col-md-12 align-self-center">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item">Comité Organizador</li>
-            <li class="breadcrumb-item active">Comité</li>
+            <li class="breadcrumb-item"><strong>Comité Organizador</strong></li>
+            <li class="breadcrumb-item active"><strong>Comité</strong></li>
         </ol>
     </div>
 </div>
 <!-- ============================================================== -->
-    <section class="content container-fluid">
-        <div class="row">
-            <div class="col-md-12">
-
-                @includeif('partials.errors')
-
-                <div class="card card-default">
-                    <div class="card-header">
-                        <span class="card-title">{{ __('Create') }} Comite</span>
-                    </div>
-                    <div class="card-body">
-                        <form method="POST" action="{{ route('comites.store') }}"  role="form" enctype="multipart/form-data">
-                            @csrf
-
-                            @include('comite.form')
-
-                        </form>
-                    </div>
-                </div>
+<div class="row">
+    <div class="col-md-12">
+        @includeif('partials.errors')
+        <div class="card card-default">
+            <div class="card-body"> 
+                <form method="POST" action="{{ route('comites.store') }}"  role="form" enctype="multipart/form-data">
+                    @csrf
+                    @include('comite.form')    
+                </form>
+                <br>
             </div>
         </div>
-    </section>
+    </div>
+</div>
 @endsection
+

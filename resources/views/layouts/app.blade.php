@@ -223,7 +223,7 @@
                         <ul aria-expanded="false" class="collapse">
                             <li><a href="{{ route('reglamentos.index') }}">{{ __('Reglamento') }}</a></li>
                             <li><a href="{{ route('agendas.index') }}">{{ __('Agenda') }}</a></li>
-                            <li><a class="nav-link" href="#">Comité</a></li>
+                            <li><a href="{{ route('comites.index') }}">{{ __('Comite') }}</a></li>
                             <li><a class="nav-link" href="#">Seguimiento</a></li>
                             <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>
                         </ul>
