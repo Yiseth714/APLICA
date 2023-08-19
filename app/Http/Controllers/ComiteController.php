@@ -130,7 +130,7 @@ class ComiteController extends Controller
         $comite = Comite::create($request->all());
 
         return redirect()->route('comites.index')
-            ->with('success', 'Comite created successfully.');
+            ->with('success', 'Comite creado correctamente.');
     }
 
     /**
@@ -139,11 +139,13 @@ class ComiteController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id_comite)
     {
-        $comite = Comite::find($id);
-
-        return view('comite.show', compact('comite'));
+        $comite = Comite::where('id_comite', '=', $id_comite)->firstOrFail();
+        $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
+        $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
+        $motivocitaciones = Motivocitacione::pluck('justificacion', 'id_motivo_citacion');
+        return view('comite.show', compact('comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones'));
     }
 
     /**
@@ -152,11 +154,15 @@ class ComiteController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id_comite)
     {
-        $comite = Comite::find($id);
+        $titulo = '';
+        $comite = Comite::where('id_comite', '=', $id_comite)->firstOrFail();
+        $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
+        $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
+        $motivocitaciones = Motivocitacione::pluck('justificacion', 'id_motivo_citacion');
 
-        return view('comite.edit', compact('comite'));
+        return view('comite.edit', compact('comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones'));
     }
 
     /**
@@ -166,14 +172,16 @@ class ComiteController extends Controller
      * @param  Comite $comite
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Comite $comite)
+    public function update(Request $request, $id_comite)
     {
         request()->validate(Comite::$rules);
-
-        $comite->update($request->all());
-
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
+        // $comite->update($request->all());
+        $datosForm = request()->except(['_token', '_method']);
+        Comite::where('id_comite', '=', $id_comite)->update($datosForm);
         return redirect()->route('comites.index')
-            ->with('success', 'Comite updated successfully');
+            ->with('success', 'Comite actualizado correctamente');
     }
 
     /**
@@ -181,11 +189,20 @@ class ComiteController extends Controller
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
-    public function destroy($id)
+    public function destroy($id_comite)
     {
-        $comite = Comite::find($id)->delete();
+        $comite = Comite::where('id_comite', $id_comite)->delete();
 
         return redirect()->route('comites.index')
             ->with('success', 'Comite deleted successfully');
+    }
+
+    public function updateStatus()
+    {
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            Comite::where('id_comite', '=', $id)->update(array('status_at' => 'B'));
+        }
+        return redirect()->route('comites.index')->with('success', 'Comité inactivo correctamente');
     }
 }
