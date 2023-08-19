@@ -98,7 +98,6 @@ class AgendaController extends Controller
     public function store(Request $request)
     {
         request()->validate(Agenda::$rules);
-
         $agenda = Agenda::create($request->all());
 
         return redirect()->route('agendas.index')

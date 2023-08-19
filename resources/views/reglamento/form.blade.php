@@ -10,75 +10,74 @@
 
 <div class="row">
     <!-- Row -->
-    <div class="row p-t-20">
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Registro</label>
-                {{ Form::text('id_reglamento', $reglamento->id_reglamento, ['class' => 'form-control' . ($errors->has('id_reglamento') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
-        </div>
-
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Capitulo</label>
-                {{ Form::text('capitulo', $reglamento->capitulo, ['class' => 'form-control' . ($errors->has('capitulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            </div>
+    {{-- <div class="row p-t-20"> --}}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Registro</label>
+            {{ Form::text('id_reglamento', $reglamento->id_reglamento, ['class' => 'form-control' . ($errors->has('id_reglamento') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
 
-    <div class="row p-t-20">
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Articulo</label>
-                {{ Form::text('articulo', $reglamento->articulo, ['class' => 'form-control' . ($errors->has('articulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Capitulo</label>
+            {{ Form::text('capitulo', $reglamento->capitulo, ['class' => 'form-control' . ($errors->has('capitulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+        </div>
+    </div>
+    {{-- </div> --}}
+
+    {{-- <div class="row p-t-20"> --}}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Articulo</label>
+            {{ Form::text('articulo', $reglamento->articulo, ['class' => 'form-control' . ($errors->has('articulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+        </div>
+    </div>
+    {{-- </div> --}}
+    {{-- <div class="row"> --}}
+    <div class="col-md-12">
+        <div class="form-group row">
+            <label class="control-label text-left col-md-3">Descripción</label>
+            <div class="col-md-12">
+                {{ Form::textarea('descripcion', $reglamento->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
+                {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
-    <div class="row">
-        <div class="col-md-12">
-            <div class="form-group row">
-                <label class="control-label text-left col-md-3">Descripción</label>
-                <div class="col-md-12">
-                    {{ Form::textarea('descripcion', $reglamento->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
-                    {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-                </div>
-            </div>
-        </div>
-    </div>
-    
+    {{-- </div> --}}
+
     <!--/title table-->
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
     <hr>
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Creado</label>
-                {{ Form::text('created_at', $reglamento->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Actualizado</label>
-                {{ Form::text('updated_at', $reglamento->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
+    {{-- <div class="row"> --}}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Creado</label>
+            {{ Form::text('created_at', $reglamento->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Actualizado</label>
+            {{ Form::text('updated_at', $reglamento->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    {{-- </div> --}}
     <!--/row-->
-    <div class="row">
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Modificado</label>
-                {{ Form::text('usermod_at', $reglamento->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
-        </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Estado</label>
-                {{ Form::text('status_at', $reglamento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
+    {{-- <div class="row"> --}}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Modificado</label>
+            {{ Form::text('usermod_at', $reglamento->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Estado</label>
+            {{ Form::text('status_at', $reglamento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    {{-- </div> --}}
 </div>
