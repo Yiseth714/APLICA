@@ -37,14 +37,14 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Id Grupo</label>
-                                    {{ Form::text('id_grupo', $grupo->id_grupo, ['class' => 'form-control' . ($errors->has('id_grupo') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('id_grupo', $grupo->id_grupo, ['class' => 'form-control' . ($errors->has('id_grupo') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
 
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Id Ficha Académica</label>
-                                    {{ Form::text('id_ficha_academica', $grupo->fichaAcademica->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('id_ficha_academica', $grupo->fichaAcademica->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             {{-- </div> --}}
@@ -53,7 +53,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Id de usuario y nombre completo</label>
-                                    {{ Form::text('usuario', $grupo->usuario->id_usuario . '  ' . $grupo->usuario->nombre . ' ' . $grupo->usuario->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), $errors->has('usuario') ? ' is-invalid' : '', 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('usuario', $grupo->usuario->id_usuario . '  ' . $grupo->usuario->nombre . ' ' . $grupo->usuario->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), $errors->has('usuario') ? ' is-invalid' : '', 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             {{-- </div> --}}
@@ -66,13 +66,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Creado</label>
-                                    {{ Form::text('created_at', $grupo->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('created_at', $grupo->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Actualizado</label>
-                                    {{ Form::text('updated_at', $grupo->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('updated_at', $grupo->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             {{-- </div> --}}
@@ -81,13 +81,13 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Modificado</label>
-                                    {{ Form::text('usermod_at', $grupo->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('usermod_at', $grupo->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Estado</label>
-                                    {{ Form::text('status_at', $grupo->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    {{ Form::text('status_at', $grupo->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             {{-- </div> --}}

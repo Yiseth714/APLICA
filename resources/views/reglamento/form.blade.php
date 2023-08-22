@@ -22,6 +22,7 @@
         <div class="form-group">
             <label>Capitulo</label>
             {{ Form::text('capitulo', $reglamento->capitulo, ['class' => 'form-control' . ($errors->has('capitulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('capitulo', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     {{-- </div> --}}
@@ -31,6 +32,7 @@
         <div class="form-group">
             <label>Articulo</label>
             {{ Form::text('articulo', $reglamento->articulo, ['class' => 'form-control' . ($errors->has('articulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('articulo', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     {{-- </div> --}}
