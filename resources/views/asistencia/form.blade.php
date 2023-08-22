@@ -179,7 +179,7 @@
                                     {{ $cheched_f }} /><label for="{{ $chk_f }}"></label></td>
                             <td><button type="button" id="qr_button" class="btn btn-success" data-toggle="modal"
                                     data-target="#note_modal" data-whatever="@mdo"
-                                    onclick="openModalNote({{ $data->id_usuario }});">Nota</button></td>
+                                    onclick="openModalNote({{ $data->id_usuario }});">Observación</button></td>
                         </tr>
                     @endforeach
                 </tbody>
