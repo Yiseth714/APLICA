@@ -26,7 +26,7 @@
 
                         <div class="float-right">
                             <a href="{{ route('reglamentos.index') }}" class="btn btn-circle btn-success float-right mr-2"
-                                data-placement="left"><i class="fa fa-undo"></i></a>
+                                data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                         </div>
 
                         <h4 class="card-title"><b>FORMULARIO DE REGLAMENTOS</b></h4>

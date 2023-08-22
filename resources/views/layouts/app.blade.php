@@ -31,6 +31,7 @@
 
     <link rel="stylesheet" href="{{ asset('assets/plugins/dropify/dist/css/dropify.min.css') }}">
 
+
     <!-- Scripts -->
     <script src="{{ asset('resources/lib/jQuery/jQuery-2.1.4.min.js') }}"></script>
     <script type="text/javascript">
@@ -116,7 +117,7 @@
                             <a class="nav-link dropdown-toggle waves-effect waves-dark" href=""
                                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> <i
                                     class="flag-icon flag-icon-co"></i></a>
-                            
+
                         </li>
 
                 </div>
@@ -207,8 +208,7 @@
 
 
                                 <li><a class="has-arrow waves-effect waves-dark" href="#"
-                                        aria-expanded="false"><span
-                                            class="hide-menu">Ausentismo</span></a>
+                                        aria-expanded="false"><span class="hide-menu">Ausentismo</span></a>
                                     <ul aria-expanded="false" class="collapse">
                                         <li><a href="{{ route('novedades.index') }}">Novedades</a></li>
                                         <li><a href="{{ route('tiponovedades.index') }}">Tipo Novedad</a></li>
@@ -286,7 +286,9 @@
                     <div class="float-right mr-2">
                         <img src="{{ asset('assets/images/logo-footer.png') }}" class="dark-logo" />
                     </div>
-                    © 2023 Aplica Pro by Centro de Automatización Industrial SENNOVA - Regional Caldas
+                    <strong><br>
+                        <span style="font-size: 17px;">© 2023 Aplica Pro by Centro de Automatización Industrial Sena
+                            Regional Caldas</span></strong>
                 </footer>
                 <!-- ============================================================== -->
                 <!-- End footer -->

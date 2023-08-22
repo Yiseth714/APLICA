@@ -112,7 +112,7 @@ class ReglamentoController extends Controller
     public function show($id_reglamento)
     {
         // st::rlog($id_reglamento);
-        $agenda = Reglamento::where('id_reglamento', '=', $id_reglamento)->firstOrFail();
+        $reglamento = Reglamento::where('id_reglamento', '=', $id_reglamento)->firstOrFail();
 
         return view('reglamento.show', compact('reglamento'));
     }
