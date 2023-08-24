@@ -11,7 +11,16 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::dropIfExists('tipo_nov_ambientes');
+        Schema::create('tipo_nov_ambientes', function (Blueprint $table) {
+
+            $table->engine = "InnoDB";
+            $table->integer('id_tipo_novedad');
+            $table->string('nombre',60);
+            $table->integer('usermod_at');
+            $table->char('status_at', 1);
+            $table->timestamps();
+        });
     }
 
     /**
@@ -19,6 +28,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('tipo_nov_ambientes');
     }
 };

@@ -109,3 +109,7 @@ Route::get('/get/asistencias/instructores/id', [AsistenciaController::class, 'ge
 
 
 
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

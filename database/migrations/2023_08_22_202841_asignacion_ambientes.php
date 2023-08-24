@@ -11,7 +11,20 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::dropIfExists('asignacion_ambientes');
+        Schema::create('asignacion_ambientes', function (Blueprint $table) {
+
+            $table->engine = "InnoDB";
+            $table->integer('id_asignacion_ambiente');
+            $table->date('fingreso');
+            $table->date('fentrega');
+            $table->integer('solicitante');
+            $table->string('id_ambiente',10);
+            $table->integer('id_ficha_academica');
+            $table->integer('usermod_at');
+            $table->char('status_at', 1);
+            $table->timestamps();
+        });
     }
 
     /**
@@ -19,6 +32,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('asignacion_ambientes');
     }
 };
