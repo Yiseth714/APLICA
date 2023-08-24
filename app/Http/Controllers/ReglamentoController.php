@@ -60,7 +60,7 @@ class ReglamentoController extends Controller
                 return $query->orWhere('articulo', $articulo);
             })
             ->when($descripcion, function ($query) use ($descripcion) {
-                return $query->orWhere('descripcion', $descripcion);
+                return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
             })
 
             ->where('status_at', 'A')
