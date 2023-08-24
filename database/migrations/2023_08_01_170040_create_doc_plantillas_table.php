@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('id_doc_plantilla');
             $table->string('nombre', 100);
             $table->string('url', 500);
-            $table->integer('usermod_at');
+            $table->string('usermod_at',20);
             $table->char('status_at', 1);
             $table->timestamps();
         });

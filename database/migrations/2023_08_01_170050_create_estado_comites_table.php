@@ -18,7 +18,7 @@ return new class extends Migration
             $table->engine = "InnoDB";
             $table->integer('id_estado_comite');
             $table->string('nombre', 50);
-            $table->integer('usermod_at');
+            $table->string('usermod_at',20);
             $table->char('status_at', 1);
             $table->timestamps();
         });

@@ -19,8 +19,8 @@ return new class extends Migration
             $table->integer('id_comite');
             $table->date('fecha');
             $table->integer('id_estado_comite');
-            $table->integer('responsable');
-            $table->integer('usermod_at');
+            $table->string('responsable',20);
+            $table->string('usermod_at',20);
             $table->char('status_at', 1);
             $table->timestamps();
         });

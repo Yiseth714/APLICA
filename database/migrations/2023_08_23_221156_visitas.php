@@ -11,7 +11,19 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::dropIfExists('visitas');
+        Schema::create('visitas', function (Blueprint $table) {
+
+            $table->engine = "InnoDB";
+            $table->integer('id_visita');
+            $table->integer('id_detalle_practica');
+            $table->date('fecha');
+            $table->string('atendido',150);
+            $table->string('observaciones',1000);
+            $table->string('usermod_at',20);
+            $table->char('status_at', 1);
+            $table->timestamps();
+        });
     }
 
     /**

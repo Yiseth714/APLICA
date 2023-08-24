@@ -21,7 +21,7 @@ return new class extends Migration
             $table->integer('solicitante');
             $table->string('id_ambiente',10);
             $table->integer('id_ficha_academica');
-            $table->integer('usermod_at');
+            $table->string('usermod_at',20);
             $table->char('status_at', 1);
             $table->timestamps();
         });

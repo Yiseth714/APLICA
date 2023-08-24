@@ -22,7 +22,7 @@ return new class extends Migration
             $table->integer('id_tipo_novedad');
             $table->string('novedad',300);
             $table->string('solucionado',1);
-            $table->integer('usermod_at');
+            $table->string('usermod_at',20);
             $table->char('status_at', 1);
             $table->timestamps();
         });
