@@ -11,7 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::dropIfExists('detalle_asignaciones');
+        Schema::create('detalle_asignaciones', function (Blueprint $table) {
+
+            $table->engine = "InnoDB";
+            $table->integer('id_detalle_asignacion');
+            $table->integer('id_asignacion_ambiente');
+            $table->integer('id_numero_placa');
+            $table->string('verificacion',1);
+            $table->integer('id_tipo_novedad');
+            $table->string('novedad',300);
+            $table->string('solucionado',1);
+            $table->integer('usermod_at');
+            $table->char('status_at', 1);
+            $table->timestamps();
+        });
     }
 
     /**
@@ -19,6 +33,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        //
+        Schema::dropIfExists('detalle_asignaciones');
     }
 };
