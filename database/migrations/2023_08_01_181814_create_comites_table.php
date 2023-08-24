@@ -24,7 +24,7 @@ return new class extends Migration
             $table->string('apelacion', 2000);
             $table->integer('id_estado_comite');
             $table->integer('id_motivo_citacion');
-            $table->integer('usermod_at');
+            $table->string('usermod_at',20);
             $table->char('status_at', 1);
             $table->timestamps();
         });

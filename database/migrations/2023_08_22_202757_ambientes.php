@@ -21,7 +21,7 @@ return new class extends Migration
             $table->string('localizacion',50);
             $table->integer('id_tipo_ambiente');
             $table->integer('id_estado_ambiente');
-            $table->integer('usermod_at');
+            $table->string('usermod_at',20);
             $table->char('status_at', 1);
             $table->timestamps();
         });

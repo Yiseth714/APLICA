@@ -11,7 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        //
+        Schema::dropIfExists('municipios');
+        Schema::create('municipios', function (Blueprint $table) {
+
+            $table->engine = "InnoDB";
+            $table->integer('cod_municipio');
+            $table->integer('id_municipio');
+            $table->integer('id_departamento');
+            $table->string('nombre',100);
+            $table->string('usermod_at',20);
+            $table->char('status_at', 1);
+            $table->timestamps();
+        });
     }
 
     /**
