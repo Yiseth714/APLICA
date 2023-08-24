@@ -19,7 +19,7 @@ return new class extends Migration
             $table->integer('id_comite');
             $table->string('actividad', 300);
             $table->date('fecha_entrega');
-            $table->integer('responsable');
+            $table->string('responsable',20);
             $table->string('evidencia', 50);
             $table->string('usermod_at',20);
             $table->char('status_at', 1);
