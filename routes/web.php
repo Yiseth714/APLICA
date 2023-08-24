@@ -18,6 +18,12 @@ use App\Http\Controllers\RolpermisoController;
 use App\Http\Controllers\TiponovedadeController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\AmbienteController;
+use App\Http\Controllers\CategoriaController;
+use App\Http\Controllers\InventarioController;
+use App\Http\Controllers\AsignacionAmbienteController;
+use App\Http\Controllers\DetalleAsignacionController;
+use App\Http\Controllers\TipoNovAmbienteController;
 use Illuminate\Support\Facades\Auth;
 
 /*
@@ -79,6 +85,14 @@ Route::resource('tiponovedades', TiponovedadeController::class)->middleware('aut
 Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
 Route::resource('users', UserController::class)->middleware('auth');
+
+//Rutas de formulario de ambientes
+Route::resource('ambientes', AmbienteController::class)->middleware('auth');
+Route::resource('categorias', CategoriaController::class)->middleware('auth');
+Route::resource('inventarios', InventarioController::class)->middleware('auth');
+Route::resource('asignacion_ambientes', AsignacionAmbientesController::class)->middleware('auth');
+Route::resource('detalle_asignacion_ambientes', DetalleAsignacionAmbienteController::class)->middleware('auth');
+Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middleware('auth');
 
 //Rutas para formularios comité
 Route::resource('agendas', AgendaController::class)->middleware('auth');
