@@ -18,6 +18,7 @@ use App\Models\Role;
 use App\Models\Rolpermiso;
 use App\Models\Usuario;
 use App\Models\Ambiente;
+use App\Models\Categoria;
 
 class QueryFunctions
 {
@@ -266,5 +267,10 @@ class QueryFunctions
     public function getAmbientes()
     {
         return Ambiente::all();
+    }
+
+    public function getCategorias()
+    {
+        return Categoria::all();
     }
 }

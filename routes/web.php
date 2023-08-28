@@ -1,32 +1,42 @@
 <?php
 
-use App\Http\Controllers\AgendaController;
 use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\Auth;
+
+/*Gestión de usuarios*/
+use App\Http\Controllers\RoleController;
+use App\Http\Controllers\RolpermisoController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\UsuarioController;
+use App\Http\Controllers\PermisoController;
+
+/*Asitencia*/
 use App\Http\Controllers\AreaController;
 use App\Http\Controllers\AsistenciaController;
-use App\Http\Controllers\ComiteController;
 use App\Http\Controllers\DocumentoController;
 use App\Http\Controllers\FichaacademicaController;
 use App\Http\Controllers\FiltrosController;
 use App\Http\Controllers\GrupoController;
 use App\Http\Controllers\NovedadeController;
-use App\Http\Controllers\PermisoController;
 use App\Http\Controllers\ProgramaController;
-use App\Http\Controllers\ReglamentoController;
-use App\Http\Controllers\RoleController;
-use App\Http\Controllers\RolpermisoController;
 use App\Http\Controllers\TiponovedadeController;
-use App\Http\Controllers\UserController;
-use App\Http\Controllers\UsuarioController;
+
+/*Ambientes */
 use App\Http\Controllers\AmbienteController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\AsignacionAmbienteController;
 use App\Http\Controllers\DetalleAsignacionController;
 use App\Http\Controllers\TipoNovAmbienteController;
+
+/*Practicas */
 use App\Http\Controllers\PracticaController;
 use App\Http\Controllers\VisitaController;
-use Illuminate\Support\Facades\Auth;
+
+/*Comites */
+use App\Http\Controllers\ComiteController;
+use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\ReglamentoController;
 
 /*
 |--------------------------------------------------------------------------
