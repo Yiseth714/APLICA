@@ -242,6 +242,7 @@
                                 class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a>
                         <ul aria-expanded="false" class="collapse">
                                 <li><a href="{{ route('ambientes.index') }}">{{ __('Ambientes') }}</a></li>
+                                <li><a href="{{ route('categorias.index') }}">{{ __('Categorias') }}</a></li>
                                 <li><a href="{{ route('inventarios.index') }}">{{ __('Inventarios') }}</a></li>
                                 <li><a href="{{ route('asignacion_ambientes.index') }}">{{ __('Asignaciones') }}</a></li>
                                 <li><a href="{{ route('tipo_nov_ambientes.index') }}">{{ __('Novedades') }}</a></li>
