@@ -17,6 +17,7 @@ use App\Models\Reglamento;
 use App\Models\Role;
 use App\Models\Rolpermiso;
 use App\Models\Usuario;
+use App\Models\Ambiente;
 
 class QueryFunctions
 {
@@ -258,5 +259,12 @@ class QueryFunctions
     public function getIdMotivoCitacionComites()
     {
         return Comite::select('id_motivo_citacion');
+    }
+
+    /*MODULO DE AMBIENTES*/
+    /***********************************************************/
+    public function getAmbientes()
+    {
+        return Ambiente::all();
     }
 }
