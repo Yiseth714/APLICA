@@ -47,6 +47,7 @@ Auth::routes();
 //Ruta menu principal
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
+//Ruta para filtro dinamicos
 Route::post('getAreas', [AreaController::class, 'getAreas']);
 Route::post('getNoteId', [AsistenciaController::class, 'getNoteIdUser']);
 Route::post('updateAsistence', [AsistenciaController::class, 'createAsistence']);
@@ -64,13 +65,12 @@ Route::post('updateStatusRope', [RolpermisoController::class, 'updateStatus']);
 Route::post('updateStatusTino', [TiponovedadeController::class, 'updateStatus']);
 Route::post('updateStatusUsua', [UsuarioController::class, 'updateStatus']);
 Route::post('updateStatusUser', [UserController::class, 'updateStatus']);
-
 Route::post('updateStatusComi', [ComiteController::class, 'updateStatus']);
 Route::post('updateStatusAgen', [AgendaController::class, 'updateStatus']);
 Route::post('updateStatusRegla', [ReglamentoController::class, 'updateStatus']);
 
 
-//Ruta para cada uno de los formularios
+//Rutas de formulario de Asistencias
 Route::resource('areas', AreaController::class)->middleware('auth');
 Route::resource('asistencias', AsistenciaController::class)->middleware('auth');
 Route::resource('documentos', DocumentoController::class)->middleware('auth');
@@ -94,19 +94,12 @@ Route::resource('asignacion_ambientes', AsignacionAmbientesController::class)->m
 Route::resource('detalle_asignacion_ambientes', DetalleAsignacionAmbienteController::class)->middleware('auth');
 Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middleware('auth');
 
-//Rutas para formularios comité
-Route::resource('agendas', AgendaController::class)->middleware('auth');
-Route::resource('reglamentos', ReglamentoController::class)->middleware('auth');
-Route::resource('comites', ComiteController::class)->middleware('auth');
-
-
 Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
 Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->name('df14');
 
 Route::get('/show1/{id}', [UserController::class, 'show1'])->middleware('auth')->name('users.show1');
 Route::get('/edit1/{id}', [UserController::class, 'edit1'])->middleware('auth')->name('users.edit1');
 Route::put('/users/user/{id}/update-cuenta', [UserController::class, 'updateCuenta'])->middleware('auth')->name('users.updateCuenta');
-// Route::post('/users/user/{id}/storeCuenta', [UserController::class, 'storeCuenta'])->middleware('auth')->name('users.storeCuenta');
 
 Route::get('/index1', [UserController::class, 'index1'])->middleware('auth')->name('users.index1');
 Route::get('/profile', [UserController::class, 'profile'])->middleware('auth')->name('users.profile');
@@ -122,8 +115,7 @@ Route::get('/get/asistencias/instructores', [AsistenciaController::class, 'getIn
 Route::get('/get/asistencias/instructores/id', [AsistenciaController::class, 'getInstructorSelect2']);
 
 
-
-
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+//Rutas para formularios comité
+Route::resource('agendas', AgendaController::class)->middleware('auth');
+Route::resource('reglamentos', ReglamentoController::class)->middleware('auth');
+Route::resource('comites', ComiteController::class)->middleware('auth');

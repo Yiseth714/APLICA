@@ -235,7 +235,14 @@
                                 class="mdi mdi-weather-night"></i><span class="hide-menu">Horas
                                 Nocturnas</span></a></li>
                     <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a></li>
+                                class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a>
+                        <ul aria-expanded="false" class="collapse">
+                                <li><a href="{{ route('ambientes.index') }}">{{ __('Ambientes') }}</a></li>
+                                <li><a href="{{ route('inventarios.index') }}">{{ __('Inventarios') }}</a></li>
+                                <li><a href="{{ route('asignacion_ambientes.index') }}">{{ __('Asignaciones') }}</a></li>
+                                <li><a href="{{ route('tipo_nov_ambientes.index') }}">{{ __('Novedades') }}</a></li>
+                        </ul>
+                    </li>
                     <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                 class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
                     <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
