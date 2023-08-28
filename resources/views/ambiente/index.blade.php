@@ -1,84 +1,100 @@
 @extends('layouts.app')
 
-@section('template_title')
-    Ambiente
-@endsection
+@php
+    $filtro = 'Ambientes';
+@endphp
+
+@php
+    $status_at = 'Ambientes';
+@endphp
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-
-                            <span id="card_title">
-                                {{ __('Ambiente') }}
-                            </span>
-
-                             <div class="float-right">
-                                <a href="{{ route('ambientes.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
-                                  {{ __('Create New') }}
-                                </a>
-                              </div>
-                        </div>
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="row page-titles">
+    <div class="col-md-12 align-self-center">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+            <li class="breadcrumb-item"><strong>Ambientes</strong></li>
+        </ol>
+    </div>
+</div>
+<!-- ============================================================== -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="float-right">
+                        <a href="{{ route('areas.create') }}" class="btn btn-circle btn-success float-right" data-placement="left"
+                            title="Crear nueva área"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
                     </div>
+
+                    <h4 class="card-title"><b>FORMULARIO DE AMBIENTES</b></h4>
+                    <h6 class="card-subtitle">Ambientes formativos de la Institución</h6>
+
                     @if ($message = Session::get('success'))
-                        <div class="alert alert-success">
+                        <div class="alert alert-success" id="success-message">
                             <p>{{ $message }}</p>
                         </div>
                     @endif
-
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead class="thead">
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
+                    
+                    <div class="table-responsive m-t-40">
+                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                            cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th><b>Codigo del Ambiente</b></th>
+                                    <th><b>Nombre</b></th>
+                                    <th><b>Descripción</b></th>
+                                    <th><b>Localizacion</b></th>
+                                    <th><b>Tipo de Ambiente</b></th>
+                                    <th><b>Estado de Ambiente</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($ambientes as $ambiente)
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Ambiente</th>
-										<th>Nombre</th>
-										<th>Descripcion</th>
-										<th>Localizacion</th>
-										<th>Id Tipo Ambiente</th>
-										<th>Id Estado Ambiente</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
+                                        <td><b>{{ $ambiente->id_ambiente }}</b></td>
+                                        <td>{{ $ambiente->nombre }}</td>
+                                        <td>{{ $ambiente->descripcion }}</td>
+                                        <td>{{ $ambiente->localizacion }}</td>
+                                        <td>{{ $ambiente->id_tipo_ambiente }}</td>
+                                        <td>{{ $ambiente->id_estado_ambiente }}</td>
+                                        <td>{{ $ambiente->usermod_at }}</td>
+                                        <td>{{ $ambiente->status_at }}</td>
+                                        <td>
 
-                                        <th></th>
+                                            <div style="text-align:right">
+                                                <a href="{{ route('ambientes.show', $ambiente->id_ambiente) }}"><i
+                                                        class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#145da7;"></i></a>
+                                                <a href="{{ route('ambientes.edit', $ambiente->id_ambiente) }}"><i
+                                                        class="fa fa-fw fa-edit"
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusAmbiente', {{ $ambiente->id_ambiente }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
+                                            </div>
+                                        </td>
                                     </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($ambientes as $ambiente)
-                                        <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $ambiente->id_ambiente }}</td>
-											<td>{{ $ambiente->nombre }}</td>
-											<td>{{ $ambiente->descripcion }}</td>
-											<td>{{ $ambiente->localizacion }}</td>
-											<td>{{ $ambiente->id_tipo_ambiente }}</td>
-											<td>{{ $ambiente->id_estado_ambiente }}</td>
-											<td>{{ $ambiente->usermod_at }}</td>
-											<td>{{ $ambiente->status_at }}</td>
-
-                                            <td>
-                                                <form action="{{ route('ambientes.destroy',$ambiente->id) }}" method="POST">
-                                                    <a class="btn btn-sm btn-primary " href="{{ route('ambientes.show',$ambiente->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
-                                                    <a class="btn btn-sm btn-success" href="{{ route('ambientes.edit',$ambiente->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-                {!! $ambientes->links() !!}
             </div>
         </div>
     </div>
