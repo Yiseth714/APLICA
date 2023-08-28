@@ -229,8 +229,12 @@
                         </ul>
                     </li>
                     <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento
-                                Prácticas</span></a></li>
+                                class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento Prac.</span></a>
+                        <ul aria-expanded="false" class="collapse">
+                            <li><a href="{{ route('practicas.index') }}">{{ __('Practicas') }}</a></li>
+                            <li><a href="{{ route('visitas.index') }}">{{ __('Visitas') }}</a></li>
+                        </ul>
+                    </li>
                     <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                 class="mdi mdi-weather-night"></i><span class="hide-menu">Horas
                                 Nocturnas</span></a></li>

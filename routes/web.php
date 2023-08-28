@@ -24,6 +24,8 @@ use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\AsignacionAmbienteController;
 use App\Http\Controllers\DetalleAsignacionController;
 use App\Http\Controllers\TipoNovAmbienteController;
+use App\Http\Controllers\PracticaController;
+use App\Http\Controllers\VisitaController;
 use Illuminate\Support\Facades\Auth;
 
 /*
@@ -86,14 +88,6 @@ Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
 Route::resource('users', UserController::class)->middleware('auth');
 
-//Rutas de formulario de ambientes
-Route::resource('ambientes', AmbienteController::class)->middleware('auth');
-Route::resource('categorias', CategoriaController::class)->middleware('auth');
-Route::resource('inventarios', InventarioController::class)->middleware('auth');
-Route::resource('asignacion_ambientes', AsignacionAmbientesController::class)->middleware('auth');
-Route::resource('detalle_asignacion_ambientes', DetalleAsignacionAmbienteController::class)->middleware('auth');
-Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middleware('auth');
-
 Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
 Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->name('df14');
 
@@ -128,5 +122,6 @@ Route::resource('reglamentos', ReglamentoController::class)->middleware('auth');
 Route::resource('comites', ComiteController::class)->middleware('auth');
 
 //Rutas para formularios seguimiento a practicas
-//Route::resource('practicas', PracticaController::class)->middleware('auth');
-//Route::resource('reglamentos', DetallePracticaController::class)->middleware('auth');
+Route::resource('practicas', PracticaController::class)->middleware('auth');
+Route::resource('visitas', VisitaController::class)->middleware('auth');
+
