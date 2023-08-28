@@ -114,8 +114,19 @@ Route::get('/get/grupos/usuarios/id',[GrupoController::class,'getUsuarioSelect2'
 Route::get('/get/asistencias/instructores', [AsistenciaController::class, 'getInstructoresSelect2']);
 Route::get('/get/asistencias/instructores/id', [AsistenciaController::class, 'getInstructorSelect2']);
 
+//Rutas de formulario de ambientes
+Route::resource('ambientes', AmbienteController::class)->middleware('auth');
+Route::resource('categorias', CategoriaController::class)->middleware('auth');
+Route::resource('inventarios', InventarioController::class)->middleware('auth');
+Route::resource('asignacion_ambientes', AsignacionAmbientesController::class)->middleware('auth');
+Route::resource('detalle_asignacion_ambientes', DetalleAsignacionAmbienteController::class)->middleware('auth');
+Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middleware('auth');
 
 //Rutas para formularios comité
 Route::resource('agendas', AgendaController::class)->middleware('auth');
 Route::resource('reglamentos', ReglamentoController::class)->middleware('auth');
 Route::resource('comites', ComiteController::class)->middleware('auth');
+
+//Rutas para formularios seguimiento a practicas
+//Route::resource('practicas', PracticaController::class)->middleware('auth');
+//Route::resource('reglamentos', DetallePracticaController::class)->middleware('auth');
