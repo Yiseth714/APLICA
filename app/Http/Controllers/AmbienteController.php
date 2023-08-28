@@ -90,7 +90,6 @@ class AmbienteController extends Controller
         $ambiente->usermod_at = Auth::user()->id_usuario;
         $ambiente->updated_at = date('Y-m-d h:i:s');
         $ambiente->status_at = 'A';
-        // st::rlog($maxId);
         return view('ambiente.create', compact('ambiente'));
     }
 
@@ -102,7 +101,7 @@ class AmbienteController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(Ambiente::$rules);
+       // request()->validate(Ambiente::$rules);
         $ambiente = Ambiente::create($request->all());
         return redirect()->route('ambientes.index')->with('success', 'Ambiente creado correctamente.');
     }
