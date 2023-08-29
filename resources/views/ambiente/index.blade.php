@@ -70,8 +70,8 @@
                                         <td>{{ $ambiente->nombre }}</td>
                                         <td>{{ $ambiente->descripcion }}</td>
                                         <td>{{ $ambiente->localizacion }}</td>
-                                        <td>{{ $ambiente->id_tipo_ambiente }}</td>
-                                        <td>{{ $ambiente->id_estado_ambiente }}</td>
+                                        <td>{{ $ambiente->tipo_ambiente }}</td>
+                                        <td>{{ $ambiente->estado_ambiente }}</td>
                                         <td>{{ $ambiente->usermod_at }}</td>
                                         <td>{{ $ambiente->status_at }}</td>
                                         <td>
@@ -84,7 +84,7 @@
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
-                                                    onClick="updateStatus('updateStatusAmbiente', {{ $ambiente->id_ambiente }})"><i
+                                                    onClick="updateStatus('updateStatusAmbi', {{ $ambiente->id_ambiente }})"><i
                                                         class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>

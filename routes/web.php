@@ -80,6 +80,8 @@ Route::post('updateStatusUser', [UserController::class, 'updateStatus']);
 Route::post('updateStatusComi', [ComiteController::class, 'updateStatus']);
 Route::post('updateStatusAgen', [AgendaController::class, 'updateStatus']);
 Route::post('updateStatusRegla', [ReglamentoController::class, 'updateStatus']);
+Route::post('updateStatusAmbi', [AmbienteController::class, 'updateStatus']);
+Route::post('updateStatusCate', [CategoriaController::class, 'updateStatus']);
 
 
 //Rutas de formulario de Asistencias

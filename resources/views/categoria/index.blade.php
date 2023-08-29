@@ -65,8 +65,8 @@
                                     <tr>
                                         <td><b>{{ $categoria->id_categoria }}</b></td>
                                         <td>{{ $categoria->nombre }}</td>
-                                        <td>{{ $area->usermod_at }}</td>
-                                        <td>{{ $area->status_at }}</td>
+                                        <td>{{ $categoria->usermod_at }}</td>
+                                        <td>{{ $categoria->status_at }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('categorias.show', $categoria->id_categoria) }}"><i
@@ -76,7 +76,7 @@
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
-                                                    onClick="updateStatus('updateStatusCategoria', {{ $categoria->id_categoria }})"><i
+                                                    onClick="updateStatus('updateStatusCate', {{ $categoria->id_categoria }})"><i
                                                         class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>

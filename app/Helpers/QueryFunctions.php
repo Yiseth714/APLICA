@@ -270,6 +270,11 @@ class QueryFunctions
         return Ambiente::all();
     }
 
+    public function getAmbientesLocalizaciones()
+    {
+        return Ambiente::all();
+    }
+
     public function getCategorias()
     {
         return Categoria::all();

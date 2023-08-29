@@ -39,9 +39,9 @@ class CategoriaController extends Controller
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $id_categoria   = isset($_GET['id_categoria']) ? $_GET['id_categoria'] : '';
-        $nombre         = isset($_GET['nombre']) ? $_GET['nombre'] : '';
+        $categoria      = isset($_GET['nombre']) ? $_GET['nombre'] : '';
 
-        $areas = $class::when($usermod_at, function ($query) use ($usermod_at) {
+        $categorias = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
         })
             ->when($status_at, function ($query) use ($status_at) {
@@ -55,7 +55,7 @@ class CategoriaController extends Controller
             ->paginate();
 
 
-        return view('categoria.index', compact('categorias', 'userModAtList', 'categoriasList'))->with('i', (request()->input('page', 1) - 1) * $categorias->perPage());
+        return view('categoria.index', compact('categoria', 'categorias', 'userModAtList', 'categoriasList'))->with('i', (request()->input('page', 1) - 1) * $categorias->perPage());
     }
 
      /**
@@ -66,11 +66,11 @@ class CategoriaController extends Controller
     public function create()
     {
         $titulo = '';
-        $area = new Categoria();
-        $area->id_area = Sql::getMaxId('categorias', 'id_categoria'); 
-        $area->usermod_at = Auth::user()->id_usuario;
-        $area->updated_at = date('Y-m-d h:i:s');
-        $area->status_at = 'A';
+        $categoria = new Categoria();
+        $categoria->id_categoria = Sql::getMaxId('categorias', 'id_categoria'); 
+        $categoria->usermod_at = Auth::user()->id_usuario;
+        $categoria->updated_at = date('Y-m-d h:i:s');
+        $categoria->status_at = 'A';
         // st::rlog($maxId);
         return view('categoria.create', compact('categoria'));
     }
@@ -83,7 +83,7 @@ class CategoriaController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(Area::$rules);
+        request()->validate(Categoria::$rules);
         $categoria = categoria::create($request->all());
         return redirect()->route('categorias.index')->with('success', 'Categoria creada correctamente.');
     }
@@ -97,7 +97,7 @@ class CategoriaController extends Controller
     public function show($id_categoria)
     {
         // st::rlog($id_categoria);
-        $area = Area::where('id_categoria', '=', $id_categoria)->firstOrFail();
+        $categoria = Categoria::where('id_categoria', '=', $id_categoria)->firstOrFail();
         return view('categoria.show', compact('categoria'));
     }
 
@@ -128,7 +128,7 @@ class CategoriaController extends Controller
         request()->updated_at = date('Y-m-d h:i:s');
 
         $datosForm = request()->except(['_token','_method']);
-        Area::where('id_categoria', '=', $id_categoria)->update($datosForm);
+        Categoria::where('id_categoria', '=', $id_categoria)->update($datosForm);
         return redirect()->route('categorias.index')->with('success', 'Categoria actualizada correctamente');
     }
 
@@ -140,7 +140,7 @@ class CategoriaController extends Controller
     public function destroy($id_categoria)
     {
         //$categoria = Categoria::where('id_categoria', $id_categoria)->delete();
-        Area::where('id_categoria', '=', $id_categoria)->update(array('status_at' => 'B'));
+        Categoria::where('id_categoria', '=', $id_categoria)->update(array('status_at' => 'B'));
         return redirect()->route('categorias.index')->with('success', 'Categoria deleted successfully');
     }
 

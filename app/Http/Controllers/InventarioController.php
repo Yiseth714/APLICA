@@ -9,7 +9,8 @@ use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
-
+use App\Models\Ambiente;
+use App\Models\Categoria;
 
 /**
  * Class InventarioController
@@ -40,8 +41,8 @@ class InventarioController extends Controller
         $id_numero_placa    = isset($_GET['id_numero_placa']) ? $_GET['id_numero_placa'] : '';
         $nombre    = isset($_GET['nombre']) ? $_GET['nombre'] : '';
         $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
-        $id_categoria    = isset($_GET['id_categoria']) ? $_GET['id_categoria'] : '';
-        $id_ambiente	    = isset($_GET['id_ambiente	']) ? $_GET['id_ambiente	'] : '';
+        $categoria    = isset($_GET['id_categoria']) ? $_GET['id_categoria'] : '';
+        $ambiente	    = isset($_GET['id_ambiente	']) ? $_GET['id_ambiente	'] : '';
         
 
         $inventarios = $class::when($usermod_at, function ($query) use ($usermod_at) {
@@ -59,11 +60,11 @@ class InventarioController extends Controller
             ->when($descripcion, function ($query) use ($descripcion) {
                 return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
             })
-            ->when($id_categoria, function ($query) use ($id_categoria) {
-                return $query->orWhere('id_categoria', $id_categoria);
+            ->when($categoria, function ($query) use ($categoria) {
+                return $query->orWhere('id_categoria', $categoria);
             })
-            ->when($id_ambiente	, function ($query) use ($id_ambiente	) {
-                return $query->orWhere('id_ambiente	', $id_ambiente	);
+            ->when($ambiente	, function ($query) use ($ambiente	) {
+                return $query->orWhere('id_ambiente	', $ambiente	);
             })
 
             ->where('status_at', 'A')
@@ -82,11 +83,14 @@ class InventarioController extends Controller
     {
         $titulo = '';
         $inventario = new Inventario();
-        $inventario->id_numero_placa = Sql::getMaxId('inventarios', 'id_numero_placa'); 
+        // $inventario->id_numero_placa = Sql::getMaxId('inventarios', 'id_numero_placa'); 
         $inventario->usermod_at = Auth::user()->id_usuario;
         $inventario->updated_at = date('Y-m-d h:i:s');
         $inventario->status_at = 'A';
-        return view('inventario.create', compact('inventario'));
+        $ambiente = Ambiente::pluck('nombre', 'id_ambiente');
+        $categoria = Categoria::pluck('nombre', 'id_categoria');
+
+        return view('inventario.create', compact('inventario', 'categoria', 'ambiente'));
     }
 
     /**
@@ -125,7 +129,10 @@ class InventarioController extends Controller
     {
         $titulo = '';
         $inventario = Inventario::where('id_numero_placa', '=', $id_numero_placa)->firstOrFail();
-        return view('inventario.edit', compact('inventario'));
+        $categoria = Categoria::pluck('nombre', 'id_categoria');
+        $ambiente = Ambiente::pluck('nombre', 'id_ambiente');
+        
+        return view('inventario.edit', compact('inventario', 'categoria', 'ambiente'));
     }
 
     /**

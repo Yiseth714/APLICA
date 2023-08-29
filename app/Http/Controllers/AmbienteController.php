@@ -33,16 +33,17 @@ class AmbienteController extends Controller
     {
         $class = Ambiente::class;
         $table = 'ambientes';
-        $userModAtList = $this->queryFunctions->getUsermodAt($class, $table);
-        $ambientesList  = $this->queryFunctions->getAmbientes();
-        $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $id_ambiente    = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
-        $nombre    = isset($_GET['nombre']) ? $_GET['nombre'] : '';
-        $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
-        $localizacion    = isset($_GET['localizacion']) ? $_GET['localizacion'] : '';
-        $id_tipo_ambiente    = isset($_GET['id_tipo_ambiente']) ? $_GET['id_tipo_ambiente'] : '';
-        $id_estado_ambiente    = isset($_GET['id_estado_ambiente']) ? $_GET['id_estado_ambiente'] : '';
+        $userModAtList        = $this->queryFunctions->getUsermodAt($class, $table);
+        $ambientesList        = $this->queryFunctions->getAmbientes();
+        $localizacionesList   = $this->queryFunctions->getAmbientesLocalizaciones();
+        $usermod_at           = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at            = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $id_ambiente          = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
+        $nombre               = isset($_GET['nombre']) ? $_GET['nombre'] : '';
+        $descripcion          = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
+        $localizacion         = isset($_GET['localizacion']) ? $_GET['localizacion'] : '';
+        $id_tipo_ambiente     = isset($_GET['id_tipo_ambiente']) ? $_GET['id_tipo_ambiente'] : '';
+        $estado_ambiente      = isset($_GET['estado_ambiente']) ? $_GET['estado_ambiente'] : '';
         
 
         $ambientes = $class::when($usermod_at, function ($query) use ($usermod_at) {
@@ -66,15 +67,15 @@ class AmbienteController extends Controller
             ->when($id_tipo_ambiente, function ($query) use ($id_tipo_ambiente) {
                 return $query->orWhere('id_tipo_ambiente', $id_tipo_ambiente);
             })
-            ->when($id_estado_ambiente, function ($query) use ($id_estado_ambiente) {
-                return $query->orWhere('id_estado_ambiente', $id_estado_ambiente);
+            ->when($estado_ambiente, function ($query) use ($estado_ambiente) {
+                return $query->orWhere('estado_ambiente', $estado_ambiente);
             })
 
             ->where('status_at', 'A')
             ->paginate();
 
 
-        return view('ambiente.index', compact('ambientes', 'userModAtList', 'ambientesList'))->with('i', (request()->input('page', 1) - 1) * $ambientes->perPage());
+        return view('ambiente.index', compact('ambientes', 'userModAtList', 'ambientesList', 'localizacionesList'))->with('i', (request()->input('page', 1) - 1) * $ambientes->perPage());
     }
 
      /**
@@ -86,13 +87,13 @@ class AmbienteController extends Controller
     {
         $titulo = '';
         $ambiente = new Ambiente();
-        $ambiente->id_ambiente = Sql::getMaxId('ambientes', 'id_ambiente'); 
+        // $ambiente->id_ambiente = Sql::getMaxId('ambientes', 'id_ambiente'); 
         $ambiente->usermod_at = Auth::user()->id_usuario;
         $ambiente->updated_at = date('Y-m-d h:i:s');
         $ambiente->status_at = 'A';
         return view('ambiente.create', compact('ambiente'));
     }
-
+    
     /**
      * Store a newly created resource in storage.
      *
@@ -101,7 +102,7 @@ class AmbienteController extends Controller
      */
     public function store(Request $request)
     {
-       // request()->validate(Ambiente::$rules);
+        request()->validate(Ambiente::$rules);
         $ambiente = Ambiente::create($request->all());
         return redirect()->route('ambientes.index')->with('success', 'Ambiente creado correctamente.');
     }
