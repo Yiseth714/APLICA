@@ -166,11 +166,11 @@
                             @include('general.filtros.filtro-finicio')
                             @include('general.filtros.filtro-ffin')
                             @include('general.filtros.filtro-descargos_comite')
-                            @include('general.filtros.filtro-id_tipo_decision')
-                            @include('general.filtros.filtro-decision')
-                            @include('general.filtros.filtro-apelacion')
-                            @include('general.filtros.filtro-id_estado_comite')
                             @include('general.filtros.filtro-id_motivo_citacion') --}}
+                            @include('general.filtros.filtro-estado_ambiente')
+                            @include('general.filtros.filtro-localizacion_ambiente')
+                            @include('general.filtros.filtro-descripcion_ambiente')
+                            @include('general.filtros.filtro-nombre_ambiente')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @endif

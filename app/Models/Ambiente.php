@@ -11,8 +11,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property $nombre
  * @property $descripcion
  * @property $localizacion
- * @property $id_tipo_ambiente
- * @property $id_estado_ambiente
+ * @property $tipo_ambiente
+ * @property $estado_ambiente
  * @property $usermod_at
  * @property $status_at
  * @property $created_at
@@ -31,8 +31,8 @@ class Ambiente extends Model
 		'nombre' => 'required',
 		'descripcion' => 'required',
 		'localizacion' => 'required',
-		'id_tipo_ambiente' => 'required',
-		'id_estado_ambiente' => 'required',
+		'tipo_ambiente' => 'required',
+		'estado_ambiente' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
@@ -44,7 +44,7 @@ class Ambiente extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_ambiente','nombre','descripcion','localizacion','id_tipo_ambiente','id_estado_ambiente','usermod_at','status_at'];
+    protected $fillable = ['id_ambiente','nombre','descripcion','localizacion','tipo_ambiente','estado_ambiente','usermod_at','status_at'];
 
 
     /**

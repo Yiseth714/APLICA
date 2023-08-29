@@ -50,24 +50,43 @@
                             <div class="col-md-6">
                              <div class="form-group">
                               <label>Localizacion</label>
-                              {{ Form::text('localizacion', $ambiente->localizacion, ['class' => 'form-control' . ($errors->has('localizacion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                              {{ Form::text('localizacion', $ambiente->localizacion, ['class' => 'form-control' . ($errors->has('localizacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                              </div>
                             </div>
 
-                            <div class="form-group col-md-6">
-                            <label for="id_tipo_ambiente">Tipo de Ambiente</label>
-                            <select class="form-control" id="id_tipo_ambiente">
-                            <option value="1">Interno</option>
-                            <option value="2">Externo</option>
-                            </select>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label">Estado del Ambiente</label>
+                                    <div class="form-check">
+                                        <label class="custom-control custom-radio">
+                                            <input id="estado_ambiente" name="estado_ambiente" type="radio" checked class="custom-control-input" value="H" disabled>
+                                            <span class="custom-control-indicator"></span>
+                                            <span class="custom-control-description">Habilitado</span>
+                                        </label><br>
+                                        <label class="custom-control custom-radio">
+                                            <input id="estado_ambiente" name="estado_ambiente" type="radio" class="custom-control-input" value="I" disabled>
+                                            <span class="custom-control-indicator"></span>
+                                            <span class="custom-control-description">Inhabilitado</span>
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
-
-                            <div class="form-group col-md-6">
-                            <label for="id_estado_ambiente">Estado del ambiente</label>
-                            <select class="form-control" id="id_estado_ambiente">
-                            <option value="1">Activo</option>
-                            <option value="2">Inactivo</option>
-                            </select>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label">Tipo Ambiente</label>
+                                    <div class="form-check">
+                                        <label class="custom-control custom-radio">
+                                            <input id="tipo_ambiente" name="tipo_ambiente" type="radio" checked class="custom-control-input" value="E" disabled>
+                                            <span class="custom-control-indicator"></span>
+                                            <span class="custom-control-description">Externo</span>
+                                        </label><br>
+                                        <label class="custom-control custom-radio">
+                                            <input id="tipo_ambiente" name="tipo_ambiente" type="radio" class="custom-control-input" value="I" disabled>
+                                            <span class="custom-control-indicator"></span>
+                                            <span class="custom-control-description">Interno</span>
+                                        </label>
+                                    </div>
+                                </div>
                             </div>
     
                             {{-- </div> --}}
