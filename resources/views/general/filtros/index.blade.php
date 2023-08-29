@@ -43,6 +43,8 @@
                                 <strong>{{ __('FILTRO DE REGLAMENTOS') }}</strong>
                             @elseif($filtro == 'Comites')
                                 <strong>{{ __('FILTRO DE COMITES') }}</strong>
+                            @elseif($filtro == 'Ambientes')
+                                <strong>{{ __('FILTRO DE AMBIENTES') }}</strong>
                             @endif
                         </h5>
                         <button type="button" class="btn-close" data-dismiss="modal" aria-label="Cerrar"></button>
@@ -157,6 +159,18 @@
                             @include('general.filtros.filtro-apelacion')
                             @include('general.filtros.filtro-id_estado_comite')
                             @include('general.filtros.filtro-id_motivo_citacion')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Ambientes')
+                            {{-- @include('general.filtros.filtro-id_comite')
+                            @include('general.filtros.filtro-finicio')
+                            @include('general.filtros.filtro-ffin')
+                            @include('general.filtros.filtro-descargos_comite')
+                            @include('general.filtros.filtro-id_tipo_decision')
+                            @include('general.filtros.filtro-decision')
+                            @include('general.filtros.filtro-apelacion')
+                            @include('general.filtros.filtro-id_estado_comite')
+                            @include('general.filtros.filtro-id_motivo_citacion') --}}
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @endif
