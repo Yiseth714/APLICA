@@ -135,3 +135,7 @@ Route::resource('comites', ComiteController::class)->middleware('auth');
 Route::resource('practicas', PracticaController::class)->middleware('auth');
 Route::resource('visitas', VisitaController::class)->middleware('auth');
 
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
