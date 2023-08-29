@@ -1,82 +1,99 @@
 @extends('layouts.app')
 
-@section('template_title')
-    Inventario
-@endsection
+@php
+    $filtro = 'Inventarios';
+@endphp
+
+@php
+    $status_at = 'Inventarios';
+@endphp
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-
-                            <span id="card_title">
-                                {{ __('Inventario') }}
-                            </span>
-
-                             <div class="float-right">
-                                <a href="{{ route('inventarios.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
-                                  {{ __('Create New') }}
-                                </a>
-                              </div>
-                        </div>
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="row page-titles">
+    <div class="col-md-12 align-self-center">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+            <li class="breadcrumb-item"><strong>Ambientes</strong></li>
+            <li class="breadcrumb-item"><strong>Inventarios</strong></li>
+        </ol>
+    </div>
+</div>
+<!-- ============================================================== -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="float-right">
+                        <a href="{{ route('inventarios.create') }}" class="btn btn-circle btn-success float-right" data-placement="left"
+                            title="Crear nuevo inventario"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
                     </div>
+
+                    <h4 class="card-title"><b>FORMULARIO DE INVENTARIOS</b></h4>
+                    <h6 class="card-subtitle">Inventario de inventarios</h6>
+
                     @if ($message = Session::get('success'))
-                        <div class="alert alert-success">
+                        <div class="alert alert-success" id="success-message">
                             <p>{{ $message }}</p>
                         </div>
                     @endif
-
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead class="thead">
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
+                    
+                    <div class="table-responsive m-t-40">
+                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                            cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th><b>Numero de placa</b></th>
+                                    <th><b>Nombre</b></th>
+                                    <th><b>Descripción</b></th>
+                                    <th><b>Categoria</b></th>
+                                    <th><b>Ambiente</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($inventarios as $inventario)
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Numero Placa</th>
-										<th>Nombre</th>
-										<th>Descripcion</th>
-										<th>Id Categoria</th>
-										<th>Id Ambiente</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
+                                        <td><b>{{ $inventario->id_numero_placa }}</b></td>
+                                        <td>{{ $inventario->nombre }}</td>
+                                        <td>{{ $inventario->descripcion }}</td>
+                                        <td>{{ $inventario->id_categoria }}</td>
+                                        <td>{{ $inventario->id_ambiente }}</td>
+                                        <td>{{ $inventario->usermod_at }}</td>
+                                        <td>{{ $inventario->status_at }}</td>
+                                        <td>
 
-                                        <th></th>
+                                            <div style="text-align:right">
+                                                <a href="{{ route('inventarios.show', $inventario->id_numero_placa) }}"><i
+                                                        class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#145da7;"></i></a>
+                                                <a href="{{ route('inventarios.edit', $inventario->id_numero_placa) }}"><i
+                                                        class="fa fa-fw fa-edit"
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusInventario', {{ $inventario->id_numero_placa }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
+                                            </div>
+                                        </td>
                                     </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($inventarios as $inventario)
-                                        <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $inventario->id_numero_placa }}</td>
-											<td>{{ $inventario->nombre }}</td>
-											<td>{{ $inventario->descripcion }}</td>
-											<td>{{ $inventario->id_categoria }}</td>
-											<td>{{ $inventario->id_ambiente }}</td>
-											<td>{{ $inventario->usermod_at }}</td>
-											<td>{{ $inventario->status_at }}</td>
-
-                                            <td>
-                                                <form action="{{ route('inventarios.destroy',$inventario->id) }}" method="POST">
-                                                    <a class="btn btn-sm btn-primary " href="{{ route('inventarios.show',$inventario->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
-                                                    <a class="btn btn-sm btn-success" href="{{ route('inventarios.edit',$inventario->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-                {!! $inventarios->links() !!}
             </div>
         </div>
     </div>

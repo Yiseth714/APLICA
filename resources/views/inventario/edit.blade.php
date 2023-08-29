@@ -1,31 +1,34 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ __('Update') }} Inventario
-@endsection
+@php
+    $titulo = "EDITAR INVENTARIO"
+@endphp
 
 @section('content')
-    <section class="content container-fluid">
-        <div class="">
-            <div class="col-md-12">
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="row page-titles">
+    <div class="col-md-12 align-self-center">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+            <li class="breadcrumb-item"><strong>Ambientes</strong></li>
+            <li class="breadcrumb-item"><strong>Inventarios</strong></li>
+        </ol>
+    </div>
+</div>
+<!-- ============================================================== -->
+    {{-- <section class="content container-fluid"> --}}
 
-                @includeif('partials.errors')
-
-                <div class="card card-default">
-                    <div class="card-header">
-                        <span class="card-title">{{ __('Update') }} Inventario</span>
-                    </div>
-                    <div class="card-body">
-                        <form method="POST" action="{{ route('inventarios.update', $inventario->id) }}"  role="form" enctype="multipart/form-data">
-                            {{ method_field('PATCH') }}
-                            @csrf
-
-                            @include('inventario.form')
-
-                        </form>
-                    </div>
+        @includeif('partials.errors')
+        <form method="POST" action="{{ route('inventarios.update', $inventario->id_inventario) }}"  role="form" enctype="multipart/form-data">
+            <div class="card ">
+                <div class="card-body">
+                    @csrf
+                    {{ method_field('PATCH') }}
+                    @include('inventario.form')
                 </div>
             </div>
-        </div>
-    </section>
+        </form>
+    {{-- </section> --}}
 @endsection

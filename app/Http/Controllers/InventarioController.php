@@ -3,7 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Inventario;
+use App\Models\RepositorySql as Sql;
+use App\Helpers\QueryFunctions;
+use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Debug_Structure as st;
+
 
 /**
  * Class InventarioController
@@ -11,6 +17,13 @@ use Illuminate\Http\Request;
  */
 class InventarioController extends Controller
 {
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -18,20 +31,61 @@ class InventarioController extends Controller
      */
     public function index()
     {
-        $inventarios = Inventario::paginate();
+        $class = Inventario::class;
+        $table = 'inventarios';
+        $userModAtList = $this->queryFunctions->getUsermodAt($class, $table);
+        $inventariosList  = $this->queryFunctions->getInventarios();
+        $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $id_numero_placa    = isset($_GET['id_numero_placa']) ? $_GET['id_numero_placa'] : '';
+        $nombre    = isset($_GET['nombre']) ? $_GET['nombre'] : '';
+        $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
+        $id_categoria    = isset($_GET['id_categoria']) ? $_GET['id_categoria'] : '';
+        $id_ambiente	    = isset($_GET['id_ambiente	']) ? $_GET['id_ambiente	'] : '';
+        
 
-        return view('inventario.index', compact('inventarios'))
-            ->with('i', (request()->input('page', 1) - 1) * $inventarios->perPage());
+        $inventarios = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($id_numero_placa, function ($query) use ($id_numero_placa) {
+                return $query->orWhere('id_numero_placa', $id_numero_placa);
+            })
+            ->when($nombre, function ($query) use ($nombre) {
+                return $query->orWhere('nombre', $nombre);
+            })
+            ->when($descripcion, function ($query) use ($descripcion) {
+                return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
+            })
+            ->when($id_categoria, function ($query) use ($id_categoria) {
+                return $query->orWhere('id_categoria', $id_categoria);
+            })
+            ->when($id_ambiente	, function ($query) use ($id_ambiente	) {
+                return $query->orWhere('id_ambiente	', $id_ambiente	);
+            })
+
+            ->where('status_at', 'A')
+            ->paginate();
+
+
+        return view('inventario.index', compact('inventarios', 'userModAtList', 'inventariosList'))->with('i', (request()->input('page', 1) - 1) * $inventarios->perPage());
     }
 
-    /**
+     /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
      */
     public function create()
     {
+        $titulo = '';
         $inventario = new Inventario();
+        $inventario->id_numero_placa = Sql::getMaxId('inventarios', 'id_numero_placa'); 
+        $inventario->usermod_at = Auth::user()->id_usuario;
+        $inventario->updated_at = date('Y-m-d h:i:s');
+        $inventario->status_at = 'A';
         return view('inventario.create', compact('inventario'));
     }
 
@@ -43,37 +97,34 @@ class InventarioController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(Inventario::$rules);
-
+       // request()->validate(Inventario::$rules);
         $inventario = Inventario::create($request->all());
-
-        return redirect()->route('inventarios.index')
-            ->with('success', 'Inventario created successfully.');
+        return redirect()->route('inventarios.index')->with('success', 'Inventario creado correctamente.');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param  int $id_numero_placa
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id_numero_placa)
     {
-        $inventario = Inventario::find($id);
-
+        // st::rlog($id_numero_placa);
+        $inventario = Inventario::where('id_numero_placa', '=', $id_numero_placa)->firstOrFail();
         return view('inventario.show', compact('inventario'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param  int $id_numero_placa
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id_numero_placa)
     {
-        $inventario = Inventario::find($id);
-
+        $titulo = '';
+        $inventario = Inventario::where('id_numero_placa', '=', $id_numero_placa)->firstOrFail();
         return view('inventario.edit', compact('inventario'));
     }
 
@@ -84,26 +135,36 @@ class InventarioController extends Controller
      * @param  Inventario $inventario
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Inventario $inventario)
+    public function update(Request $request, $id_numero_placa)
     {
         request()->validate(Inventario::$rules);
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
 
-        $inventario->update($request->all());
-
-        return redirect()->route('inventarios.index')
-            ->with('success', 'Inventario updated successfully');
+        $datosForm = request()->except(['_token','_method']);
+        Inventario::where('id_numero_placa', '=', $id_numero_placa)->update($datosForm);
+        return redirect()->route('inventario.index')->with('success', 'Inventario actualizado correctamente');
     }
 
     /**
-     * @param int $id
+     * @param int $id_numero_placa
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
-    public function destroy($id)
+    public function destroy($id_numero_placa)
     {
-        $inventario = Inventario::find($id)->delete();
-
-        return redirect()->route('inventarios.index')
-            ->with('success', 'Inventario deleted successfully');
+        //$inventario = Inventario::where('id_numero_placa', $id_numero_placa)->delete();
+        Inventario::where('id_numero_placa', '=', $id_numero_placa)->update(array('status_at' => 'B'));
+        return redirect()->route('inventario.index')->with('success', 'Inventario deleted successfully');
     }
+
+    public function updateStatus(){
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            Inventario::where('id_numero_placa', '=', $id)->update(array('status_at' => 'B'));
+        }
+        return redirect()->route('inventario.index')->with('success', 'Inventario inactivo correctamente');
+
+    }
+
 }
