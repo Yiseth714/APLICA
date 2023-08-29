@@ -6,7 +6,7 @@
 
 @section('content')
 <!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
+<!-- Bread crumb and right sidebar toggle 
 <!-- ============================================================== -->
 <div class="row page-titles">
     <div class="col-md-12 align-self-center">

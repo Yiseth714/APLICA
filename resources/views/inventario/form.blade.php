@@ -29,8 +29,6 @@
     <div class="col-md-6">
             <div class="form-group">
                 <label>Categoria</label>
-                {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
-                OTRA TABLA --}}
                 {{ Form::select('id_categoria', $categoriaList, $categorias->id_categoria, ['class' => 'form-control' . ($errors->has('id_categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('id_categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
@@ -39,8 +37,6 @@
     <div class="col-md-6">
             <div class="form-group">
                 <label>Ambiente</label>
-                {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
-                OTRA TABLA --}}
                 {{ Form::select('id_ambiente', $ambienteList, $ambientes->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
