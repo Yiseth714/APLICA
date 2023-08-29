@@ -19,6 +19,7 @@ use App\Models\Rolpermiso;
 use App\Models\Usuario;
 use App\Models\Ambiente;
 use App\Models\Categoria;
+use App\Models\Inventario;
 
 class QueryFunctions
 {
@@ -272,5 +273,10 @@ class QueryFunctions
     public function getCategorias()
     {
         return Categoria::all();
+    }
+
+    public function getInventarios()
+    {
+        return Inventario::all();
     }
 }
