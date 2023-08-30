@@ -63,7 +63,7 @@
                                     <th><b>Ambiente</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
-                                    <th></th>
+                                    <th><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>

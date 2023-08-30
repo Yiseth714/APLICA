@@ -136,6 +136,7 @@ Route::resource('comites', ComiteController::class)->middleware('auth');
 //Rutas para formularios seguimiento a practicas
 Route::resource('practicas', PracticaController::class)->middleware('auth');
 Route::resource('visitas', VisitaController::class)->middleware('auth');
+Route::get('crear',[PracticaController::class,'create'])->name('practica.create');
 
 
 Auth::routes();
