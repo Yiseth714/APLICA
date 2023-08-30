@@ -1,9 +1,12 @@
 <?php
 
 namespace App\Http\Controllers;
-
+use App\Models\Fichaacademica;
 use App\Models\Practica;
+use App\Models\User;
 use Illuminate\Http\Request;
+use App\Models\Usuario;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Class PracticaController
@@ -31,8 +34,15 @@ class PracticaController extends Controller
      */
     public function create()
     {
+        $usuario = new User();
+        $usuario->usermod_at = Auth::user()->id_usuario;
+        $usuario->updated_at = date('Y-m-d h:i:s');
+        $usuario->status_at = 'A';
+        $usuarioInstructor = Usuario::where('id_rol', 3)->get();
+        $fichasAcademicas = Fichaacademica::all();
         $practica = new Practica();
-        return view('practica.create', compact('practica'));
+        
+        return view('practica.create', compact('usuario',  'usuarioInstructor', 'fichasAcademicas', 'practica'));
     }
 
     /**

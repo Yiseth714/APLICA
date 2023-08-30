@@ -98,9 +98,6 @@
                 {{ Form::text('updated_at', $usuario->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             </div>
         </div>
-    {{-- </div> --}}
-    <!--/row-->
-    {{-- <div class="row"> --}}
         <div class="col-md-6">
             <div class="form-group">
                 <label>Modificado</label>
