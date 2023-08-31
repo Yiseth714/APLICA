@@ -58,10 +58,10 @@
                                         <td><b>{{ $practica->status_at }}</b></td>
                                         <td>
                                             <div style="text-align:right">
-                                                <a href="{{ route('asistencias.show', $practica->id_practica) }}"><i
+                                                <a href="{{ route('practicas.show', $practica->id_practica) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
-                                                <a href="{{ route('asistencias.edit', $practica->id_practica) }}"><i
+                                                <a href="{{ route('practicas.edit', $practica->id_practica) }}"><i
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""

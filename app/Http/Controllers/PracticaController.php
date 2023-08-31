@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+
 use App\Models\Fichaacademica;
 use App\Models\Practica;
 use App\Models\User;
@@ -35,14 +36,15 @@ class PracticaController extends Controller
     public function create()
     {
         $usuario = new User();
-        $usuario->usermod_at = Auth::user()->id_usuario;
-        $usuario->updated_at = date('Y-m-d h:i:s');
+        $usuario->usermod_at = Auth::user()->usermod_at;
         $usuario->status_at = 'A';
+        $usuario->updated_at = now()->format('Y-m-d h:i:s');
+        $usuario->created_at = now()->format('Y-m-d h:i:s');
         $usuarioInstructor = Usuario::where('id_rol', 3)->get();
         $fichasAcademicas = Fichaacademica::all();
         $practica = new Practica();
-        
-        return view('practica.create', compact('usuario',  'usuarioInstructor', 'fichasAcademicas', 'practica'));
+
+        return view('practica.create', compact('fichasAcademicas',  'usuarioInstructor', 'fichasAcademicas', 'practica', 'usuario'));
     }
 
     /**
@@ -64,27 +66,30 @@ class PracticaController extends Controller
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param  int $id_practica
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id_practica)
     {
-        $practica = Practica::find($id);
 
+        $practica = Practica::where('id_practica', '=', $id_practica)->firstOrFail();
         return view('practica.show', compact('practica'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param  int $id_practica
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id_practica)
     {
-        $practica = Practica::find($id);
 
-        return view('practica.edit', compact('practica'));
+        $usuarioInstructor = Usuario::where('id_rol', 3)->get();
+        $fichasAcademicas = Fichaacademica::all();
+        $practica = Practica::where('id_practica', '=', $id_practica)->firstOrFail();
+        $practica->updated_at = now()->format('Y-m-d h:i:s');
+        return view('practica.edit', compact('practica', 'fichasAcademicas', 'usuarioInstructor'));
     }
 
     /**
@@ -94,26 +99,35 @@ class PracticaController extends Controller
      * @param  Practica $practica
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Practica $practica)
+    public function update(Request $request, $id_practica)
     {
         request()->validate(Practica::$rules);
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
 
-        $practica->update($request->all());
-
-        return redirect()->route('practicas.index')
-            ->with('success', 'Practica updated successfully');
+        $datosForm = request()->except(['_token', '_method']);
+        Practica::where('id_practica', '=', $id_practica)->update($datosForm);
+        return redirect()->route('practica.index')->with('success', 'Area actualizada correctamente');
     }
 
     /**
-     * @param int $id
+     * @param int $id_practica
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
-    public function destroy($id)
+   
+    public function updateStatus()
     {
-        $practica = Practica::find($id)->delete();
-
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            Practica::where('id_practica', '=', $id)->update(array('status_at' => 'B'));
+        }
+        return redirect()->route('practica.index')->with('success', 'Ficha academica inactiva correctamente');
+    }
+    public function destroy($id_practica)
+    {
+        $practica = Practica::where('id_practica', '=', $id_practica)->delete();
         return redirect()->route('practicas.index')
             ->with('success', 'Practica deleted successfully');
-    }
+    } 
 }
