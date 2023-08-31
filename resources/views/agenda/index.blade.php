@@ -29,6 +29,8 @@
                     <div class="float-right">
                         <a href="{{ route('agendas.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="left" title="Crear nueva agenda"><i class="fa fa-fw fa-file"></i></a>
+                        <a href="{{ route('calendar') }}" class="btn btn-circle btn-info float-right mr-2"
+                            data-placement="left" title="Calendario"><i class="fa fa-fw fa-calendar"></i></a>
                         @include('general.filtros.index')
                     </div>
 

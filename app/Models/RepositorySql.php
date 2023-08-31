@@ -27,6 +27,22 @@ class RepositorySql extends Model{
                         ->get();
     }
 
+    static function getObservaciones($active_user){
+        return $respose = DB::table('asistencias_read as t')
+                        ->join('usuarios as u', 'u.id_usuario', '=', 't.id_usuario')
+                        ->where('t.id_usuario', $active_user)
+                        ->whereRaw('t.nota <> ""')
+                        ->select(
+                            't.id_ambiente',
+                            'u.id_usuario', 
+                            'u.nombre as user_name', 
+                            'u.apellido as user_apel',
+                            't.nota',
+                            't.fecha_hora'
+                            )
+                        ->get();
+    }
+
     static function getGroup($id_ficha){
         return $respose = DB::table('grupos')
                         ->join('usuarios as u', 'u.id_usuario', '=', 'grupos.id_usuario')
