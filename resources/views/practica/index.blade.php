@@ -1,5 +1,11 @@
 @extends('layouts.app')
+@php
+    $filtro = 'Practicas';
+@endphp
 
+@php
+    $status_at = 'Practicas';
+@endphp
 @section('content')
     <div class="row page-titles">
         <div class="col-md-12 align-self-center">
@@ -15,9 +21,9 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="{{route('practica.create')}}" class="btn btn-circle btn-success float-right" data-placement="left"
-                            title="Crear nueva practica"><i class="fa fa-fw fa-file"></i></a>
-                        {{-- @include('general.filtros.index') --}}
+                        <a href="{{ route('practica.create') }}" class="btn btn-circle btn-success float-right"
+                            data-placement="left" title="Crear nueva practica"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
                     </div>
                     <h4 class="card-title"><b>FORMULARIO DE PRACTICAS</b></h4>
                     <h6 class="card-subtitle">Administración de etapa practica</h6>
@@ -65,7 +71,7 @@
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
-                                                    onClick="updateStatus('updateStatusAsis', {{ $practica->id_practica }})"><i
+                                                    onClick="updateStatus('updateStatusPrac', {{ $practica->id_practica }})"><i
                                                         class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>
@@ -78,5 +84,5 @@
                 </div>
             </div>
         </div>
-    </div>                
+    </div>
 @endsection
