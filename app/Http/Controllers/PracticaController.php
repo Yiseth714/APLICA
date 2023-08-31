@@ -5,8 +5,13 @@ namespace App\Http\Controllers;
 use App\Models\Fichaacademica;
 use App\Models\Practica;
 use App\Models\User;
-use Illuminate\Http\Request;
+use App\Models\Programa;
+use App\Models\Area;
 use App\Models\Usuario;
+use App\Models\RepositorySql as Sql;
+use App\Helpers\QueryFunctions;
+use App\Http\Repository\RepositorySql;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
 /**
@@ -15,6 +20,14 @@ use Illuminate\Support\Facades\Auth;
  */
 class PracticaController extends Controller
 {
+
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -22,9 +35,48 @@ class PracticaController extends Controller
      */
     public function index()
     {
-        $practicas = Practica::paginate();
+        
 
-        return view('practica.index', compact('practicas'))
+        $class          = Practica::class;
+        $table          = 'practicas';
+        $userModAtList  = $this->queryFunctions->getUsermodAt($class, $table);
+        $fichasAcademicasList  = $this->queryFunctions->getFichas();
+        $responsableList      = $this->queryFunctions->getUsuariosPracticas();
+
+
+        $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : 'A';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $ficha       = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
+        $responsable        = isset($_GET['responsable']) ? $_GET['responsable'] : '';
+        // $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
+        // $coordinador    = isset($_GET['coordinador']) ? $_GET['coordinador'] : '';
+        /*  $status_at      = !empty($status_at) ? $status_at : 'A'; */
+
+        $practicas = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($ficha, function ($query) use ($ficha) {
+                return $query->orWhere('id_ficha_academica', $ficha);
+            })
+            ->when($responsable, function ($query) use ($responsable) {
+                return $query->orWhere('responsable', $responsable);
+            })
+            // ->when($coordinador, function ($query, $coordinador) {
+            //     return $query->orWhere('coordinador', $coordinador);
+            // })
+            // ->when($descripcion, function ($query) use ($descripcion) {
+            //     return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
+            // })
+            /* ->when($id_permiso, function ($query) use ($id_permiso) {
+            return $query->orWhere('id_permiso', $id_permiso);
+        }) */
+            ->where('practicas.status_at', 'A')
+            ->paginate();
+
+        return view('practica.index', compact('practicas','fichasAcademicasList','userModAtList', 'responsableList' ))
             ->with('i', (request()->input('page', 1) - 1) * $practicas->perPage());
     }
 

@@ -20,6 +20,7 @@ use App\Models\Usuario;
 use App\Models\Ambiente;
 use App\Models\Categoria;
 use App\Models\Inventario;
+use App\Models\Practica;
 
 class QueryFunctions
 {
@@ -66,7 +67,7 @@ class QueryFunctions
     {
         return Tiponovedade::all();
     }
-    
+
     public function getProgramas()
     {
         return Programa::all();
@@ -81,12 +82,12 @@ class QueryFunctions
     {
         return Fichaacademica::select('finicio')->distinct()->get();
     }
-    
+
     public function getFechasFin()
     {
         return Fichaacademica::select('ffin')->distinct()->get();
     }
-    
+
     public function getFichasNovedades($table1)
     {
         return Fichaacademica::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
@@ -101,7 +102,7 @@ class QueryFunctions
     {
         return Grupo::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
-    
+
     public function getUsuariosGrupos($class, $table)
     {
         return Grupo::select('id_usuario')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
@@ -111,7 +112,7 @@ class QueryFunctions
     {
         return Asistencia::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
-    
+
     public function getFechasAsistencias($class, $table)
     {
         return Asistencia::select('fecha')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
@@ -156,7 +157,7 @@ class QueryFunctions
     {
         return Novedade::select('categoria')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
-    
+
     public function getAsistenciasNovedades($class, $table)
     {
         return Novedade::select('id_asistencia')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
@@ -166,12 +167,12 @@ class QueryFunctions
     {
         return Novedade::select('id_usuario')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
-    
+
     public function getJustificacionNovedades($class, $table)
     {
         return Novedade::select('justificacion')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
-    
+
 
     public function getUrl()
     {
@@ -284,4 +285,18 @@ class QueryFunctions
     {
         return Inventario::all();
     }
+
+     /*MODULO DE PRACTICAS*/
+    /***********************************************************/
+    public function getPracticas()
+    {
+        return Practica::all();
+    }
+    
+    public function getUsuariosPracticas()
+    {
+        return Practica::select('responsable')->distinct()->get();
+    }
+    
+
 }
