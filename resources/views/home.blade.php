@@ -10,7 +10,7 @@
     @foreach(explode(' ',Auth::user()->name) as $row[])
     @endforeach
     <h4 class="card-title"><b>Bienvenido(a)</b></h4>
-    <h5 class="card-subtitle">{{ __('Hola '.$row[0].' has iniciado sesión') }}</h5>
+    <h5 class="card-subtitle ">{{ __('Hola '.$row[0].' has iniciado sesión') }}</h5>
     <br>
 
     <div class="row justify-content-center">

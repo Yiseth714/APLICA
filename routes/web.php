@@ -133,13 +133,12 @@ Route::resource('agendas', AgendaController::class)->middleware('auth');
 Route::resource('reglamentos', ReglamentoController::class)->middleware('auth');
 Route::resource('comites', ComiteController::class)->middleware('auth');
 
-Route::get('/calendar', [AgendaController::class, 'calendar'])->middleware('auth')->name('calendar');
 
-//Rutas para formularios seguimiento a practicas
 Route::resource('practicas', PracticaController::class)->middleware('auth');
-Route::resource('visitas', VisitaController::class)->middleware('auth');
 Route::get('crear',[PracticaController::class,'create'])->name('practica.create');
-
+Route::get('index',[PracticaController::class,'index'])->name('practica.index');
+// Crud visitas
+Route::resource('visitas', VisitaController::class)->middleware('auth');
 
 Auth::routes();
 
