@@ -71,6 +71,13 @@ class AgendaController extends Controller
             ->with('i', (request()->input('page', 1) - 1) * $agendas->perPage());
     }
 
+
+    public function calendar()
+    {
+        $titulo = '';
+        return view('agenda.calendar');
+    }
+    
     /**
      * Show the form for creating a new resource.
      *

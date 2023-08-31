@@ -16,6 +16,8 @@
     @vite(['resources/sass/app.scss'])
     <!-- Bootstrap Core CSS -->
     <link href="{{ asset('assets/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+    <!-- Calendar CSS -->
+    <link href="{{ asset('assets/plugins/calendar/dist/fullcalendar.css') }}" rel="stylesheet" />
     <!-- Custom CSS for alerts -->
     <link href="{{ asset('assets/plugins/sweetalert/sweetalert.css') }}" rel="stylesheet" type="text/css">
     <!-- Custom CSS -->
@@ -152,7 +154,7 @@
 
                             <ul aria-expanded="false" class="collapse">
                                 <li><a href="{{ route('users.profile') }}">Mi Perfil </a></li>
-                                <li><a href="#">Mi Estado</a></li>
+                                <li><a href="{{ route('users.status', ['user' => Auth::user()]) }}">Mi Estado</a></li>
                                 <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Cuenta</a></li>
                                 <li><a href="#">Configuración</a></li>
                                 <li><a href="{{ route('logout') }}"
@@ -357,6 +359,11 @@
         <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
         <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
         <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
+         <!-- Calendar JavaScript -->
+         <script src="{{ asset('assets/plugins/calendar/jquery-ui.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/moment/moment.js') }}"></script>
+        <script src="{{ asset('assets/plugins/calendar/dist/fullcalendar.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/calendar/dist/cal-init.js') }}"></script>
 
         {{-- <script src="https://select2.org/getting-started/installation"></script> --}}
         <!-- end - This is for export functionality only -->

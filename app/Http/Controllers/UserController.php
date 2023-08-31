@@ -7,9 +7,12 @@ use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 use PhpParser\Node\Expr\Print_;
 use Termwind\Components\Dd;
+use App\Http\Debug_Structure as st;
+use Carbon\Carbon;
 
 use Illuminate\Support\Facades\Hash;
 
@@ -29,6 +32,18 @@ class UserController extends Controller
     {
         $users = User::paginate();
         return view('user.profile', compact('users'));
+    }
+
+
+    public function status()
+    {
+        $active_user = Auth::user()->id_usuario;
+        $data_note = Sql::getObservaciones($active_user);
+        $date = new Collection;
+        $date->start = Carbon::now();
+        $date->end = Carbon::now();
+        st::rlog($date);
+        return view('user.status', compact('data_note', 'date'));
     }
 
     /**

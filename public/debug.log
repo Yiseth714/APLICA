@@ -1,0 +1,128 @@
+[ 2023-08-31 00:57:18 ]
+[ File: C:\xampp\htdocs\aplica\app\Http\Controllers\UserController.php ]
+[ Line: 45 ]
+[ Data: \Illuminate\Database\Eloquent\Collection::__set_state(array(
+   'items' => 
+  array (
+  ),
+   'escapeWhenCastingToString' => false,
+   'start' => 
+  \Carbon\Carbon::__set_state(array(
+     'endOfTime' => false,
+     'startOfTime' => false,
+     'constructedObjectId' => '000000000000061b0000000000000000',
+     'localMonthsOverflow' => NULL,
+     'localYearsOverflow' => NULL,
+     'localStrictModeEnabled' => NULL,
+     'localHumanDiffOptions' => NULL,
+     'localToStringFormat' => NULL,
+     'localSerializer' => NULL,
+     'localMacros' => NULL,
+     'localGenericMacros' => NULL,
+     'localFormatFunction' => NULL,
+     'localTranslator' => NULL,
+     'dumpProperties' => 
+    array (
+      0 => 'date',
+      1 => 'timezone_type',
+      2 => 'timezone',
+    ),
+     'dumpLocale' => NULL,
+     'dumpDateProperties' => NULL,
+     'date' => '2023-08-31 00:57:18.609452',
+     'timezone_type' => 3,
+     'timezone' => 'UTC',
+  )),
+   'end' => 
+  \Carbon\Carbon::__set_state(array(
+     'endOfTime' => false,
+     'startOfTime' => false,
+     'constructedObjectId' => '00000000000006260000000000000000',
+     'localMonthsOverflow' => NULL,
+     'localYearsOverflow' => NULL,
+     'localStrictModeEnabled' => NULL,
+     'localHumanDiffOptions' => NULL,
+     'localToStringFormat' => NULL,
+     'localSerializer' => NULL,
+     'localMacros' => NULL,
+     'localGenericMacros' => NULL,
+     'localFormatFunction' => NULL,
+     'localTranslator' => NULL,
+     'dumpProperties' => 
+    array (
+      0 => 'date',
+      1 => 'timezone_type',
+      2 => 'timezone',
+    ),
+     'dumpLocale' => NULL,
+     'dumpDateProperties' => NULL,
+     'date' => '2023-08-31 00:57:18.622451',
+     'timezone_type' => 3,
+     'timezone' => 'UTC',
+  )),
+)) ]
+
+[ 2023-08-31 02:15:57 ]
+[ File: C:\xampp\htdocs\aplica\app\Http\Controllers\UserController.php ]
+[ Line: 45 ]
+[ Data: \Illuminate\Database\Eloquent\Collection::__set_state(array(
+   'items' => 
+  array (
+  ),
+   'escapeWhenCastingToString' => false,
+   'start' => 
+  \Carbon\Carbon::__set_state(array(
+     'endOfTime' => false,
+     'startOfTime' => false,
+     'constructedObjectId' => '000000000000061b0000000000000000',
+     'localMonthsOverflow' => NULL,
+     'localYearsOverflow' => NULL,
+     'localStrictModeEnabled' => NULL,
+     'localHumanDiffOptions' => NULL,
+     'localToStringFormat' => NULL,
+     'localSerializer' => NULL,
+     'localMacros' => NULL,
+     'localGenericMacros' => NULL,
+     'localFormatFunction' => NULL,
+     'localTranslator' => NULL,
+     'dumpProperties' => 
+    array (
+      0 => 'date',
+      1 => 'timezone_type',
+      2 => 'timezone',
+    ),
+     'dumpLocale' => NULL,
+     'dumpDateProperties' => NULL,
+     'date' => '2023-08-31 02:15:57.198688',
+     'timezone_type' => 3,
+     'timezone' => 'UTC',
+  )),
+   'end' => 
+  \Carbon\Carbon::__set_state(array(
+     'endOfTime' => false,
+     'startOfTime' => false,
+     'constructedObjectId' => '00000000000006260000000000000000',
+     'localMonthsOverflow' => NULL,
+     'localYearsOverflow' => NULL,
+     'localStrictModeEnabled' => NULL,
+     'localHumanDiffOptions' => NULL,
+     'localToStringFormat' => NULL,
+     'localSerializer' => NULL,
+     'localMacros' => NULL,
+     'localGenericMacros' => NULL,
+     'localFormatFunction' => NULL,
+     'localTranslator' => NULL,
+     'dumpProperties' => 
+    array (
+      0 => 'date',
+      1 => 'timezone_type',
+      2 => 'timezone',
+    ),
+     'dumpLocale' => NULL,
+     'dumpDateProperties' => NULL,
+     'date' => '2023-08-31 02:15:57.213914',
+     'timezone_type' => 3,
+     'timezone' => 'UTC',
+  )),
+)) ]
+

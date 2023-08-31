@@ -109,7 +109,7 @@ Route::put('/users/user/{id}/update-cuenta', [UserController::class, 'updateCuen
 
 Route::get('/index1', [UserController::class, 'index1'])->middleware('auth')->name('users.index1');
 Route::get('/profile', [UserController::class, 'profile'])->middleware('auth')->name('users.profile');
-
+Route::get('/status', [UserController::class, 'status'])->middleware('auth')->name('users.status');
 
 Route::get('/lectorqr', [AsistenciaController::class, 'lectorqr'])->middleware('auth')->name('lectorqr');
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
@@ -133,8 +133,7 @@ Route::resource('agendas', AgendaController::class)->middleware('auth');
 Route::resource('reglamentos', ReglamentoController::class)->middleware('auth');
 Route::resource('comites', ComiteController::class)->middleware('auth');
 
-//Rutas para formularios seguimiento a practicas y metodos asociados al crud
-//Crud practicas
+
 Route::resource('practicas', PracticaController::class)->middleware('auth');
 Route::get('crear',[PracticaController::class,'create'])->name('practica.create');
 Route::get('index',[PracticaController::class,'index'])->name('practica.index');
