@@ -34,8 +34,14 @@ class UserController extends Controller
         return view('user.profile', compact('users'));
     }
 
-
+    
     public function status()
+    {
+        $users = User::paginate();
+        return view('user.status', compact('users'));
+    }
+
+    public function viewer()
     {
         $active_user = Auth::user()->id_usuario;
         $data_note = Sql::getObservaciones($active_user);
@@ -43,7 +49,7 @@ class UserController extends Controller
         $date->start = Carbon::now();
         $date->end = Carbon::now();
        // st::rlog($date);
-        return view('user.status', compact('data_note', 'date'));
+        return view('user.viewer', compact('data_note', 'date'));
     }
 
     /**

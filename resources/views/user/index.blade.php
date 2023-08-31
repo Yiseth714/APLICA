@@ -1,8 +1,8 @@
-{{-- @extends('layouts.app')
+@extends('layouts.app')
 
-@section('template_title')
-    User
-@endsection
+@php
+    $titulo = 'FORMULARIO ESTADO DE CUENTA';
+@endphp
 
 @section('content')
 <!-- ============================================================== -->
@@ -86,5 +86,3 @@
         </div>
     </div>
 @endsection --}}
-
-Mostrar todo
