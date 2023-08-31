@@ -20,20 +20,24 @@
     <link href="{{ asset('assets/plugins/calendar/dist/fullcalendar.css') }}" rel="stylesheet" />
     <!-- Custom CSS for alerts -->
     <link href="{{ asset('assets/plugins/sweetalert/sweetalert.css') }}" rel="stylesheet" type="text/css">
+    <!-- Style for the carrusel -->
+    <link href="{{ asset('assets/plugins/prism/prism.css') }}" rel="stylesheet">
+    <!-- toast CSS -->
+    <link href="{{ asset('assets/plugins/toast-master/css/jquery.toast.css') }}" rel="stylesheet">
+    <!-- chartist CSS -->
+    <link href="{{ asset('assets/plugins/chartist-js/dist/chartist.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/plugins/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/plugins/dropify/dist/css/dropify.min.css') }}" rel="stylesheet">
+    
     <!-- Custom CSS -->
     <link href="{{ asset('resources/css/style.css') }}" rel="stylesheet">
     <!-- You can change the theme colors from here -->
     <link href="{{ asset('resources/css/colors/default-dark.css') }}" id="theme" rel="stylesheet">
     <!-- Style for the selects -->
     <link href="{{ asset('resources/lib/select2/css/select2.css') }}" rel="stylesheet">
-    <!-- Style for the carrusel -->
-    <link href="{{ asset('assets/plugins/prism/prism.css') }}" rel="stylesheet">
-    <!-- toast CSS -->
-    <link href="{{ asset('assets/plugins/toast-master/css/jquery.toast.css') }}" rel="stylesheet">
-
-    <link rel="stylesheet" href="{{ asset('assets/plugins/dropify/dist/css/dropify.min.css') }}">
-
-
+    <!-- Dashboard 1 Page CSS -->
+    <link href="{{ asset('resources/css/pages/dashboard4.css') }}" rel="stylesheet">
+    
     <!-- Scripts -->
     <script src="{{ asset('resources/lib/jQuery/jQuery-2.1.4.min.js') }}"></script>
     <script type="text/javascript">
@@ -154,9 +158,9 @@
 
                             <ul aria-expanded="false" class="collapse">
                                 <li><a href="{{ route('users.profile') }}">Mi Perfil </a></li>
-                                <li><a href="{{ route('users.status', ['user' => Auth::user()]) }}">Mi Estado</a></li>
-                                <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Cuenta</a></li>
-                                <li><a href="#">Configuración</a></li>
+                                <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Mi Cuenta</a></li>
+                                <li><a href="{{ route('users.status') }}">Mis Estados</a></li>
+                                <li><a href="{{ route('users.viewer', ['user' => Auth::user()]) }}">Observador</a></li>
                                 <li><a href="{{ route('logout') }}"
                                         onclick="event.preventDefault(); document.getElementById('logout-form').submit();"></i>Salir</a>
                                 </li>
@@ -340,7 +344,18 @@
         <!-- Toast-Alert  -->
         <script src="{{ asset('assets/plugins/toast-master/js/jquery.toast.js') }}"></script>
         <script src="{{ asset('resources/js/toastr.js') }}"></script>
-
+        
+        <!-- ============================================================== -->
+        <!-- This page plugins -->
+        <!-- ============================================================== -->
+        <!--sparkline JavaScript -->
+        <script src="{{ asset('assets/plugins/sparkline/jquery.sparkline.min.js') }}"></script>
+        <!--morris JavaScript -->
+        <script src="{{ asset('assets/plugins/chartist-js/dist/chartist.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.min.js') }}"></script>
+        <!-- Chart JS -->
+        <script src="{{ asset('resources/js/dashboard4.js') }}"></script>
+        
         <!-- ============================================================== -->
         <!-- Style switcher -->
         <!-- ============================================================== -->

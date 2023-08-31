@@ -110,6 +110,7 @@ Route::put('/users/user/{id}/update-cuenta', [UserController::class, 'updateCuen
 Route::get('/index1', [UserController::class, 'index1'])->middleware('auth')->name('users.index1');
 Route::get('/profile', [UserController::class, 'profile'])->middleware('auth')->name('users.profile');
 Route::get('/status', [UserController::class, 'status'])->middleware('auth')->name('users.status');
+Route::get('/viewer', [UserController::class, 'viewer'])->middleware('auth')->name('users.viewer');
 
 Route::get('/lectorqr', [AsistenciaController::class, 'lectorqr'])->middleware('auth')->name('lectorqr');
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
