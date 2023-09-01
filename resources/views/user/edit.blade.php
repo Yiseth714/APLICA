@@ -1,7 +1,6 @@
 @extends('layouts.app')
 
 @section('content')
-    <section class="content container-fluid">
 
         @includeif('partials.errors')
 
@@ -107,6 +106,5 @@
                 </div>
             </div>
         </form>
-    </section>
 @endsection
 

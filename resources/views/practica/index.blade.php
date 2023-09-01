@@ -1,4 +1,5 @@
 @extends('layouts.app')
+
 @php
     $filtro = 'Practicas';
 @endphp
@@ -6,6 +7,7 @@
 @php
     $status_at = 'Practicas';
 @endphp
+
 @section('content')
     <div class="row page-titles">
         <div class="col-md-12 align-self-center">

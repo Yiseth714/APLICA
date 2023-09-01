@@ -60,6 +60,7 @@ class RepositorySql extends Model{
                             't.participo',
                             't.retardo',
                             't.excusa',
+                            't.fuga',
                             't.falto',
                             't.nota'
                             )
