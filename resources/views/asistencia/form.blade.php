@@ -2,7 +2,7 @@
     <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
             class="fa fa-save"></i></button>
     <button type="button" id="qr_button" class="btn btn-circle btn-success float-right mr-2" data-toggle="modal"
-        data-target="#exampleModal" data-whatever="@mdo"><i class="fa fa-qrcode"></i></button>
+        data-target="#exampleModal" data-whatever="@mdo" title="Escanear código QR"><i class="fa fa-qrcode"></i></button>
     <a href="{{ route('asistencias.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
         title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
@@ -24,6 +24,7 @@
         </div>
     </div>
 </div>
+
 <div class="modal fade" id="note_modal" tabindex="-1" role="dialog" aria-labelledby="note_modal1">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
@@ -48,12 +49,35 @@
     </div>
 </div>
 
+<div class="modal fade" id="note_modal" tabindex="-1" role="dialog" aria-labelledby="note_modal1">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="note_modal2">Registrar Nota de Asistencia</h4>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span
+                        aria-hidden="true">&times;</span></button>
+            </div>
+            <div class="modal-body">
+                <div class="col-md-12">
+                    <div class="form-group">
+                        <label class="control-label">Ingrese los campos solicitados en el formulario</label>
+                        {{ Form::textarea('md_nota', '', ['id' => 'nota_md', 'class' => 'form-control', 'placeholder' => '']) }}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
+                <button type="button" class="btn btn-info" id="save_note">Guardar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Registro de asistencia a los programas académicos</h6>
 
 <div class="row">
-    <!-- Row -->
-    {{-- <div class="row p-t-20"> --}}
+
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Registro</label>
@@ -67,9 +91,7 @@
             {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    {{-- </div> --}}
-    <!--/row-->
-    {{-- <div class="row"> --}}
+
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Instructor</label>
@@ -85,9 +107,7 @@
             {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    {{-- </div> --}}
-    <!--/row-->
-    {{-- <div class="row"> --}}
+
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Ambiente</label>
@@ -125,7 +145,9 @@
                         <th>Asistío</th>
                         <th>Retardo</th>
                         <th>Excusa</th>
+                        <th>Fuga</th>
                         <th>No Asistío</th>
+                        <th>Ruta deserción</th>
                         <th>Nota</th>
                     </tr>
                 </thead>
@@ -135,11 +157,13 @@
                             $chk_p = 'md_checkbox_p_' . $data->id_usuario;
                             $chk_r = 'md_checkbox_r_' . $data->id_usuario;
                             $chk_e = 'md_checkbox_e_' . $data->id_usuario;
+                            $chk_n = 'md_checkbox_n_' . $data->id_usuario;
                             $chk_f = 'md_checkbox_f_' . $data->id_usuario;
                             $nota = 'md_nota_' . $data->id_usuario;
                             $cheched_p = ' disabled ';
                             $cheched_r = ' disabled ';
                             $cheched_e = ' disabled ';
+                            $cheched_n = ' disabled ';
                             $cheched_f = ' disabled ';
                             if ($data->participo == '1') {
                                 $cheched_p = ' checked ';
@@ -150,14 +174,18 @@
                             if ($data->excusa == '1') {
                                 $cheched_e = ' checked ';
                             }
+                            if ($data->fuga == '1') {
+                                $cheched_n = ' checked ';
+                            }
                             if ($data->falto == '1') {
                                 $cheched_f = ' checked ';
                             }
                             
-                            if (empty($data->participo) && empty($data->retardo) && empty($data->excusa) && empty($data->falto)) {
+                            if (empty($data->participo) && empty($data->retardo) && empty($data->excusa) && empty($data->fuga) && empty($data->falto)) {
                                 $cheched_p = '';
                                 $cheched_r = '';
                                 $cheched_e = '';
+                                $cheched_n = '';
                                 $cheched_f = '';
                             }
                         @endphp
@@ -174,11 +202,27 @@
                             <td><input type="checkbox" id="{{ $chk_e }}"
                                     onclick="validarCheck({{ $data->id_usuario }}, 'e');" class="chk-col-orange"
                                     {{ $cheched_e }} /><label for="{{ $chk_e }}"></label></td>
+                            <td><input type="checkbox" id="{{ $chk_n }}"
+                                    onclick="validarCheck({{ $data->id_usuario }}, 'n');" class="chk-col-orange"
+                                    {{ $cheched_n }} /><label for="{{ $chk_n }}"></label></td>
                             <td><input type="checkbox" id="{{ $chk_f }}"
                                     onclick="validarCheck({{ $data->id_usuario }}, 'f');" class="chk-col-red"
                                     {{ $cheched_f }} /><label for="{{ $chk_f }}"></label></td>
-                            <td><button type="button" id="qr_button" class="btn btn-success" data-toggle="modal"
-                                    data-target="#note_modal" data-whatever="@mdo"
+
+
+                            <style>
+                                .custom-button {
+                                    width: 150px;
+                                }
+                            </style>
+
+
+                            <td><button type="button" id="qr_button" class="btn btn-success custom-button"
+                                    data-toggle="modal" data-target="#note_modal" data-whatever="@mdo"
+                                    onclick="openModalNote({{ $data->id_usuario }});">Seguimiento</button></td>
+
+                            <td><button type="button" id="qr_button" class="btn btn-success custom-button"
+                                    data-toggle="modal" data-target="#note_modal" data-whatever="@mdo"
                                     onclick="openModalNote({{ $data->id_usuario }});">Observación</button></td>
                         </tr>
                     @endforeach

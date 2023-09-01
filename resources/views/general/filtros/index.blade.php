@@ -45,6 +45,8 @@
                                 <strong>{{ __('FILTRO DE COMITES') }}</strong>
                             @elseif($filtro == 'Ambientes')
                                 <strong>{{ __('FILTRO DE AMBIENTES') }}</strong>
+                            @elseif($filtro == 'Practicas')
+                                <strong>{{ __('FILTRO DE PRACTICAS') }}</strong>
                             @endif
                         </h5>
                         <button type="button" class="btn-close" data-dismiss="modal" aria-label="Cerrar"></button>
@@ -171,6 +173,13 @@
                             @include('general.filtros.filtro-localizacion_ambiente')
                             @include('general.filtros.filtro-descripcion_ambiente')
                             @include('general.filtros.filtro-nombre_ambiente')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Practicas')
+                            {{-- @include('general.filtros.filtro-id_reglamento')
+                            @include('general.filtros.filtro-descripcion_reglamento') --}}
+                            @include('general.filtros.filtro-responsable')
+                            @include('general.filtros.filtro-ficha_academica')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @endif

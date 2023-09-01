@@ -37,6 +37,7 @@ use App\Http\Controllers\VisitaController;
 use App\Http\Controllers\ComiteController;
 use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\ReglamentoController;
+use App\Models\Practica;
 
 /*
 |--------------------------------------------------------------------------
@@ -82,6 +83,7 @@ Route::post('updateStatusAgen', [AgendaController::class, 'updateStatus']);
 Route::post('updateStatusRegla', [ReglamentoController::class, 'updateStatus']);
 Route::post('updateStatusAmbi', [AmbienteController::class, 'updateStatus']);
 Route::post('updateStatusCate', [CategoriaController::class, 'updateStatus']);
+Route::post('updateStatusPrac', [PracticaController::class, 'updateStatus']);
 
 
 //Rutas de formulario de Asistencias
@@ -142,6 +144,3 @@ Route::get('index',[PracticaController::class,'index'])->name('practica.index');
 // Crud visitas
 Route::resource('visitas', VisitaController::class)->middleware('auth');
 
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

@@ -1,57 +1,62 @@
-$(document).ready(function(){
+$(document).ready(function () {
     $.ajaxSetup({
         headers: {
-            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-        }
+            "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+        },
     });
     // $("#select_area").select2
     startSelect2({
-        id:'select_area',
-        route:'inicio'
+        id: "select_area",
+        route: "inicio",
     });
 
     startCamera();
-    $("#save_note").on('click', function(){
+    $("#save_note").on("click", function () {
         updateNote(id_usuario_active);
-    })
+    });
 });
-var absolute_route = '';
-function validarCheck(id_cedula, id_check){
-    var status_chec = $(`#md_checkbox_${id_check}_${id_cedula}`).prop("checked");
-    
+var absolute_route = "";
+function validarCheck(id_cedula, id_check) {
+    var status_chec = $(`#md_checkbox_${id_check}_${id_cedula}`).prop(
+        "checked"
+    );
+
     switch (id_check) {
-        case 'p':
+        case "p":
             var enable = true;
             if (!status_chec) {
                 enable = false;
             }
             $(`#md_checkbox_r_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_e_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_n_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_f_${id_cedula}`).prop("disabled", enable);
-            updateAsistence(id_cedula,id_check,enable);
+            updateAsistence(id_cedula, id_check, enable);
             break;
-        case 'r':
+        case "r":
             var enable = true;
             if (!status_chec) {
                 enable = false;
             }
             $(`#md_checkbox_p_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_e_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_n_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_f_${id_cedula}`).prop("disabled", enable);
-            updateAsistence(id_cedula,id_check,enable);
+            updateAsistence(id_cedula, id_check, enable);
             break;
-        case 'e':
+        case "e":
             var enable = true;
             if (!status_chec) {
                 enable = false;
             }
             $(`#md_checkbox_p_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_r_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_n_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_f_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_f_${id_cedula}`).prop("checked", enable);
-            updateAsistence(id_cedula,id_check,enable);
+            updateAsistence(id_cedula, id_check, enable);
             break;
-        case 'f':
+        case "n":
             var enable = true;
             if (!status_chec) {
                 enable = false;
@@ -59,49 +64,84 @@ function validarCheck(id_cedula, id_check){
             $(`#md_checkbox_p_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_r_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_e_${id_cedula}`).prop("disabled", enable);
-            updateAsistence(id_cedula,id_check,enable);
+            $(`#md_checkbox_f_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_f_${id_cedula}`).prop("checked", enable);
+            updateAsistence(id_cedula, id_check, enable);
+            break;
+        case "f":
+            var enable = true;
+            if (!status_chec) {
+                enable = false;
+            }
+            $(`#md_checkbox_p_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_r_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_e_${id_cedula}`).prop("disabled", enable);
+            $(`#md_checkbox_n_${id_cedula}`).prop("disabled", enable);
+            updateAsistence(id_cedula, id_check, enable);
             // $(`#md_checkbox_f_${id_cedula}`).prop("checked", enable);
             break;
-    
+
         default:
             break;
     }
-
 }
 
-var id_usuario_active = '';
-function openModalNote(id_cedula){
+var id_usuario_active = "";
+function openModalNote(id_cedula) {
     id_usuario_active = id_cedula;
     $.ajax({
-        url: absolute_route + '/getNoteId',
-        type: 'POST',
-        dataType: 'json',
+        url: absolute_route + "/getNoteId",
+        type: "POST",
+        dataType: "json",
         data: {
-            id_asistencia:$("#id_asistencia").val(),
-            id_cedula:id_cedula,
+            id_asistencia: $("#id_asistencia").val(),
+            id_cedula: id_cedula,
         },
-        complete:function(data){
+        complete: function (data) {
             // console.log(data.detail);
             // alert('termina');
         },
-        error:function(){
-            console.log()
-        }
-    }).done((data)=>{
+        error: function () {
+            console.log();
+        },
+    }).done((data) => {
         $("#nota_md").val(data.detail);
     });
 }
 
-function updateNote(id_cedula=''){
+var id_usuario_active = "";
+function openModalSeguimiento(id_cedula) {
+    id_usuario_active = id_cedula;
     $.ajax({
-        url: absolute_route + '/updateNote',
-        type: 'POST',
+        url: absolute_route + "/getNoteId",
+        type: "POST",
+        dataType: "json",
         data: {
-            id_asistencia:$("#id_asistencia").val(),
-            value_note:$(`#nota_md`).val(),
-            id_cedula:id_cedula,
+            id_asistencia: $("#id_asistencia").val(),
+            id_cedula: id_cedula,
         },
-        complete:function(){
+        complete: function (data) {
+            // console.log(data.detail);
+            // alert('termina');
+        },
+        error: function () {
+            console.log();
+        },
+    }).done((data) => {
+        $("#nota_md").val(data.detail);
+    });
+}
+
+function updateNote(id_cedula = "") {
+    $.ajax({
+        url: absolute_route + "/updateNote",
+        type: "POST",
+        data: {
+            id_asistencia: $("#id_asistencia").val(),
+            value_note: $(`#nota_md`).val(),
+            id_cedula: id_cedula,
+        },
+        complete: function () {
             /*
             $.toast({
                 heading: 'Registro de nota',
@@ -114,135 +154,129 @@ function updateNote(id_cedula=''){
               });
               */
         },
-        error:function(){
-            console.log()
-        }
+        error: function () {
+            console.log();
+        },
     });
 }
 
-function updateAsistence(id_cedula,id_check,check_status){
+function updateAsistence(id_cedula, id_check, check_status) {
     $.ajax({
-        url: absolute_route + '/updateAsistence',
-        type: 'POST',
+        url: absolute_route + "/updateAsistence",
+        type: "POST",
         data: {
-            id_asistencia:$("#id_asistencia").val(),
-            id_ambiente:$("#id_ambiente").val(),
-            id_cedula:id_cedula,
-            id_check:id_check,
-            check_status:check_status,
-            flag_check:true
+            id_asistencia: $("#id_asistencia").val(),
+            id_ambiente: $("#id_ambiente").val(),
+            id_cedula: id_cedula,
+            id_check: id_check,
+            check_status: check_status,
+            flag_check: true,
         },
-        complete:function(){
+        complete: function () {
             // alert('termina');
         },
-        error:function(){
-            console.log()
+        error: function () {
+            console.log();
+        },
+    });
+}
+
+function startCamera() {
+    let scanner = new Instascan.Scanner({
+        video: document.getElementById("preview"),
+    });
+    scanner.addListener("scan", function (content) {
+        $.ajax({
+            url: absolute_route + "/updateAsistence",
+            type: "POST",
+            data: {
+                id_asistencia: $("#id_asistencia").val(),
+                id_ambiente: $("#id_ambiente").val(),
+                id_cedula: content,
+                flag_qr: true,
+            },
+            complete: function () {
+                $.toast({
+                    heading: "Registro de asistencia",
+                    text: "Registro a traves de QR exitoso",
+                    position: "top-right",
+                    loaderBg: "#ff6849",
+                    icon: "success",
+                    hideAfter: 3500,
+                    stack: 6,
+                });
+            },
+            error: function () {
+                $.toast({
+                    heading: "Registro de asistencia",
+                    text: "Falló al momento de leer el QR",
+                    position: "top-right",
+                    loaderBg: "#ff6849",
+                    icon: "error",
+                    hideAfter: 3500,
+                });
+            },
+        });
+    });
+    Instascan.Camera.getCameras().then((cameras) => {
+        if (cameras.length > 0) {
+            scanner.start(cameras[0]);
+        } else {
+            console.error("No existe el usuario");
         }
     });
 }
 
-function startCamera(){
-    let scanner = new Instascan.Scanner({
-        video: document.getElementById('preview')
-      });
-      scanner.addListener('scan', function(content) {
-        $.ajax({
-            url: absolute_route + '/updateAsistence',
-            type: 'POST',
-            data: {
-                id_asistencia:$("#id_asistencia").val(),
-                id_ambiente:$("#id_ambiente").val(),
-                id_cedula: content,
-                flag_qr: true
-            },
-            complete:function(){
-                $.toast({
-                    heading: 'Registro de asistencia',
-                    text: 'Registro a traves de QR exitoso',
-                    position: 'top-right',
-                    loaderBg:'#ff6849',
-                    icon: 'success',
-                    hideAfter: 3500, 
-                    stack: 6
-                  });
-            },
-            error:function(){
-                $.toast({
-                    heading: 'Registro de asistencia',
-                    text: 'Falló al momento de leer el QR',
-                    position: 'top-right',
-                    loaderBg:'#ff6849',
-                    icon: 'error',
-                    hideAfter: 3500
-                    
-                  });
-            }
-        });
-
-      });
-      Instascan.Camera.getCameras().then(cameras => {
-        if(cameras.length > 0){
-          scanner.start(cameras [0]);
-        }else{
-          console.error("No existe el usuario");
-        }
-      });
-}
-
-function updateStatus(route,id){
+function updateStatus(route, id) {
     $.ajax({
         url: route,
-        type: 'POST',
-        data: {id:id},
-        complete:function(){
+        type: "POST",
+        data: { id: id },
+        complete: function () {
             // alert('termina');
         },
-        error:function(){
-            console.log()
-        }
+        error: function () {
+            console.log();
+        },
     });
 }
 
-function startSelect2(options){
+function startSelect2(options) {
     var elemen = $(`#${options.id}`);
     elemen.select2({
         dropdownPartent: $(`#${options.id}_content`),
         dropdownAutoWidth: true,
-        width: 'auto',
+        width: "auto",
         delay: 500,
         language: {
-            noResults: function(params) {
+            noResults: function (params) {
                 return "No hay registros";
             },
-            searching: function() {
+            searching: function () {
                 return "Buscando...";
             },
-            inputTooShort: function() {
+            inputTooShort: function () {
                 if (options.tooshort) {
                     return options.tooshort;
                 }
-
-            }
+            },
         },
         ajax: {
             url: options.route,
             dataType: "json",
             type: "POST",
             quietMillis: 500,
-            data: function(params) {
-
+            data: function (params) {
                 var queryParameters = {
-                    term: params.term
-                }
+                    term: params.term,
+                };
                 return queryParameters;
             },
-            processResults: function(data) {
+            processResults: function (data) {
                 return {
-                    results: data.detail
+                    results: data.detail,
                 };
-            }
-        }
+            },
+        },
     });
 }
-
-
