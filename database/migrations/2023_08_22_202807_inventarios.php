@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('nombre',100);
             $table->string('descripcion',100);
             $table->integer('id_categoria');
-            $table->string('id_ambiente',10);
+            $table->integer('id_ambiente');
             $table->string('usermod_at',20);
             $table->char('status_at', 1);
             $table->timestamps();
