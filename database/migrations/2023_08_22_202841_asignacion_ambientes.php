@@ -19,7 +19,7 @@ return new class extends Migration
             $table->date('fingreso');
             $table->date('fentrega');
             $table->string('id_usuario',20);
-            $table->string('id_ambiente',10);
+            $table->integer('id_ambiente');
             $table->integer('id_ficha_academica');
             $table->string('usermod_at',20);
             $table->char('status_at', 1);

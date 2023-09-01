@@ -15,7 +15,7 @@ return new class extends Migration
         Schema::create('ambientes', function (Blueprint $table) {
 
             $table->engine = "InnoDB";
-            $table->string('id_ambiente',10);
+            $table->integer('id_ambiente');
             $table->string('nombre',50);
             $table->string('descripcion',100);
             $table->string('localizacion',50);
