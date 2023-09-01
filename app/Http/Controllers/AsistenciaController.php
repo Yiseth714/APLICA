@@ -149,6 +149,7 @@ class AsistenciaController extends Controller
         $participo = '0';
         $retardo = '0';
         $excusa = '0';
+        $fuga = '0';
         $falto = '0';
         $nota = '';
         if (isset($data['flag_check'])) {
@@ -163,6 +164,9 @@ class AsistenciaController extends Controller
                 case 'e':
                     $excusa = '1';
                     $falto = '1';
+                    break;
+                case 'n':
+                    $fuga = '1';
                     break;
                 case 'f':
                     $falto = '1';
@@ -180,6 +184,7 @@ class AsistenciaController extends Controller
                 'participo' => $participo,
                 'retardo' => $retardo,
                 'excusa' => $excusa,
+                'fuga' => $fuga,
                 'falto' => $falto,
                 'nota' => $nota
             ];
@@ -198,6 +203,7 @@ class AsistenciaController extends Controller
                 'participo' => '1',
                 'retardo' => $retardo,
                 'excusa' => $excusa,
+                'fuga' => $fuga,
                 'falto' => $falto,
                 'nota' => $nota
             ];
@@ -309,31 +315,4 @@ class AsistenciaController extends Controller
         }
         return redirect()->route('asistencias.index')->with('success', 'Asistencia inactiva correctamente');
     }
-
-    // public function getInstructoresSelect2(Request $request)
-    // {
-    //     $search = $request->input('q');
-
-    //     $data = Usuario::where('id_rol', 3) // ID del rol de instructor
-    //         ->where(function ($query) use ($search) {
-    //             $query->where('id_usuario', 'LIKE', '%' . $search . '%')
-    //                 ->orWhere('nombre', 'LIKE', '%' . $search . '%')
-    //                 ->orWhere('apellido', 'LIKE', '%' . $search . '%');
-    //         })
-    //         ->paginate(20);
-
-    //     // Resto del código ...
-    // }
-
-    // public function getInstructorSelect2(Request $request)
-    // {
-    //     $id = $request->input('id');
-    //     $item = Usuario::find($id);
-
-    //     if ($item) {
-    //         return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]);
-    //     }
-
-    //     return response()->json(null);
-    // }
 }

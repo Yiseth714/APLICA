@@ -144,6 +144,3 @@ Route::get('index',[PracticaController::class,'index'])->name('practica.index');
 // Crud visitas
 Route::resource('visitas', VisitaController::class)->middleware('auth');
 
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
