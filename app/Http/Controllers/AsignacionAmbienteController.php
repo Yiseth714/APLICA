@@ -114,7 +114,7 @@ class AsignacionAmbienteController extends Controller
     }
 
     /**
-     * Display the specified resource.
+     
      *
      * @param  int $id_asignacion_ambiente
      * @return \Illuminate\Http\Response
