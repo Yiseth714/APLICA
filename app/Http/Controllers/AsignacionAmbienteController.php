@@ -108,14 +108,13 @@ class AsignacionAmbienteController extends Controller
      */
     public function store(Request $request)
     {
-        //dd($request);
         request()->validate(AsignacionAmbiente::$rules);
-        $asignacion_ambientes = AsignacionAmbiente::create($request->all());
-        return redirect()->route('asignacion_ambientes.index')->with('success', 'Asignacion de Ambiente creada correctamente.');
+        $asignacion_ambiente = AsignacionAmbiente::create($request->all());
+        return redirect()->route('asignacion_ambientes.index')->with('success', 'Asignacion de Ambiente creado correctamente.');
     }
 
     /**
-     * Display the specified resource.
+     
      *
      * @param  int $id_asignacion_ambiente
      * @return \Illuminate\Http\Response
