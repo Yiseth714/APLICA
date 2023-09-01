@@ -1,84 +1,101 @@
 @extends('layouts.app')
 
-@section('template_title')
-    Asignacion Ambiente
-@endsection
+@php
+    $filtro = 'Asignacion_ambientes';
+@endphp
+
+@php
+    $status_at = 'Asignacion_ambientes';
+@endphp
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-
-                            <span id="card_title">
-                                {{ __('Asignacion Ambiente') }}
-                            </span>
-
-                             <div class="float-right">
-                                <a href="{{ route('asignacion-ambientes.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
-                                  {{ __('Create New') }}
-                                </a>
-                              </div>
-                        </div>
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="row page-titles">
+    <div class="col-md-12 align-self-center">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+            <li class="breadcrumb-item"><strong>Ambientes</strong></li>
+            <li class="breadcrumb-item"><strong>Asignacion de Ambientes</strong></li>
+        </ol>
+    </div>
+</div>
+<!-- ============================================================== -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="float-right">
+                        <a href="{{ route('asignacion_ambientes.create') }}" class="btn btn-circle btn-success float-right" data-placement="left"
+                            title="Crear nueva asignacion de ambiente"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
                     </div>
+
+                    <h4 class="card-title"><b>FORMULARIO DE ASIGNACION DE AMBIENTES</b></h4>
+                    <h6 class="card-subtitle">Registro de asignacion de ambientes</h6>
+
                     @if ($message = Session::get('success'))
-                        <div class="alert alert-success">
+                        <div class="alert alert-success" id="success-message">
                             <p>{{ $message }}</p>
                         </div>
                     @endif
-
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead class="thead">
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
+                    
+                    <div class="table-responsive m-t-40">
+                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                            cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th><b>Codigo de asignacion</b></th>
+                                    <th><b>Fecha de ingreso</b></th>
+                                    <th><b>Fecha de entrega</b></th>
+                                    <th><b>Solicitante</b></th>
+                                    <th><b>Ambiente</b></th>
+                                    <th><b>Ficha Academica</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($asignacion_ambientes as $asignacion_ambiente)
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Asignacion Ambiente</th>
-										<th>Fingreso</th>
-										<th>Fentrega</th>
-										<th>Solicitante</th>
-										<th>Id Ambiente</th>
-										<th>Id Ficha Academica</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
+                                        <td><b>{{ $asignacion_ambiente ->id_asignacion_ambiente}}</b></td>
+                                        <td>{{ $asignacion_ambiente ->fingreso }}</td>
+                                        <td>{{ $asignacion_ambiente ->fentrega }}</td>
+                                        <td>{{ $asignacion_ambiente ->solicitante }}</td>
+                                        <td>{{ $asignacion_ambiente ->id_ambiente }}</td>
+                                        <td>{{ $asignacion_ambiente ->id_ficha_academica }}</td>
+                                        <td>{{ $asignacion_ambiente ->usermod_at }}</td>
+                                        <td>{{ $asignacion_ambiente ->status_at }}</td>
+                                        <td>
 
-                                        <th></th>
+                                            <div style="text-align:right">
+                                                <a href="{{route('asignacion_ambientes.show', $asignacion_ambiente->id_asignacion_ambiente) }}"><i
+                                                        class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#145da7;"></i></a>
+                                                <a href="{{route('asignacion_ambientes.edit', $asignacion_ambiente->id_asignacion_ambiente) }}"><i
+                                                        class="fa fa-fw fa-edit"
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusAmbi', {{ $asignacion_ambiente->id_asignacion_ambiente }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
+                                            </div>
+                                        </td>
                                     </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($asignacionAmbientes as $asignacionAmbiente)
-                                        <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $asignacionAmbiente->id_asignacion_ambiente }}</td>
-											<td>{{ $asignacionAmbiente->fingreso }}</td>
-											<td>{{ $asignacionAmbiente->fentrega }}</td>
-											<td>{{ $asignacionAmbiente->solicitante }}</td>
-											<td>{{ $asignacionAmbiente->id_ambiente }}</td>
-											<td>{{ $asignacionAmbiente->id_ficha_academica }}</td>
-											<td>{{ $asignacionAmbiente->usermod_at }}</td>
-											<td>{{ $asignacionAmbiente->status_at }}</td>
-
-                                            <td>
-                                                <form action="{{ route('asignacion-ambientes.destroy',$asignacionAmbiente->id) }}" method="POST">
-                                                    <a class="btn btn-sm btn-primary " href="{{ route('asignacion-ambientes.show',$asignacionAmbiente->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
-                                                    <a class="btn btn-sm btn-success" href="{{ route('asignacion-ambientes.edit',$asignacionAmbiente->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-                {!! $asignacionAmbientes->links() !!}
             </div>
         </div>
     </div>

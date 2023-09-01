@@ -20,7 +20,6 @@ use App\Models\Usuario;
 use App\Models\Ambiente;
 use App\Models\Categoria;
 use App\Models\Inventario;
-use App\Models\Practica;
 
 class QueryFunctions
 {
@@ -286,17 +285,5 @@ class QueryFunctions
         return Inventario::all();
     }
 
-     /*MODULO DE PRACTICAS*/
-    /***********************************************************/
-    public function getPracticas()
-    {
-        return Practica::all();
-    }
-    
-    public function getUsuariosPracticas()
-    {
-        return Practica::select('responsable')->distinct()->get();
-    }
-    
 
 }

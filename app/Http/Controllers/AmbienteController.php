@@ -148,7 +148,7 @@ class AmbienteController extends Controller
 
         $datosForm = request()->except(['_token','_method']);
         Ambiente::where('id_ambiente', '=', $id_ambiente)->update($datosForm);
-        return redirect()->route('ambiente.index')->with('success', 'Ambiente actualizado correctamente');
+        return redirect()->route('ambientes.index')->with('success', 'Ambiente actualizado correctamente');
     }
 
     /**
@@ -160,7 +160,7 @@ class AmbienteController extends Controller
     {
         //$ambiente = Ambiente::where('id_ambiente', $id_ambiente)->delete();
         Ambiente::where('id_ambiente', '=', $id_ambiente)->update(array('status_at' => 'B'));
-        return redirect()->route('ambiente.index')->with('success', 'Ambiente deleted successfully');
+        return redirect()->route('ambientes.index')->with('success', 'Ambiente deleted successfully');
     }
 
     public function updateStatus(){
@@ -168,7 +168,7 @@ class AmbienteController extends Controller
         if (!empty($id)) {
             Ambiente::where('id_ambiente', '=', $id)->update(array('status_at' => 'B'));
         }
-        return redirect()->route('ambiente.index')->with('success', 'Ambiente inactivo correctamente');
+        return redirect()->route('ambientes.index')->with('success', 'Ambiente inactivo correctamente');
 
     }
 

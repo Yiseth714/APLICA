@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property $id_asignacion_ambiente
  * @property $fingreso
  * @property $fentrega
- * @property $solicitante
+ * @property $id_usuario
  * @property $id_ambiente
  * @property $id_ficha_academica
  * @property $usermod_at
@@ -32,7 +32,7 @@ class AsignacionAmbiente extends Model
 		'id_asignacion_ambiente' => 'required',
 		'fingreso' => 'required',
 		'fentrega' => 'required',
-		'solicitante' => 'required',
+		'id_usuario' => 'required',
 		'id_ambiente' => 'required',
 		'id_ficha_academica' => 'required',
 		'usermod_at' => 'required',
@@ -46,7 +46,7 @@ class AsignacionAmbiente extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_asignacion_ambiente','fingreso','fentrega','solicitante','id_ambiente','id_ficha_academica','usermod_at','status_at'];
+    protected $fillable = ['id_asignacion_ambiente','fingreso','fentrega','id_usuario','id_ambiente','id_ficha_academica','usermod_at','status_at'];
 
 
     /**
@@ -78,7 +78,7 @@ class AsignacionAmbiente extends Model
      */
     public function usuario()
     {
-        return $this->hasOne('App\Models\Usuario', 'id_usuario', 'solicitante');
+        return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
     }
     
 
