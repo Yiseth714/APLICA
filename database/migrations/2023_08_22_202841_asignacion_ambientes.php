@@ -18,7 +18,7 @@ return new class extends Migration
             $table->integer('id_asignacion_ambiente');
             $table->date('fingreso');
             $table->date('fentrega');
-            $table->string('solicitante',20);
+            $table->string('id_usuario',20);
             $table->string('id_ambiente',10);
             $table->integer('id_ficha_academica');
             $table->string('usermod_at',20);

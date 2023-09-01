@@ -125,7 +125,7 @@ Route::get('/get/asistencias/instructores/id', [AsistenciaController::class, 'ge
 Route::resource('ambientes', AmbienteController::class)->middleware('auth');
 Route::resource('categorias', CategoriaController::class)->middleware('auth');
 Route::resource('inventarios', InventarioController::class)->middleware('auth');
-Route::resource('asignacion_ambientes', AsignacionAmbientesController::class)->middleware('auth');
+Route::resource('asignacion_ambientes', AsignacionAmbienteController::class)->middleware('auth');
 Route::resource('detalle_asignacion_ambientes', DetalleAsignacionAmbienteController::class)->middleware('auth');
 Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middleware('auth');
 

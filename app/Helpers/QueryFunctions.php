@@ -20,6 +20,7 @@ use App\Models\Usuario;
 use App\Models\Ambiente;
 use App\Models\Categoria;
 use App\Models\Inventario;
+use App\Models\AsignacionAmbiente;
 
 class QueryFunctions
 {
@@ -284,4 +285,10 @@ class QueryFunctions
     {
         return Inventario::all();
     }
+
+    public function getAsignacionAmbientes()
+    {
+        return AsignacionAmbiente::all();
+    }
+
 }

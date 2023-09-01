@@ -222,48 +222,4 @@
     </div>
     {{-- </div> --}}
 
-    {{-- <script>
-        $(document).ready(function() {
-            // Initialize Select2
-            $('#instructor_select2').select2({
-                placeholder: 'Buscar un usuario por cédula o nombre',
-                ajax: {
-                    url: '{{ url('get/asistencias/instructores') }}',
-                    dataType: 'json',
-                    delay: 250,
-
-                    data: function(params) {
-                        return {
-                            q: params.term // Send the search query as 'q' parameter to the server
-                        };
-                    },
-                    processResults: function(data) {
-                        return {
-                            results: data
-                        };
-                    },
-                    cache: true
-                }
-
-            });
-
-            var defaultValue = $('#instructor_select2').data('default');
-            if (defaultValue) {
-                // Fetch the text for the default value from the server
-                $.ajax({
-                    url: '{{ url('get/asistencias/instructores/id') }}',
-                    dataType: 'json',
-                    data: {
-                        id: defaultValue
-                    },
-                    success: function(data) {
-                        if (data && data.text) {
-                            var option = new Option(data.text, data.id, true, true);
-                            $('#instructor_select2').append(option).trigger('change');
-                        }
-                    }
-                });
-            }
-        });
-    </script> --}}
 </div>
