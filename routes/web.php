@@ -36,6 +36,7 @@ use App\Http\Controllers\DetallePracticaController;
 /*Comites */
 use App\Http\Controllers\ComiteController;
 use App\Http\Controllers\AgendaController;
+use App\Http\Controllers\DesercioneController;
 use App\Http\Controllers\ReglamentoController;
 use App\Models\DetallePractica;
 use App\Models\Practica;
@@ -104,6 +105,8 @@ Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
 Route::resource('users', UserController::class)->middleware('auth');
 
+Route::resource('deserciones', DesercioneController::class)->middleware('auth');
+
 Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
 Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->name('df14');
 
@@ -119,8 +122,8 @@ Route::get('/viewer', [UserController::class, 'viewer'])->middleware('auth')->na
 Route::get('/lectorqr', [AsistenciaController::class, 'lectorqr'])->middleware('auth')->name('lectorqr');
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
 
-Route::get('/get/grupos/usuarios',[GrupoController::class,'getUsuariosSelect2']);
-Route::get('/get/grupos/usuarios/id',[GrupoController::class,'getUsuarioSelect2']);
+Route::get('/get/grupos/usuarios', [GrupoController::class, 'getUsuariosSelect2']);
+Route::get('/get/grupos/usuarios/id', [GrupoController::class, 'getUsuarioSelect2']);
 
 Route::get('/get/asistencias/instructores', [AsistenciaController::class, 'getInstructoresSelect2']);
 Route::get('/get/asistencias/instructores/id', [AsistenciaController::class, 'getInstructorSelect2']);
@@ -142,9 +145,8 @@ Route::get('/calendar', [AgendaController::class, 'calendar'])->middleware('auth
 
 // Rutas relacionadas al modulo de seguimieno a paractica
 Route::resource('practicas', PracticaController::class)->middleware('auth');
-Route::get('crear',[PracticaController::class,'create'])->name('practica.create');
-Route::get('index',[PracticaController::class,'index'])->name('practica.index');
+Route::get('crear', [PracticaController::class, 'create'])->name('practica.create');
+Route::get('index', [PracticaController::class, 'index'])->name('practica.index');
 
 Route::resource('detalle-practica', DetallePracticaController::class)->middleware('auth');
 Route::resource('visitas', Visita::class)->middleware('auth');
-

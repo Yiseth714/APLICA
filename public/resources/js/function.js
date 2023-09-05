@@ -109,29 +109,6 @@ function openModalNote(id_cedula) {
     });
 }
 
-var id_usuario_active = "";
-function openModalSeguimiento(id_cedula) {
-    id_usuario_active = id_cedula;
-    $.ajax({
-        url: absolute_route + "/getNoteId",
-        type: "POST",
-        dataType: "json",
-        data: {
-            id_asistencia: $("#id_asistencia").val(),
-            id_cedula: id_cedula,
-        },
-        complete: function (data) {
-            // console.log(data.detail);
-            // alert('termina');
-        },
-        error: function () {
-            console.log();
-        },
-    }).done((data) => {
-        $("#nota_md").val(data.detail);
-    });
-}
-
 function updateNote(id_cedula = "") {
     $.ajax({
         url: absolute_route + "/updateNote",
