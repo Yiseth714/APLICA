@@ -17,6 +17,20 @@
         </div>
     </div>
 
+    @if ($message = Session::get('danger'))
+        <div class="alert alert-danger" id="danger-message">
+            <p>{{ $message }}</p>
+        </div>
+    @endif
+
+    <script>
+        setTimeout(function() {
+            document.querySelectorAll('.alert.alert-danger').forEach(function(element) {
+                element.style.display = 'none';
+            });
+        }, 5000);
+    </script>
+
     <div class="row">
         <div class="col-md-12">
             @includeif('partials.errors')
