@@ -31,14 +31,16 @@ use App\Http\Controllers\TipoNovAmbienteController;
 
 /*Practicas */
 use App\Http\Controllers\PracticaController;
-use App\Http\Controllers\VisitaController;
+use App\Http\Controllers\DetallePracticaController;
 
 /*Comites */
 use App\Http\Controllers\ComiteController;
 use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\DesercioneController;
 use App\Http\Controllers\ReglamentoController;
+use App\Models\DetallePractica;
 use App\Models\Practica;
+use App\Models\Visita;
 
 /*
 |--------------------------------------------------------------------------
@@ -141,8 +143,10 @@ Route::resource('comites', ComiteController::class)->middleware('auth');
 
 Route::get('/calendar', [AgendaController::class, 'calendar'])->middleware('auth')->name('calendar');
 
+// Rutas relacionadas al modulo de seguimieno a paractica
 Route::resource('practicas', PracticaController::class)->middleware('auth');
 Route::get('crear', [PracticaController::class, 'create'])->name('practica.create');
 Route::get('index', [PracticaController::class, 'index'])->name('practica.index');
-// Crud visitas
-Route::resource('visitas', VisitaController::class)->middleware('auth');
+
+Route::resource('detalle-practica', DetallePracticaController::class)->middleware('auth');
+Route::resource('visitas', Visita::class)->middleware('auth');

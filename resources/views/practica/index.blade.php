@@ -24,8 +24,10 @@
                 <div class="card-body">
                     <div class="float-right">
                         <a href="{{ route('practica.create') }}" class="btn btn-circle btn-success float-right"
-                            data-placement="left" title="Crear nueva practica"><i class="fa fa-fw fa-file"></i></a>
+                            data-placement="right" title="Crear nueva practica"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
+                        <a href="{{ route('detalle-practica.index') }}" class="btn btn-circle btn-success float-left mr-2"
+                            data-placement="left" title="ver practicas por aprendiz"><i class="fa fa-fw fa-users"></i></a>
                     </div>
                     <h4 class="card-title"><b>FORMULARIO DE PRACTICAS</b></h4>
                     <h6 class="card-subtitle">Administración de etapa practica</h6>
@@ -66,7 +68,7 @@
                                         <td><b>{{ $practica->status_at }}</b></td>
                                         <td>
                                             <div style="text-align:right">
-                                                <a href="{{ route('practicas.show', $practica->id_practica) }}"><i
+                                                <a href="{{ route('detalle-practica.index') }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('practicas.edit', $practica->id_practica) }}"><i

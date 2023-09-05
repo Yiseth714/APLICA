@@ -35,7 +35,7 @@ class PracticaController extends Controller
      */
     public function index()
     {
-        
+
 
         $class          = Practica::class;
         $table          = 'practicas';
@@ -76,7 +76,7 @@ class PracticaController extends Controller
             ->where('practicas.status_at', 'A')
             ->paginate();
 
-        return view('practica.index', compact('practicas','fichasAcademicasList','userModAtList', 'responsableList' ))
+        return view('practica.index', compact('practicas', 'fichasAcademicasList', 'userModAtList', 'responsableList'))
             ->with('i', (request()->input('page', 1) - 1) * $practicas->perPage());
     }
 
@@ -87,16 +87,16 @@ class PracticaController extends Controller
      */
     public function create()
     {
-        $usuario = new User();
-        $usuario->usermod_at = Auth::user()->usermod_at;
-        $usuario->status_at = 'A';
-        $usuario->updated_at = now()->format('Y-m-d h:i:s');
-        $usuario->created_at = now()->format('Y-m-d h:i:s');
+        $practica = new Practica();
+        $practica->usermod_at = Auth::user()->usermod_at;
+        $practica->id_practica = Sql::getMaxId('practicas', 'id_practica');
+        $practica->status_at = 'A';
+        $practica->updated_at = now();
         $usuarioInstructor = Usuario::where('id_rol', 3)->get();
         $fichasAcademicas = Fichaacademica::all();
-        $practica = new Practica();
 
-        return view('practica.create', compact('fichasAcademicas',  'usuarioInstructor', 'fichasAcademicas', 'practica', 'usuario'));
+
+        return view('practica.create', compact('usuarioInstructor', 'fichasAcademicas', 'practica'));
     }
 
     /**
@@ -106,14 +106,22 @@ class PracticaController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function store(Request $request)
-    {
-        request()->validate(Practica::$rules);
+{
+    // Valida los datos de la práctica
+    request()->validate(Practica::$rules);
 
+    // Verifica si la ficha académica ya existe en la base de datos
+    $fichaExistente = Practica::where('id_practica', $request->id_practica)->first();
+    if ($fichaExistente) {
+        // La ficha ya existe, puedes manejar el error o redireccionar con un mensaje
+        return redirect()->route('practicas.create')->with('danger', 'No se pudo crear la practica.');   
+    } else {
+        // La ficha no existe, puedes crear la práctica
         $practica = Practica::create($request->all());
-
-        return redirect()->route('practicas.index')
-            ->with('success', 'Practica created successfully.');
+        return redirect()->route('practicas.index')->with('success', 'Práctica creada exitosamente.');
     }
+}
+
 
     /**
      * Display the specified resource.
@@ -159,7 +167,7 @@ class PracticaController extends Controller
 
         $datosForm = request()->except(['_token', '_method']);
         Practica::where('id_practica', '=', $id_practica)->update($datosForm);
-        return redirect()->route('practica.index')->with('success', 'Area actualizada correctamente');
+        return redirect()->route('practica.index')->with('success', 'Practica actualizada correctamente');
     }
 
     /**
@@ -167,7 +175,7 @@ class PracticaController extends Controller
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
-   
+
     public function updateStatus()
     {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
@@ -181,5 +189,5 @@ class PracticaController extends Controller
         $practica = Practica::where('id_practica', '=', $id_practica)->delete();
         return redirect()->route('practicas.index')
             ->with('success', 'Practica deleted successfully');
-    } 
+    }
 }
