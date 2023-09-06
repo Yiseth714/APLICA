@@ -21,7 +21,6 @@ use App\Models\Ambiente;
 use App\Models\Categoria;
 use App\Models\Inventario;
 use App\Models\AsignacionAmbiente;
-use App\Models\Desercione;
 use App\Models\Practica;
 
 class QueryFunctions
@@ -299,6 +298,12 @@ class QueryFunctions
     {
         return AsignacionAmbiente::all();
     }
+
+    public function getTipoNovAmbientes()
+    {
+        return TipoNovAmbiente::all();
+    }
+
     //////////////////////////// modulo de practicas ////////////////////
     public function getUsuariosPracticas()
     {

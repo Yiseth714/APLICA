@@ -87,8 +87,6 @@ Route::post('updateStatusRegla', [ReglamentoController::class, 'updateStatus']);
 Route::post('updateStatusAmbi', [AmbienteController::class, 'updateStatus']);
 Route::post('updateStatusCate', [CategoriaController::class, 'updateStatus']);
 Route::post('updateStatusPrac', [PracticaController::class, 'updateStatus']);
-Route::post('updateStatusDese', [DesercioneController::class, 'updateStatus']);
-
 
 //Rutas de formulario de Asistencias
 Route::resource('areas', AreaController::class)->middleware('auth');
@@ -151,3 +149,7 @@ Route::get('index', [PracticaController::class, 'index'])->name('practica.index'
 
 Route::resource('detalle-practica', DetallePracticaController::class)->middleware('auth');
 Route::resource('visitas', Visita::class)->middleware('auth');
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

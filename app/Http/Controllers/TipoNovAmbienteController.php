@@ -3,7 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\TipoNovAmbiente;
+use App\Models\RepositorySql as Sql;
+use App\Helpers\QueryFunctions;
+use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Debug_Structure as st;
+
 
 /**
  * Class TipoNovAmbienteController
@@ -11,6 +17,13 @@ use Illuminate\Http\Request;
  */
 class TipoNovAmbienteController extends Controller
 {
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -18,10 +31,30 @@ class TipoNovAmbienteController extends Controller
      */
     public function index()
     {
-        $tipoNovAmbientes = TipoNovAmbiente::paginate();
+        $class = TipoNovAmbiente::class;
+        $table = 'tipo_nov_ambientes';
+        $userModAtList = $this->queryFunctions->getUsermodAt($class, $table);
 
-        return view('tipo-nov-ambiente.index', compact('tipoNovAmbientes'))
-            ->with('i', (request()->input('page', 1) - 1) * $tipoNovAmbientes->perPage());
+        $tipo_nov_ambientesList      = $this->queryFunctions->getTipoNovAmbientes();
+        $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $tipo_nov_ambiente           = isset($_GET['nombre']) ? $_GET['nombre'] : '';
+
+        $tipo_nov_ambientes = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($tipo_nov_ambiente, function ($query) use ($tipo_nov_ambiente) {
+                return $query->orWhere('nombre', $tipo_nov_ambiente);
+            })
+
+            ->where('status_at', 'A')
+            ->paginate();
+
+
+        return view('tipo-nov-ambiente.index', compact('tipo_nov_ambientes', 'userModAtList', 'tipo_nov_ambientesList'))->with('i', (request()->input('page', 1) - 1) * $tipo_nov_ambientes->perPage());
     }
 
     /**
@@ -31,8 +64,14 @@ class TipoNovAmbienteController extends Controller
      */
     public function create()
     {
-        $tipoNovAmbiente = new TipoNovAmbiente();
-        return view('tipo-nov-ambiente.create', compact('tipoNovAmbiente'));
+        $titulo = '';
+        $tipo_nov_ambientes = new TipoNovAmbiente();
+        $tipo_nov_ambientes->id_tipo_novedad = Sql::getMaxId('tipo_nov_ambientes', 'id_tipo_novedad');
+        $tipo_nov_ambientes->usermod_at = Auth::user()->id_usuario;
+        $tipo_nov_ambientes->updated_at = date('Y-m-d h:i:s');
+        $tipo_nov_ambientes->status_at = 'A';
+        // st::rlog($maxId);
+        return view('tipo-nov-ambiente.create', compact('tipo_nov_ambientes'));
     }
 
     /**
@@ -44,66 +83,72 @@ class TipoNovAmbienteController extends Controller
     public function store(Request $request)
     {
         request()->validate(TipoNovAmbiente::$rules);
-
-        $tipoNovAmbiente = TipoNovAmbiente::create($request->all());
-
-        return redirect()->route('tipo-nov-ambientes.index')
-            ->with('success', 'TipoNovAmbiente created successfully.');
+        $tipo_nov_ambientes = TipoNovAmbiente::create($request->all());
+        return redirect()->route('tipo_nov_ambientes.index')->with('success', 'Tipo de Novedad creada correctamente.');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param  int $id_tipo_novedad
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id_tipo_novedad)
     {
-        $tipoNovAmbiente = TipoNovAmbiente::find($id);
-
-        return view('tipo-nov-ambiente.show', compact('tipoNovAmbiente'));
+        // st::rlog($id_tipo_novedad);
+        $tipo_nov_ambientes = TipoNovAmbiente::where('id_tipo_novedad', '=', $id_tipo_novedad)->firstOrFail();
+        return view('tipo-nov-ambiente.show', compact('tipo_nov_ambientes'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param  int $id_tipo_novedad
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id_tipo_novedad)
     {
-        $tipoNovAmbiente = TipoNovAmbiente::find($id);
-
-        return view('tipo-nov-ambiente.edit', compact('tipoNovAmbiente'));
+        $titulo = '';
+        $tipo_nov_ambientes = TipoNovAmbiente::where('id_tipo_novedad', '=', $id_tipo_novedad)->firstOrFail();
+        return view('tipo-nov-ambiente.edit', compact('tipo_nov_ambientes'));
     }
 
     /**
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request $request
-     * @param  TipoNovAmbiente $tipoNovAmbiente
+     * @param  TipoNovAmbiente $TipoNovAmbiente
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, TipoNovAmbiente $tipoNovAmbiente)
+    public function update(Request $request, $id_tipo_novedad)
     {
         request()->validate(TipoNovAmbiente::$rules);
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
 
-        $tipoNovAmbiente->update($request->all());
-
-        return redirect()->route('tipo-nov-ambientes.index')
-            ->with('success', 'TipoNovAmbiente updated successfully');
+        $datosForm = request()->except(['_token', '_method']);
+        TipoNovAmbiente::where('id_tipo_novedad', '=', $id_tipo_novedad)->update($datosForm);
+        return redirect()->route('tipo_nov_ambientes.index')->with('success', 'Tipo de Novedad ambiente actualizada correctamente');
     }
 
     /**
-     * @param int $id
+     * @param int $id_tipo_novedad
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
-    public function destroy($id)
+    public function destroy($id_tipo_novedad)
     {
-        $tipoNovAmbiente = TipoNovAmbiente::find($id)->delete();
+        //$area = Area::where('id_area', $id_area)->delete();
+        TipoNovAmbiente::where('id_tipo_novedad', '=', $id_tipo_novedad)->update(array('status_at' => 'B'));
+        return redirect()->route('tipo_nov_ambientes.index')->with('success', 'Tipo de novedad ambiente deleted successfully');
+    }
 
-        return redirect()->route('tipo-nov-ambientes.index')
-            ->with('success', 'TipoNovAmbiente deleted successfully');
+    public function updateStatus()
+    {
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            TipoNovAmbiente::where('id_tipo_novedad', '=', $id)->update(array('status_at' => 'B'));
+        }
+        return redirect()->route('tipo_nov_ambientes.index')->with('success', 'Tipo de novedad ambiente inactiva correctamente');
     }
 }

@@ -1,76 +1,92 @@
 @extends('layouts.app')
 
-@section('template_title')
-    Tipo Nov Ambiente
-@endsection
+@php
+    $filtro = 'TipoNovAmbiente';
+@endphp
+
+@php
+    $status_at = 'TipoNovAmbiente';
+@endphp
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-
-                            <span id="card_title">
-                                {{ __('Tipo Nov Ambiente') }}
-                            </span>
-
-                             <div class="float-right">
-                                <a href="{{ route('tipo-nov-ambientes.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
-                                  {{ __('Create New') }}
-                                </a>
-                              </div>
-                        </div>
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="row page-titles">
+    <div class="col-md-12 align-self-center">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+            <li class="breadcrumb-item"><strong>Ambientes</strong></li>
+            <li class="breadcrumb-item active"><strong>Tipos de novedad ambiente</strong></li>
+        </ol>
+    </div>
+</div>
+<!-- ============================================================== -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="float-right">
+                        <a href="{{ route('tipo_nov_ambientes.create') }}" class="btn btn-circle btn-success float-right" data-placement="left"
+                            title="Crear nueva novedad de ambiente"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
                     </div>
+
+                    <h4 class="card-title"><b>FORMULARIO DE NOVEDADES DE AMBIENTE</b></h4>
+                    <h6 class="card-subtitle">Novedades de ambiente</h6>
+
                     @if ($message = Session::get('success'))
-                        <div class="alert alert-success">
+                        <div class="alert alert-success" id="success-message">
                             <p>{{ $message }}</p>
                         </div>
                     @endif
-
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead class="thead">
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
+                    
+                    <div class="table-responsive m-t-40">
+                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                            cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th><b>Id</b></th>
+                                    <th><b>Tipo de novedad</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($tipo_nov_ambientes as $tipo_nov_ambiente)
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Tipo Novedad</th>
-										<th>Nombre</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
-
-                                        <th></th>
+                                        <td><b>{{ $tipo_nov_ambiente->id_tipo_novedad }}</b></td>
+                                        <td>{{ $tipo_nov_ambiente->nombre }}</td>
+                                        <td>{{ $tipo_nov_ambiente->usermod_at }}</td>
+                                        <td>{{ $tipo_nov_ambiente->status_at }}</td>
+                                        <td>
+                                            <div style="text-align:right">
+                                                <a href="{{ route('tipo_nov_ambientes.show', $tipo_nov_ambiente->id_tipo_novedad) }}"><i
+                                                        class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#145da7;"></i></a>
+                                                <a href="{{ route('tipo_nov_ambientes.edit', $tipo_nov_ambiente->id_tipo_novedad) }}"><i
+                                                        class="fa fa-fw fa-edit"
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusTnovAmbi', {{ $tipo_nov_ambiente->id_tipo_novedad }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
+                                            </div>
+                                        </td>
                                     </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($tipoNovAmbientes as $tipoNovAmbiente)
-                                        <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $tipoNovAmbiente->id_tipo_novedad }}</td>
-											<td>{{ $tipoNovAmbiente->nombre }}</td>
-											<td>{{ $tipoNovAmbiente->usermod_at }}</td>
-											<td>{{ $tipoNovAmbiente->status_at }}</td>
-
-                                            <td>
-                                                <form action="{{ route('tipo-nov-ambientes.destroy',$tipoNovAmbiente->id) }}" method="POST">
-                                                    <a class="btn btn-sm btn-primary " href="{{ route('tipo-nov-ambientes.show',$tipoNovAmbiente->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
-                                                    <a class="btn btn-sm btn-success" href="{{ route('tipo-nov-ambientes.edit',$tipoNovAmbiente->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-                {!! $tipoNovAmbientes->links() !!}
             </div>
         </div>
     </div>
