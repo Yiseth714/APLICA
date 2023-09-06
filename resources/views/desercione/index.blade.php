@@ -1,86 +1,119 @@
 @extends('layouts.app')
 
-@section('template_title')
-    Desercione
-@endsection
+@php
+    $filtro = 'Deserciones';
+@endphp
+
+@php
+    $status_at = 'Deserciones';
+@endphp
+
 
 @section('content')
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Ruta de deserción</strong></li>
+            </ol>
+        </div>
+    </div>
+    <!-- ============================================================== -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
 
-                            <span id="card_title">
-                                {{ __('Desercione') }}
-                            </span>
+                    <h4 class="card-title"><b>FORMULARIO RUTA DE DESERCIÓN DE LOS APRENDICES</b></h4>
+                    <h6 class="card-subtitle">Seguimiento aprendices</h6>
 
-                             <div class="float-right">
-                                <a href="{{ route('deserciones.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
-                                  {{ __('Create New') }}
-                                </a>
-                              </div>
+                    @if ($message = Session::get('danger'))
+                        <div class="alert alert-danger" id="danger-message">
+                            <p>{{ $message }}</p>
                         </div>
-                    </div>
+                    @endif
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-danger').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
+
                     @if ($message = Session::get('success'))
-                        <div class="alert alert-success">
+                        <div class="alert alert-success" id="success-message">
                             <p>{{ $message }}</p>
                         </div>
                     @endif
 
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead class="thead">
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
+                   
+
+
+
+                    <div class="table-responsive m-t-40">
+                        <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
+                            cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+
+                                    <th>Id Ruta Desercion</th>
+                                    <th>Usuario</th>
+                                    <th>Situación de riesgo</th>
+                                    <th>Causa de la situación de riesgo</th>
+                                    <th>¿Escaló el caso?</th>
+                                    <th>Persona a quien se escaló el caso</th>
+                                    <th>Acciones adelantadas</th>
+                                    <th>Estado aprendiz final trimestre</th>
+                                    <th>Modificado</th>
+                                    <th>Estado</th>
+
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($deserciones as $desercione)
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Desercion</th>
-										<th>Deserto</th>
-										<th>Motivo Desercion</th>
-										<th>Fdesercion</th>
-										<th>Posible Desercion</th>
-										<th>Motivo Posible Desercion</th>
-										<th>Id Usuario</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
 
-                                        <th></th>
+                                        <td>{{ $desercione->id_desercion }}</td>
+                                        <td>{{ $desercione->id_usuario }}</td>
+                                        <td>{{ $desercione->situacion_riesgo }}</td>
+                                        <td>{{ $desercione->causa_situacion_riesgo }}</td>
+                                        <td>{{ $desercione->escala_caso === 'S' ? 'Sí' : 'No' }}</td>
+                                        <td>{{ $desercione->persona_recibe_caso }}</td>
+                                        <td>{{ $desercione->acciones_adelantadas }}</td>
+                                        <td>{{ $desercione->estado_aprendiz_final_trimestre }}</td>
+                                        <td>{{ $desercione->usermod_at }}</td>
+                                        <td>{{ $desercione->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>
+                                            <div style="text-align:right">
+                                                <a href="{{ route('deserciones.show', $desercione->id_desercion) }}"><i
+                                                        class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#145da7;"></i></a>
+                                                <a href="{{ route('deserciones.edit', $desercione->id_desercion) }}"><i
+                                                        class="fa fa-fw fa-edit"
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusDese', {{ $desercione->id_desercion }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
+                                            </div>
+                                        </td>
                                     </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($deserciones as $desercione)
-                                        <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $desercione->id_desercion }}</td>
-											<td>{{ $desercione->deserto }}</td>
-											<td>{{ $desercione->motivo_desercion }}</td>
-											<td>{{ $desercione->fdesercion }}</td>
-											<td>{{ $desercione->posible_desercion }}</td>
-											<td>{{ $desercione->motivo_posible_desercion }}</td>
-											<td>{{ $desercione->id_usuario }}</td>
-											<td>{{ $desercione->usermod_at }}</td>
-											<td>{{ $desercione->status_at }}</td>
-
-                                            <td>
-                                                <form action="{{ route('deserciones.destroy',$desercione->id) }}" method="POST">
-                                                    <a class="btn btn-sm btn-primary " href="{{ route('deserciones.show',$desercione->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
-                                                    <a class="btn btn-sm btn-success" href="{{ route('deserciones.edit',$desercione->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-                {!! $deserciones->links() !!}
             </div>
         </div>
     </div>

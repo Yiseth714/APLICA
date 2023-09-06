@@ -9,6 +9,7 @@ use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
+use App\Models\Usuario;
 
 /**
  * Class DesercioneController
@@ -16,6 +17,13 @@ use App\Http\Debug_Structure as st;
  */
 class DesercioneController extends Controller
 {
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -34,14 +42,24 @@ class DesercioneController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
-        $desercione = new Desercione();
-        $desercione->id_desercione = Sql::getMaxId('desercione', 'id_desercion');
-        $desercione->usermod_at = Auth::user()->id_usuario;
-        $desercione->updated_at = date('Y-m-d h:i:s');
-        $desercione->status_at = 'A';
-        return view('desercione.create', compact('desercione'));
+        $idUsuario = $request->input('id_usuario');
+        $deserciones = new Desercione();
+        $deserciones->id_desercion = Sql::getMaxId('deserciones', 'id_desercion');
+        $deserciones->usermod_at = Auth::user()->id_usuario;
+        $deserciones->updated_at = date('Y-m-d h:i:s');
+        $deserciones->status_at = 'A';
+        $deserciones->id_usuario = $idUsuario;
+        $data = $this->queryFunctions->getValidarDesercionUsuario($idUsuario);
+
+
+        if ($data) {
+            return redirect()->route('asistencias.index')
+                ->with('danger', 'El aprendiz ya cuenta con ruta de deserción registrada.');
+        } else {
+            return view('desercione.create', compact('deserciones', 'idUsuario', 'data'));
+        }
     }
 
     /**
@@ -52,12 +70,12 @@ class DesercioneController extends Controller
      */
     public function store(Request $request)
     {
+        // dd(request());
         request()->validate(Desercione::$rules);
-
         $deserciones = Desercione::create($request->all());
 
-        return redirect()->route('deserciones.index')
-            ->with('success', 'Formulario creado correctamente.');
+        return redirect()->route('asistencias.edit', request('id_asistencia'))
+            ->with('success', 'Ruta de deserción creada correctamente.');
     }
 
     /**
@@ -66,11 +84,11 @@ class DesercioneController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id_desercion)
     {
-        $desercione = Desercione::find($id);
+        $deserciones = Desercione::where('id_desercion', '=', $id_desercion)->firstOrFail();
 
-        return view('desercione.show', compact('desercione'));
+        return view('desercione.show', compact('deserciones'));
     }
 
     /**
@@ -79,11 +97,12 @@ class DesercioneController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id_desercion)
     {
-        $desercione = Desercione::find($id);
+        $titulo = '';
+        $deserciones = Desercione::where('id_desercion', '=', $id_desercion)->firstOrFail();
 
-        return view('desercione.edit', compact('desercione'));
+        return view('desercione.edit', compact('deserciones'));
     }
 
     /**
@@ -93,14 +112,16 @@ class DesercioneController extends Controller
      * @param  Desercione $desercione
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Desercione $desercione)
+    public function update(Request $request, $id_desercion)
     {
         request()->validate(Desercione::$rules);
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
 
-        $desercione->update($request->all());
-
+        $datosForm = request()->except(['_token', '_method']);
+        Desercione::where('id_desercion', '=', $id_desercion)->update($datosForm);
         return redirect()->route('deserciones.index')
-            ->with('success', 'Desercione updated successfully');
+            ->with('success', 'Ruta de deserción actulaizada correctamente');
     }
 
     /**
@@ -110,9 +131,19 @@ class DesercioneController extends Controller
      */
     public function destroy($id)
     {
-        $desercione = Desercione::find($id)->delete();
+        $deserciones = Desercione::find($id)->delete();
 
         return redirect()->route('deserciones.index')
             ->with('success', 'Desercione deleted successfully');
+    }
+
+
+    public function updateStatus()
+    {
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            Desercione::where('id_desercion', '=', $id)->update(array('status_at' => 'B'));
+        }
+        return redirect()->route('deserciones.index')->with('success', 'Ruta inactiva correctamente');
     }
 }

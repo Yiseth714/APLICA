@@ -21,7 +21,6 @@ use App\Models\Ambiente;
 use App\Models\Categoria;
 use App\Models\Inventario;
 use App\Models\AsignacionAmbiente;
-use App\Models\TipoNovAmbiente;
 use App\Models\Practica;
 
 class QueryFunctions
@@ -37,6 +36,13 @@ class QueryFunctions
         return $class::join('usuarios as u', "$table.usermod_at", '=', 'u.id_usuario')
             ->select('u.id_usuario', 'u.nombre', 'u.apellido')
             ->distinct()
+            ->get();
+    }
+
+    public function getValidarDesercionUsuario($id_usuario)
+    {
+        return Desercione::select('id_usuario')
+            ->where('id_usuario', '=', $id_usuario)
             ->get();
     }
 
@@ -288,7 +294,7 @@ class QueryFunctions
         return Inventario::all();
     }
 
-     public function getAsignacionAmbientes()
+    public function getAsignacionAmbientes()
     {
         return AsignacionAmbiente::all();
     }
@@ -302,6 +308,5 @@ class QueryFunctions
     public function getUsuariosPracticas()
     {
         return Practica::select('responsable')->distinct()->get();
-    }    
-
+    }
 }
