@@ -22,6 +22,8 @@ use App\Models\Categoria;
 use App\Models\Inventario;
 use App\Models\AsignacionAmbiente;
 use App\Models\Practica;
+use App\Models\Desercione;
+use App\Models\TipoNovAmbiente;
 
 class QueryFunctions
 {
