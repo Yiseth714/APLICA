@@ -167,6 +167,7 @@ class AsistenciaController extends Controller
                     break;
                 case 'n':
                     $fuga = '1';
+                    $falto = '1';
                     break;
                 case 'f':
                     $falto = '1';
@@ -253,8 +254,7 @@ class AsistenciaController extends Controller
         $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
             ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
-
-
+            
         return view('asistencia.show', compact('asistencia', 'data_group', 'instructores'));
     }
 
@@ -291,7 +291,7 @@ class AsistenciaController extends Controller
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 
-        $datosForm = request()->except(['_token', '_method']);
+        $datosForm = request()->except(['_token', '_method', 'md_nota']);
         Asistencia::where('id_asistencia', '=', $id_asistencia)->update($datosForm);
         return redirect()->route('asistencias.index')->with('success', 'Asistencia actualizada correctamente');
     }

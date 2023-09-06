@@ -161,9 +161,11 @@
                                 <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Mi Cuenta</a></li>
                                 <li><a href="{{ route('users.status') }}">Mis Estados</a></li>
                                 <li><a href="{{ route('users.viewer', ['user' => Auth::user()]) }}">Observador</a></li>
+                                <li><a href="{{ route('deserciones.index') }}">Ruta de Deserción</a></li>
                                 <li><a href="{{ route('logout') }}"
                                         onclick="event.preventDefault(); document.getElementById('logout-form').submit();"></i>Salir</a>
                                 </li>
+
                                 <form id="logout-form" action="{{ route('logout') }}" method="POST"
                                     class="d-none">
                                     @csrf

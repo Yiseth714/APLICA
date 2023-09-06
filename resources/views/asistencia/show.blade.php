@@ -57,7 +57,7 @@
                                     {{ Form::text('instructor', $asistencia->instructor . ' - ' . $asistencia->instructorUsuario->nombre . ' ' . $asistencia->instructorUsuario->apellido, ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="control-label">Fecha</label>
@@ -101,8 +101,8 @@
                                                 <th>Asistío</th>
                                                 <th>Retardo</th>
                                                 <th>Excusa</th>
+                                                <th>Fuga</th>
                                                 <th>No Asistío</th>
-                                                <th>Nota</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -111,11 +111,13 @@
                                                     $chk_p = 'md_checkbox_p_' . $data->id_usuario;
                                                     $chk_r = 'md_checkbox_r_' . $data->id_usuario;
                                                     $chk_e = 'md_checkbox_e_' . $data->id_usuario;
+                                                    $chk_n = 'md_checkbox_n_' . $data->id_usuario;
                                                     $chk_f = 'md_checkbox_f_' . $data->id_usuario;
-                                                    $nota = 'md_nota_' . $data->id_usuario;
+                                                    
                                                     $cheched_p = ' disabled ';
                                                     $cheched_r = ' disabled ';
                                                     $cheched_e = ' disabled ';
+                                                    $cheched_n = ' disabled ';
                                                     $cheched_f = ' disabled ';
                                                     if ($data->participo == '1') {
                                                         $cheched_p = ' checked disabled ';
@@ -125,6 +127,9 @@
                                                     }
                                                     if ($data->excusa == '1') {
                                                         $cheched_e = ' checked disabled ';
+                                                    }
+                                                    if ($data->fuga == '1') {
+                                                        $cheched_n = ' checked disabled ';
                                                     }
                                                     if ($data->falto == '1') {
                                                         $cheched_f = ' checked disabled ';
@@ -147,12 +152,14 @@
                                                             onclick="validarCheck({{ $data->id_usuario }}, 'e');"
                                                             class="chk-col-orange" {{ $cheched_e }} /><label
                                                             for="{{ $chk_e }}"></label></td>
+                                                    <td><input type="checkbox" id="{{ $chk_n }}"
+                                                            onclick="validarCheck({{ $data->id_usuario }}, 'e');"
+                                                            class="chk-col-orange" {{ $cheched_n }} /><label
+                                                            for="{{ $chk_n }}"></label></td>
                                                     <td><input type="checkbox" id="{{ $chk_f }}"
                                                             onclick="validarCheck({{ $data->id_usuario }}, 'f');"
                                                             class="chk-col-red" {{ $cheched_f }} /><label
                                                             for="{{ $chk_f }}"></label></td>
-                                                    <td><input type="text" id="{{ $nota }}" class='form-control'
-                                                            onblur="updateNote({{ $data->id_usuario }});" readOnly></td>
                                                 </tr>
                                             @endforeach
                                         </tbody>

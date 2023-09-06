@@ -10,19 +10,19 @@
 
 
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item"><strong>Asistencia</strong></li>
-            <li class="breadcrumb-item active"><strong>Asistencia</strong></li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Asistencia</strong></li>
+                <li class="breadcrumb-item active"><strong>Asistencia</strong></li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
+    <!-- ============================================================== -->
     <div class="row">
         <div class="col-12">
             <div class="card">
@@ -35,7 +35,19 @@
 
                     <h4 class="card-title"><b>FORMULARIO DE ASISTENCIAS</b></h4>
                     <h6 class="card-subtitle">Registro de asistencia a los programas académicos</h6>
-
+                    
+                    @if ($message = Session::get('danger'))
+                        <div class="alert alert-danger" id="danger-message">
+                            <p>{{ $message }}</p>
+                        </div>
+                    @endif
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-danger').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
                     @if ($message = Session::get('success'))
                         <div class="alert alert-success" id="success-message">
                             <p>{{ $message }}</p>
