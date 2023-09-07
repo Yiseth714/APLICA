@@ -39,7 +39,7 @@
         var $this = this;
             var form = $("<form></form>");
             form.append("<label>Change event name</label>");
-            form.append("<div class='input-group'><input class='form-control' type=text value='" + calEvent.title + "' /><span class='input-group-btn'><button type='submit' class='btn btn-success waves-effect waves-light'><i class='fa fa-check'></i> Save</button></span></div>");
+            form.append("<div class='input-group'><input class='form-control' type=text value='" + calEvent.title + "' /><span class='input-group-btn'><button type='submit' class='btn btn-info waves-effect waves-light'><i class='fa fa-check'></i> Save</button></span></div>");
             $this.$modal.modal({
                 backdrop: 'static'
             });
@@ -69,7 +69,7 @@
                 .append("<div class='col-md-6'><div class='form-group'><label class='control-label'>Category</label><select class='form-control' name='category'></select></div></div>")
                 .find("select[name='category']")
                 .append("<option value='bg-danger'>Danger</option>")
-                .append("<option value='bg-success'>Success</option>")
+                .append("<option value='bg-info'>Success</option>")
                 .append("<option value='bg-purple'>Purple</option>")
                 .append("<option value='bg-primary'>Primary</option>")
                 .append("<option value='bg-pink'>Pink</option>")
@@ -123,56 +123,11 @@
     CalendarApp.prototype.init = function() {
         this.enableDrag();
         /*  Initialize the calendar  */
-        var date = new Date();
-        var d = date.getDate();
-        var m = date.getMonth();
-        var y = date.getFullYear();
-        var form = '';
-        var today = new Date($.now());
-
-        var defaultEvents =  [{
-                title: 'Released Ample Admin!',
-                start: new Date($.now() + 506800000),
-                className: 'bg-info'
-            }, {
-                title: 'This is today check date',
-                start: today,
-                end: today,
-                className: 'bg-danger'
-            }, {
-                title: 'This is your birthday',
-                start: new Date($.now() + 848000000),
-                className: 'bg-info'
-            },{
-                title: 'your meeting with john',
-                start: new Date($.now() - 1099000000),
-                end:  new Date($.now() - 919000000),
-                className: 'bg-warning'
-            },{
-                title: 'your meeting with john',
-                start: new Date($.now() - 1199000000),
-                end: new Date($.now() - 1199000000),
-                className: 'bg-purple'
-            },{
-                title: 'your meeting with john',
-                start: new Date($.now() - 399000000),
-                end: new Date($.now() - 219000000),
-                className: 'bg-info'
-            },  
-              {
-                title: 'Hanns birthday',
-                start: new Date($.now() + 868000000),
-                className: 'bg-danger'
-            },{
-                title: 'Like it?',
-                start: new Date($.now() + 348000000),
-                className: 'bg-success'
-            }];
-
+        
         var $this = this;
         $this.$calendarObj = $this.$calendar.fullCalendar({
             slotDuration: '00:15:00', /* If we want to split day time each 15minutes */
-            minTime: '08:00:00',
+            minTime: '07:00:00',
             maxTime: '19:00:00',  
             defaultView: 'month',  
             handleWindowResize: true,   
@@ -182,7 +137,7 @@
                 center: 'title',
                 right: 'month,agendaWeek,agendaDay'
             },
-            events: defaultEvents,
+            events: function(){getDataCalendar();},
             editable: true,
             droppable: true, // this allows things to be dropped onto the calendar !!!
             eventLimit: true, // allow "more" link when too many events
@@ -213,5 +168,54 @@
 //initializing CalendarApp
 function($) {
     "use strict";
-    $.CalendarApp.init()
+    $.CalendarApp.init();
 }(window.jQuery);
+
+function getDataCalendar (){
+    var date = new Date();
+    var d = date.getDate();
+    var m = date.getMonth();
+    var y = date.getFullYear();
+    var form = '';
+    var today = new Date($.now());
+
+    var defaultEvents =  [{
+        title: 'Released Ample Admin!',
+        start: new Date($.now() + 506800000),
+        className: 'bg-info'
+    }, {
+        title: 'This is today check date',
+        start: today,
+        end: today,
+        className: 'bg-danger'
+    }, {
+        title: 'This is your birthday',
+        start: new Date($.now() + 848000000),
+        className: 'bg-info'
+    },{
+        title: 'your meeting with john',
+        start: new Date($.now() - 1099000000),
+        end:  new Date($.now() - 919000000),
+        className: 'bg-warning'
+    },{
+        title: 'your meeting with john',
+        start: new Date($.now() - 1199000000),
+        end: new Date($.now() - 1199000000),
+        className: 'bg-purple'
+    },{
+        title: 'your meeting with john',
+        start: new Date($.now() - 399000000),
+        end: new Date($.now() - 219000000),
+        className: 'bg-info'
+    },  
+      {
+        title: 'Hanns birthday',
+        start: new Date($.now() + 868000000),
+        className: 'bg-danger'
+    },{
+        title: 'Hector Fabio',
+        start: new Date($.now() + 868000000),
+        className: 'bg-info'
+    }];
+return defaultEvents;
+}
