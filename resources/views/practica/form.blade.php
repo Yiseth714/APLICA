@@ -16,15 +16,11 @@
             </div>
         </div>
 
-        <div class="col-md-6">
+         <div class="col-md-6">
             <div class="form-group">
-                <label for="id_ficha_academica">Id Ficha Academica</label>
-                <select name="id_ficha_academica" id="id_ficha_academica" class="form-control">
-                    @foreach ($fichasAcademicas as $fichaAcademica)
-                        <option value="{{ $fichaAcademica->id_ficha_academica }}">
-                            {{ $fichaAcademica->id_ficha_academica }}</option>
-                    @endforeach
-                </select>
+                <label>Ficha</label>
+                    {{ Form::select('id_ficha_academica', $fichasAcademicas, $practica->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_area') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                    {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 

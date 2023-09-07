@@ -93,7 +93,7 @@ class PracticaController extends Controller
         $practica->status_at = 'A';
         $practica->updated_at = now();
         $usuarioInstructor = Usuario::where('id_rol', 3)->get();
-        $fichasAcademicas = Fichaacademica::all();
+        $fichasAcademicas = Fichaacademica::all()->pluck("id_ficha_academica");
 
 
         return view('practica.create', compact('usuarioInstructor', 'fichasAcademicas', 'practica'));
@@ -146,7 +146,7 @@ class PracticaController extends Controller
     {
 
         $usuarioInstructor = Usuario::where('id_rol', 3)->get();
-        $fichasAcademicas = Fichaacademica::all();
+        $fichasAcademicas = Fichaacademica::all()->pluck('id_ficha_academica');
         $practica = Practica::where('id_practica', '=', $id_practica)->firstOrFail();
         $practica->updated_at = now()->format('Y-m-d h:i:s');
         return view('practica.edit', compact('practica', 'fichasAcademicas', 'usuarioInstructor'));
