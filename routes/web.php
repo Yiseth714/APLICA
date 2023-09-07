@@ -143,6 +143,8 @@ Route::resource('reglamentos', ReglamentoController::class)->middleware('auth');
 Route::resource('comites', ComiteController::class)->middleware('auth');
 
 Route::get('/calendar', [AgendaController::class, 'calendar'])->middleware('auth')->name('calendar');
+Route::post('returnDataCaledar', [AgendaController::class, 'returnDataCaledar']);
+Route::get('agendaCrear/{date}', [AgendaController::class, 'create']);
 
 // Rutas relacionadas al modulo de seguimieno a paractica
 Route::resource('practicas', PracticaController::class)->middleware('auth');

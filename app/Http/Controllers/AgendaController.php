@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
 use App\Models\Comite;
+use Carbon\Carbon;
 
 /**
  * Class AgendaController
@@ -72,11 +73,20 @@ class AgendaController extends Controller
     }
 
 
+    public function returnDataCaledar(){
+        $date = date("Y-m-d H:i:s");
+        $date2 = date('Y-m-d H:i:s', strtotime($date . ' +1 day'));
+        $datos_calendar = Sql::getDataCalendarModel();
+        $data_res['result'] = $datos_calendar;
+        echo json_encode($data_res);
+    }
+
     public function calendar()
     {
         $titulo = '';
         return view('agenda.calendar');
     }
+
     
     /**
      * Show the form for creating a new resource.
@@ -86,14 +96,17 @@ class AgendaController extends Controller
     public function create()
     {
         $titulo = '';
+        $date_su = $request->route('date');
         $agenda = new Agenda();
         $agenda->id_agenda = Sql::getMaxId('agendas', 'id_agenda');
         $agenda->usermod_at = Auth::user()->id_usuario;
         $agenda->updated_at = date('Y-m-d h:i:s');
         $agenda->status_at = 'A';
+        $agenda->finicio = $date_su;
+        $agenda->ffin = $date_su;
         $comites = Comite::pluck('id_comite');
 
-        return view('agenda.create', compact('agenda', 'comites'));
+        return view('agenda.create', compact('agenda', 'comites', 'date_su'));
     }
 
     /**
