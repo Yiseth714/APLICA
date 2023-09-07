@@ -93,7 +93,7 @@ class AgendaController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
         $titulo = '';
         $date_su = $request->route('date');
@@ -102,8 +102,7 @@ class AgendaController extends Controller
         $agenda->usermod_at = Auth::user()->id_usuario;
         $agenda->updated_at = date('Y-m-d h:i:s');
         $agenda->status_at = 'A';
-        $agenda->finicio = $date_su;
-        $agenda->ffin = $date_su;
+        $agenda->fecha = $date_su;
         $comites = Comite::pluck('id_comite');
 
         return view('agenda.create', compact('agenda', 'comites', 'date_su'));
