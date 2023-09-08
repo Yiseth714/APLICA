@@ -8,12 +8,14 @@ use Illuminate\Database\Eloquent\Model;
  * Class Desercione
  *
  * @property $id_desercion
- * @property $deserto
- * @property $motivo_desercion
- * @property $fdesercion
- * @property $posible_desercion
- * @property $motivo_posible_desercion
  * @property $id_usuario
+ * @property $situacion_riesgo
+ * @property $causa_situacion_riesgo
+ * @property $escala_caso
+ * @property $persona_recibe_caso
+ * @property $acciones_adelantadas
+ * @property $motivo_posible_desercion
+ * @property $estado_aprendiz_final_trimestre
  * @property $usermod_at
  * @property $status_at
  * @property $created_at
@@ -27,12 +29,13 @@ class Desercione extends Model
     
     static $rules = [
 		'id_desercion' => 'required',
-		'deserto' => 'required',
-		'motivo_desercion' => 'required',
-		'fdesercion' => 'required',
-		'posible_desercion' => 'required',
-		'motivo_posible_desercion' => 'required',
 		'id_usuario' => 'required',
+		'situacion_riesgo' => 'required',
+		'causa_situacion_riesgo' => 'required',
+		'escala_caso' => 'required',
+		'persona_recibe_caso' => 'required',
+		// 'acciones_adelantadas' => 'required',
+		// 'estado_aprendiz_final_trimestre' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
@@ -44,7 +47,7 @@ class Desercione extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_desercion','deserto','motivo_desercion','fdesercion','posible_desercion','motivo_posible_desercion','id_usuario','usermod_at','status_at'];
+    protected $fillable = ['id_desercion','id_usuario','situacion_riesgo','causa_situacion_riesgo','escala_caso','persona_recibe_caso','acciones_adelantadas', 'estado_aprendiz_final_trimestre','usermod_at','status_at'];
 
     public function usuario()
     {

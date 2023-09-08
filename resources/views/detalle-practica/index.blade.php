@@ -15,16 +15,18 @@
                 <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
                 <li class="breadcrumb-item"><strong>Seguimiento a practicas</strong></li>
                 <li class="breadcrumb-item active"><strong>Practia</strong></li>
-                <li class="breadcrumb-item active"><strong>Practica aprendices</strong></li>
+                <li class="breadcrumb-item active"><strong>Aprendices</strong></li>
             </ol>
         </div>
     </div>
-    <div class="container-fluid">
+    
         <div class="row">
             <div class="col-sm-12">
                 <div class="card">
                     <div class="card-body">
                         <div class="float-right">
+                            <a href="{{ route('detalle-practica.create') }}" class="btn btn-circle btn-success float-right"
+                            data-placement="right" title="Asignar practica a un aprendiz "><i class="fa fa-fw fa-file"></i></a>
                             <a href="{{ route('practicas.index') }}" class="btn btn-circle btn-success float-right mr-2"
                                 data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                         </div>
@@ -113,5 +115,4 @@
                 {!! $detallePracticas->links() !!}
             </div>
         </div>
-    </div>
 @endsection

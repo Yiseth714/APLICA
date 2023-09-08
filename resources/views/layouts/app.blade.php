@@ -161,9 +161,11 @@
                                 <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Mi Cuenta</a></li>
                                 <li><a href="{{ route('users.status') }}">Mis Estados</a></li>
                                 <li><a href="{{ route('users.viewer', ['user' => Auth::user()]) }}">Observador</a></li>
+                                <li><a href="{{ route('deserciones.index') }}">Ruta de Deserción</a></li>
                                 <li><a href="{{ route('logout') }}"
                                         onclick="event.preventDefault(); document.getElementById('logout-form').submit();"></i>Salir</a>
                                 </li>
+
                                 <form id="logout-form" action="{{ route('logout') }}" method="POST"
                                     class="d-none">
                                     @csrf
@@ -227,11 +229,11 @@
                     <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                 class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
                         <ul aria-expanded="false" class="collapse">
-                            <li><a href="{{ route('reglamentos.index') }}">{{ __('Reglamento') }}</a></li>
                             <li><a href="{{ route('agendas.index') }}">{{ __('Agenda') }}</a></li>
                             <li><a href="{{ route('comites.index') }}">{{ __('Comite') }}</a></li>
                             <li><a class="nav-link" href="#">Seguimiento</a></li>
                             <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>
+                            <li><a href="{{ route('reglamentos.index') }}">{{ __('Reglamento') }}</a></li>
                         </ul>
                     </li>
                     <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
@@ -375,10 +377,11 @@
         <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
         <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
          <!-- Calendar JavaScript -->
-         <script src="{{ asset('assets/plugins/calendar/jquery-ui.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/calendar/jquery-ui.min.js') }}"></script>
         <script src="{{ asset('assets/plugins/moment/moment.js') }}"></script>
         <script src="{{ asset('assets/plugins/calendar/dist/fullcalendar.min.js') }}"></script>
         <script src="{{ asset('assets/plugins/calendar/dist/cal-init.js') }}"></script>
+        <script src="{{ asset('assets/plugins/calendar/dist/function.js') }}"></script>
 
         {{-- <script src="https://select2.org/getting-started/installation"></script> --}}
         <!-- end - This is for export functionality only -->
