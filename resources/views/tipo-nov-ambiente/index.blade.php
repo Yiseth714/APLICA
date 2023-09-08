@@ -32,7 +32,7 @@
                         @include('general.filtros.index')
                     </div>
 
-                    <h4 class="card-title"><b>FORMULARIO DE NOVEDADES DE AMBIENTE</b></h4>
+                    <h4 class="card-title"><b>FORMULARIO DE TIPO DE NOVEDADES DE AMBIENTE</b></h4>
                     <h6 class="card-subtitle">Novedades de ambiente</h6>
 
                     @if ($message = Session::get('success'))
