@@ -6,11 +6,12 @@ use App\Models\Agenda;
 use App\Models\Area;
 use App\Models\Asistencia;
 use App\Models\Comite;
+use App\Models\Desercione;
+use App\Models\Documento;
 use App\Models\Fichaacademica;
 use App\Models\Grupo;
 use App\Models\Novedade;
 use App\Models\TipoNovedade;
-use App\Models\Documento;
 use App\Models\Permiso;
 use App\Models\Programa;
 use App\Models\Reglamento;
@@ -22,8 +23,8 @@ use App\Models\Categoria;
 use App\Models\Inventario;
 use App\Models\AsignacionAmbiente;
 use App\Models\Practica;
-use App\Models\Desercione;
 use App\Models\TipoNovAmbiente;
+use Illuminate\Support\Facades\DB;
 
 class QueryFunctions
 {
@@ -41,11 +42,12 @@ class QueryFunctions
             ->get();
     }
 
-    public function getValidarDesercionUsuario($id_usuario)
+    public function getValidarDesercionUsuario($idUsuario)
     {
-        return Desercione::select('id_usuario')
-            ->where('id_usuario', '=', $id_usuario)
-            ->get();
+
+        $sql =  DB::select('select id_usuario from deserciones where id_usuario = ?', [$idUsuario]);
+        
+        return $sql;
     }
 
     public function getRoles()
@@ -304,6 +306,11 @@ class QueryFunctions
     public function getTipoNovAmbientes()
     {
         return TipoNovAmbiente::all();
+    }
+
+    public function getDeserciones()
+    {
+        return Desercione::all();
     }
 
     //////////////////////////// modulo de practicas ////////////////////
