@@ -31,9 +31,26 @@ class DesercioneController extends Controller
      */
     public function index()
     {
-        $deserciones = Desercione::paginate();
 
-        return view('desercione.index', compact('deserciones'))
+        $class                  = Desercione::class;
+        $table                  = 'deserciones';
+        $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
+        $desercionesList        = $this->queryFunctions->getDeserciones();
+
+        $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+
+        $deserciones = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+
+            ->where('status_at', 'A')
+            ->paginate();
+
+        return view('desercione.index', compact('deserciones', 'userModAtList', 'desercionesList'))
             ->with('i', (request()->input('page', 1) - 1) * $deserciones->perPage());
     }
 
@@ -53,10 +70,10 @@ class DesercioneController extends Controller
         $deserciones->id_usuario = $idUsuario;
         $data = $this->queryFunctions->getValidarDesercionUsuario($idUsuario);
 
-
-        if ($data) {
+        if ($data && $data[0]->id_usuario == $idUsuario) {
             return redirect()->route('asistencias.index')
-                ->with('danger', 'El aprendiz ya cuenta con ruta de deserción registrada.');
+            ->with('danger', 'El aprendiz ya cuenta con ruta de deserción registrada.');
+           
         } else {
             return view('desercione.create', compact('deserciones', 'idUsuario', 'data'));
         }
