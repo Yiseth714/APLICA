@@ -49,16 +49,6 @@
     </div>
 </div>
 
-<div class="modal fade" id="Modal2" tabindex="-1" role="dialog" aria-labelledby="Modal2">
-    <div class="modal-dialog modal-lg" role="document">
-        <div class="modal-content" style="padding: 15px;">
-            <div class="modal-header">
-                @include('desercione.form')
-            </div>
-        </div>
-    </div>
-</div>
-
     <h4 class="card-title"><b>{{ $titulo }}</b></h4>
     <h6 class="card-subtitle">Registro de asistencia a los programas académicos</h6>
 

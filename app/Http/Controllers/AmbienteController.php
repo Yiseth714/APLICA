@@ -87,7 +87,7 @@ class AmbienteController extends Controller
     {
         $titulo = '';
         $ambiente = new Ambiente();
-        // $ambiente->id_ambiente = Sql::getMaxId('ambientes', 'id_ambiente'); 
+        $ambiente->id_ambiente = Sql::getMaxId('ambientes', 'id_ambiente'); 
         $ambiente->usermod_at = Auth::user()->id_usuario;
         $ambiente->updated_at = date('Y-m-d h:i:s');
         $ambiente->status_at = 'A';

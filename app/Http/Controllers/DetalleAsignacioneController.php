@@ -3,7 +3,15 @@
 namespace App\Http\Controllers;
 
 use App\Models\DetalleAsignacione;
+use App\Models\RepositorySql as Sql;
+use App\Helpers\QueryFunctions;
+use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Debug_Structure as st;
+use App\Models\Ambiente;
+use App\Models\Fichaacademica;
+use App\Models\Usuario;
 
 /**
  * Class DetalleAsignacioneController
@@ -11,6 +19,13 @@ use Illuminate\Http\Request;
  */
 class DetalleAsignacioneController extends Controller
 {
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -18,23 +33,74 @@ class DetalleAsignacioneController extends Controller
      */
     public function index()
     {
-        $detalleAsignaciones = DetalleAsignacione::paginate();
+        $class = DetalleAsignacione::class;
+        $table = 'detalle_asignaciones';
+        $userModAtList        = $this->queryFunctions->getUsermodAt($class, $table);
+        $detalle_asignacioneList        = $this->queryFunctions->getDetalleAsignacion();
+        $usermod_at           = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at            = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $id_detalle_asignacion  = isset($_GET['id_detalle_asignacion']) ? $_GET['id_detalle_asignacion'] : '';
+        $id_asignacion_ambiente               = isset($_GET['id_asignacion_ambiente']) ? $_GET['id_asignacion_ambiente'] : '';
+        $id_numero_placa          = isset($_GET['id_numero_placa']) ? $_GET['id_numero_placa'] : '';
+        $verificacion         = isset($_GET['verificacion']) ? $_GET['verificacion'] : '';
+        $id_tipo_novedad     = isset($_GET['id_tipo_novedad']) ? $_GET['id_tipo_novedad'] : '';
+        $novedad      = isset($_GET['novedad']) ? $_GET['novedad'] : '';
+        $solucionado      = isset($_GET['solucionado']) ? $_GET['solucionado'] : '';
 
-        return view('detalle-asignacione.index', compact('detalleAsignaciones'))
-            ->with('i', (request()->input('page', 1) - 1) * $detalleAsignaciones->perPage());
+        $detalle_asignaciones = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($id_detalle_asignacion, function ($query) use ($id_detalle_asignacion) {
+                return $query->orWhere('id_detalle_asignacion', $id_detalle_asignacion);
+            })
+            ->when($id_asignacion_ambiente, function ($query) use ($id_asignacion_ambiente) {
+                return $query->orWhere('id_asignacion_ambiente', $id_asignacion_ambiente);
+            })
+            ->when($id_numero_placa, function ($query) use ($id_numero_placa) {
+                return $query->orWhere('id_asignacion_ambiente', $id_numero_placa);
+            })
+            ->when($verificacion, function ($query) use ($verificacion) {
+                return $query->orWhere('verificacion', $verificacion);
+            })
+            ->when($id_tipo_novedad, function ($query) use ($id_tipo_novedad) {
+                return $query->orWhere('id_tipo_novedad', $id_tipo_novedad);
+            })
+            ->when($novedad, function ($query) use ($novedad) {
+                return $query->orWhere('novedad', $novedad);
+            })
+
+            ->when($solucionado, function ($query) use ($solucionado) {
+                return $query->orWhere('solucionado', $solucionado);
+            })
+
+            ->where('status_at', 'A')
+            ->paginate();
+
+
+        return view('detalle-asignacione.index', compact('detalle_asignaciones', 'userModAtList','detalle_asignacioneList'))->with('i', (request()->input('page', 1) - 1) * $detalle_asignaciones->perPage());
     }
 
-    /**
+     /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
      */
     public function create()
     {
-        $detalleAsignacione = new DetalleAsignacione();
-        return view('detalle-asignacione.create', compact('detalleAsignacione'));
+        $titulo = '';
+        $detalle_asignaciones = new DetalleAsignacione();
+        $detalle_asignaciones->id_detalle_asignacion = Sql::getMaxId('detalle_asignaciones', 'id_detalle_asignacion'); 
+        $detalle_asignaciones->usermod_at = Auth::user()->id_usuario;
+        $detalle_asignaciones->updated_at = date('Y-m-d h:i:s');
+        $detalle_asignaciones->status_at = 'A';
+        $fichaacademicas = Fichaacademica::pluck('descripcion', 'novedad');
+        $ambientes = Ambiente::pluck('nombre', 'id_tipo_novedad');
+        return view('asignacion-ambiente.create', compact('detalle_asignaciones', 'usuarios', 'fichaacademicas', 'ambientes'));
     }
-
+    
     /**
      * Store a newly created resource in storage.
      *
@@ -44,66 +110,78 @@ class DetalleAsignacioneController extends Controller
     public function store(Request $request)
     {
         request()->validate(DetalleAsignacione::$rules);
-
-        $detalleAsignacione = DetalleAsignacione::create($request->all());
-
-        return redirect()->route('detalle-asignaciones.index')
-            ->with('success', 'DetalleAsignacione created successfully.');
+        $asignacion_ambiente = DetalleAsignacione::create($request->all());
+        return redirect()->route('detalle_asignaciones.index')->with('success', 'Asignacion de Ambiente creado correctamente.');
     }
 
     /**
-     * Display the specified resource.
+     
      *
-     * @param  int $id
+     * @param  int $id_detalle_asignacion
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id_detalle_asignacion)
     {
-        $detalleAsignacione = DetalleAsignacione::find($id);
-
-        return view('detalle-asignacione.show', compact('detalleAsignacione'));
+        // st::rlog($id_detalle_asignacion);
+        $asignacion_ambiente = DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->firstOrFail();
+        return view('asignacion-ambiente.show', compact('asignacion_ambiente'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param  int $id_detalle_asignacion
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id_detalle_asignacion)
     {
-        $detalleAsignacione = DetalleAsignacione::find($id);
-
-        return view('detalle-asignacione.edit', compact('detalleAsignacione'));
+        $titulo = '';
+        $asignacion_ambiente = DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->firstOrFail();
+        $usuarios = Usuario::where('id_rol', 3) // ID del rol de instructor
+        ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+        ->pluck('nombre_completo', 'id_usuario');
+        $fichaacademicas = Fichaacademica::pluck('descripcion', 'novedad');
+        $ambientes = Ambiente::pluck('nombre', 'id_tipo_novedad');
+        return view('asignacion-ambiente.edit', compact('asignacion_ambiente', 'usuarios','fichaacademicas','ambientes'));
     }
 
     /**
      * Update the specified resource in storage.
      *
      * @param  \Illuminate\Http\Request $request
-     * @param  DetalleAsignacione $detalleAsignacione
+     * @param  DetalleAsignacione $asignacion_ambiente
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, DetalleAsignacione $detalleAsignacione)
+    public function update(Request $request, $id_detalle_asignacion)
     {
         request()->validate(DetalleAsignacione::$rules);
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
 
-        $detalleAsignacione->update($request->all());
-
-        return redirect()->route('detalle-asignaciones.index')
-            ->with('success', 'DetalleAsignacione updated successfully');
+        $datosForm = request()->except(['_token','_method']);
+        DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->update($datosForm);
+        return redirect()->route('detalle_asignaciones.index')->with('success', 'Asignacion de Ambiente actualizada correctamente');
     }
 
     /**
-     * @param int $id
+     * @param int $id_detalle_asignacion
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
-    public function destroy($id)
+    public function destroy($id_detalle_asignacion)
     {
-        $detalleAsignacione = DetalleAsignacione::find($id)->delete();
-
-        return redirect()->route('detalle-asignaciones.index')
-            ->with('success', 'DetalleAsignacione deleted successfully');
+        //$asignacion_ambiente = DetalleAsignacione::where('id_detalle_asignacion', $id_detalle_asignacion)->delete();
+        DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->update(array('status_at' => 'B'));
+        return redirect()->route('detalle_asignaciones.index')->with('success', 'Asignacion de Ambiente deleted successfully');
     }
+
+    public function updateStatus(){
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            DetalleAsignacione::where('id_detalle_asignacion', '=', $id)->update(array('status_at' => 'B'));
+        }
+        return redirect()->route('detalle_asignaciones.index')->with('success', 'Asignacion de Ambiente inactiva correctamente');
+
+    }
+
 }
