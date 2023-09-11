@@ -249,7 +249,7 @@ INSERT INTO `deserciones` (`id_desercion`, `id_usuario`, `situacion_riesgo`, `ca
 CREATE TABLE `detalle_asignaciones` (
   `id_detalle_asignacion` int(11) NOT NULL,
   `id_asignacion_ambiente` int(11) NOT NULL,
-  `id_numero_placa` int(11) NOT NULL,
+  `id_numero_placa` varchar(100) NOT NULL,
   `verificacion` varchar(1) NOT NULL,
   `id_tipo_novedad` int(11) NOT NULL,
   `novedad` varchar(300) NOT NULL,
@@ -9890,7 +9890,7 @@ INSERT INTO `grupos` (`id_grupo`, `id_ficha_academica`, `id_usuario`, `usermod_a
 --
 
 CREATE TABLE `inventarios` (
-  `id_numero_placa` int(11) NOT NULL,
+  `id_numero_placa` varchar(100) NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `descripcion` varchar(100) NOT NULL,
   `id_categoria` int(11) NOT NULL,
