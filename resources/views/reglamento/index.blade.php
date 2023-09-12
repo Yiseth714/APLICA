@@ -74,7 +74,7 @@
                                         <td>{{ $reglamento->articulo }}</td>
                                         <td>{{ $reglamento->descripcion }}</td>
                                         <td>{{ $reglamento->usermod_at }}</td>
-                                        <td>{{ $reglamento->status_at }}</td>
+                                        <td>{{ $reglamento->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                         <td>
                                             <div style="text-align:right">

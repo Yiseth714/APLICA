@@ -54,7 +54,7 @@
 											<td>{{ $parte->id_comite }}</td>
 											<td>{{ $parte->id_usuario }}</td>
 											<td>{{ $parte->usermod_at }}</td>
-											<td>{{ $parte->status_at }}</td>
+											<td>{{ $parte->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                             <td>
                                                 <form action="{{ route('partes.destroy',$parte->id) }}" method="POST">

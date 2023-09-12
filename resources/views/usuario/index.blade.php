@@ -71,7 +71,7 @@
                                         <td>{{ $usuario->nombre }}</td>
                                         <td>{{ $usuario->apellido }}</td>
                                         <td>{{ $usuario->usermod_at }}</td>
-                                        <td>{{ $usuario->status_at }}</td>
+                                        <td>{{ $usuario->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('usuarios.show', $usuario->id_usuario) }}"><i

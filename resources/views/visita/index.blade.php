@@ -58,7 +58,7 @@
 											<td>{{ $visita->atendido }}</td>
 											<td>{{ $visita->observaciones }}</td>
 											<td>{{ $visita->usermod_at }}</td>
-											<td>{{ $visita->status_at }}</td>
+											<td>{{ $visita->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                             <td>
                                                 <form action="{{ route('visitas.destroy',$visita->id) }}" method="POST">

@@ -72,7 +72,7 @@
                                         <td>{{ $inventario->id_categoria }}</td>
                                         <td>{{ $inventario->id_ambiente }}</td>
                                         <td>{{ $inventario->usermod_at }}</td>
-                                        <td>{{ $inventario->status_at }}</td>
+                                        <td>{{ $inventario->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
 
                                             <div style="text-align:right">

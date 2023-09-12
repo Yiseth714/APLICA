@@ -69,7 +69,7 @@
                                         <td>{{ $tiponovedade->nombre }}</td>
                                         <td>{{ $tiponovedade->descripcion }}</td>
                                         <td>{{ $tiponovedade->usermod_at }}</td>
-                                        <td>{{ $tiponovedade->status_at }}</td>
+                                        <td>{{ $tiponovedade->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('tiponovedades.show', $tiponovedade->id_tipo_novedad) }}"><i

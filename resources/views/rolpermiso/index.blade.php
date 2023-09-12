@@ -68,7 +68,7 @@
                                         <td>{{ $rolpermiso->role->nombre }}</td>
                                         <td>{{ $rolpermiso->permiso->nombre }}</td>
                                         <td>{{ $rolpermiso->usermod_at }}</td>
-                                        <td>{{ $rolpermiso->status_at }}</td>
+                                        <td>{{ $rolpermiso->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('rolpermisos.show', $rolpermiso->id) }}"><i

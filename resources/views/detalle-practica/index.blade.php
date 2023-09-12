@@ -88,7 +88,7 @@
                                             <td>{{ $detallePractica->bitacora }}</td>
                                             <td>{{ $detallePractica->observacion }}</td>
                                             <td>{{ $detallePractica->usermod_at }}</td>
-                                            <td>{{ $detallePractica->status_at }}</td>
+                                            <td>{{ $detallePractica->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                             <td>
                                                 <form
                                                     action="{{ route('detalle-practica.destroy', $detallePractica->id) }}"
