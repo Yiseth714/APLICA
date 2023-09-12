@@ -62,7 +62,7 @@
 											<td>{{ $detalleAsignacione->novedad }}</td>
 											<td>{{ $detalleAsignacione->solucionado }}</td>
 											<td>{{ $detalleAsignacione->usermod_at }}</td>
-											<td>{{ $detalleAsignacione->status_at }}</td>
+											<td>{{ $detalleAsignacione->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                             <td>
                                                 <form action="{{ route('detalle-asignaciones.destroy',$detalleAsignacione->id) }}" method="POST">

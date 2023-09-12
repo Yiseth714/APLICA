@@ -73,7 +73,7 @@
 											<td>{{ $planmejoramiento->responsable }}</td>
 											<td>{{ $planmejoramiento->evidencia }}</td>
 											<td>{{ $planmejoramiento->usermod_at }}</td>
-											<td>{{ $planmejoramiento->status_at }}</td>
+											<td>{{ $planmejoramiento->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                             <td>
                                                 <form action="{{ route('planmejoramientos.destroy',$planmejoramiento->id) }}" method="POST">

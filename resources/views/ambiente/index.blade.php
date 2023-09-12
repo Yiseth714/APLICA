@@ -73,7 +73,7 @@
                                         <td>{{ $ambiente->tipo_ambiente }}</td>
                                         <td>{{ $ambiente->estado_ambiente }}</td>
                                         <td>{{ $ambiente->usermod_at }}</td>
-                                        <td>{{ $ambiente->status_at }}</td>
+                                        <td>{{ $ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
 
                                             <div style="text-align:right">

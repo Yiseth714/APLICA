@@ -74,7 +74,7 @@
                                         <td>{{ $asignacion_ambiente ->id_ambiente }}</td>
                                         <td>{{ $asignacion_ambiente ->id_ficha_academica }}</td>
                                         <td>{{ $asignacion_ambiente ->usermod_at }}</td>
-                                        <td>{{ $asignacion_ambiente ->status_at }}</td>
+                                        <td>{{ $asignacion_ambiente ->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
 
                                             <div style="text-align:right">

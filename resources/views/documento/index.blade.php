@@ -71,7 +71,7 @@
                                         <td>{{ $documento->nombre }}</td>
                                         {{-- <td>{{ $documento->url }}</td> --}}
                                         <td>{{ $documento->usermod_at }}</td>
-                                        <td>{{ $documento->status_at }}</td>
+                                        <td>{{ $documento->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('documentos.show', $documento->id_documento) }}"><i

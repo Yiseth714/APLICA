@@ -70,7 +70,7 @@
                                         <td>{{ $programa->nombre }}</td>
                                         <td>{{ $programa->coordinador }}</td>
                                         <td>{{ $programa->usermod_at }}</td>
-                                        <td>{{ $programa->status_at }}</td>
+                                        <td>{{ $programa->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('programas.show', $programa->id_programa) }}"><i

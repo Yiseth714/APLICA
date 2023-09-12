@@ -60,7 +60,7 @@
 											<td>{{ $motivocitacione->justificacion }}</td>
 											<td>{{ $motivocitacione->prioridad }}</td>
 											<td>{{ $motivocitacione->usermod_at }}</td>
-											<td>{{ $motivocitacione->status_at }}</td>
+											<td>{{ $motivocitacione->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                             <td>
                                                 <form action="{{ route('motivocitaciones.destroy',$motivocitacione->id) }}" method="POST">
