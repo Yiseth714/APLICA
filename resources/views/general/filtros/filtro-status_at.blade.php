@@ -13,7 +13,6 @@
             {{ $status_at == 'Tipo-Novedad' ? 'Estado del tipo de novedad' : '' }}
             {{ $status_at == 'Documentos' ? 'Estado del documento' : '' }}
             {{ $status_at == 'Agendas' ? 'Estado de la agenda' : '' }}
-            {{ $status_at == 'Reglamentos' ? 'Estado del reglamento' : '' }}
             {{ $status_at == 'Comites' ? 'Estado del comité' : '' }}
             {{ $status_at == 'Ambientes' ? 'Estado del ambiente' : '' }}
             {{ $status_at == 'Practicas' ? 'Estado de la practica' : '' }}
