@@ -69,7 +69,7 @@ class DetallePracticaController extends Controller
      */
     public function store(Request $request)
     {
-        
+       
         request()->validate(DetallePractica::$rules);
         $dtpracticas = DetallePractica::create($request->all());
         return redirect()->route('detalle-practica.index')
