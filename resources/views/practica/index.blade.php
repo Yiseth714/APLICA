@@ -44,8 +44,7 @@
                             });
                         }, 5000);
                     </script>
-                    
-                    <div class="table-responsive  m-t-40">
+                    <div class="table-responsive  m-t-40 pb-3">
                         <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">
                             <thead class="thead">
@@ -86,9 +85,11 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        
                     </div>
                 </div>
             </div>
+            {!! $practicas->links() !!}
         </div>
     </div>
 @endsection

@@ -1,4 +1,7 @@
 @extends('layouts.app')
+@php
+ $titulo = "FORMULARIO DE ASIGNACIÓN DE PRACTICAS";    
+@endphp
 @section('content')
     <div class="row page-titles">
         <div class="col-md-12 align-self-center">

@@ -15,14 +15,20 @@
                 {{ Form::text('id_practica', $practica->id_practica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             </div>
         </div>
-        {{-- {{ print $fichasAcademicas }} --}}
-         <div class="col-md-6">
+
+        <div class="col-md-6">
             <div class="form-group">
-                <label>Ficha Académica</label>
-                    {{ Form::select('id_ficha_academica', $fichasAcademicas, $practica->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                    {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                <label for="id_ficha_academica">Id Ficha Academica</label>
+                <input type="text" list="fichas-list" name="id_ficha_academica" id="id_ficha_academica"
+                    class="form-control">
+                <datalist id="fichas-list">
+                    @foreach ($fichasAcademicas as $fichaAcademica)
+                        <option value="{{ $fichaAcademica }}">
+                    @endforeach
+                </datalist>
             </div>
-        </div>
+        </div>     
+
         <div class="col-md-6">
             <div class="form-group">
                 <label for="responsable">Instructor asignado al seguimiento </label>

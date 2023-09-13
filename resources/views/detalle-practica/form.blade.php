@@ -4,32 +4,32 @@
     <a href="{{ route('detalle-practica.index') }}" class="btn btn-circle btn-success float-right mr-2"
         data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
-<h4 class="card-title"><b>FORMULARIO DE ASIGNACION DE PRACTICAS</b></h4>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Gestión de practicas por aprendiz</h6>
 <div class="box box-info padding-2">
     <div class="row">
 
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('id_detalle_practica') }}
-                {{ Form::text('id_detalle_practica', $detallePractica->id_detalle_practica, ['class' => 'form-control' . ($errors->has('id_detalle_practica') ? ' is-invalid' : ''), 'placeholder' => 'Id Detalle Practica']) }}
-                {!! $errors->first('id_detalle_practica', '<div class="invalid-feedback">:message</div>') !!}
+                <label>Id Detalle Practica</label>
+                {{ Form::text('id_detalle_practica', $detallePractica->id_detalle_practica, ['class' => 'form-control' . ($errors->has('id_detalle_practica') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('id_practica') }}
-                {{ Form::text('id_practica', $detallePractica->id_practica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => 'Id Practica']) }}
-                {!! $errors->first('id_practica', '<div class="invalid-feedback">:message</div>') !!}
+                <label>Id Practica</label>
+                {{ Form::select('id_practica', $idPractica, $idPractica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('id_practica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 
+
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('id_usuario') }}
-                {{ Form::text('id_usuario', $detallePractica->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => 'Id Usuario']) }}
-                {!! $errors->first('id_usuario', '<div class="invalid-feedback">:message</div>') !!}
+                <label>Id Usuario</label>
+                {{ Form::select('id_usuario', $idUsuario, $detallePractica->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 
@@ -59,64 +59,84 @@
 
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('id_tipo_practica') }}
-                {{ Form::text('id_tipo_practica', $detallePractica->id_tipo_practica, ['class' => 'form-control' . ($errors->has('id_tipo_practica') ? ' is-invalid' : ''), 'placeholder' => 'Id Tipo Practica']) }}
-                {!! $errors->first('id_tipo_practica', '<div class="invalid-feedback">:message</div>') !!}
+                <label>Id Tipo Practica</label>
+                {{ Form::select('id_tipo_practica', $idTipoPractica, $detallePractica->id_tipo_practica, ['class' => 'form-control' . ($errors->has('id_tipo_practica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('id_tipo_practica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('finicio') }}
-                {{ Form::text('finicio', $detallePractica->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'Finicio']) }}
+                {{ Form::label('Fecha de inicio') }}
+                {{ Form::input('date', 'finicio', $detallePractica->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'Finicio']) }}
                 {!! $errors->first('finicio', '<div class="invalid-feedback">:message</div>') !!}
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('ffin') }}
-                {{ Form::text('ffin', $detallePractica->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'Ffin']) }}
+                {{ Form::label('Fecha de finalizacion') }}
+                {{ Form::input('date', 'ffin', $detallePractica->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'Ffin']) }}
                 {!! $errors->first('ffin', '<div class="invalid-feedback">:message</div>') !!}
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('jornada') }}
-                {{ Form::text('jornada', $detallePractica->jornada, ['class' => 'form-control' . ($errors->has('jornada') ? ' is-invalid' : ''), 'placeholder' => 'Jornada']) }}
+                {{ Form::label('jornada', 'Jornada') }}
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="jornada" id="diurna" value="d"
+                        {{ $detallePractica->jornada === 'd' ? 'checked' : '' }}>
+                    <label class="form-check-label" for="diurna">
+                        Diurna
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="jornada" id="nocturna" value="n"
+                        {{ $detallePractica->jornada === 'n' ? 'checked' : '' }}>
+                    <label class="form-check-label" for="nocturna">
+                        Nocturna
+                    </label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="jornada" id="mixta" value="m"
+                        {{ $detallePractica->jornada === 'm' ? 'checked' : '' }}>
+                    <label class="form-check-label" for="mixta">
+                        Mixta
+                    </label>
+                </div>
                 {!! $errors->first('jornada', '<div class="invalid-feedback">:message</div>') !!}
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('id_etapa') }}
-                {{ Form::text('id_etapa', $detallePractica->id_etapa, ['class' => 'form-control' . ($errors->has('id_etapa') ? ' is-invalid' : ''), 'placeholder' => 'Id Etapa']) }}
-                {!! $errors->first('id_etapa', '<div class="invalid-feedback">:message</div>') !!}
+                <label>Id Etapa</label>
+                {{ Form::select('id_etapa', $idEtapa, $detallePractica->id_etapa, ['class' => 'form-control' . ($errors->has('id_etapa') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('id_etapa', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('cod_municipio') }}
-                {{ Form::text('cod_municipio', $detallePractica->cod_municipio, ['class' => 'form-control' . ($errors->has('cod_municipio') ? ' is-invalid' : ''), 'placeholder' => 'Cod Municipio']) }}
-                {!! $errors->first('cod_municipio', '<div class="invalid-feedback">:message</div>') !!}
+                <label>Codigo Municipio</label>
+                {{ Form::select('cod_municipio', $codigoMunicipioNombre, $detallePractica->cod_municipio, ['class' => 'form-control' . ($errors->has('cod_municipio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('cod_municipio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('id_estado_practicante') }}
-                {{ Form::text('id_estado_practicante', $detallePractica->id_estado_practicante, ['class' => 'form-control' . ($errors->has('id_estado_practicante') ? ' is-invalid' : ''), 'placeholder' => 'Id Estado Practicante']) }}
-                {!! $errors->first('id_estado_practicante', '<div class="invalid-feedback">:message</div>') !!}
+                <label>Estado practicante</label>
+                {{ Form::select('id_estado_practicante', $idEstadoPracticantes, $detallePractica->id_estado_practicante, ['class' => 'form-control' . ($errors->has('id_estado_practicante') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('id_estado_practicante', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="form-group">
                 {{ Form::label('bitacora') }}
-                {{ Form::text('bitacora', $detallePractica->bitacora, ['class' => 'form-control' . ($errors->has('bitacora') ? ' is-invalid' : ''), 'placeholder' => 'Bitacora']) }}
+                {{ Form::input('date', 'bitacora', $detallePractica->bitacora, ['class' => 'form-control' . ($errors->has('bitacora') ? ' is-invalid' : ''), 'placeholder' => 'Bitacora']) }}
                 {!! $errors->first('bitacora', '<div class="invalid-feedback">:message</div>') !!}
             </div>
         </div>
@@ -133,20 +153,36 @@
             <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
         </div>
 
+
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('usermod_at') }}
-                {{ Form::text('usermod_at', $detallePractica->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => 'Usermod At']) }}
-                {!! $errors->first('usermod_at', '<div class="invalid-feedback">:message</div>') !!}
+                <label>Creado</label>
+                {{ Form::text('created_at', $detallePractica->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             </div>
         </div>
 
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('status_at') }}
-                {{ Form::text('status_at', $detallePractica->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => 'Status At']) }}
-                {!! $errors->first('status_at', '<div class="invalid-feedback">:message</div>') !!}
+                <label>Actualizado</label>
+                {{ Form::text('updated_at', $detallePractica->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             </div>
         </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Modificado</label>
+                {{ Form::text('usermod_at', $detallePractica->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label>Estado</label>
+                {{ Form::text('status_at', $detallePractica->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            </div>
+        </div>
+
     </div>
+
+
 </div>

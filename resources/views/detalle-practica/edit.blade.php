@@ -1,31 +1,29 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ __('Update') }} Detalle Practica
-@endsection
+@php
+    $titulo = 'EDITAR DETALLES DE LA PRACTICA';
+@endphp
 
 @section('content')
-    <section class="content container-fluid">
-        <div class="">
-            <div class="col-md-12">
-
-                @includeif('partials.errors')
-
-                <div class="card card-default">
-                    <div class="card-header">
-                        <span class="card-title">{{ __('Update') }} Detalle Practica</span>
-                    </div>
-                    <div class="card-body">
-                        <form method="POST" action="{{ route('detalle-practicas.update', $detallePractica->id) }}"  role="form" enctype="multipart/form-data">
-                            {{ method_field('PATCH') }}
-                            @csrf
-
-                            @include('detalle-practica.form')
-
-                        </form>
-                    </div>
-                </div>
+<div class="row page-titles">
+    <div class="col-md-12 align-self-center">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+            <li class="breadcrumb-item"><strong>Seguimiento a practicas</strong></li>
+            <li class="breadcrumb-item active"><strong>Practia</strong></li>
+            <li class="breadcrumb-item active"><strong> Editar Seguimiento</strong></li>
+        </ol>
+    </div>
+</div>
+    @includeif('partials.errors')
+    <form method="POST" action="{{ route('detalle-practica.edit', $detallePractica->id_detalle_practica) }}" role="form"
+        enctype="multipart/form-data">
+        <div class="card">
+            <div class="card-body">
+                @csrf
+                {{ method_field('PATCH') }}
+                @include('detalle-practica.form')
             </div>
         </div>
-    </section>
+    </form>
 @endsection
