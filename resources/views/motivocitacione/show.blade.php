@@ -1,61 +1,115 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ $motivocitacione->name ?? "{{ __('Show') Motivocitacione" }}
-@endsection
-
 @section('content')
-    <section class="content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Comité Organizador</strong></li>
+                <li class="breadcrumb-item active"><strong>Solicitud</strong></li>
+            </ol>
+        </div>
+    </div>
+    <!-- ============================================================== -->
+    {{-- <section class="content container-fluid"> --}}
+
+    @includeif('partials.errors')
+    <form method="POST" action="{{ route('motivocitaciones.update', $motivocitacione->id_motivo_citación) }}" role="form"
+        enctype="multipart/form-data">
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-12">
                 <div class="card">
-                    <div class="card-header">
-                        <div class="float-left">
-                            <span class="card-title">{{ __('Show') }} Motivocitacione</span>
-                        </div>
-                        <div class="float-right">
-                            <a class="btn btn-primary" href="{{ route('motivocitaciones.index') }}"> {{ __('Back') }}</a>
-                        </div>
-                    </div>
-
                     <div class="card-body">
-                        
-                        <div class="form-group">
-                            <strong>Id Motivo Citacion:</strong>
-                            {{ $motivocitacione->id_motivo_citacion }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Id Reglamento:</strong>
-                            {{ $motivocitacione->id_reglamento }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Es Falta:</strong>
-                            {{ $motivocitacione->es_falta }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Solicitante:</strong>
-                            {{ $motivocitacione->solicitante }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Justificacion:</strong>
-                            {{ $motivocitacione->justificacion }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Prioridad:</strong>
-                            {{ $motivocitacione->prioridad }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Usermod At:</strong>
-                            {{ $motivocitacione->usermod_at }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Status At:</strong>
-                            {{ $motivocitacione->status_at }}
+
+                        <div class="float-right">
+                            <a href="{{ route('motivocitaciones.index') }}"
+                                class="btn btn-circle btn-success float-right mr-2" data-placement="left"
+                                title="Regresar"><i class="fa fa-undo"></i></a>
                         </div>
 
+                        <h4 class="card-title"><b>FORMULARIO DE SOLICITUD DE COMITÉS</b></h4>
+                        <h6 class="card-subtitle">Información de la solicitud del comité</h6>
+
+                        <div class="row">
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Id Motivo Citación</label>
+                                    {{ Form::text('id_motivo_citacion', $motivocitacione->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>¿ Es Falta ?</label>
+                                    {{ Form::text('es_falta', $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'No lo es', ['class' => 'form-control' . ($errors->has('es_falta') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group row">
+                                    <label class="control-label text-left col-md-3">Reglamento</label>
+                                    <div class="col-md-12">
+                                        {{ Form::textarea('reglamento', $motivocitacione->reglamento, ['class' => 'form-control' . ($errors->has('reglamento') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled', 'style' => 'width:100%; height:100px;']) }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Solicitante</label>
+                                    {{ Form::text('solicitante', $usuarios, $motivocitacione->solicitante, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group row">
+                                    <label class="control-label text-left col-md-3">Justificación</label>
+                                    <div class="col-md-12">
+                                        {{ Form::textarea('justificacion', $motivocitacione->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled', 'style' => 'width:100%; height:100px;']) }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label>Prioridad</label></label>
+                                    {{ Form::text('prioridad', $motivocitacione->prioridad === 'U' ? 'Urgente' : 'Mediana', ['class' => 'form-control' . ($errors->has('prioridad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+
+                            <div class="card-header bg-success">
+                                <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+                            </div>
+                            <hr>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Creado</label>
+                                    {{ Form::text('created_at', $motivocitacione->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Actualizado</label>
+                                    {{ Form::text('updated_at', $motivocitacione->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Modificado</label>
+                                    {{ Form::text('usermod_at', $motivocitacione->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Estado</label>
+                                    {{ Form::text('status_at', $motivocitacione->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </form>
 @endsection

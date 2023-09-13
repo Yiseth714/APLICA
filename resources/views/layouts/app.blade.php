@@ -229,7 +229,7 @@
                     <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                 class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
                         <ul aria-expanded="false" class="collapse">
-                            <li><a href="{{ route('agendas.index') }}">{{ __('Solicitud') }}</a></li>
+                            <li><a href="{{ route('motivocitaciones.index') }}">{{ __('Solicitud') }}</a></li>
                             <li><a href="{{ route('agendas.index') }}">{{ __('Agenda') }}</a></li>
                             <li><a href="{{ route('comites.index') }}">{{ __('Comite') }}</a></li>
                             <li><a class="nav-link" href="#">Seguimiento</a></li>

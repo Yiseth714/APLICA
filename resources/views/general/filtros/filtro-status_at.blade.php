@@ -16,6 +16,7 @@
             {{ $status_at == 'Comites' ? 'Estado del comité' : '' }}
             {{ $status_at == 'Ambientes' ? 'Estado del ambiente' : '' }}
             {{ $status_at == 'Practicas' ? 'Estado de la practica' : '' }}
+            {{ $status_at == 'Solicitudes' ? 'Estado de la solicitud de comité' : '' }}
         </strong></label>
     <select class="form-control" id="filtro-status_at" name="status_at">
         <option value="">Seleccione un estado</option>

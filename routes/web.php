@@ -37,6 +37,7 @@ use App\Http\Controllers\DetallePracticaController;
 use App\Http\Controllers\ComiteController;
 use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\DesercioneController;
+use App\Http\Controllers\MotivocitacioneController;
 use App\Http\Controllers\ReglamentoController;
 
 use App\Models\DetallePractica;
@@ -89,8 +90,6 @@ Route::post('updateStatusCate', [CategoriaController::class, 'updateStatus']);
 Route::post('updateStatusPrac', [PracticaController::class, 'updateStatus']);
 Route::post('updateStatusDese', [DesercioneController::class, 'updateStatus']);
 Route::post('updateStatusTnovAmbi', [TipoNovAmbienteController::class, 'updateStatus']);
-Route::post('updateStatusDetallePractica', [DetallePractica::class, 'updateStatus']);
-
 
 //Rutas de formulario de Asistencias
 Route::resource('areas', AreaController::class)->middleware('auth');
@@ -140,6 +139,7 @@ Route::resource('detalle_asignacion_ambientes', DetalleAsignacioneController::cl
 Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middleware('auth');
 
 //Rutas para formularios comité
+Route::resource('motivocitaciones', MotivocitacioneController::class)->middleware('auth');
 Route::resource('agendas', AgendaController::class)->middleware('auth');
 Route::resource('comites', ComiteController::class)->middleware('auth');
 

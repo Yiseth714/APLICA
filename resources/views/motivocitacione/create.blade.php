@@ -1,30 +1,36 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ __('Create') }} Motivocitacione
-@endsection
+@php
+    $titulo = 'FORMULARIO PARA LA CREACIÓN DE UNA NUEVA SOLICITUD DE COMITÉ';
+@endphp
 
 @section('content')
-    <section class="content container-fluid">
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="row page-titles">
+    <div class="col-md-12 align-self-center">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+            <li class="breadcrumb-item"><strong>Comité Organizador</strong></li>
+            <li class="breadcrumb-item active"><strong>Solicitud</strong></li>
+        </ol>
+    </div>
+</div>
+<!-- ============================================================== -->
+
         <div class="row">
             <div class="col-md-12">
-
                 @includeif('partials.errors')
-
                 <div class="card card-default">
-                    <div class="card-header">
-                        <span class="card-title">{{ __('Create') }} Motivocitacione</span>
-                    </div>
                     <div class="card-body">
-                        <form method="POST" action="{{ route('motivocitaciones.store') }}"  role="form" enctype="multipart/form-data">
+                        <form method="POST" action="{{ route('motivocitaciones.store') }}" role="form"
+                            enctype="multipart/form-data">
                             @csrf
-
                             @include('motivocitacione.form')
-
                         </form>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
 @endsection
