@@ -52,7 +52,7 @@
 											<td>{{ $tipodecisione->id_tipo_decision }}</td>
 											<td>{{ $tipodecisione->nombre }}</td>
 											<td>{{ $tipodecisione->usermod_at }}</td>
-											<td>{{ $tipodecisione->status_at }}</td>
+											<td>{{ $tipodecisione->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                             <td>
                                                 <form action="{{ route('tipodecisiones.destroy',$tipodecisione->id) }}" method="POST">

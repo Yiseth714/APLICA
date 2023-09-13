@@ -31,6 +31,7 @@
                     </div>
                     <h4 class="card-title"><b>FORMULARIO DE PRACTICAS</b></h4>
                     <h6 class="card-subtitle">Administración de etapa practica</h6>
+
                     @if ($message = Session::get('success'))
                         <div class="alert alert-success" id="success-message">
                             <p>{{ $message }}</p>

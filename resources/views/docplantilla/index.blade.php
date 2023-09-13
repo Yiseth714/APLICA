@@ -54,7 +54,7 @@
 											<td>{{ $docplantilla->nombre }}</td>
 											<td>{{ $docplantilla->url }}</td>
 											<td>{{ $docplantilla->usermod_at }}</td>
-											<td>{{ $docplantilla->status_at }}</td>
+											<td>{{ $docplantilla->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                             <td>
                                                 <form action="{{ route('docplantillas.destroy',$docplantilla->id) }}" method="POST">

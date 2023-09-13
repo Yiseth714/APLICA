@@ -66,7 +66,7 @@
                                         <td><b>{{ $tipo_nov_ambiente->id_tipo_novedad }}</b></td>
                                         <td>{{ $tipo_nov_ambiente->nombre }}</td>
                                         <td>{{ $tipo_nov_ambiente->usermod_at }}</td>
-                                        <td>{{ $tipo_nov_ambiente->status_at }}</td>
+                                        <td>{{ $tipo_nov_ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('tipo_nov_ambientes.show', $tipo_nov_ambiente->id_tipo_novedad) }}"><i

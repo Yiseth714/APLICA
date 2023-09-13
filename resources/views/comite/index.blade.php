@@ -83,7 +83,7 @@
                                         <td>{{ $comite->id_estado_comite }}</td>
                                         <td>{{ $comite->id_motivo_citacion }}</td>
                                         <td>{{ $comite->usermod_at }}</td>
-                                        <td>{{ $comite->status_at }}</td>
+                                        <td>{{ $comite->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                         <td>
                                             <div style="text-align:right">

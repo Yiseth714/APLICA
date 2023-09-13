@@ -39,8 +39,6 @@
                                 <strong>{{ __('FILTRO DE DOCUMENTOS') }}</strong>
                             @elseif($filtro == 'Agendas')
                                 <strong>{{ __('FILTRO DE AGENDAS') }}</strong>
-                            @elseif($filtro == 'Reglamentos')
-                                <strong>{{ __('FILTRO DE REGLAMENTOS') }}</strong>
                             @elseif($filtro == 'Comites')
                                 <strong>{{ __('FILTRO DE COMITES') }}</strong>
                             @elseif($filtro == 'Ambientes')
@@ -144,13 +142,6 @@
                             @include('general.filtros.filtro-hora_agenda')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
-                        @elseif($filtro == 'Reglamentos')
-                            @include('general.filtros.filtro-id_reglamento')
-                            @include('general.filtros.filtro-capitulo_reglamento')
-                            @include('general.filtros.filtro-articulo_reglamento')
-                            @include('general.filtros.filtro-descripcion_reglamento')
-                            @include('general.filtros.filtro-usermod_at')
-                            @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Comites')
                             @include('general.filtros.filtro-id_comite')
                             @include('general.filtros.filtro-finicio')
@@ -176,8 +167,6 @@
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Practicas')
-                            {{-- @include('general.filtros.filtro-id_reglamento')
-                            @include('general.filtros.filtro-descripcion_reglamento') --}}
                             @include('general.filtros.filtro-responsable')
                             @include('general.filtros.filtro-ficha_academica')
                             @include('general.filtros.filtro-usermod_at')

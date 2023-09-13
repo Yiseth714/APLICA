@@ -70,7 +70,7 @@
                                         <td>{{ $grupo->id_ficha_academica }}</td>
                                         <td>{{ $grupo->usuario->id_usuario }} - {{ $grupo->usuario->nombre }} {{ $grupo->usuario->apellido }} </td>
                                         <td>{{ $grupo->usermod_at }}</td>
-                                        <td>{{ $grupo->status_at }}</td>
+                                        <td>{{ $grupo->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('grupos.show', $grupo->id_grupo) }}"><i

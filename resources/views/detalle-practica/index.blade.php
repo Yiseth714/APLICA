@@ -108,9 +108,48 @@
                                         </td>
                                         </td>
                                     </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody>
+                                    @foreach ($detallePracticas as $detallePractica)
+                                        <tr>
+                                            <td>{{ $detallePractica->id_detalle_practica }}</td>
+                                            <td>{{ $detallePractica->id_practica }}</td>
+                                            <td>{{ $detallePractica->id_usuario }}</td>
+                                            <td>{{ $detallePractica->nit_empresa }}</td>
+                                            <td>{{ $detallePractica->nom_empresa }}</td>
+                                            <td>{{ $detallePractica->especialidad }}</td>
+                                            <td>{{ $detallePractica->id_tipo_practica }}</td>
+                                            <td>{{ $detallePractica->finicio }}</td>
+                                            <td>{{ $detallePractica->ffin }}</td>
+                                            <td>{{ $detallePractica->jornada }}</td>
+                                            <td>{{ $detallePractica->id_etapa }}</td>
+                                            <td>{{ $detallePractica->cod_municipio }}</td>
+                                            <td>{{ $detallePractica->id_estado_practicante }}</td>
+                                            <td>{{ $detallePractica->bitacora }}</td>
+                                            <td>{{ $detallePractica->observacion }}</td>
+                                            <td>{{ $detallePractica->usermod_at }}</td>
+                                            <td>{{ $detallePractica->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                            <td>
+                                                <form
+                                                    action="{{ route('detalle-practica.destroy', $detallePractica->id) }}"
+                                                    method="POST">
+                                                    <a class="btn btn-sm btn-primary "
+                                                        href="{{ route('detalle-practica.show', $detallePractica->id) }}"><i
+                                                            class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
+                                                    <a class="btn btn-sm btn-success"
+                                                        href="{{ route('detalle-practica.edit', $detallePractica->id) }}"><i
+                                                            class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger btn-sm"><i
+                                                            class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    @endforeach
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>

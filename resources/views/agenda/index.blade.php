@@ -75,7 +75,7 @@
                                         <td>{{ $agenda->fecha }}</td>
                                         <td>{{ $agenda->hora }}</td>
                                         <td>{{ $agenda->usermod_at }}</td>
-                                        <td>{{ $agenda->status_at }}</td>
+                                        <td>{{ $agenda->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                         <td>
                                             <div style="text-align:right">

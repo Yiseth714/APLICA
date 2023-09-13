@@ -73,7 +73,7 @@
                                         <td>{{ $fichaacademica->finicio }}</td>
                                         <td>{{ $fichaacademica->ffin }}</td>
                                         <td>{{ $fichaacademica->usermod_at }}</td>
-                                        <td>{{ $fichaacademica->status_at }}</td>
+                                        <td>{{ $fichaacademica->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a

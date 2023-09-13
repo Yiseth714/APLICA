@@ -58,7 +58,7 @@
 											<td>{{ $trazacomite->id_estado_comite }}</td>
 											<td>{{ $trazacomite->responsable }}</td>
 											<td>{{ $trazacomite->usermod_at }}</td>
-											<td>{{ $trazacomite->status_at }}</td>
+											<td>{{ $trazacomite->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                             <td>
                                                 <form action="{{ route('trazacomites.destroy',$trazacomite->id) }}" method="POST">

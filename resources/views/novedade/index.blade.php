@@ -97,7 +97,7 @@
                                         <td>{{ $novedade->asistencia->fecha }}</td>
                                         <td>{{ $novedade->id_usuario }}</td>
                                         <td>{{ $novedade->usermod_at }}</td>
-                                        <td>{{ $novedade->status_at }}</td>
+                                        <td>{{ $novedade->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('novedades.show', $novedade->id_novedad) }}"><i

@@ -52,7 +52,7 @@
 											<td>{{ $estadocomite->id_estado_comite }}</td>
 											<td>{{ $estadocomite->nombre }}</td>
 											<td>{{ $estadocomite->usermod_at }}</td>
-											<td>{{ $estadocomite->status_at }}</td>
+											<td>{{ $estadocomite->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                             <td>
                                                 <form action="{{ route('estadocomites.destroy',$estadocomite->id) }}" method="POST">

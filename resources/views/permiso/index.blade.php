@@ -68,7 +68,7 @@
                                         <td>{{ $permiso->nombre }}</td>
                                         <td>{{ $permiso->descripcion }}</td>
                                         <td>{{ $permiso->usermod_at }}</td>
-                                        <td>{{ $permiso->status_at }}</td>
+                                        <td>{{ $permiso->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('permisos.show', $permiso->id_permiso) }}"><i

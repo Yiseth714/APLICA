@@ -69,7 +69,7 @@
                                         <td>{{ $role->nombre }}</td>
                                         <td>{{ $role->descripcion }}</td>
                                         <td>{{ $role->usermod_at }}</td>
-                                        <td>{{ $role->status_at }}</td>
+                                        <td>{{ $role->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('roles.show', $role->id_rol) }}"><i

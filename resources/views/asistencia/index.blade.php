@@ -89,7 +89,7 @@
                                         <td>{{ $asistencia->instructor }}</td>
                                         <td>{{ $asistencia->ambiente }}</td>
                                         <td>{{ $asistencia->usermod_at }}</td>
-                                        <td>{{ $asistencia->status_at }}</td>
+                                        <td>{{ $asistencia->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('asistencias.show', $asistencia->id_asistencia) }}"><i

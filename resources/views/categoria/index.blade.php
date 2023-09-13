@@ -66,7 +66,7 @@
                                         <td><b>{{ $categoria->id_categoria }}</b></td>
                                         <td>{{ $categoria->nombre }}</td>
                                         <td>{{ $categoria->usermod_at }}</td>
-                                        <td>{{ $categoria->status_at }}</td>
+                                        <td>{{ $categoria->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('categorias.show', $categoria->id_categoria) }}"><i

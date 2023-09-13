@@ -68,7 +68,7 @@
                                         <td>{{ $area->nombre }}</td>
                                         <td>{{ $area->descripcion }}</td>
                                         <td>{{ $area->usermod_at }}</td>
-                                        <td>{{ $area->status_at }}</td>
+                                        <td>{{ $area->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('areas.show', $area->id_area) }}"><i

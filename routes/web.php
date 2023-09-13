@@ -39,6 +39,9 @@ use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\DesercioneController;
 use App\Http\Controllers\ReglamentoController;
 
+use App\Models\DetallePractica;
+use App\Models\Practica;
+use App\Models\Visita;
 
 /*
 |--------------------------------------------------------------------------
@@ -81,7 +84,6 @@ Route::post('updateStatusUsua', [UsuarioController::class, 'updateStatus']);
 Route::post('updateStatusUser', [UserController::class, 'updateStatus']);
 Route::post('updateStatusComi', [ComiteController::class, 'updateStatus']);
 Route::post('updateStatusAgen', [AgendaController::class, 'updateStatus']);
-Route::post('updateStatusRegla', [ReglamentoController::class, 'updateStatus']);
 Route::post('updateStatusAmbi', [AmbienteController::class, 'updateStatus']);
 Route::post('updateStatusCate', [CategoriaController::class, 'updateStatus']);
 Route::post('updateStatusPrac', [PracticaController::class, 'updateStatus']);
@@ -139,7 +141,6 @@ Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middlew
 
 //Rutas para formularios comité
 Route::resource('agendas', AgendaController::class)->middleware('auth');
-Route::resource('reglamentos', ReglamentoController::class)->middleware('auth');
 Route::resource('comites', ComiteController::class)->middleware('auth');
 
 Route::get('/calendar', [AgendaController::class, 'calendar'])->middleware('auth')->name('calendar');
