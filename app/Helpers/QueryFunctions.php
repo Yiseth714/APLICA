@@ -22,6 +22,7 @@ use App\Models\Ambiente;
 use App\Models\Categoria;
 use App\Models\Inventario;
 use App\Models\AsignacionAmbiente;
+use App\Models\Motivocitacione;
 use App\Models\Practica;
 use App\Models\TipoNovAmbiente;
 use Illuminate\Support\Facades\DB;
@@ -216,21 +217,6 @@ class QueryFunctions
         return Agenda::select('hora')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
 
-    public function getReglamentos()
-    {
-        return Reglamento::all();
-    }
-
-    public function getCapitulosReglamentos($class, $table)
-    {
-        return Reglamento::select('capitulo')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getArticulosReglamentos($class, $table)
-    {
-        return Reglamento::select('articulo')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
     public function getComites()
     {
         return Comite::all();
@@ -274,6 +260,11 @@ class QueryFunctions
     public function getIdMotivoCitacionComites()
     {
         return Comite::select('id_motivo_citacion');
+    }
+
+    public function getMotivoCitaciones()
+    {
+        return Motivocitacione::all();
     }
 
     /*MODULO DE AMBIENTES*/

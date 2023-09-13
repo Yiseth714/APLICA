@@ -1,49 +1,119 @@
-<div class="box box-info padding-1">
-    <div class="box-body">
-        
-        <div class="form-group">
-            {{ Form::label('id_motivo_citacion') }}
-            {{ Form::text('id_motivo_citacion', $motivocitacione->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => 'Id Motivo Citacion']) }}
-            {!! $errors->first('id_motivo_citacion', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('id_reglamento') }}
-            {{ Form::text('id_reglamento', $motivocitacione->id_reglamento, ['class' => 'form-control' . ($errors->has('id_reglamento') ? ' is-invalid' : ''), 'placeholder' => 'Id Reglamento']) }}
-            {!! $errors->first('id_reglamento', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('es_falta') }}
-            {{ Form::text('es_falta', $motivocitacione->es_falta, ['class' => 'form-control' . ($errors->has('es_falta') ? ' is-invalid' : ''), 'placeholder' => 'Es Falta']) }}
-            {!! $errors->first('es_falta', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('solicitante') }}
-            {{ Form::text('solicitante', $motivocitacione->solicitante, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => 'Solicitante']) }}
-            {!! $errors->first('solicitante', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('justificacion') }}
-            {{ Form::text('justificacion', $motivocitacione->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => 'Justificacion']) }}
-            {!! $errors->first('justificacion', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('prioridad') }}
-            {{ Form::text('prioridad', $motivocitacione->prioridad, ['class' => 'form-control' . ($errors->has('prioridad') ? ' is-invalid' : ''), 'placeholder' => 'Prioridad']) }}
-            {!! $errors->first('prioridad', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('usermod_at') }}
-            {{ Form::text('usermod_at', $motivocitacione->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => 'Usermod At']) }}
-            {!! $errors->first('usermod_at', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('status_at') }}
-            {{ Form::text('status_at', $motivocitacione->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => 'Status At']) }}
-            {!! $errors->first('status_at', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
+<div class="float-right">
+    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
+            class="fa fa-save"></i></button>
+    <a href="{{ route('motivocitaciones.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left" title="Regresar"><i
+            class="fa fa-undo"></i></a>
 
+</div>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
+<h6 class="card-subtitle">Solicitud de Comité</h6>
+
+<div class="row">
+   
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Id Motivo Citación</label>
+            {{ Form::text('id_motivo_citacion', $motivocitacione->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
     </div>
-    <div class="box-footer mt20">
-        <button type="submit" class="btn btn-primary">{{ __('Submit') }}</button>
+    <div class="col-md-3">
+        <div class="form-group">
+            <label class="control-label">¿ Es Falta ?</label>
+            <div class="form-check">
+                <label class="custom-control custom-radio">
+                    <input id="es_falta" name="es_falta" type="radio" value="S"
+                        {{ old('es_falta') === 'S' || $motivocitacione->es_falta === 'S' ? 'checked' : '' }}
+                        class="custom-control-input">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Si</span>
+                </label>
+                <label class="custom-control custom-radio">
+                    <input id="es_falta" name="es_falta" type="radio" value="N"
+                        {{ old('es_falta') === 'N' || $motivocitacione->es_falta === 'N' ? 'checked' : '' }}
+                        class="custom-control-input">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">No</span>
+                </label>
+                {!! $errors->first('es_falta', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group row">
+            <label class="control-label text-left col-md-3">Reglamento</label>
+            <div class="col-md-12">
+                {{ Form::textarea('reglamento', $motivocitacione->reglamento, ['class' => 'form-control' . ($errors->has('reglamento') ? ' is-invalid' : ''), 'placeholder' => 'Cite a continuación los items relacionados con el reglamento para la solicitud del comité', 'style' => 'width:100%; height:100px;']) }}
+                {!! $errors->first('reglamento', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Solicitante</label>
+            {{ Form::text('solicitante', $usuarios, $motivocitacione->solicitante, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('solicitante', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group row">
+            <label class="control-label text-left col-md-3">Justificación</label>
+            <div class="col-md-12">
+                {{ Form::textarea('justificacion', $motivocitacione->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => 'Relacione a continuación los motivos o acciones por las cuales solicita el comité', 'style' => 'width:100%; height:100px;']) }}
+                {!! $errors->first('justificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="form-group">
+            <label class="control-label">Prioridad</label>
+            <div class="form-check">
+                <label class="custom-control custom-radio">
+                    <input id="prioridad" name="prioridad" type="radio" value="U"
+                        {{ old('prioridad') === 'U' || $motivocitacione->prioridad === 'U' ? 'checked' : '' }}
+                        class="custom-control-input">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Urgente</span>
+                </label>
+                <label class="custom-control custom-radio">
+                    <input id="prioridad" name="prioridad" type="radio" value="M"
+                        {{ old('prioridad') === 'M' || $motivocitacione->prioridad === 'M' ? 'checked' : '' }}
+                        class="custom-control-input">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Mediana</span>
+                </label>
+                {!! $errors->first('prioridad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+    </div>
+   
+    <div class="card-header bg-success">
+        <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+    </div>
+    <hr>
+
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Creado</label>
+            {{ Form::text('created_at', $motivocitacione->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Actualizado</label>
+            {{ Form::text('updated_at', $motivocitacione->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+  
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Modificado</label>
+            {{ Form::text('usermod_at', $motivocitacione->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Estado</label>
+            {{ Form::text('status_at', $motivocitacione->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
     </div>
 </div>

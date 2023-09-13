@@ -8,8 +8,8 @@ use Illuminate\Database\Eloquent\Model;
  * Class Motivocitacione
  *
  * @property $id_motivo_citacion
- * @property $id_reglamento
  * @property $es_falta
+ * @property $reglamento
  * @property $solicitante
  * @property $justificacion
  * @property $prioridad
@@ -55,13 +55,4 @@ class Motivocitacione extends Model
         return $this->hasMany('App\Models\Comite', 'id_motivo_citacion', 'id_motivo_citacion');
     }
     
-    /**
-     * @return \Illuminate\Database\Eloquent\Relations\HasOne
-     */
-    public function reglamento()
-    {
-        return $this->hasOne('App\Models\Reglamento', 'id_reglamento', 'id_reglamento');
-    }
-    
-
 }
