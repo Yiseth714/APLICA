@@ -2,7 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\QueryFunctions;
 use App\Models\Motivocitacione;
+use App\Models\Usuario;
 use Illuminate\Http\Request;
 
 /**
@@ -11,6 +13,13 @@ use Illuminate\Http\Request;
  */
 class MotivocitacioneController extends Controller
 {
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -18,9 +27,47 @@ class MotivocitacioneController extends Controller
      */
     public function index()
     {
-        $motivocitaciones = Motivocitacione::paginate();
+        $class                 = Motivocitacione::class;
+        $table                 = 'motivocitaciones';
+        $userModAtList         = $this->queryFunctions->getUsermodAt($class, $table);
+        $motivoCitacionesList  = $this->queryFunctions->getMotivoCitaciones();
+        
+        $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        // $programa       = isset($_GET['nombre']) ? $_GET['nombre'] : '';
+        // $id_area        = isset($_GET['id_area']) ? $_GET['id_area'] : '';
+        // $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
+        $solicitante    = isset($_GET['solicitante']) ? $_GET['solicitante'] : '';
+       
 
-        return view('motivocitacione.index', compact('motivocitaciones'))
+        $usuarios = Usuario::where('id_rol', '=', '3')
+            ->get();
+
+        $motivocitaciones = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($solicitante, function ($query, $solicitante) {
+                return $query->orWhere('solicitante', $solicitante);
+            })
+            // ->when($programa, function ($query) use ($programa) {
+            //     return $query->orWhere('nombre', $programa);
+            // })
+            // ->when($id_area, function ($query) use ($id_area) {
+            //     return $query->orWhere('id_area', $id_area);
+            // })
+            // ->when($descripcion, function ($query) use ($descripcion) {
+            //     return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
+            // })
+            /* ->when($id_permiso, function ($query) use ($id_permiso) {
+            return $query->orWhere('id_permiso', $id_permiso);
+        }) */
+            ->where('status_at', 'A')
+            ->paginate();
+
+        return view('motivocitacione.index', compact('motivocitaciones', 'motivoCitacionesList', 'usuarios', 'userModAtList'))
             ->with('i', (request()->input('page', 1) - 1) * $motivocitaciones->perPage());
     }
 

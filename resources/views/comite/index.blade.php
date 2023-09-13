@@ -30,7 +30,6 @@
                         <a href="{{ route('comites.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="left" title="Crear nuevo comité"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
-                        {{--  @include(view('filtrosview')) --}}
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO COMITES DE EVALUACIÓN Y SEGUIMIENTO</b></h4>
