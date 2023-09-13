@@ -120,8 +120,8 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Codigo Municipio</label>
-                {{ Form::select('cod_minicipio', $codigoMunicipioNombre, $detallePractica->cod_minicipio, ['class' => 'form-control' . ($errors->has('cod_minicipio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('cod_minicipio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                {{ Form::select('cod_municipio', $codigoMunicipioNombre, $detallePractica->cod_municipio, ['class' => 'form-control' . ($errors->has('cod_municipio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {!! $errors->first('cod_municipio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 

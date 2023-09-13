@@ -51,7 +51,6 @@ class DetallePracticaController extends Controller
         $detallePractica->id_detalle_practica = Sql::getMaxId('detalle_practicas','id_detalle_practica');
         $detallePractica->status_at = 'A';
         $detallePractica->updated_at = now();
-        $detallePractica->created_at = now();
         $idPractica = Practica::pluck('id_ficha_academica','id_practica');
         $idUsuario = Usuario::take(100)->pluck('nombre','id_usuario');
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre','id_tipo_practica');
