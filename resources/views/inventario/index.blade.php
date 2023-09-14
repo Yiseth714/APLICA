@@ -66,16 +66,15 @@
                             <tbody>
                                 @foreach ($inventarios as $inventario)
                                     <tr>
-                                        <td>{{ $inventario->id_numero_placa }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $inventario->nombre }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $inventario->descripcion }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $inventario->id_categoria }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $inventario->id_ambiente }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $inventario->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $inventario->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $inventario->id_numero_placa }}</td>
+                                        <td>{{ $inventario->nombre }}</td>
+                                        <td>{{ $inventario->descripcion }}</td>
+                                        <td>{{ $inventario ->categoria->nombre}}</td>
+                                        <td>{{ $inventario->ambiente->nombre }}</td>
+                                        <td>{{ $inventario->usermod_at }}</td>
+                                        <td>{{ $inventario->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-
-                                             <div style="text-align:center">
+                                            <div style="text-align:center">
                                                 <a href="{{ route('inventarios.show', $inventario->id_numero_placa) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
