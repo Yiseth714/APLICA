@@ -26,17 +26,39 @@ use Illuminate\Support\Facades\Redirect;
  */
 class DetallePracticaController extends Controller
 {
+
+        /**
+     * Display the specified resource.AAA
+     *
+     * @param  int $id_practica
+     * @return \Illuminate\Http\Response
+     */
+    public function detallePracticaPorFicha($id_practica)
+    {
+        $detallePracticas = DetallePractica::where('id_practica', $id_practica)->paginate();
+
+        return view('detalle-practica.index', compact('detallePracticas'))
+            ->with('i', (request()->input('page', 1) - 1) * $detallePracticas->perPage());
+    }
+
     /**
      * Display a listing of the resource.
-     *
+     * @param int $detallePracticaPorFicha
      * @return \Illuminate\Http\Response
      */
     public function index()
     {
-        $detallePracticas = DetallePractica::paginate();
+        /* if ($detallePracticaPorFicha){
+            $detallePracticas = DetallePractica::paginate();
 
         return view('detalle-practica.index', compact('detallePracticas'))
             ->with('i', (request()->input('page', 1) - 1) * $detallePracticas->perPage());
+        } else { */
+            $detallePracticas = DetallePractica::paginate();
+
+        return view('detalle-practica.index', compact('detallePracticas'))
+            ->with('i', (request()->input('page', 1) - 1) * $detallePracticas->perPage());
+        
     }
 
     /**
@@ -77,19 +99,6 @@ class DetallePracticaController extends Controller
     }
 
     /**
-     * Display the specified resource.AAA
-     *
-     * @param  int $id_detalle_practica
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id_detalle_practica)
-    {
-        $detallePractica = DetallePractica::where('id_detalle_practica', '=', $id_detalle_practica)->firstOrFail();
-
-        return view('detalle-practica.show', compact('detallePractica'));
-    }
-
-    /**
      * Show the form for editing the specified resource.
      *
      * @param  int $id_detalle_practica
@@ -97,12 +106,13 @@ class DetallePracticaController extends Controller
      */
     public function edit($id_detalle_practica)
     {
+        
         $detallePractica = DetallePractica::where('id_detalle_practica', '=', $id_detalle_practica)->firstOrFail();
         $detallePractica->usermod_at = Auth::user()->usermod_at;
-        $detallePractica->id_detalle_practica = Sql::getMaxId('detalle_practicas','id_detalle_practica');
         $detallePractica->status_at = 'A';
         $detallePractica->updated_at = now();
         $idPractica = Practica::pluck('id_ficha_academica','id_practica');
+        //Tener en cuenta la lectura de usuairos, ya que se hara segun la ficha y no todos los usuarios del sistema 
         $idUsuario = Usuario::take(100)->pluck('nombre','id_usuario');
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre','id_tipo_practica');
         $idEtapa = DB::table('etapas')->pluck('nombre','id_etapa');
@@ -118,13 +128,13 @@ class DetallePracticaController extends Controller
      * @param  DetallePractica $detallePractica
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, DetallePractica $detallePractica)
-    {
+    public function update(Request $request, $id_detalle_practica)
+    {   
+        
         request()->validate(DetallePractica::$rules);
-
-        $detallePractica->update($request->all());
-
-        return redirect()->route('detalle-practicas.index')
+        $detallePracticaActualizar = request()->except(['_token', '_method']); 
+        DetallePractica::where('id_detalle_practica','=',$id_detalle_practica)->update($detallePracticaActualizar);
+        return redirect()->route('detalle-practica.index')
             ->with('success', 'DetallePractica updated successfully');
     }
 
