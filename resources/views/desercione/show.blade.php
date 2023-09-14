@@ -4,17 +4,15 @@
     <!-- ============================================================== -->
     <!-- Bread crumb and right sidebar toggle -->
     <!-- ============================================================== -->
-    {{-- <div class="row page-titles">
+    <div class="row page-titles">
         <div class="col-md-12 align-self-center">
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-                <li class="breadcrumb-item"><strong>Asistencia</strong></li>
-                <li class="breadcrumb-item active"><strong>Areas</strong></li>
+                <li class="breadcrumb-item"><strong>Ruta de deserción</strong></li>
             </ol>
         </div>
-    </div> --}}
+    </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
 
     @includeif('partials.errors')
     <form method="POST" action="{{ route('deserciones.update', $deserciones->id_desercion) }}" role="form"
@@ -69,29 +67,6 @@
                                     {{ Form::text('escala_caso', $deserciones->escala_caso === 'S' ? 'Si' : 'No', ['class' => 'form-control' . ($errors->has('escala_caso') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- <div class="col-md-6">
-                                <div class="form-group">
-                                    <label class="control-label">¿Escaló el caso según la ruta de atención
-                                        establecida?</label>
-                                    <div class="form-check">
-                                        <label class="custom-control custom-radio">
-                                            <input id="escala_caso" name="escala_caso" type="radio" value="S"
-                                                {{ old('escala_caso') === 'S' || $deserciones->escala_caso === 'S' ? 'checked' : '' }}
-                                                class="custom-control-input">
-                                            <span class="custom-control-indicator"></span>
-                                            <span class="custom-control-description">Si</span>
-                                        </label>
-                                        <label class="custom-control custom-radio">
-                                            <input id="escala_caso" name="escala_caso" type="radio" value="N"
-                                                {{ old('escala_caso') === 'N' || $deserciones->escala_caso === 'N' ? 'checked' : '' }}
-                                                class="custom-control-input">
-                                            <span class="custom-control-indicator"></span>
-                                            <span class="custom-control-description">No</span>
-                                        </label>
-                                        {!! $errors->first('escala_caso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-                                    </div>
-                                </div>
-                            </div> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>¿A quien lo escaló?</label>

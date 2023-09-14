@@ -14,8 +14,6 @@
         </div>
     </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
-
     @includeif('partials.errors')
     <form method="POST" action="{{ route('fichaacademicas.update', $fichaacademica->id_ficha_academica) }}" role="form"
         enctype="multipart/form-data">
@@ -30,45 +28,34 @@
                                 title="Regresar"><i class="fa fa-undo"></i></a>
                         </div>
 
-                        <h4 class="card-title"><b>FORMULARIO DE FICHAS ACADEMICAS</b></h4>
+                        <h4 class="card-title"><b>FORMULARIO DE FICHAS ACADÉMICAS</b></h4>
                         <h6 class="card-subtitle">Plan de estudio para un programa académico</h6>
 
-                        <div class="row">
-                            <!-- Row -->
-                            {{-- <div class="row p-t-20"> --}}
+                        <di class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Código Ficha</label>
+                                    <label>Código Ficha Académica</label>
                                     {{ Form::text('id_ficha_academica', $fichaacademica->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Programa</label>
                                     {{ Form::select('id_programa', $programas, $fichaacademica->id_programa, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
-                                    {{-- {!! $errors->first('id_programa', '<div class="invalid-feedback">Este campo es requerido</div>') !!} --}}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-                            <!-- Row -->
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Fecha Inicio</label>
                                     {{ Form::date('finicio', $fichaacademica->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Fecha Fin</label>
                                     {{ Form::date('ffin', $fichaacademica->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-                            <!--row-->
-                            {{-- <div class="row"> --}}
                             <div class="col-md-12">
                                 <div class="form-group row">
                                     <label class="control-label text-left col-md-3">Descripción</label>
@@ -79,9 +66,6 @@
                             </div>
                             <hr>
 
-                            {{-- </div> --}}
-
-                            <!--/title table-->
                             <h4 class="card-title"><b>LISTADO DE PERSONAL VINCULADO</b></h4>
                             <div class="table-responsive">
                                 <div class="demo-checkbox">

@@ -7,17 +7,15 @@
 
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Agendas para los comités de evaluación y seguimiento</h6>
+<hr>
 
 <div class="row">
-    <!-- Row -->
-    {{-- <div class="row p-t-20"> --}}
     <div class="col-md-6">
         <div class="form-group">
             <label>Registro</label>
             {{ Form::text('id_agenda', $agenda->id_agenda, ['class' => 'form-control' . ($errors->has('id_agenda') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-
     <div class="col-md-6">
         <div class="form-group">
             <label>Comité</label>
@@ -25,9 +23,6 @@
             {!! $errors->first('id_comite', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    {{-- </div> --}}
-
-    {{-- <div class="row p-t-20"> --}}
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Fecha</label>
@@ -42,14 +37,12 @@
             {!! $errors->first('hora', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    {{-- </div> --}}
-
-    <!--/title table-->
+   
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
     <hr>
-    {{-- <div class="row"> --}}
+   
     <div class="col-md-6">
         <div class="form-group">
             <label>Creado</label>
@@ -62,9 +55,6 @@
             {{ Form::text('updated_at', $agenda->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    {{-- </div> --}}
-    <!--/row-->
-    {{-- <div class="row"> --}}
     <div class="col-md-6">
         <div class="form-group">
             <label>Modificado</label>
@@ -77,5 +67,4 @@
             {{ Form::text('status_at', $agenda->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    {{-- </div> --}}
 </div>

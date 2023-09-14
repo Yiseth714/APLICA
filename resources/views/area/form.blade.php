@@ -1,25 +1,24 @@
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
             class="fa fa-save"></i></button>
-    <a href="{{ route('areas.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left" title="Regresar"><i
-            class="fa fa-undo"></i></a>
+    <a href="{{ route('areas.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
+        title="Regresar"><i class="fa fa-undo"></i></a>
 
 </div>
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Areas formativas</h6>
+<hr>
 
 <div class="row">
-   
     <div class="col-md-6">
         <div class="form-group">
             <label>Registro</label>
             {{ Form::text('id_area', $area->id_area, ['class' => 'form-control' . ($errors->has('id_area') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-
     <div class="col-md-6">
         <div class="form-group">
-            <label>Nombre</label>
+            <label>Nombre del Area</label>
             {{ Form::text('nombre', $area->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
@@ -33,7 +32,7 @@
             </div>
         </div>
     </div>
-   
+
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
@@ -51,7 +50,6 @@
             {{ Form::text('updated_at', $area->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-  
     <div class="col-md-6">
         <div class="form-group">
             <label>Modificado</label>

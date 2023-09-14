@@ -14,8 +14,6 @@
         </div>
     </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
-
     @includeif('partials.errors')
     <form method="POST" action="{{ route('rolpermisos.update', $rolpermiso->id) }}" role="form"
         enctype="multipart/form-data">
@@ -33,43 +31,30 @@
                         <h6 class="card-subtitle">Configuración de accesos y permsios del sistema</h6>
 
                         <div class="row">
-                            <!-- Row -->
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Registro</label>
                                     {{ Form::text('id', $rolpermiso->id, ['class' => 'form-control' . ($errors->has('id') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                </div>
-                            </div>
-                            {{-- </div> --}}
-                            <!--row-->
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Perfil / Rol</label>
                                     {{ Form::select('id_rol', $roles, $rolpermiso->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
                                 <div class="form-group row">
                                     <label>Permiso</label>
                                     {{ Form::select('id_permiso', $permisos, $rolpermiso->id_permiso, ['class' => 'form-control' . ($errors->has('id_permiso') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
 
-                            <!--/title table-->
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                             </div>
                             <hr>
-                            {{-- <div class="row"> --}}
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Creado</label>
@@ -82,9 +67,6 @@
                                     {{ Form::text('updated_at', $rolpermiso->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-                            <!--/row-->
-                            {{-- <div class="row"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Modificado</label>
@@ -97,13 +79,10 @@
                                     {{ Form::text('status_at', $rolpermiso->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </form>
-    {{-- </section> --}}
 @endsection

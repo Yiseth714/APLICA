@@ -51,13 +51,13 @@
                     <table id="example23" class="display nowrap table table-hover table-striped table-bordered" cellspacing="0" width="100%">
                         <thead class="thead">
                             <tr>
-                                <th>No</th>
-                                <th>Id Usuario</th>
-                                <th>Nombres</th>
-                                <th>Apellidos</th>
-                                <th>Fecha</th>
-                                <th>Ambiente</th>
-                                <th>Observacion</th>
+                                <th><b>No</b></th>
+                                <th><b>Id Usuario</b></th>
+                                <th><b>Nombres</b></th>
+                                <th><b>Apellidos</b></th>
+                                <th><b>Fecha</b></th>
+                                <th><b>Ambiente</b></th>
+                                <th><b>Observacion</b></th>
                             </tr>
                         </thead>
                         <tbody>

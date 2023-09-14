@@ -53,16 +53,15 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th>Id Motivo Citacion</th>
-                                    <th>Es Falta</th>
-                                    <th>Apartado Reglamento</th>
-                                    <th>Solicitante</th>
-                                    <th>Justificacion</th>
-                                    <th>Prioridad</th>
-                                    <th>Modificado</th>
-                                    <th>Estado</th>
-
-                                    <th></th>
+                                    <th><b>Id Solicitud</b></th>
+                                    <th><b>¿Es Falta?</b></th>
+                                    <th><b>Apartado Reglamento</b></th>
+                                    <th><b>Solicitante</b></th>
+                                    <th><b>Justificación</b></th>
+                                    <th><b>Prioridad</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -70,7 +69,7 @@
                                     <tr>
 
                                         <td>{{ $motivocitacione->id_motivo_citacion }}</td>
-                                        <td>{{ $motivocitacione->es_falta }}</td>
+                                        <td>{{ $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'Reconocimiemto' }}</td>
                                         <td>{{ $motivocitacione->reglamento }}</td>
                                         <td>{{ $motivocitacione->solicitante }}</td>
                                         <td>{{ $motivocitacione->justificacion }}</td>
@@ -78,7 +77,7 @@
                                         <td>{{ $motivocitacione->usermod_at }}</td>
                                         <td>{{ $motivocitacione->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                             <div style="text-align:center">
                                                 <a href="{{ route('motivocitaciones.show', $motivocitacione->id_motivo_citacion) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

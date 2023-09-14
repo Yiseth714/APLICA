@@ -59,20 +59,20 @@
                                     <th><b>Documento Identidad</b></th>
                                     <th><b>Creado</b></th>
                                     <th><b>Modificado</b></th>
-                                    <th></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($users as $user)
                                     <tr>
-                                        <td><b>{{ $user->id }}</b></td>
+                                        <td>{{ $user->id }}</td>
                                         <td>{{ $user->email }}</td>
                                         <td>{{ $user->name }}</td>
                                         <td>{{ $user->id_usuario }}</td>
                                         <td>{{ $user->created_at }}</td>
                                         <td>{{ $user->updated_at }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                             <div style="text-align:center">
                                                 <a href="{{ route('users.show1', $user->id) }}"><i class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('users.edit1', $user->id) }}"><i class="fa fa-fw fa-edit"

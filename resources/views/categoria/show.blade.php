@@ -9,15 +9,15 @@
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
                 <li class="breadcrumb-item"><strong>Ambientes</strong></li>
-                <li class="breadcrumb-item active"><strong>Categorias</strong></li>
+                <li class="breadcrumb-item active"><strong>Categorías</strong></li>
             </ol>
         </div>
     </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
 
     @includeif('partials.errors')
-    <form method="POST" action="{{ route('categorias.update', $categoria->id_categoria) }}" role="form" enctype="multipart/form-data">
+    <form method="POST" action="{{ route('categorias.update', $categoria->id_categoria) }}" role="form"
+        enctype="multipart/form-data">
         <div class="row">
             <div class="col-12">
                 <div class="card">
@@ -29,31 +29,27 @@
                         </div>
 
                         <h4 class="card-title"><b>FORMULARIO DE CATEGORIAS</b></h4>
-                        <h6 class="card-subtitle">Categorias de Ambientes</h6>
+                        <h6 class="card-subtitle">Categorías de Ambientes</h6>
 
                         <div class="row">
-                            <!-- Row -->
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Registro</label>
                                     {{ Form::text('id_categoria', $categoria->id_categoria, ['class' => 'form-control' . ($errors->has('id_categoria') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Nombre</label>
+                                    <label>Nombre Categoría</label>
                                     {{ Form::text('nombre', $categoria->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
 
-                            <!--/title table-->
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                             </div>
                             <hr>
-                            {{-- <div class="row"> --}}
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Creado</label>
@@ -66,9 +62,6 @@
                                     {{ Form::text('updated_at', $categoria->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-                            <!--/row-->
-                            {{-- <div class="row"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Modificado</label>
@@ -81,12 +74,10 @@
                                     {{ Form::text('status_at', $categoria->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </form>
-    {{-- </section> --}}
 @endsection

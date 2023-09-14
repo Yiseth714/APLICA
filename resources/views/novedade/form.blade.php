@@ -7,122 +7,108 @@
 
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Novedades asociadas a los usuarios del sistema</h6>
+<hr>
 
 <div class="row">
-
-    {{-- <div class="row p-t-20"> --}}
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Id Novedad</label>
-                {{ Form::text('id_novedad', $novedade->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-                {{-- {!! $errors->first('id_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!} --}}
-            </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Id Novedad</label>
+            {{ Form::text('id_novedad', $novedade->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            {{-- {!! $errors->first('id_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!} --}}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Tipo Novedad</label>
+            {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE OTRA TABLA --}}
+            {{ Form::select('id_tipo_novedad', $tiponovedade, $novedade->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_tipo_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label>Categoria</label>
+            {{ Form::select('categoria', ['E' => 'E (Excusa)', 'F' => 'F (Falta)', 'R' => 'R (Retraso)', 'O' => 'O (Observación)'], $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
 
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Tipo Novedad</label>
-                {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE OTRA TABLA --}}
-                {{ Form::select('id_tipo_novedad', $tiponovedade, $novedade->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_tipo_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label>Ficha Académica</label>
+            <input type="text" class="form-control" id="id_ficha_academica" name="id_ficha_academica"
+                value="" />
         </div>
-    {{-- </div> --}}
-
-    {{-- <div class="row p-t-20"> --}}
-        <div class="col-md-4">
-            <div class="form-group">
-                <label>Categoria</label>
-                {{ Form::select('categoria', ['E' => 'E (Excusa)', 'F' => 'F (Falta)', 'R' => 'R (Retraso)', 'O' => 'O (Observación)'], $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
-            
+    </div>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label>Asistencia para el día</label>
+            <input type="date" class="form-control" id="fechadia" name="fechadia" value="" />
         </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <label>Ficha</label>
-                <input type="text" class="form-control" id="id_ficha_academica" name="id_ficha_academica" value="" />
-            </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group">
+            <label>Id de usuario y nombre completo</label>
+            <select id="id_usuario_select2" class="form-control" name="id_usuario"
+                data-default="{{ $novedade->id_usuario }}" style="width: 100%"></select>
+            {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
-        <div class="col-md-4">
-            <div class="form-group">
-                <label>Asistencia para el día</label>
-                <input type="date" class="form-control" id="fechadia" name="fechadia" value="" />
-            </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group">
+            <label>Justificación</label>
+            {{ Form::textarea('justificacion', $novedade->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('justificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
-    {{-- </div> --}}
-
-    {{-- <div class="row p-t-20"> --}}
-        <div class="col-md-12">
-            <div class="form-group">
-                <label>Id de usuario y nombre completo</label>
-                <select id="id_usuario_select2" class="form-control" name="id_usuario" data-default="{{ $novedade->id_usuario }}" style="width: 100%"></select>
-                {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!} 
-            </div>
-        </div>
-    {{-- </div> --}}
-    {{-- <div class="row p-t-20"> --}}
-        <div class="col-md-12">
-            <div class="form-group">
-                <label>Justificación</label>
-                {{ Form::textarea('justificacion', $novedade->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('justificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
-        </div>
-    {{-- </div> --}}
-    {{-- <div class="row p-t-20"> --}}
-        <div class="col-md-12">
-            <div class="form-group">
-                <label>Url Documento</label>
-                <h6 class="card-title">(Carga acá tú documento)</h6>
-                @if ($documento->url)
-                    <div class="mt-4">
-                        <strong><span style="font-size: 1.4em;">Archivo actual:  </span></strong>
-                        <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
-                    </div>
-                @endif
-                <div id="fileInputContainer">
-                    <input type="file" id="input-file-now" class="dropify file-input" name="file" />
+    </div>
+    <div class="col-md-12">
+        <div class="form-group">
+            <label>Url Documento</label>
+            <h6 class="card-title">(Carga acá tú documento)</h6>
+            @if ($documento->url)
+                <div class="mt-4">
+                    <strong><span style="font-size: 1.4em;">Archivo actual: </span></strong>
+                    <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
                 </div>
-                @if ($documento->url)
-                    <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
-                @endif
+            @endif
+            <div id="fileInputContainer">
+                <input type="file" id="input-file-now" class="dropify file-input" name="file" />
             </div>
-        </div>  
-    {{-- </div> --}}
+            @if ($documento->url)
+                <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
+            @endif
+        </div>
+    </div>
+
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
     <hr>
-    {{-- <div class="row"> --}}
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Creado</label>
-                {{ Form::text('created_at', $novedade->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
+
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Creado</label>
+            {{ Form::text('created_at', $novedade->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Actualizado</label>
-                {{ Form::text('updated_at', $novedade->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Actualizado</label>
+            {{ Form::text('updated_at', $novedade->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
-    {{-- </div> --}}
-    <!--/row-->
-    {{-- <div class="row"> --}}
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Modificado</label>
-                {{ Form::text('usermod_at', $novedade->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
-            </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Modificado</label>
+            {{ Form::text('usermod_at', $novedade->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <label>Estado</label>
-                {{ Form::text('status_at', $novedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' =>  '', 'readOnly']) }}
-            </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Estado</label>
+            {{ Form::text('status_at', $novedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
-    {{-- </div> --}}
+    </div>
 
     <script>
         $(document).ready(function() {
@@ -130,15 +116,15 @@
             $('#id_usuario_select2').select2({
                 placeholder: 'Buscar un usuario por cédula o nombre',
                 ajax: {
-                    url: '{{url('get/grupos/usuarios')}}',
+                    url: '{{ url('get/grupos/usuarios') }}',
                     dataType: 'json',
                     delay: 250,
 
-                    data: function (params) {
-                    return {
-                        q: params.term // Send the search query as 'q' parameter to the server
-                    };
-                },
+                    data: function(params) {
+                        return {
+                            q: params.term // Send the search query as 'q' parameter to the server
+                        };
+                    },
                     processResults: function(data) {
                         return {
                             results: data
@@ -155,8 +141,10 @@
                 $.ajax({
                     url: '{{ url('get/grupos/usuarios/id') }}',
                     dataType: 'json',
-                    data: { id: defaultValue },
-                    success: function (data) {
+                    data: {
+                        id: defaultValue
+                    },
+                    success: function(data) {
                         if (data && data.text) {
                             var option = new Option(data.text, data.id, true, true);
                             $('#id_usuario_select2').append(option).trigger('change');
@@ -167,4 +155,3 @@
         });
     </script>
 </div>
-

@@ -7,17 +7,15 @@
 </div>
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Inventarios</h6>
+<hr>
 
 <div class="row">
-    <!-- Row -->
-    {{-- <div class="row p-t-20"> --}}
     <div class="col-md-6">
         <div class="form-group">
-            <label>Numero de placa</label>
+            <label>Número de placa</label>
             {{ Form::text('id_numero_placa', $inventario->id_numero_placa, ['class' => 'form-control' . ($errors->has('id_numero_placa') ? ' is-invalid' : ''), 'placeholder' => '']) }}
         </div>
     </div>
-
     <div class="col-md-6">
         <div class="form-group">
             <label>Nombre</label>
@@ -25,26 +23,20 @@
             {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-
     <div class="col-md-6">
-            <div class="form-group">
-                <label>Categoria</label>
-                {{ Form::select('id_categoria', $categoria, $inventario->id_categoria, ['class' => 'form-control' . ($errors->has('id_categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
+        <div class="form-group">
+            <label>Categoría</label>
+            {{ Form::select('id_categoria', $categoria, $inventario->id_categoria, ['class' => 'form-control' . ($errors->has('id_categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
     </div>
-
     <div class="col-md-6">
-            <div class="form-group">
-                <label>Ambiente</label>
-                {{ Form::select('id_ambiente', $ambiente, $inventario->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
+        <div class="form-group">
+            <label>Ambiente</label>
+            {{ Form::select('id_ambiente', $ambiente, $inventario->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
     </div>
-
-    {{-- </div> --}}
-    <!--row-->
-    {{-- <div class="row"> --}}
     <div class="col-md-12">
         <div class="form-group row">
             <label class="control-label text-left col-md-3">Descripción</label>
@@ -54,14 +46,12 @@
             </div>
         </div>
     </div>
-    {{-- </div> --}}
 
-    <!--/title table-->
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
     <hr>
-    {{-- <div class="row"> --}}
+
     <div class="col-md-6">
         <div class="form-group">
             <label>Creado</label>
@@ -74,9 +64,6 @@
             {{ Form::text('updated_at', $inventario->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    {{-- </div> --}}
-    <!--/row-->
-    {{-- <div class="row"> --}}
     <div class="col-md-6">
         <div class="form-group">
             <label>Modificado</label>
@@ -89,5 +76,4 @@
             {{ Form::text('status_at', $inventario->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    {{-- </div> --}}
 </div>

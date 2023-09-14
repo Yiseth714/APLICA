@@ -6,26 +6,23 @@
 
 </div>
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
-<h6 class="card-subtitle">Ambientes de formacion</h6>
+<h6 class="card-subtitle">Ambientes de formación</h6>
+<hr>
 
 <div class="row">
-    <!-- Row -->
-    {{-- < class="row p-t-20"> --}}
     <div class="col-md-6">
         <div class="form-group">
-            <label>Codigo del Ambiente</label>
+            <label>Código del Ambiente</label>
             {{ Form::text('id_ambiente', $ambiente->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
         </div>
     </div>
-
     <div class="col-md-6">
         <div class="form-group">
-            <label>Nombre</label>
+            <label>Nombre del Ambiente</label>
             {{ Form::text('nombre', $ambiente->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-
     <div class="col-md-6">
         <div class="form-group">
             <label>Localizacion</label>
@@ -33,7 +30,6 @@
             {!! $errors->first('localizacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-
     <div class="col-md-3">
         <div class="form-group">
             <label class="control-label">Estado del Ambiente</label>
@@ -70,10 +66,6 @@
             </div>
         </div>
     </div>
-
-    {{-- </div> --}}
-    <!--row-->
-    {{-- <div class="row"> --}}
     <div class="col-md-12">
         <div class="form-group row">
             <label class="control-label text-left col-md-3">Descripción</label>
@@ -83,14 +75,12 @@
             </div>
         </div>
     </div>
-    {{-- </div> --}}
-
-    <!--/title table-->
+ 
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
     <hr>
-    {{-- <div class="row"> --}}
+
     <div class="col-md-6">
         <div class="form-group">
             <label>Creado</label>
@@ -103,9 +93,6 @@
             {{ Form::text('updated_at', $ambiente->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    {{-- </div> --}}
-    <!--/row-->
-    {{-- <div class="row"> --}}
     <div class="col-md-6">
         <div class="form-group">
             <label>Modificado</label>
@@ -118,5 +105,4 @@
             {{ Form::text('status_at', $ambiente->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    {{-- </div> --}}
 </div>

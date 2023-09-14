@@ -9,31 +9,31 @@
 @endphp
 
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item"><strong>Ambientes</strong></li>
-            <li class="breadcrumb-item active"><strong>Categorias</strong></li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Ambientes</strong></li>
+                <li class="breadcrumb-item active"><strong>Categorías</strong></li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
+    <!-- ============================================================== -->
     <div class="row">
         <div class="col-12">
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="{{ route('categorias.create') }}" class="btn btn-circle btn-success float-right" data-placement="left"
-                            title="Crear nueva Categoria"><i class="fa fa-fw fa-file"></i></a>
+                        <a href="{{ route('categorias.create') }}" class="btn btn-circle btn-success float-right"
+                            data-placement="left" title="Crear nueva categoría"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO DE CATEGORIAS</b></h4>
-                    <h6 class="card-subtitle">Categorias de Ambientes</h6>
+                    <h6 class="card-subtitle">Categorías de Ambientes</h6>
 
                     @if ($message = Session::get('success'))
                         <div class="alert alert-success" id="success-message">
@@ -47,28 +47,28 @@
                             });
                         }, 5000);
                     </script>
-                    
+
                     <div class="table-responsive m-t-40">
                         <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
-                                    <th><b>Categoria</b></th>
+                                    <th><b>Id Categoría</b></th>
+                                    <th><b>Categoría</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
-                                    <th></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($categorias as $categoria)
                                     <tr>
-                                        <td><b>{{ $categoria->id_categoria }}</b></td>
+                                        <td>{{ $categoria->id_categoria }}</td>
                                         <td>{{ $categoria->nombre }}</td>
                                         <td>{{ $categoria->usermod_at }}</td>
                                         <td>{{ $categoria->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                            <div style="text-align:center">
                                                 <a href="{{ route('categorias.show', $categoria->id_categoria) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

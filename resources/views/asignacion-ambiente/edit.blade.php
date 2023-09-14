@@ -13,12 +13,11 @@
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
             <li class="breadcrumb-item"><strong>Ambientes</strong></li>
-            <li class="breadcrumb-item"><strong>Asignacion de Ambientes</strong></li>
+            <li class="breadcrumb-item"><strong>Asignación de Ambientes</strong></li>
         </ol>
     </div>
 </div>
 <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
 
         @includeif('partials.errors')
         <form method="POST" action="{{ route('asignacion_ambientes.update', $asignacion_ambientes->id_asignacion_ambiente) }}"  role="form" enctype="multipart/form-data">
@@ -30,5 +29,4 @@
                 </div>
             </div>
         </form>
-    {{-- </section> --}}
 @endsection

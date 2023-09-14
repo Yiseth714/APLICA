@@ -19,8 +19,6 @@
         </div>
     </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
-
     @includeif('partials.errors')
     <form method="POST" action="{{ route('documentos.update', $documento->id_documento) }}" role="form"
         enctype="multipart/form-data">
@@ -32,5 +30,4 @@
             </div>
         </div>
     </form>
-    {{-- </section> --}}
 @endsection

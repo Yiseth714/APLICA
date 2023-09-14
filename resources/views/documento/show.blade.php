@@ -15,8 +15,6 @@
         </div>
     </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
-
     @includeif('partials.errors')
     <form method="POST" action="{{ route('documentos.update', $documento->id_documento) }}" role="form"
         enctype="multipart/form-data">
@@ -34,30 +32,24 @@
                         <h6 class="card-subtitle">Documentos asociados a las novedades</h6>
 
                         <div class="row">
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Id Documento</label>
                                     {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Id Novedad</label>
                                     {{ Form::text('id_novedad', $documento->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Nombre</label>
+                                    <label>Nombre de documento</label>
                                     {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Documento</label>
@@ -73,14 +65,12 @@
                                 </div>
                             </div>
                         </div>
-                        {{-- </div> --}}
-                        {{-- </div> --}}
 
                         <div class="card-header bg-success">
                             <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                         </div>
                         <hr>
-                        {{-- <div class="row"> --}}
+
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Creado</label>
@@ -93,9 +83,6 @@
                                 {{ Form::text('updated_at', $documento->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                             </div>
                         </div>
-                        {{-- </div> --}}
-                        <!--/row-->
-                        {{-- <div class="row"> --}}
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label>Modificado</label>
@@ -108,11 +95,9 @@
                                 {{ Form::text('status_at', $documento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                             </div>
                         </div>
-                        {{-- </div> --}}
                     </div>
                 </div>
             </div>
         </div>
     </form>
-    {{-- </section> --}}
 @endsection

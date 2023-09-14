@@ -16,7 +16,8 @@
     {{-- <section class="content container-fluid"> --}}
 
     @includeif('partials.errors')
-    <form method="POST" action="{{ route('ambientes.update', $ambiente->id_ambiente) }}" role="form" enctype="multipart/form-data">
+    <form method="POST" action="{{ route('ambientes.update', $ambiente->id_ambiente) }}" role="form"
+        enctype="multipart/form-data">
         <div class="row">
             <div class="col-12">
                 <div class="card">
@@ -31,40 +32,37 @@
                         <h6 class="card-subtitle">Ambientes formativos de la Institución</h6>
 
                         <div class="row">
-                            <!-- Row -->
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Codigo del Ambiente</label>
+                                    <label>Código del Ambiente</label>
                                     {{ Form::text('id_ambiente', $ambiente->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Nombre</label>
+                                    <label>Nombre del Ambiente</label>
                                     {{ Form::text('nombre', $ambiente->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
-                             <div class="form-group">
-                              <label>Localizacion</label>
-                              {{ Form::text('localizacion', $ambiente->localizacion, ['class' => 'form-control' . ($errors->has('localizacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
-                             </div>
+                                <div class="form-group">
+                                    <label>Localizacion</label>
+                                    {{ Form::text('localizacion', $ambiente->localizacion, ['class' => 'form-control' . ($errors->has('localizacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
                             </div>
-
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="control-label">Estado del Ambiente</label>
                                     <div class="form-check">
                                         <label class="custom-control custom-radio">
-                                            <input id="estado_ambiente" name="estado_ambiente" type="radio" checked class="custom-control-input" value="H" disabled>
+                                            <input id="estado_ambiente" name="estado_ambiente" type="radio" checked
+                                                class="custom-control-input" value="H" disabled>
                                             <span class="custom-control-indicator"></span>
                                             <span class="custom-control-description">Habilitado</span>
                                         </label><br>
                                         <label class="custom-control custom-radio">
-                                            <input id="estado_ambiente" name="estado_ambiente" type="radio" class="custom-control-input" value="I" disabled>
+                                            <input id="estado_ambiente" name="estado_ambiente" type="radio"
+                                                class="custom-control-input" value="I" disabled>
                                             <span class="custom-control-indicator"></span>
                                             <span class="custom-control-description">Inhabilitado</span>
                                         </label>
@@ -76,22 +74,20 @@
                                     <label class="control-label">Tipo Ambiente</label>
                                     <div class="form-check">
                                         <label class="custom-control custom-radio">
-                                            <input id="tipo_ambiente" name="tipo_ambiente" type="radio" checked class="custom-control-input" value="E" disabled>
+                                            <input id="tipo_ambiente" name="tipo_ambiente" type="radio" checked
+                                                class="custom-control-input" value="E" disabled>
                                             <span class="custom-control-indicator"></span>
                                             <span class="custom-control-description">Externo</span>
                                         </label><br>
                                         <label class="custom-control custom-radio">
-                                            <input id="tipo_ambiente" name="tipo_ambiente" type="radio" class="custom-control-input" value="I" disabled>
+                                            <input id="tipo_ambiente" name="tipo_ambiente" type="radio"
+                                                class="custom-control-input" value="I" disabled>
                                             <span class="custom-control-indicator"></span>
                                             <span class="custom-control-description">Interno</span>
                                         </label>
                                     </div>
                                 </div>
                             </div>
-    
-                            {{-- </div> --}}
-                            <!--row-->
-                            {{-- <div class="row"> --}}
                             <div class="col-md-12">
                                 <div class="form-group row">
                                     <label class="control-label text-left col-md-3">Descripción</label>
@@ -100,14 +96,12 @@
                                     </div>
                                 </div>
                             </div>
-                            {{-- </div> --}}
 
-                            <!--/title table-->
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                             </div>
                             <hr>
-                            {{-- <div class="row"> --}}
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Creado</label>
@@ -120,9 +114,6 @@
                                     {{ Form::text('updated_at', $ambiente->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-                            <!--/row-->
-                            {{-- <div class="row"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Modificado</label>
@@ -135,12 +126,10 @@
                                     {{ Form::text('status_at', $ambiente->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </form>
-    {{-- </section> --}}
 @endsection

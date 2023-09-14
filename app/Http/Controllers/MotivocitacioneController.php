@@ -79,7 +79,15 @@ class MotivocitacioneController extends Controller
     public function create()
     {
         $motivocitacione = new Motivocitacione();
-        return view('motivocitacione.create', compact('motivocitacione'));
+        $usuarios = Usuario::whereIn('id_rol', [3])
+        ->pluck('nombre', 'id_usuario')
+        ->map(function ($nombre, $id_usuario) {
+            $apellido = Usuario::where('id_usuario', $id_usuario)->value('apellido');
+            return $id_usuario . ' - ' . $nombre . ' ' . $apellido;
+        });
+        // HACER LO MISMO CON EL CREATE DE PROGRAMA
+
+        return view('motivocitacione.create', compact('motivocitacione', 'usuarios'));
     }
 
     /**

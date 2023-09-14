@@ -60,20 +60,20 @@
                                     {{-- <th><b>Url</b></th> --}}
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
-                                    <th></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($documentos as $documento)
                                     <tr>
-                                        <td><b>{{ $documento->id_documento }}</b></td>
+                                        <td>{{ $documento->id_documento }}</td>
                                         <td>{{ $documento->id_novedad }}</td>
                                         <td>{{ $documento->nombre }}</td>
                                         {{-- <td>{{ $documento->url }}</td> --}}
                                         <td>{{ $documento->usermod_at }}</td>
                                         <td>{{ $documento->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                             <div style="text-align:center">
                                                 <a href="{{ route('documentos.show', $documento->id_documento) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

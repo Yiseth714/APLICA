@@ -56,26 +56,26 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id ficha</b></th>
+                                    <th><b>Id ficha Académica</b></th>
                                     <th><b>Programa</b></th>
                                     <th><b>Inicio</b></th>
                                     <th><b>Fin</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
-                                    <th><b>Acciones</b></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($fichaacademicas as $fichaacademica)
                                     <tr>
-                                        <td><b>{{ $fichaacademica->id_ficha_academica }}</b></td>
+                                        <td>{{ $fichaacademica->id_ficha_academica }}</td>
                                         <td>{{ $fichaacademica->programa->nombre }}</td>
                                         <td>{{ $fichaacademica->finicio }}</td>
                                         <td>{{ $fichaacademica->ffin }}</td>
                                         <td>{{ $fichaacademica->usermod_at }}</td>
                                         <td>{{ $fichaacademica->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                             <div style="text-align:center">
                                                 <a
                                                     href="{{ route('fichaacademicas.show', $fichaacademica->id_ficha_academica) }}"><i
                                                         class="fa fa-fw fa-eye"

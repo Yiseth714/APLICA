@@ -7,10 +7,9 @@
 
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Información del comité</h6>
-
+<hr>
 
 <div class="row">
-
     <div class="col-md-6">
         <div class="form-group">
             <label>Id Comité</label>

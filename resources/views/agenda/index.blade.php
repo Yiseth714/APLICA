@@ -56,20 +56,19 @@
                             <thead>
 
                                 <tr>
-                                    <th>Id Agenda</th>
-                                    <th>Id Comite</th>
-                                    <th>Fecha</th>
-                                    <th>Hora</th>
-                                    <th>Modificado</th>
-                                    <th>Estado</th>
-                                    <th></th>
+                                    <th><b>Id Agenda</b></th>
+                                    <th><b>Id Comite</b></th>
+                                    <th><b>Fecha</b></th>
+                                    <th><b>Hora</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($agendas as $agenda)
                                     <tr>
-                                        {{-- <td>{{ ++$i }}</td> --}}
-
+                                        
                                         <td>{{ $agenda->id_agenda }}</td>
                                         <td>{{ $agenda->id_comite }}</td>
                                         <td>{{ $agenda->fecha }}</td>
@@ -78,7 +77,7 @@
                                         <td>{{ $agenda->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                         <td>
-                                            <div style="text-align:right">
+                                             <div style="text-align:center">
                                                 <a href="{{ route('agendas.show', $agenda->id_agenda) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

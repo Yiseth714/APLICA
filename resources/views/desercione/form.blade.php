@@ -1,10 +1,9 @@
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
             class="fa fa-save"></i></button>
-    {{-- <button class="btn btn-circle btn-success float-right mr-2" data-placement="left" title="Regresar" onclick="goBack('{{ route('asistencias.edit', 1) }}')"><i class="fa fa-undo"></i></button> --}}
 
     @if (request('id_asistencia'))
-    <input type="hidden" name="id_asistencia" value="{{ request('id_asistencia') }}">
+        <input type="hidden" name="id_asistencia" value="{{ request('id_asistencia') }}">
         <a class="btn btn-circle btn-success float-right mr-2" data-placement="left" title="Regresar"
             href="{{ route('asistencias.edit', request('id_asistencia')) }}"><i class="fa fa-undo"></i></a>
     @else
@@ -19,7 +18,8 @@
 
 
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
-<h6 class="card-subtitle">Seguimiento aprendices</h6><br>
+<h6 class="card-subtitle">Seguimiento aprendices</h6>
+<hr>
 
 <div class="row">
     <div class="col-md-6">
@@ -135,14 +135,4 @@
             {{ Form::text('status_at', $deserciones->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    {{-- <script>
-        function goBack(url) {
-
-            if (url !== null) {
-                window.location.replace(url);
-            } else {
-                window.history.back();
-            }
-        }
-    </script> --}}
 </div>

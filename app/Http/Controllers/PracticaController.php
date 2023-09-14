@@ -87,16 +87,22 @@ class PracticaController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $practica = new Practica();
         $practica->usermod_at = Auth::user()->usermod_at;
         $practica->id_practica = Sql::getMaxId('practicas', 'id_practica');
         $practica->status_at = 'A';
         $practica->updated_at = now();
-        $usuarioInstructor = Usuario::where('id_rol', 3)->get();
+        $usuarios = Usuario::whereIn('id_rol', [3])
+        ->pluck('nombre', 'id_usuario')
+        ->map(function ($nombre, $id_usuario) {
+            $apellido = Usuario::where('id_usuario', $id_usuario)->value('apellido');
+            return $id_usuario . ' - ' . $nombre . ' ' . $apellido;
+        });
         $fichasAcademicas = Fichaacademica::all()->pluck("id_ficha_academica");
 
 
-        return view('practica.create', compact('usuarioInstructor', 'fichasAcademicas', 'practica'));
+        return view('practica.create', compact('usuarios', 'fichasAcademicas', 'practica'));
     }
 
     /**
@@ -144,7 +150,7 @@ class PracticaController extends Controller
      */
     public function edit($id_practica)
     {
-
+        $titulo = '';
         $usuarioInstructor = Usuario::where('id_rol', 3)->get();
         $fichasAcademicas = Fichaacademica::all()->pluck('id_ficha_academica');
         $practica = Practica::where('id_practica', '=', $id_practica)->firstOrFail();
