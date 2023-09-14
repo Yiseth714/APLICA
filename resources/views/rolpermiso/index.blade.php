@@ -64,11 +64,11 @@
                             <tbody>
                                 @foreach ($rolpermisos as $rolpermiso)
                                     <tr>
-                                        <td>{{ $rolpermiso->id }}</td>
-                                        <td>{{ $rolpermiso->role->nombre }}</td>
-                                        <td>{{ $rolpermiso->permiso->nombre }}</td>
-                                        <td>{{ $rolpermiso->usermod_at }}</td>
-                                        <td>{{ $rolpermiso->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $rolpermiso->id }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $rolpermiso->role->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $rolpermiso->permiso->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $rolpermiso->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $rolpermiso->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:center">
                                                 <a href="{{ route('rolpermisos.show', $rolpermiso->id) }}"><i

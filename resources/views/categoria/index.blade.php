@@ -63,10 +63,10 @@
                             <tbody>
                                 @foreach ($categorias as $categoria)
                                     <tr>
-                                        <td>{{ $categoria->id_categoria }}</td>
-                                        <td>{{ $categoria->nombre }}</td>
-                                        <td>{{ $categoria->usermod_at }}</td>
-                                        <td>{{ $categoria->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $categoria->id_categoria }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $categoria->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $categoria->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $categoria->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:center">
                                                 <a href="{{ route('categorias.show', $categoria->id_categoria) }}"><i

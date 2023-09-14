@@ -65,11 +65,11 @@
                             <tbody>
                                 @foreach ($tiponovedades as $tiponovedade)
                                     <tr>
-                                        <td>{{ $tiponovedade->id_tipo_novedad }}</td>
-                                        <td>{{ $tiponovedade->nombre }}</td>
-                                        <td>{{ $tiponovedade->descripcion }}</td>
-                                        <td>{{ $tiponovedade->usermod_at }}</td>
-                                        <td>{{ $tiponovedade->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $tiponovedade->id_tipo_novedad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $tiponovedade->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $tiponovedade->descripcion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $tiponovedade->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $tiponovedade->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:center">
                                                 <a href="{{ route('tiponovedades.show', $tiponovedade->id_tipo_novedad) }}"><i

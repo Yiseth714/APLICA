@@ -55,10 +55,7 @@
                                 element.style.display = 'none';
                             });
                         }, 5000);
-                    </script>
-
-
-
+                    </script>&nbsp;&nbsp;&nbsp;
 
                     <div class="table-responsive m-t-40 pb-2">
                         <table id="example23" class="display nowrap table-hover table-striped table-bordered"
@@ -83,16 +80,16 @@
                                 @foreach ($deserciones as $desercione)
                                     <tr>
 
-                                        <td>{{ $desercione->id_desercion }}</td>
-                                        <td>{{ $desercione->id_usuario }}</td>
-                                        <td>{{ $desercione->situacion_riesgo }}</td>
-                                        <td>{{ $desercione->causa_situacion_riesgo }}</td>
-                                        <td>{{ $desercione->escala_caso === 'S' ? 'Sí' : 'No' }}</td>
-                                        <td>{{ $desercione->persona_recibe_caso }}</td>
-                                        <td>{{ $desercione->acciones_adelantadas }}</td>
-                                        <td>{{ $desercione->estado_aprendiz_final_trimestre }}</td>
-                                        <td>{{ $desercione->usermod_at }}</td>
-                                        <td>{{ $desercione->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $desercione->id_desercion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $desercione->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $desercione->situacion_riesgo }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $desercione->causa_situacion_riesgo }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $desercione->escala_caso === 'S' ? 'Sí' : 'No' }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $desercione->persona_recibe_caso }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $desercione->acciones_adelantadas }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $desercione->estado_aprendiz_final_trimestre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $desercione->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $desercione->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:center">
                                                 <a href="{{ route('deserciones.show', $desercione->id_desercion) }}"><i

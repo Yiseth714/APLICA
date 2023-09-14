@@ -69,12 +69,12 @@
                                 @foreach ($agendas as $agenda)
                                     <tr>
                                         
-                                        <td>{{ $agenda->id_agenda }}</td>
-                                        <td>{{ $agenda->id_comite }}</td>
-                                        <td>{{ $agenda->fecha }}</td>
-                                        <td>{{ $agenda->hora }}</td>
-                                        <td>{{ $agenda->usermod_at }}</td>
-                                        <td>{{ $agenda->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $agenda->id_agenda }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $agenda->id_comite }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $agenda->fecha }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $agenda->hora }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $agenda->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $agenda->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
 
                                         <td>
                                              <div style="text-align:center">

@@ -65,12 +65,12 @@
                             <tbody>
                                 @foreach ($programas as $programa)
                                     <tr>
-                                        <td>{{ $programa->id_programa }}</td>
-                                        <td>{{ $programa->area->nombre }}</td>
-                                        <td>{{ $programa->nombre }}</td>
-                                        <td>{{ $programa->coordinador }}</td>
-                                        <td>{{ $programa->usermod_at }}</td>
-                                        <td>{{ $programa->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $programa->id_programa }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $programa->area->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $programa->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $programa->coordinador }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $programa->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $programa->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:center">
                                                 <a href="{{ route('programas.show', $programa->id_programa) }}"><i

@@ -68,14 +68,14 @@
                             <tbody>
                                 @foreach ($asignacion_ambientes as $asignacion_ambiente)
                                     <tr>
-                                        <td>{{ $asignacion_ambiente->id_asignacion_ambiente }}</td>
-                                        <td>{{ $asignacion_ambiente->fingreso }}</td>
-                                        <td>{{ $asignacion_ambiente->fentrega }}</td>
-                                        <td>{{ $asignacion_ambiente->solicitante }}</td>
-                                        <td>{{ $asignacion_ambiente->id_ambiente }}</td>
-                                        <td>{{ $asignacion_ambiente->id_ficha_academica }}</td>
-                                        <td>{{ $asignacion_ambiente->usermod_at }}</td>
-                                        <td>{{ $asignacion_ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $asignacion_ambiente->id_asignacion_ambiente }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->fingreso }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->fentrega }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->solicitante }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->id_ambiente }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
 
                                             <div style="text-align:center">

@@ -64,11 +64,11 @@
                             <tbody>
                                 @foreach ($areas as $area)
                                     <tr>
-                                        <td>{{ $area->id_area }}</td>
-                                        <td>{{ $area->nombre }}</td>
-                                        <td>{{ $area->descripcion }}</td>
-                                        <td>{{ $area->usermod_at }}</td>
-                                        <td>{{ $area->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $area->id_area }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $area->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $area->descripcion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $area->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $area->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:center">
                                                 <a href="{{ route('areas.show', $area->id_area) }}"><i

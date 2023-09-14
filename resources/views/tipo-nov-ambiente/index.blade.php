@@ -49,7 +49,7 @@
                         }, 5000);
                     </script>
 
-                    <div class="table-responsive m-t-40 pb-2>
+                    <div class="table-responsive m-t-40 pb-2">
                         <table id="example23" class="display nowrap table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">
                             <thead>
@@ -64,10 +64,10 @@
                             <tbody>
                                 @foreach ($tipo_nov_ambientes as $tipo_nov_ambiente)
                                     <tr>
-                                        <td>{{ $tipo_nov_ambiente->id_tipo_novedad }}</td>
-                                        <td>{{ $tipo_nov_ambiente->nombre }}</td>
-                                        <td>{{ $tipo_nov_ambiente->usermod_at }}</td>
-                                        <td>{{ $tipo_nov_ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $tipo_nov_ambiente->id_tipo_novedad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $tipo_nov_ambiente->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $tipo_nov_ambiente->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $tipo_nov_ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:center">
                                                 <a

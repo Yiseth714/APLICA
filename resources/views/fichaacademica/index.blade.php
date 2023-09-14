@@ -68,12 +68,12 @@
                             <tbody>
                                 @foreach ($fichaacademicas as $fichaacademica)
                                     <tr>
-                                        <td>{{ $fichaacademica->id_ficha_academica }}</td>
-                                        <td>{{ $fichaacademica->programa->nombre }}</td>
-                                        <td>{{ $fichaacademica->finicio }}</td>
-                                        <td>{{ $fichaacademica->ffin }}</td>
-                                        <td>{{ $fichaacademica->usermod_at }}</td>
-                                        <td>{{ $fichaacademica->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $fichaacademica->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $fichaacademica->programa->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $fichaacademica->finicio }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $fichaacademica->ffin }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $fichaacademica->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $fichaacademica->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:center">
                                                 <a
