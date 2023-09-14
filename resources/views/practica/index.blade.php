@@ -44,8 +44,7 @@
                             });
                         }, 5000);
                     </script>
-                    
-                    <div class="table-responsive  m-t-40">
+                    <div class="table-responsive  m-t-40 pb-3">
                         <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">
                             <thead>
@@ -69,8 +68,9 @@
                                         <td><b>{{ $practica->usermod_at }}</b></td>
                                         <td><b>{{ $practica->status_at }}</b></td>
                                         <td>
-                                             <div style="text-align:center">
-                                                <a href="{{ route('detalle-practica.index') }}"><i
+
+                                            <div style="text-align:center">
+                                                <a href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('practicas.edit', $practica->id_practica) }}"><i
@@ -86,9 +86,11 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        
                     </div>
                 </div>
             </div>
+            {!! $practicas->links() !!}
         </div>
     </div>
 @endsection

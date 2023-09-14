@@ -28,7 +28,7 @@
             {{ Form::select('responsable', $usuarios, $practica->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
-    </div>
+    </div>     
     <div class="col-md-6">
         <div class="form-group">
             {{ Form::label('observacion') }}
@@ -36,7 +36,6 @@
             {!! $errors->first('observacion', '<div class="invalid-feedback">:message</div>') !!}
         </div>
     </div>
-    <br>
 
     <div class="card-header bg-success mb-4">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
