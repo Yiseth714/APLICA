@@ -56,7 +56,7 @@
                             });
                         }, 5000);
                     </script>
-                   
+
 
 
 
@@ -66,18 +66,17 @@
                             <thead>
                                 <tr>
 
-                                    <th>Id Ruta Desercion</th>
-                                    <th>Usuario</th>
-                                    <th>Situación de riesgo</th>
-                                    <th>Causa de la situación de riesgo</th>
-                                    <th>¿Escaló el caso?</th>
-                                    <th>Persona a quien se escaló el caso</th>
-                                    <th>Acciones adelantadas</th>
-                                    <th>Estado aprendiz final trimestre</th>
-                                    <th>Modificado</th>
-                                    <th>Estado</th>
-
-                                    <th></th>
+                                    <th><b>Id Ruta Desercion</b></th>
+                                    <th><b>Usuario</b></th>
+                                    <th><b>Situación de riesgo</b></th>
+                                    <th><b>Causa de la situación de riesgo</b></th>
+                                    <th><b>¿Escaló el caso?</b></th>
+                                    <th><b>Persona a quien se escaló el caso</b></th>
+                                    <th><b>Acciones adelantadas</b></th>
+                                    <th><b>Estado aprendiz final trimestre</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -95,7 +94,7 @@
                                         <td>{{ $desercione->usermod_at }}</td>
                                         <td>{{ $desercione->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                            <div style="text-align:center">
                                                 <a href="{{ route('deserciones.show', $desercione->id_desercion) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

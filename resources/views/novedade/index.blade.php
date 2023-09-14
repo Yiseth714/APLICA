@@ -63,7 +63,7 @@
                                     <th><b>Usuario</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
-                                    <th></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -99,7 +99,7 @@
                                         <td>{{ $novedade->usermod_at }}</td>
                                         <td>{{ $novedade->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                             <div style="text-align:center">
                                                 <a href="{{ route('novedades.show', $novedade->id_novedad) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

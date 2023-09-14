@@ -9,20 +9,20 @@
 @endphp
 
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item"><strong>Asistencia</strong></li>
-            <li class="breadcrumb-item active"><strong>Ausentismo</strong></li>
-            <li class="breadcrumb-item active"><strong>Tipo de Novedad</strong></li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Asistencia</strong></li>
+                <li class="breadcrumb-item active"><strong>Ausentismo</strong></li>
+                <li class="breadcrumb-item active"><strong>Tipo de Novedad</strong></li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
+    <!-- ============================================================== -->
     <div class="row">
         <div class="col-12">
             <div class="card">
@@ -59,19 +59,19 @@
                                     <th><b>Descripción</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
-                                    <th></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($tiponovedades as $tiponovedade)
                                     <tr>
-                                        <td><b>{{ $tiponovedade->id_tipo_novedad }}</b></td>
+                                        <td>{{ $tiponovedade->id_tipo_novedad }}</td>
                                         <td>{{ $tiponovedade->nombre }}</td>
                                         <td>{{ $tiponovedade->descripcion }}</td>
                                         <td>{{ $tiponovedade->usermod_at }}</td>
                                         <td>{{ $tiponovedade->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                            <div style="text-align:center">
                                                 <a href="{{ route('tiponovedades.show', $tiponovedade->id_tipo_novedad) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

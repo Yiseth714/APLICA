@@ -33,7 +33,7 @@
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO DE INVENTARIOS</b></h4>
-                    <h6 class="card-subtitle">Inventario de inventarios</h6>
+                    <h6 class="card-subtitle">Manejo de inventarios</h6>
 
                     @if ($message = Session::get('success'))
                         <div class="alert alert-success" id="success-message">
@@ -53,20 +53,20 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Numero de placa</b></th>
+                                    <th><b>Número de placa</b></th>
                                     <th><b>Nombre</b></th>
                                     <th><b>Descripción</b></th>
                                     <th><b>Categoria</b></th>
                                     <th><b>Ambiente</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
-                                    <th></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($inventarios as $inventario)
                                     <tr>
-                                        <td><b>{{ $inventario->id_numero_placa }}</b></td>
+                                        <td>{{ $inventario->id_numero_placa }}</td>
                                         <td>{{ $inventario->nombre }}</td>
                                         <td>{{ $inventario->descripcion }}</td>
                                         <td>{{ $inventario->id_categoria }}</td>
@@ -75,7 +75,7 @@
                                         <td>{{ $inventario->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
 
-                                            <div style="text-align:right">
+                                             <div style="text-align:center">
                                                 <a href="{{ route('inventarios.show', $inventario->id_numero_placa) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

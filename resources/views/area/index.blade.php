@@ -9,26 +9,26 @@
 @endphp
 
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item"><strong>Asistencia</strong></li>
-            <li class="breadcrumb-item active"><strong>Areas</strong></li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Asistencia</strong></li>
+                <li class="breadcrumb-item active"><strong>Areas</strong></li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
+    <!-- ============================================================== -->
     <div class="row">
         <div class="col-12">
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="{{ route('areas.create') }}" class="btn btn-circle btn-success float-right" data-placement="left"
-                            title="Crear nueva área"><i class="fa fa-fw fa-file"></i></a>
+                        <a href="{{ route('areas.create') }}" class="btn btn-circle btn-success float-right"
+                            data-placement="left" title="Crear nueva área"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>
 
@@ -47,30 +47,30 @@
                             });
                         }, 5000);
                     </script>
-                    
+
                     <div class="table-responsive m-t-40 pb-2">
                         <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
-                                    <th><b>Area</b></th>
+                                    <th><b>Id Area</b></th>
+                                    <th><b>Nombre del Area</b></th>
                                     <th><b>Descripción</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
-                                    <th></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($areas as $area)
                                     <tr>
-                                        <td><b>{{ $area->id_area }}</b></td>
+                                        <td>{{ $area->id_area }}</td>
                                         <td>{{ $area->nombre }}</td>
                                         <td>{{ $area->descripcion }}</td>
                                         <td>{{ $area->usermod_at }}</td>
                                         <td>{{ $area->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                            <div style="text-align:center">
                                                 <a href="{{ route('areas.show', $area->id_area) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

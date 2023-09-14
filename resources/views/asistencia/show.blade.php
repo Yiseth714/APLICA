@@ -14,7 +14,6 @@
         </div>
     </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
 
     @includeif('partials.errors')
     <form method="POST" action="{{ route('asistencias.update', $asistencia->id_asistencia) }}" role="form"
@@ -34,8 +33,6 @@
                         <h6 class="card-subtitle">Registro de asistencia a los programas académicos</h6>
 
                         <div class="row">
-                            <!-- Row -->
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="control-label">Registro</label>
@@ -44,29 +41,22 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="control-label">Ficha</label>
+                                    <label class="control-label">Ficha Académica</label>
                                     {{ Form::text('id_ficha_academica', $asistencia->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-                            <!--/row-->
-                            {{-- <div class="row"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="control-label">Instructor</label>
                                     {{ Form::text('instructor', $asistencia->instructor . ' - ' . $asistencia->instructorUsuario->nombre . ' ' . $asistencia->instructorUsuario->apellido, ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="control-label">Fecha</label>
                                     {{ Form::date('fecha', $asistencia->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-                            <!--/row-->
-                            {{-- <div class="row"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="control-label">Ambiente</label>
@@ -85,9 +75,7 @@
                                     {{ Form::text('hfin', $asistencia->hfin, ['class' => 'form-control' . ($errors->has('hfin') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
 
-                            <!--/title table-->
                             <hr>
                             <h4 class="card-title"><b>PERSONAL ASISTENTE</b></h4>
                             <div class="table-responsive">
@@ -167,12 +155,11 @@
                                 </div>
                             </div>
 
-                            <!--/title table-->
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                             </div>
                             <hr>
-                            {{-- <div class="row"> --}}
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Creado</label>
@@ -185,9 +172,6 @@
                                     {{ Form::text('updated_at', $asistencia->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-                            <!--/row-->
-                            {{-- <div class="row"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Modificado</label>
@@ -200,12 +184,10 @@
                                     {{ Form::text('status_at', $asistencia->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </form>
-    {{-- </section> --}}
 @endsection

@@ -58,19 +58,19 @@
                                     <th><b>Descripción</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
-                                    <th></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($permisos as $permiso)
                                     <tr>
-                                        <td><b>{{ $permiso->id_permiso }}<b></td>
+                                        <td>{{ $permiso->id_permiso }}</td>
                                         <td>{{ $permiso->nombre }}</td>
                                         <td>{{ $permiso->descripcion }}</td>
                                         <td>{{ $permiso->usermod_at }}</td>
                                         <td>{{ $permiso->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                             <div style="text-align:center">
                                                 <a href="{{ route('permisos.show', $permiso->id_permiso) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

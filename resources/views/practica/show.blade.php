@@ -14,10 +14,9 @@
         </div>
     </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
-
     @includeif('partials.errors')
-    <form method="POST" action="{{ route('practicas.update', $practica->id_practica) }}" role="form" enctype="multipart/form-data">
+    <form method="POST" action="{{ route('practicas.update', $practica->id_practica) }}" role="form"
+        enctype="multipart/form-data">
         <div class="row">
             <div class="col-12">
                 <div class="card">
@@ -32,22 +31,18 @@
                         <h6 class="card-subtitle">Areas formativas de la Institución</h6>
 
                         <div class="row">
-                            <!-- Row -->
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Id practica</label>
+                                    <label>Id práctica</label>
                                     {{ Form::text('id_practica', $practica->id_practica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Id ficha academica</label>
+                                    <label>Id ficha académica</label>
                                     {{ Form::text('id_ficha_academica', $practica->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-12">
                                 <div class="form-group row">
                                     <label class="control-label text-left col-md-3">Observación</label>
@@ -56,13 +51,11 @@
                                     </div>
                                 </div>
                             </div>
-                            {{-- </div> --}}
 
-                            <!--/title table-->
                             <div class="card-header bg-success mb-4">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                             </div>
-                            
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Creado</label>
@@ -75,7 +68,6 @@
                                     {{ Form::text('updated_at', $practica->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                           
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Modificado</label>

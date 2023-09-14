@@ -8,21 +8,20 @@
     $status_at = 'Roles';
 @endphp
 
-
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item"><strong>Gestión de Usuarios</strong></li>
-            <li class="breadcrumb-item active"><strong>Perfiles y Roles</strong></li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Gestión de Usuarios</strong></li>
+                <li class="breadcrumb-item active"><strong>Perfiles y Roles</strong></li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
+    <!-- ============================================================== -->
     <div class="row">
         <div class="col-12">
             <div class="card">
@@ -54,24 +53,24 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
+                                    <th><b>Id Rol</b></th>
                                     <th><b>Rol</b></th>
                                     <th><b>Descripción</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
-                                    <th></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($roles as $role)
                                     <tr>
-                                        <td><b>{{ $role->id_rol }}</b></td>
+                                        <td>{{ $role->id_rol }}</td>
                                         <td>{{ $role->nombre }}</td>
                                         <td>{{ $role->descripcion }}</td>
                                         <td>{{ $role->usermod_at }}</td>
                                         <td>{{ $role->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                            <div style="text-align:center">
                                                 <a href="{{ route('roles.show', $role->id_rol) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

@@ -3,15 +3,15 @@
 @section('content')
     {{-- <section class="content container-fluid"> --}}
 
-        <div class="row page-titles">
-            <div class="col-md-12 align-self-center">
-                <ol class="breadcrumb">
-                    <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-                    <li class="breadcrumb-item"><strong>Gestión de Usuarios</strong></li>
-                    <li class="breadcrumb-item active"><strong>Cuentas de acceso</strong></li>
-                </ol>
-            </div>
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Gestión de Usuarios</strong></li>
+                <li class="breadcrumb-item active"><strong>Cuentas de acceso</strong></li>
+            </ol>
         </div>
+    </div>
 
     @includeif('partials.errors')
 
@@ -40,23 +40,18 @@
 
 
                         <div class="row">
-                            <!-- Row -->
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Documento Identidad</label>
                                     {{ Form::text('id_usuario', $user->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Usuario</label>
                                     {{ Form::text('name', $user->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Cuenta (correo electrónico)</label>
@@ -75,14 +70,10 @@
                                     @enderror
                                 </div>
                             </div>
-                            {{-- </div> --}}
                         </div>
-
                     </div>
                 </div>
             </div>
         </div>
     </form>
-
-    {{-- </section> --}}
 @endsection

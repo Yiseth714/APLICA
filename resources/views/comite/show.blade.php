@@ -14,7 +14,6 @@
         </div>
     </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
 
     @includeif('partials.errors')
     <form method="POST" action="{{ route('comites.update', $comite->id_comite) }}" role="form"
@@ -33,8 +32,6 @@
                         <h6 class="card-subtitle">Información del Comité</h6>
 
                         <div class="row">
-
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Id Comité</label>
@@ -89,6 +86,7 @@
                                     {{ Form::select('id_motivo_citacion', $motivocitaciones, $comite->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
+                            
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                             </div>

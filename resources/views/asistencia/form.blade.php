@@ -2,8 +2,7 @@
     <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
             class="fa fa-save"></i></button>
     <button type="button" id="qr_button" class="btn btn-circle btn-success float-right mr-2" data-toggle="modal"
-        data-target="#exampleModal" data-whatever="@mdo" title="Escanear código QR"><i
-            class="fa fa-qrcode"></i></button>
+        data-target="#exampleModal" data-whatever="@mdo" title="Escanear código QR"><i class="fa fa-qrcode"></i></button>
     <a href="{{ route('asistencias.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
         title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
@@ -52,9 +51,9 @@
 
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Registro de asistencia a los programas académicos</h6>
+<hr>
 
 <div class="row">
-
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Registro</label>
@@ -68,7 +67,6 @@
             {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Instructor</label>
@@ -76,7 +74,6 @@
             {!! $errors->first('instructor', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Fecha</label>
@@ -84,7 +81,6 @@
             {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Ambiente</label>
@@ -106,9 +102,7 @@
             {!! $errors->first('hfin', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    {{-- </div> --}}
 
-    <!--/title table-->
     <hr>
     <h4 class="card-title"><b>PERSONAL ASISTENTE</b></h4>
     <div class="table-responsive">
@@ -206,12 +200,11 @@
         </div>
     </div>
 
-    <!--/title table-->
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
     <hr>
-    {{-- <div class="row"> --}}
+
     <div class="col-md-6">
         <div class="form-group">
             <label>Creado</label>
@@ -224,9 +217,6 @@
             {{ Form::text('updated_at', $asistencia->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    {{-- </div> --}}
-    <!--/row-->
-    {{-- <div class="row"> --}}
     <div class="col-md-6">
         <div class="form-group">
             <label>Modificado</label>

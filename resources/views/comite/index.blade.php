@@ -53,25 +53,23 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    {{-- <th>No</th> --}}
-                                    <th>Id Comité</th>
-                                    <th>Inicio</th>
-                                    <th>Fin</th>
-                                    <th>Descargos</th>
-                                    <th>Id Tipo Decisión</th>
-                                    <th>Decisión</th>
-                                    <th>Apelación</th>
-                                    <th>Id Estado Comité</th>
-                                    <th>Id Motivo Citación</th>
-                                    <th>Modificado</th>
-                                    <th>Estado</th>
-                                    <th></th>
+                                    <th><b>Id Comité</b></th>
+                                    <th><b>Inicio</b></th>
+                                    <th><b>Fin</b></th>
+                                    <th><b>Descargos</b></th>
+                                    <th><b>Id Tipo Decisión</b></th>
+                                    <th><b>Decisión</b></th>
+                                    <th><b>Apelación</b></th>
+                                    <th><b>Id Estado Comité</b></th>
+                                    <th><b>Id Motivo Citación</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($comites as $comite)
                                     <tr>
-                                        {{-- <td>{{ ++$i }}</td> --}}
                                         <td>{{ $comite->id_comite }}</td>
                                         <td>{{ $comite->finicio }}</td>
                                         <td>{{ $comite->ffin }}</td>
@@ -85,7 +83,7 @@
                                         <td>{{ $comite->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
 
                                         <td>
-                                            <div style="text-align:right">
+                                            <div style="text-align:center">
                                                 <a href="{{ route('comites.show', $comite->id_comite) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

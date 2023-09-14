@@ -14,8 +14,6 @@
         </div>
     </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
-
     @includeif('partials.errors')
     <form method="POST" action="{{ route('users.show1', $user->id) }}" role="form" enctype="multipart/form-data">
         <div class="row">
@@ -32,8 +30,6 @@
                         <h6 class="card-subtitle">Datos de tu cuenta de acceso</h6>
 
                         <div class="row">
-
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Id Cuenta</label>
@@ -46,9 +42,6 @@
                                     {{ Form::text('id_usuario', $user->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
-
-                            {{-- <div class="row p-t-20"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Usuario</label>
@@ -61,13 +54,13 @@
                                     {{ Form::text('email', $user->email, ['class' => 'form-control' . ($errors->has('email') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            {{-- </div> --}}
                         </div>
 
                         <div class="card-header bg-success">
                             <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                         </div>
                         <hr>
+
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -99,6 +92,6 @@
                     </div>
                 </div>
             </div>
+        </div>
     </form>
-    {{-- </section> --}}
 @endsection

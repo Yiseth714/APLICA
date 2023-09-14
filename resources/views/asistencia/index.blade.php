@@ -66,8 +66,8 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
-                                    <th><b>Ficha</b></th>
+                                    <th><b>Id Asistencia</b></th>
+                                    <th><b>Ficha Académica</b></th>
                                     <th><b>Fecha</b></th>
                                     <th><b>Hora Inicio</b></th>
                                     <th><b>Hora Fin</b></th>
@@ -75,13 +75,13 @@
                                     <th><b>Ambiente</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
-                                    <th><b>Acciones</b></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($asistencias as $asistencia)
                                     <tr>
-                                        <td><b>{{ $asistencia->id_asistencia }}</b></td>
+                                        <td>{{ $asistencia->id_asistencia }}</td>
                                         <td>{{ $asistencia->id_ficha_academica }}</td>
                                         <td>{{ $asistencia->fecha }}</td>
                                         <td>{{ $asistencia->hinicio }}</td>
@@ -91,7 +91,7 @@
                                         <td>{{ $asistencia->usermod_at }}</td>
                                         <td>{{ $asistencia->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:right">
+                                             <div style="text-align:center">
                                                 <a href="{{ route('asistencias.show', $asistencia->id_asistencia) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

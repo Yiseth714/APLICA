@@ -14,8 +14,6 @@
         </div>
     </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
-
     @includeif('partials.errors')
     <form method="POST" action="{{ route('motivocitaciones.update', $motivocitacione->id_motivo_citación) }}" role="form"
         enctype="multipart/form-data">
@@ -34,17 +32,16 @@
                         <h6 class="card-subtitle">Información de la solicitud del comité</h6>
 
                         <div class="row">
-
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Id Motivo Citación</label>
+                                    <label>Id Solicitud</label>
                                     {{ Form::text('id_motivo_citacion', $motivocitacione->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>¿ Es Falta ?</label>
-                                    {{ Form::text('es_falta', $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'No lo es', ['class' => 'form-control' . ($errors->has('es_falta') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    <label>¿Es Falta?</label>
+                                    {{ Form::text('es_falta', $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'No, es un reconocimeito', ['class' => 'form-control' . ($errors->has('es_falta') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -93,7 +90,6 @@
                                     {{ Form::text('updated_at', $motivocitacione->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Modificado</label>

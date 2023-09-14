@@ -24,7 +24,7 @@
                 <div class="card-body">
                     <form action="{{ route('df14') }}" method="POST" enctype="multipart/form-data">
                         <div class="card-header bg-success">
-                            <h4 class="m-b-0 text-white">Crear ficha a través del DF-14</h4>
+                            <h4 class="m-b-0 text-white">Crear Ficha Académica a través del DF-14</h4>
                         </div>
                         <br>
                         @csrf
@@ -40,11 +40,9 @@
                                 <input type="file" id="input-file-now" class="dropify" name="file" required />
                             </div>
                         </div>
-                        {{-- </div> --}}
                     </form>
                 </div>
             </div>
         </div>
     </div>
-    {{-- </section> --}}
 @endsection

@@ -8,15 +8,14 @@
     <!-- ============================================================== -->
     <!-- Bread crumb and right sidebar toggle -->
     <!-- ============================================================== -->
-    {{-- <div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item"><strong>Asistencia</strong></li>
-            <li class="breadcrumb-item active"><strong>Areas</strong></li>
-        </ol>
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Ruta de deserción</strong></li>
+            </ol>
+        </div>
     </div>
-</div> --}}
     <!-- ============================================================== -->
     {{-- <section class="content container-fluid"> --}}
 

@@ -18,7 +18,6 @@
         </div>
     </div>
     <!-- ============================================================== -->
-    {{-- <section class="content container-fluid"> --}}
 
     @includeif('partials.errors')
     <form method="POST" action="{{ route('asistencias.update', $asistencia->id_asistencia) }}" role="form"

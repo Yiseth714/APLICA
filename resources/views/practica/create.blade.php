@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    $titulo = 'FORMULARIO DE CREACIÓN DE USUARIO';
+    $titulo = 'FORMULARIO DE CREACIÓN DE UNA PRÁCTICA';
 @endphp
 
 @section('content')
@@ -10,8 +10,8 @@
             <ol class="breadcrumb">
                 <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
                 <li class="breadcrumb-item"><a href="{{ route('practica.index') }}"><strong>Seguimineto a
-                            practica</strong></a></li>
-                <li class="breadcrumb-item active"><strong>Crear practica</strong></li>
+                            práctica</strong></a></li>
+                <li class="breadcrumb-item active"><strong>Crear práctica</strong></li>
                 </li>
             </ol>
         </div>

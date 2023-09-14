@@ -29,8 +29,8 @@
                         <a href="{{ route('detalle-practica.index') }}" class="btn btn-circle btn-success float-left mr-2"
                             data-placement="left" title="ver practicas por aprendiz"><i class="fa fa-fw fa-users"></i></a>
                     </div>
-                    <h4 class="card-title"><b>FORMULARIO DE PRACTICAS</b></h4>
-                    <h6 class="card-subtitle">Administración de etapa practica</h6>
+                    <h4 class="card-title"><b>FORMULARIO DE PRÁCTICAS</b></h4>
+                    <h6 class="card-subtitle">Administración de etapa práctica</h6>
 
                     @if ($message = Session::get('success'))
                         <div class="alert alert-success" id="success-message">
@@ -47,15 +47,15 @@
                     <div class="table-responsive  m-t-40 pb-3">
                         <table id="example23" class="display nowrap table table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">
-                            <thead class="thead">
+                            <thead>
                                 <tr>
-                                    <th><b>Id Practica</b></th>
-                                    <th><b>Id Ficha Academica</b></th>
+                                    <th><b>Id Práctica</b></th>
+                                    <th><b>Id Ficha Acad'emica</b></th>
                                     <th><b>Responsable</b></th>
-                                    <th><b>Observacion</b></th>
-                                    <th><b>Usermod At</b></th>
-                                    <th><b>Status At</b></th>
-                                    <th><b>Acciones</b></th>
+                                    <th><b>Observación</b></th>
+                                    <th><b>Modificado</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -68,7 +68,8 @@
                                         <td><b>{{ $practica->usermod_at }}</b></td>
                                         <td><b>{{ $practica->status_at }}</b></td>
                                         <td>
-                                            <div style="text-align:right">
+
+                                            <div style="text-align:center">
                                                 <a href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
