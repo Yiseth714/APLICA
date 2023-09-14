@@ -69,13 +69,12 @@
                                         <td>{{ $inventario->id_numero_placa }}</td>
                                         <td>{{ $inventario->nombre }}</td>
                                         <td>{{ $inventario->descripcion }}</td>
-                                        <td>{{ $inventario->id_categoria }}</td>
-                                        <td>{{ $inventario->id_ambiente }}</td>
+                                        <td>{{ $inventario ->categoria->nombre}}</td>
+                                        <td>{{ $inventario->ambiente->nombre }}</td>
                                         <td>{{ $inventario->usermod_at }}</td>
                                         <td>{{ $inventario->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-
-                                             <div style="text-align:center">
+                                            <div style="text-align:center">
                                                 <a href="{{ route('inventarios.show', $inventario->id_numero_placa) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

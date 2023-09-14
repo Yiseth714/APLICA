@@ -70,8 +70,8 @@
                                         <td>{{ $ambiente->nombre }}</td>
                                         <td>{{ $ambiente->descripcion }}</td>
                                         <td>{{ $ambiente->localizacion }}</td>
-                                        <td>{{ $ambiente->tipo_ambiente }}</td>
-                                        <td>{{ $ambiente->estado_ambiente }}</td>
+                                        <td>{{ $ambiente->tipo_ambiente === 'I' ? 'Interno' : 'Externo' }}</td>
+                                        <td>{{ $ambiente->estado_ambiente === 'H' ? 'Habilitado' : 'Inhabilitado'}}</td>
                                         <td>{{ $ambiente->usermod_at }}</td>
                                         <td>{{ $ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
