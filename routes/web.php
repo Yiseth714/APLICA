@@ -148,10 +148,12 @@ Route::get('agendaCrear/{date}', [AgendaController::class, 'create']);
 
 // Rutas relacionadas al modulo de seguimieno a paractica
 Route::resource('practicas', PracticaController::class)->middleware('auth');
+
 Route::get('crear', [PracticaController::class, 'create'])->name('practica.create');
 Route::get('index', [PracticaController::class, 'index'])->name('practica.index');
 
 Route::resource('detalle-practica', DetallePracticaController::class)->middleware('auth');
+Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::class, 'detallePracticaPorFicha'])->name('detallePracticaPorFicha');
 Route::resource('visitas', Visita::class)->middleware('auth');
 
 Auth::routes();

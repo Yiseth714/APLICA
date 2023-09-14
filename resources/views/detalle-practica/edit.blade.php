@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    $titulo = 'EDITAR DETALLES DE LA PRACTICA';
+    $titulo = 'EDITAR DETALLES DE LA PRACTICA ASIGNADA';
 @endphp
 
 @section('content')
@@ -16,7 +16,7 @@
     </div>
 </div>
     @includeif('partials.errors')
-    <form method="POST" action="{{ route('detalle-practica.edit', $detallePractica->id_detalle_practica) }}" role="form"
+    <form method="POST" action="{{ route('detalle-practica.update', $detallePractica->id_detalle_practica) }}" role="form"
         enctype="multipart/form-data">
         <div class="card">
             <div class="card-body">
