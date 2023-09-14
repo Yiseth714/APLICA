@@ -66,13 +66,13 @@
                             <tbody>
                                 @foreach ($inventarios as $inventario)
                                     <tr>
-                                        <td>{{ $inventario->id_numero_placa }}</td>
-                                        <td>{{ $inventario->nombre }}</td>
-                                        <td>{{ $inventario->descripcion }}</td>
-                                        <td>{{ $inventario->id_categoria }}</td>
-                                        <td>{{ $inventario->id_ambiente }}</td>
-                                        <td>{{ $inventario->usermod_at }}</td>
-                                        <td>{{ $inventario->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $inventario->id_numero_placa }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $inventario->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $inventario->descripcion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $inventario->id_categoria }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $inventario->id_ambiente }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $inventario->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $inventario->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
 
                                              <div style="text-align:center">

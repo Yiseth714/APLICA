@@ -70,17 +70,17 @@
                             <tbody>
                                 @foreach ($comites as $comite)
                                     <tr>
-                                        <td>{{ $comite->id_comite }}</td>
-                                        <td>{{ $comite->finicio }}</td>
-                                        <td>{{ $comite->ffin }}</td>
-                                        <td>{{ $comite->descargos }}</td>
-                                        <td>{{ $comite->id_tipo_decision }}</td>
-                                        <td>{{ $comite->decision }}</td>
-                                        <td>{{ $comite->apelacion }}</td>
-                                        <td>{{ $comite->id_estado_comite }}</td>
-                                        <td>{{ $comite->id_motivo_citacion }}</td>
-                                        <td>{{ $comite->usermod_at }}</td>
-                                        <td>{{ $comite->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $comite->id_comite }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->finicio }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->ffin }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->descargos }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->id_tipo_decision }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->decision }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->apelacion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->id_estado_comite }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->id_motivo_citacion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
 
                                         <td>
                                             <div style="text-align:center">

@@ -67,12 +67,12 @@
                             <tbody>
                                 @foreach ($usuarios as $usuario)
                                     <tr>
-                                        <td>{{ $usuario->id_usuario }}</td>
-                                        <td>{{ $usuario->role->nombre }}</td>
-                                        <td>{{ $usuario->nombre }}</td>
-                                        <td>{{ $usuario->apellido }}</td>
-                                        <td>{{ $usuario->usermod_at }}</td>
-                                        <td>{{ $usuario->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $usuario->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $usuario->role->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $usuario->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $usuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $usuario->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $usuario->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:center">
                                                 <a href="{{ route('usuarios.show', $usuario->id_usuario) }}"><i

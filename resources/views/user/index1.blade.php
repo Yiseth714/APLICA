@@ -65,12 +65,12 @@
                             <tbody>
                                 @foreach ($users as $user)
                                     <tr>
-                                        <td>{{ $user->id }}</td>
-                                        <td>{{ $user->email }}</td>
-                                        <td>{{ $user->name }}</td>
-                                        <td>{{ $user->id_usuario }}</td>
-                                        <td>{{ $user->created_at }}</td>
-                                        <td>{{ $user->updated_at }}</td>
+                                        <td>{{ $user->id }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $user->email }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $user->name }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $user->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $user->created_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $user->updated_at }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:center">
                                                 <a href="{{ route('users.show1', $user->id) }}"><i class="fa fa-fw fa-eye"
