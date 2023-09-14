@@ -66,11 +66,11 @@
                             <tbody>
                                 @foreach ($grupos as $grupo)
                                     <tr>
-                                        <td>{{ $grupo->id_grupo }}</td>
-                                        <td>{{ $grupo->id_ficha_academica }}</td>
-                                        <td>{{ $grupo->usuario->id_usuario }} - {{ $grupo->usuario->nombre }} {{ $grupo->usuario->apellido }} </td>
-                                        <td>{{ $grupo->usermod_at }}</td>
-                                        <td>{{ $grupo->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $grupo->id_grupo }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $grupo->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $grupo->usuario->id_usuario }} - {{ $grupo->usuario->nombre }} {{ $grupo->usuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $grupo->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $grupo->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:center">
                                                 <a href="{{ route('grupos.show', $grupo->id_grupo) }}"><i

@@ -81,15 +81,15 @@
                             <tbody>
                                 @foreach ($asistencias as $asistencia)
                                     <tr>
-                                        <td>{{ $asistencia->id_asistencia }}</td>
-                                        <td>{{ $asistencia->id_ficha_academica }}</td>
-                                        <td>{{ $asistencia->fecha }}</td>
-                                        <td>{{ $asistencia->hinicio }}</td>
-                                        <td>{{ $asistencia->hfin }}</td>
-                                        <td>{{ $asistencia->instructor }}</td>
-                                        <td>{{ $asistencia->ambiente }}</td>
-                                        <td>{{ $asistencia->usermod_at }}</td>
-                                        <td>{{ $asistencia->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $asistencia->id_asistencia }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asistencia->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asistencia->fecha }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asistencia->hinicio }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asistencia->hfin }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asistencia->instructor }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asistencia->ambiente }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asistencia->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asistencia->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:center">
                                                 <a href="{{ route('asistencias.show', $asistencia->id_asistencia) }}"><i

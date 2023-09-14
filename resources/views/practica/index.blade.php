@@ -50,7 +50,7 @@
                             <thead>
                                 <tr>
                                     <th><b>Id Práctica</b></th>
-                                    <th><b>Id Ficha Acad'emica</b></th>
+                                    <th><b>Id Ficha Académica</b></th>
                                     <th><b>Responsable</b></th>
                                     <th><b>Observación</b></th>
                                     <th><b>Modificado</b></th>
@@ -61,12 +61,12 @@
                             <tbody>
                                 @foreach ($practicas as $practica)
                                     <tr>
-                                        <td><b>{{ $practica->id_practica }}</b></td>
-                                        <td><b>{{ $practica->id_ficha_academica }}</b></td>
-                                        <td><b>{{ $practica->responsable }}</b></td>
-                                        <td><b>{{ $practica->observacion }}</b></td>
-                                        <td><b>{{ $practica->usermod_at }}</b></td>
-                                        <td><b>{{ $practica->status_at }}</b></td>
+                                        <td>{{ $practica->id_practica }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $practica->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $practica->responsable }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $practica->observacion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $practica->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $practica->status_at }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
 
                                             <div style="text-align:center">
@@ -86,11 +86,9 @@
                                 @endforeach
                             </tbody>
                         </table>
-                        
                     </div>
                 </div>
             </div>
-            {!! $practicas->links() !!}
         </div>
     </div>
 @endsection

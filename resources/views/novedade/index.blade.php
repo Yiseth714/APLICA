@@ -69,8 +69,8 @@
                             <tbody>
                                 @foreach ($novedades as $novedade)
                                     <tr>
-                                        <td><b>{{ $novedade->id_novedad }}</b></td>
-                                        <td>{{ $novedade->tiponovedade->nombre }}</td>
+                                        <td>{{ $novedade->id_novedad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $novedade->tiponovedade->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             @switch($novedade->categoria)
                                                 @case('E')
@@ -93,11 +93,11 @@
                                                     <span></span>
                                             @endswitch
                                         </td>
-                                        <td>{{ $novedade->asistencia->id_ficha_academica }}</td>
-                                        <td>{{ $novedade->asistencia->fecha }}</td>
-                                        <td>{{ $novedade->id_usuario }}</td>
-                                        <td>{{ $novedade->usermod_at }}</td>
-                                        <td>{{ $novedade->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $novedade->asistencia->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $novedade->asistencia->fecha }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $novedade->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $novedade->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $novedade->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:center">
                                                 <a href="{{ route('novedades.show', $novedade->id_novedad) }}"><i

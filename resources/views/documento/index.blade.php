@@ -66,12 +66,12 @@
                             <tbody>
                                 @foreach ($documentos as $documento)
                                     <tr>
-                                        <td>{{ $documento->id_documento }}</td>
-                                        <td>{{ $documento->id_novedad }}</td>
-                                        <td>{{ $documento->nombre }}</td>
+                                        <td>{{ $documento->id_documento }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $documento->id_novedad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $documento->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         {{-- <td>{{ $documento->url }}</td> --}}
-                                        <td>{{ $documento->usermod_at }}</td>
-                                        <td>{{ $documento->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $documento->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $documento->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:center">
                                                 <a href="{{ route('documentos.show', $documento->id_documento) }}"><i

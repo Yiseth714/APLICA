@@ -68,14 +68,14 @@
                                 @foreach ($motivocitaciones as $motivocitacione)
                                     <tr>
 
-                                        <td>{{ $motivocitacione->id_motivo_citacion }}</td>
-                                        <td>{{ $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'Reconocimiemto' }}</td>
-                                        <td>{{ $motivocitacione->reglamento }}</td>
-                                        <td>{{ $motivocitacione->solicitante }}</td>
-                                        <td>{{ $motivocitacione->justificacion }}</td>
-                                        <td>{{ $motivocitacione->prioridad }}</td>
-                                        <td>{{ $motivocitacione->usermod_at }}</td>
-                                        <td>{{ $motivocitacione->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $motivocitacione->id_motivo_citacion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'Reconocimiemto' }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->reglamento }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->solicitante }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->justificacion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->prioridad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:center">
                                                 <a href="{{ route('motivocitaciones.show', $motivocitacione->id_motivo_citacion) }}"><i

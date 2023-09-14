@@ -66,14 +66,14 @@
                             <tbody>
                                 @foreach ($ambientes as $ambiente)
                                     <tr>
-                                        <td>{{ $ambiente->id_ambiente }}</td>
-                                        <td>{{ $ambiente->nombre }}</td>
-                                        <td>{{ $ambiente->descripcion }}</td>
-                                        <td>{{ $ambiente->localizacion }}</td>
-                                        <td>{{ $ambiente->tipo_ambiente }}</td>
-                                        <td>{{ $ambiente->estado_ambiente }}</td>
-                                        <td>{{ $ambiente->usermod_at }}</td>
-                                        <td>{{ $ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $ambiente->id_ambiente }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->descripcion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->localizacion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->tipo_ambiente === 'E' ? 'Externo' : 'Interno' }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->estado_ambiente === 'H' ? 'Habilitado' : 'Inhabilitado' }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
 
                                              <div style="text-align:center">
