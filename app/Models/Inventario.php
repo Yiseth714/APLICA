@@ -30,7 +30,7 @@ class Inventario extends Model
 		'id_numero_placa' => 'required',
 		'nombre' => 'required',
 		'descripcion' => 'required',
-		'id_categoria' => 'required',
+		
 		'id_ambiente' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',

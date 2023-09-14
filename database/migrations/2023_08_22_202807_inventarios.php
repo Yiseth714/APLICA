@@ -15,9 +15,9 @@ return new class extends Migration
         Schema::create('inventarios', function (Blueprint $table) {
 
             $table->engine = "InnoDB";
-            $table->integer('id_numero_placa');
+            $table->string('id_numero_placa',100);
             $table->string('nombre',100);
-            $table->string('descripcion',100);
+            $table->string('descripcion',255);
             $table->integer('id_categoria');
             $table->integer('id_ambiente');
             $table->string('usermod_at',20);
