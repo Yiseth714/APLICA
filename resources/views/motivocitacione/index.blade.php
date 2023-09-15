@@ -53,7 +53,7 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id Solicitud</b></th>
+                                    <th><b>Id</b></th>
                                     <th><b>¿Es Falta?</b></th>
                                     <th><b>Apartado Reglamento</b></th>
                                     <th><b>Solicitante</b></th>
@@ -69,11 +69,11 @@
                                     <tr>
 
                                         <td>{{ $motivocitacione->id_motivo_citacion }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'Reconocimiemto' }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'No, Reconocimiento' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->reglamento }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $motivocitacione->solicitante }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->solicitante }} - {{ $motivocitacione->solicitanteUsuario->nombre }} {{ $motivocitacione->solicitanteUsuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->justificacion }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $motivocitacione->prioridad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->prioridad === 'U' ? 'Urgente' : 'Mediana' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>

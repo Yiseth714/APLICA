@@ -9,6 +9,7 @@ use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
+use App\Models\Fichaacademica;
 use App\Models\Usuario;
 
 /**
@@ -106,9 +107,11 @@ class AsistenciaController extends Controller
             ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
-        return view('asistencia.create', compact('asistencia', 'data_group', 'instructores'));
-    }
+        $fichas_academicas = Fichaacademica::selectRaw("CONCAT(id_ficha_academica, ' - ', descripcion) AS descripcion, id_ficha_academica")
+            ->pluck('descripcion', 'id_ficha_academica');
 
+        return view('asistencia.create', compact('asistencia', 'data_group', 'instructores', 'fichas_academicas'));
+    }
 
     /**
      * 
@@ -246,7 +249,6 @@ class AsistenciaController extends Controller
      */
     public function show($id_asistencia)
     {
-
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
         $id_ficha = $asistencia->id_ficha_academica;
         $data_group = Sql::getGroup($id_ficha);
@@ -254,8 +256,11 @@ class AsistenciaController extends Controller
         $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
             ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
-            
-        return view('asistencia.show', compact('asistencia', 'data_group', 'instructores'));
+
+        $fichas_academicas = Fichaacademica::selectRaw("CONCAT(id_ficha_academica, ' - ', descripcion) AS descripcion, id_ficha_academica")
+            ->pluck('descripcion', 'id_ficha_academica');
+
+        return view('asistencia.show', compact('asistencia', 'data_group', 'instructores', 'fichas_academicas'));
     }
 
     /**
@@ -275,7 +280,10 @@ class AsistenciaController extends Controller
             ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
-        return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores'));
+        $fichas_academicas = Fichaacademica::selectRaw("CONCAT(id_ficha_academica, ' - ', descripcion) AS descripcion, id_ficha_academica")
+            ->pluck('descripcion', 'id_ficha_academica');
+
+        return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichas_academicas'));
     }
 
     /**

@@ -54,5 +54,10 @@ class Motivocitacione extends Model
     {
         return $this->hasMany('App\Models\Comite', 'id_motivo_citacion', 'id_motivo_citacion');
     }
+
+    public function solicitanteUsuario()
+    {
+        return $this->belongsTo(Usuario::class, 'solicitante', 'id_usuario');
+    }
     
 }
