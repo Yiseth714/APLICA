@@ -15,7 +15,7 @@
     </div>
     <!-- ============================================================== -->
     @includeif('partials.errors')
-    <form method="POST" action="{{ route('motivocitaciones.update', $motivocitacione->id_motivo_citación) }}" role="form"
+    <form method="POST" action="{{ route('motivocitaciones.update', $motivocitacione->id_motivo_citacion) }}" role="form"
         enctype="multipart/form-data">
         <div class="row">
             <div class="col-12">
@@ -34,14 +34,26 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Id Solicitud</label>
+                                    <label>Id</label>
                                     {{ Form::text('id_motivo_citacion', $motivocitacione->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            <div class="col-md-3">
+                            <div class="col-md-6">
                                 <div class="form-group">
                                     <label>¿Es Falta?</label>
                                     {{ Form::text('es_falta', $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'No, es un reconocimeito', ['class' => 'form-control' . ($errors->has('es_falta') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label">Instructor Solicitante</label>
+                                    {{ Form::text('solicitante', $motivocitacione->solicitante . ' - ' . $motivocitacione->solicitanteUsuario->nombre . ' ' . $motivocitacione->solicitanteUsuario->apellido, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Prioridad</label>
+                                    {{ Form::text('prioridad', $motivocitacione->prioridad === 'U' ? 'Urgente' : 'Mediana', ['class' => 'form-control' . ($errors->has('prioridad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -52,24 +64,12 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Solicitante</label>
-                                    {{ Form::text('solicitante', $usuarios, $motivocitacione->solicitante, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
-                                </div>
-                            </div>
                             <div class="col-md-12">
                                 <div class="form-group row">
                                     <label class="control-label text-left col-md-3">Justificación</label>
                                     <div class="col-md-12">
                                         {{ Form::textarea('justificacion', $motivocitacione->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled', 'style' => 'width:100%; height:100px;']) }}
                                     </div>
-                                </div>
-                            </div>
-                            <div class="col-md-3">
-                                <div class="form-group">
-                                    <label>Prioridad</label></label>
-                                    {{ Form::text('prioridad', $motivocitacione->prioridad === 'U' ? 'Urgente' : 'Mediana', ['class' => 'form-control' . ($errors->has('prioridad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
 

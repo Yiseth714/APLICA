@@ -125,18 +125,7 @@ class GrupoController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    // public function edit($id_grupo)
-    // {
-    //     $titulo = '';
-    //     $grupo = Grupo::where('id_grupo', '=', $id_grupo)->firstOrFail();
-
-    //     $usuario = Usuario::where('id_usuario', $grupo->id_usuario)->first();
-    //     $usuario_grupo = Usuario::pluck('nombre', 'id_usuario');
-
-    //     return view('grupo.edit', compact('grupo', 'usuario', 'usuario_grupo'));
-    // }
-
-
+   
     public function edit($id_grupo)
     {
         $titulo = '';

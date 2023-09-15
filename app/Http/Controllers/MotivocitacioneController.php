@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\QueryFunctions;
+use App\Models\RepositorySql as Sql;
 use App\Models\Motivocitacione;
 use App\Models\Usuario;
+use Illuminate\Database\PDO\SqlServerDriver;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Class MotivocitacioneController
@@ -31,17 +34,16 @@ class MotivocitacioneController extends Controller
         $table                 = 'motivocitaciones';
         $userModAtList         = $this->queryFunctions->getUsermodAt($class, $table);
         $motivoCitacionesList  = $this->queryFunctions->getMotivoCitaciones();
-        
+
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         // $programa       = isset($_GET['nombre']) ? $_GET['nombre'] : '';
         // $id_area        = isset($_GET['id_area']) ? $_GET['id_area'] : '';
         // $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
         $solicitante    = isset($_GET['solicitante']) ? $_GET['solicitante'] : '';
-       
 
-        $usuarios = Usuario::where('id_rol', '=', '3')
-            ->get();
+        $usuario = Usuario::selectRaw("CONCAT(nombre, ' ', apellido) AS nombre_completo")
+            ->pluck('nombre_completo');
 
         $motivocitaciones = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -67,7 +69,7 @@ class MotivocitacioneController extends Controller
             ->where('status_at', 'A')
             ->paginate();
 
-        return view('motivocitacione.index', compact('motivocitaciones', 'motivoCitacionesList', 'usuarios', 'userModAtList'))
+        return view('motivocitacione.index', compact('motivocitaciones', 'motivoCitacionesList', 'userModAtList'))
             ->with('i', (request()->input('page', 1) - 1) * $motivocitaciones->perPage());
     }
 
@@ -78,16 +80,25 @@ class MotivocitacioneController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $motivocitacione = new Motivocitacione();
-        $usuarios = Usuario::whereIn('id_rol', [3])
-        ->pluck('nombre', 'id_usuario')
-        ->map(function ($nombre, $id_usuario) {
-            $apellido = Usuario::where('id_usuario', $id_usuario)->value('apellido');
-            return $id_usuario . ' - ' . $nombre . ' ' . $apellido;
-        });
-        // HACER LO MISMO CON EL CREATE DE PROGRAMA
+        $motivocitacione->id_motivo_citacion = Sql::getMaxId('motivocitaciones', 'id_motivo_citacion');
+        $motivocitacione->usermod_at = Auth::user()->id_usuario;
+        $motivocitacione->updated_at = date('Y-m-d h:i:s');
+        $motivocitacione->status_at = 'A';
 
-        return view('motivocitacione.create', compact('motivocitacione', 'usuarios'));
+        $solicitantes = Usuario::where('id_rol', 3) // ID del rol de instructor
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+        // $usuarios = Usuario::whereIn('id_rol', [3])
+        // ->pluck('nombre', 'id_usuario')
+        // ->map(function ($nombre, $id_usuario) {
+        //     $apellido = Usuario::where('id_usuario', $id_usuario)->value('apellido');
+        //     return $id_usuario . ' - ' . $nombre . ' ' . $apellido;
+        // });
+        // // HACER LO MISMO CON EL CREATE DE PROGRAMA
+
+        return view('motivocitacione.create', compact('motivocitacione', 'solicitantes'));
     }
 
     /**
@@ -99,11 +110,10 @@ class MotivocitacioneController extends Controller
     public function store(Request $request)
     {
         request()->validate(Motivocitacione::$rules);
-
         $motivocitacione = Motivocitacione::create($request->all());
 
         return redirect()->route('motivocitaciones.index')
-            ->with('success', 'Motivocitacione created successfully.');
+            ->with('success', 'Solicitud creada correctamente.');
     }
 
     /**
@@ -112,11 +122,14 @@ class MotivocitacioneController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id_motivo_citacion)
     {
-        $motivocitacione = Motivocitacione::find($id);
+        $motivocitacione = Motivocitacione::where('id_motivo_citacion', '=', $id_motivo_citacion)->firstOrFail();
+        $solicitantes = Usuario::where('id_rol', 3) // ID del rol de instructor
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
 
-        return view('motivocitacione.show', compact('motivocitacione'));
+        return view('motivocitacione.show', compact('motivocitacione', 'solicitantes'));
     }
 
     /**
@@ -125,11 +138,15 @@ class MotivocitacioneController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id_motivo_citacion)
     {
-        $motivocitacione = Motivocitacione::find($id);
+        $titulo = '';
+        $motivocitacione = Motivocitacione::where('id_motivo_citacion', '=', $id_motivo_citacion)->firstOrFail();
+        $solicitantes = Usuario::where('id_rol', 3) // ID del rol de instructor
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
 
-        return view('motivocitacione.edit', compact('motivocitacione'));
+        return view('motivocitacione.edit', compact('motivocitacione', 'solicitantes'));
     }
 
     /**
@@ -139,14 +156,17 @@ class MotivocitacioneController extends Controller
      * @param  Motivocitacione $motivocitacione
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Motivocitacione $motivocitacione)
+    public function update(Request $request, $id_motivo_citacion)
     {
         request()->validate(Motivocitacione::$rules);
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
 
-        $motivocitacione->update($request->all());
+        $datosForm = request()->except(['_token', '_method']);
+        Motivocitacione::where('id_motivo_citacion', '=', $id_motivo_citacion)->update($datosForm);
 
         return redirect()->route('motivocitaciones.index')
-            ->with('success', 'Motivocitacione updated successfully');
+            ->with('success', 'Solcitud creada correctamente');
     }
 
     /**
@@ -160,5 +180,14 @@ class MotivocitacioneController extends Controller
 
         return redirect()->route('motivocitaciones.index')
             ->with('success', 'Motivocitacione deleted successfully');
+    }
+
+    public function updateStatus()
+    {
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            Motivocitacione::where('id_motivo_citacion', '=', $id)->update(array('status_at' => 'B'));
+        }
+        return redirect()->route('motivocitaciones.index')->with('success', 'Solicitud inactiva correctamente');
     }
 }

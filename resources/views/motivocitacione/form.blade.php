@@ -12,7 +12,7 @@
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            <label>Id Solicitud</label>
+            <label>Id</label>
             {{ Form::text('id_motivo_citacion', $motivocitacione->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
@@ -41,8 +41,8 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Solicitante</label>
-            {{ Form::select('solicitante', $usuarios, $motivocitacione->solicitante, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            <label>Instructor Solicitante</label>
+            {{ Form::select('solicitante', $solicitantes, $motivocitacione->solicitante, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('solicitante', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>

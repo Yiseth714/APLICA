@@ -42,7 +42,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="control-label">Ficha Académica</label>
-                                    {{ Form::text('id_ficha_academica', $asistencia->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    {{ Form::text('id_ficha_academica', $asistencia->id_ficha_academica . ' - ' . $asistencia->fichaAcademicaAsistencia->descripcion, ['class'  
+                                    => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">

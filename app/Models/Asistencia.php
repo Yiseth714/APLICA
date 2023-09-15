@@ -69,4 +69,9 @@ class Asistencia extends Model
     {
         return $this->belongsTo(Usuario::class, 'instructor', 'id_usuario');
     }
+
+    public function fichaAcademicaAsistencia()
+    {
+        return $this->belongsTo(Fichaacademica::class, 'id_ficha_academica', 'id_ficha_academica');
+    }
 }

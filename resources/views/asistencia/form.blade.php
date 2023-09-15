@@ -62,15 +62,15 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">Ficha</label>
-            {{ Form::text('id_ficha_academica', $asistencia->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            <label class="control-label">Ficha Académica</label>
+            {{ Form::select('id_ficha_academica', $fichas_academicas, $asistencia->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Instructor</label>
-            {{ Form::select('instructor', $instructores, null, ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar instructor']) }}
+            {{ Form::select('instructor', $instructores, $asistencia->instructor, ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar instructor']) }}
             {!! $errors->first('instructor', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
