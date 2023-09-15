@@ -82,7 +82,7 @@
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
-                                                    onClick="updateStatus('updateStatusInventario', {{ $inventario->id_numero_placa }})"><i
+                                                    onClick="updateStatus('updateStatusInvent', {{ $inventario->id_numero_placa }})"><i
                                                         class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>

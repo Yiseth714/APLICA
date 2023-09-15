@@ -6,7 +6,7 @@
 
 @section('content')
     <!-- ============================================================== -->
-    <!-- Bread crumb and right sidebar toggle
+    <!-- Bread crumb and right sidebar toggle -->
     <!-- ============================================================== -->
     <div class="row page-titles">
         <div class="col-md-12 align-self-center">
@@ -19,8 +19,7 @@
     </div>
     <!-- ============================================================== -->
     @includeif('partials.errors')
-    <form method="POST" action="{{ route('inventarios.update', $inventario->id_inventario) }}" role="form"
-        enctype="multipart/form-data">
+    <form method="POST" action="{{ route('inventarios.update', $inventario->id_numero_placa) }}"  role="form" enctype="multipart/form-data">
         <div class="card ">
             <div class="card-body">
                 @csrf

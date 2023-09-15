@@ -51,8 +51,7 @@
                                     <label>Categoría</label>
                                     {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
                                         OTRA TABLA --}}
-                                    {{ Form::select('id_categoria', $categoriaList, $categorias->id_categoria, ['class' => 'form-control' . ($errors->has('id_categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                                    {!! $errors->first('id_categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                                    {{ Form::select('id_categoria', $categoria->id_categoria, ['class' => 'form-control' . ($errors->has('id_categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -60,8 +59,7 @@
                                     <label>Ambiente</label>
                                     {{-- DE ESTA MANERA SE GENERA LA CONSULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
                                         OTRA TABLA --}}
-                                    {{ Form::select('id_ambiente', $ambienteList, $ambientes->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                                    {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                                    {{ Form::select('id_ambiente', $ambientes->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                                 </div>
                             </div>
                             <div class="col-md-12">

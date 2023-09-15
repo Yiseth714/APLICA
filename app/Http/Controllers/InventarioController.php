@@ -150,7 +150,7 @@ class InventarioController extends Controller
 
         $datosForm = request()->except(['_token','_method']);
         Inventario::where('id_numero_placa', '=', $id_numero_placa)->update($datosForm);
-        return redirect()->route('inventario.index')->with('success', 'Inventario actualizado correctamente');
+        return redirect()->route('inventarios.index')->with('success', 'Inventario actualizado correctamente');
     }
 
     /**
@@ -162,7 +162,7 @@ class InventarioController extends Controller
     {
         //$inventario = Inventario::where('id_numero_placa', $id_numero_placa)->delete();
         Inventario::where('id_numero_placa', '=', $id_numero_placa)->update(array('status_at' => 'B'));
-        return redirect()->route('inventario.index')->with('success', 'Inventario deleted successfully');
+        return redirect()->route('inventarios.index')->with('success', 'Inventario deleted successfully');
     }
 
     public function updateStatus(){
@@ -170,7 +170,7 @@ class InventarioController extends Controller
         if (!empty($id)) {
             Inventario::where('id_numero_placa', '=', $id)->update(array('status_at' => 'B'));
         }
-        return redirect()->route('inventario.index')->with('success', 'Inventario inactivo correctamente');
+        return redirect()->route('inventarios.index')->with('success', 'Inventario inactivo correctamente');
 
     }
 
