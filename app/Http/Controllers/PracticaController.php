@@ -11,8 +11,11 @@ use App\Models\Usuario;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
+use App\Models\DetallePractica;
+use App\Models\Grupo;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 /**
  * Class PracticaController
@@ -99,9 +102,8 @@ class PracticaController extends Controller
             $apellido = Usuario::where('id_usuario', $id_usuario)->value('apellido');
             return $id_usuario . ' - ' . $nombre . ' ' . $apellido;
         });
-        $fichasAcademicas = Fichaacademica::all()->pluck("id_ficha_academica");
-
-
+        $fichasAcademicas = Fichaacademica::pluck("id_ficha_academica");
+        
         return view('practica.create', compact('usuarios', 'fichasAcademicas', 'practica'));
     }
 
@@ -124,6 +126,23 @@ class PracticaController extends Controller
     } else {
         // La ficha no existe, puedes crear la práctica
         $practica = Practica::create($request->all());
+        // Traemos los usuarios de la ficha academica creada 
+        $usermod_at = Auth::user()->usermod_at;
+        $usuariosDeLaPractica = Grupo::where('id_ficha_academica', '=', $request->id_ficha_academica)->pluck('id_usuario');
+        $idDetallePractica = DB::table('detalle_practicas')->max('id_detalle_practica');
+        foreach($usuariosDeLaPractica as $idUsuario){
+            $idDetallePractica++;
+            DetallePractica::create([
+                'id_detalle_practica' => $idDetallePractica,
+                'id_practica' => $request->id_practica,
+                'id_usuario' => $idUsuario,
+                'usermod_at' => $usermod_at,
+                'status_at' => 'A'
+            ]);
+        }
+        
+
+        
         return redirect()->route('practicas.index')->with('success', 'Práctica creada exitosamente.');
     }
 }
@@ -151,11 +170,11 @@ class PracticaController extends Controller
     public function edit($id_practica)
     {
         $titulo = '';
-        $usuarioInstructor = Usuario::where('id_rol', 3)->get();
+        $usuarios = Usuario::where('id_rol', 3)->pluck('nombre','id_usuario');
         $fichasAcademicas = Fichaacademica::all()->pluck('id_ficha_academica');
         $practica = Practica::where('id_practica', '=', $id_practica)->firstOrFail();
         $practica->updated_at = now()->format('Y-m-d h:i:s');
-        return view('practica.edit', compact('practica', 'fichasAcademicas', 'usuarioInstructor'));
+        return view('practica.edit', compact('practica', 'fichasAcademicas', 'usuarios'));
     }
 
     /**
