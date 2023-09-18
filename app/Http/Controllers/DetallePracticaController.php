@@ -74,7 +74,7 @@ class DetallePracticaController extends Controller
         $detallePractica->status_at = 'A';
         $detallePractica->updated_at = now();
         $idPractica = Practica::pluck('id_ficha_academica','id_practica');
-        $idUsuario = Usuario::pluck('id_usuario');
+        $idUsuario = Usuario::distinct()->take(100)->pluck('nombre','id_usuario');
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre','id_tipo_practica');
         $idEtapa = DB::table('etapas')->pluck('nombre','id_etapa');
         $codigoMunicipioNombre = DB::table('municipios')->pluck('nombre', 'cod_municipio');
@@ -147,10 +147,16 @@ class DetallePracticaController extends Controller
         request()->validate(DetallePractica::$rules);
         $detallePracticaActualizar = request()->except(['_token', '_method']); 
         DetallePractica::where('id_detalle_practica','=',$id_detalle_practica)->update($detallePracticaActualizar);
-        return redirect()->route('detalle-practica.index')
-            ->with('success', 'DetallePractica updated successfully');
-    }
 
+        $detallePracticas = DetallePractica::where('id_practica', $request->id_practica)->paginate();
+        
+            
+        return view('detalle-practica.index', compact('detallePracticas'))
+        ->with('i',(request()->input('page', 1) - 1) * $detallePracticas->perPage());
+        
+    }
+    
+  
     /**
      * @param int $id_detalle_practica  
      * @return \Illuminate\Http\RedirectResponse
