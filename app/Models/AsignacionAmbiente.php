@@ -10,9 +10,8 @@ use Illuminate\Database\Eloquent\Model;
  * @property $id_asignacion_ambiente
  * @property $fingreso
  * @property $fentrega
- * @property $id_usuario
+ * @property $solicitante
  * @property $id_ambiente
- * @property $id_ficha_academica
  * @property $usermod_at
  * @property $status_at
  * @property $created_at
@@ -20,7 +19,6 @@ use Illuminate\Database\Eloquent\Model;
  *
  * @property Ambiente $ambiente
  * @property DetalleAsignacione[] $detalleAsignaciones
- * @property Fichaacademica $fichaacademica
  * @property Usuario $usuario
  * @package App
  * @mixin \Illuminate\Database\Eloquent\Builder
@@ -32,9 +30,8 @@ class AsignacionAmbiente extends Model
 		'id_asignacion_ambiente' => 'required',
 		'fingreso' => 'required',
 		'fentrega' => 'required',
-		'id_usuario' => 'required',
+		'solicitante' => 'required',
 		'id_ambiente' => 'required',
-		'id_ficha_academica' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
@@ -46,7 +43,7 @@ class AsignacionAmbiente extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_asignacion_ambiente','fingreso','fentrega','id_usuario','id_ambiente','id_ficha_academica','usermod_at','status_at'];
+    protected $fillable = ['id_asignacion_ambiente','fingreso','fentrega','solicitante','id_ambiente','usermod_at','status_at'];
 
 
     /**
@@ -68,10 +65,6 @@ class AsignacionAmbiente extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
-    public function fichaacademica()
-    {
-        return $this->hasOne('App\Models\Fichaacademica', 'id_ficha_academica', 'id_ficha_academica');
-    }
     
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne

@@ -59,7 +59,6 @@
                                     <th><b>Fecha de entrega</b></th>
                                     <th><b>Solicitante</b></th>
                                     <th><b>Ambiente</b></th>
-                                    <th><b>Ficha Académica</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
                                     <th style="text-align:center;"><b>Acciones</b></th>
@@ -73,7 +72,6 @@
                                         <td>{{ $asignacion_ambiente->fentrega }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->solicitante }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->id_ambiente }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asignacion_ambiente->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>

@@ -44,7 +44,6 @@ class AsignacionAmbienteController extends Controller
         $fentrega          = isset($_GET['fentrega']) ? $_GET['fentrega'] : '';
         $solicitante         = isset($_GET['solicitante']) ? $_GET['solicitante'] : '';
         $id_ambiente     = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
-        $id_ficha_academica      = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
         
 
         $asignacion_ambientes = $class::when($usermod_at, function ($query) use ($usermod_at) {
@@ -68,9 +67,6 @@ class AsignacionAmbienteController extends Controller
             ->when($id_ambiente, function ($query) use ($id_ambiente) {
                 return $query->orWhere('id_ambiente', $id_ambiente);
             })
-            ->when($id_ficha_academica, function ($query) use ($id_ficha_academica) {
-                return $query->orWhere('id_ficha_academica', $id_ficha_academica);
-            })
 
             ->where('status_at', 'A')
             ->paginate();
@@ -88,16 +84,15 @@ class AsignacionAmbienteController extends Controller
     {
         $titulo = '';
         $asignacion_ambientes = new AsignacionAmbiente();
-        //$asignacion_ambientes->id_asignacion_ambiente = Sql::getMaxId('asignacion_ambientes', 'id_asignacion_ambiente'); 
+        $asignacion_ambientes->id_asignacion_ambiente = Sql::getMaxId('asignacion_ambientes', 'id_asignacion_ambiente'); 
         $asignacion_ambientes->usermod_at = Auth::user()->id_usuario;
         $asignacion_ambientes->updated_at = date('Y-m-d h:i:s');
         $asignacion_ambientes->status_at = 'A';
         $usuarios = Usuario::where('id_rol', 3) // ID del rol de instructor
         ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
         ->pluck('nombre_completo', 'id_usuario');
-        $fichaacademicas = Fichaacademica::pluck('descripcion', 'id_ficha_academica');
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
-        return view('asignacion-ambiente.create', compact('asignacion_ambientes', 'usuarios', 'fichaacademicas', 'ambientes'));
+        return view('asignacion-ambiente.create', compact('asignacion_ambientes', 'usuarios', 'ambientes'));
     }
     
     /**
@@ -139,9 +134,8 @@ class AsignacionAmbienteController extends Controller
         $usuarios = Usuario::where('id_rol', 3) // ID del rol de instructor
         ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
         ->pluck('nombre_completo', 'id_usuario');
-        $fichaacademicas = Fichaacademica::pluck('descripcion', 'id_ficha_academica');
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
-        return view('asignacion-ambiente.edit', compact('asignacion_ambiente', 'usuarios','fichaacademicas','ambientes'));
+        return view('asignacion-ambiente.edit', compact('asignacion_ambiente', 'usuarios','ambientes'));
     }
 
     /**

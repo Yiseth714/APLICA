@@ -13,7 +13,7 @@
     <div class="col-md-6">
         <div class="form-group">
             <label>Código de Asignación</label>
-            {{ Form::text('id_asignacion_ambiente', $asignacion_ambientes->id_asignacion_ambiente, ['class' => 'form-control' . ($errors->has('id_asignacion_ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {{ Form::text('id_asignacion_ambiente', $asignacion_ambientes->id_asignacion_ambiente, ['class' => 'form-control' . ($errors->has('id_asignacion_ambiente') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
@@ -33,8 +33,8 @@
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Solicitante</label>
-            {{ Form::select('id_usuario', $usuarios, $asignacion_ambientes->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Usuario']) }}
-            {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            {{ Form::select('solicitante', $usuarios, $asignacion_ambientes->solicitante, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Usuario']) }}
+            {!! $errors->first('solicitante', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
@@ -42,13 +42,6 @@
             <label class="control-label">Ambiente</label>
             {{ Form::select('id_ambiente', $ambientes, $asignacion_ambientes->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Ambiente']) }}
             {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            <label class="control-label">Ficha Académica</label>
-            {{ Form::select('id_ficha_academica ', $fichaacademicas, $asignacion_ambientes->id_fichaacademica, ['class' => 'form-control' . ($errors->has('id_ficha_academica ') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Ficha academica']) }}
-            {!! $errors->first('id_ficha_academica ', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     

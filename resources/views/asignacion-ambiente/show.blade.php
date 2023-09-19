@@ -41,10 +41,6 @@
                             {{ $asignacionAmbiente->id_ambiente }}
                         </div>
                         <div class="form-group">
-                            <strong>Id Ficha Academica:</strong>
-                            {{ $asignacionAmbiente->id_ficha_academica }}
-                        </div>
-                        <div class="form-group">
                             <strong>Usermod At:</strong>
                             {{ $asignacionAmbiente->usermod_at }}
                         </div>
@@ -52,7 +48,6 @@
                             <strong>Status At:</strong>
                             {{ $asignacionAmbiente->status_at }}
                         </div>
-
                     </div>
                 </div>
             </div>
