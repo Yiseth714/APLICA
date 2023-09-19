@@ -51,7 +51,7 @@
                                     <label>Categoría</label>
                                     {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
                                         OTRA TABLA --}}
-                                    {{ Form::select('id_categoria', $categoria->id_categoria, ['class' => 'form-control' . ($errors->has('id_categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                                    {{ Form::select('id_categoria', $categoria, $inventario->id_categoria, ['class' => 'form-control' . ($errors->has('id_categoria') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -59,7 +59,7 @@
                                     <label>Ambiente</label>
                                     {{-- DE ESTA MANERA SE GENERA LA CONSULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
                                         OTRA TABLA --}}
-                                    {{ Form::select('id_ambiente', $ambientes->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                                    {{ Form::select('id_ambiente', $ambientes, $inventario->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-12">

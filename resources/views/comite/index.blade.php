@@ -53,15 +53,15 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id Comité</b></th>
-                                    <th><b>Inicio</b></th>
-                                    <th><b>Fin</b></th>
+                                    <th><b>Id</b></th>
+                                    <th><b>Estado Comité</b></th>
+                                    <th style="text-align:center;"><b>Instructor Solicitante</b></th>
+                                    <th><b>Fecha Inicio</b></th>
+                                    <th><b>Reglamento</b></th>
                                     <th><b>Descargos</b></th>
-                                    <th><b>Id Tipo Decisión</b></th>
-                                    <th><b>Decisión</b></th>
+                                    <th><b>Decisiones a llevar a cabo</b></th>
                                     <th><b>Apelación</b></th>
-                                    <th><b>Id Estado Comité</b></th>
-                                    <th><b>Id Motivo Citación</b></th>
+                                    <th><b>Decisión Comité</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
                                     <th style="text-align:center;"><b>Acciones</b></th>
@@ -71,14 +71,17 @@
                                 @foreach ($comites as $comite)
                                     <tr>
                                         <td>{{ $comite->id_comite }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->nombre_estado }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>({{ $comite->id_motivo_citacion }})&nbsp;&nbsp;&nbsp;{{ $comite->motivocitaciones->solicitante }}
+                                            - {{ $comite->motivocitaciones->solicitanteUsuario->nombre }} -
+                                            {{ $comite->motivocitaciones->solicitanteUsuario->apellido }}&nbsp;&nbsp;&nbsp;
+                                        </td>
                                         <td>{{ $comite->finicio }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $comite->ffin }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->reglamento }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->descargos }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $comite->id_tipo_decision }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->decision }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->apelacion }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $comite->id_estado_comite }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $comite->id_motivo_citacion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->nombre_tipo_decision }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
 

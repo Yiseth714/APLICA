@@ -12,14 +12,20 @@
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            <label>Registro</label>
+            <label>Registro Agenda</label>
             {{ Form::text('id_agenda', $agenda->id_agenda, ['class' => 'form-control' . ($errors->has('id_agenda') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Comité</label>
-            {{ Form::select('id_comite', $comites, $agenda->id_comite, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            <label>Comité número</label>
+            @if (Route::currentRouteName() === 'agendas.create')
+                {{-- Estamos en el formulario de creación de agenda, el campo se puede editar --}}
+                {{ Form::select('id_comite', $comitesDisponibles, null, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            @else
+                {{-- Estamos en el formulario de edición, se muestra como campo de solo lectura --}}
+                {{ Form::text('id_comite', $agenda->id_comite, ['class' => 'form-control', 'readonly' => 'readonly']) }}
+            @endif
             {!! $errors->first('id_comite', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>

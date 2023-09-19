@@ -56,8 +56,8 @@
                             <thead>
 
                                 <tr>
-                                    <th><b>Id Agenda</b></th>
-                                    <th><b>Id Comite</b></th>
+                                    <th><b>Registro Agenda</b></th>
+                                    <th><b>Comité número</b></th>
                                     <th><b>Fecha</b></th>
                                     <th><b>Hora</b></th>
                                     <th><b>Modificado</b></th>

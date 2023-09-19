@@ -73,7 +73,8 @@ class AgendaController extends Controller
     }
 
 
-    public function returnDataCaledar(){
+    public function returnDataCaledar()
+    {
         $date = date("Y-m-d H:i:s");
         $date2 = date('Y-m-d H:i:s', strtotime($date . ' +1 day'));
         $datos_calendar = Sql::getDataCalendarModel();
@@ -87,7 +88,7 @@ class AgendaController extends Controller
         return view('agenda.calendar');
     }
 
-    
+
     /**
      * Show the form for creating a new resource.
      *
@@ -103,9 +104,12 @@ class AgendaController extends Controller
         $agenda->updated_at = date('Y-m-d h:i:s');
         $agenda->status_at = 'A';
         $agenda->fecha = $date_su;
-        $comites = Comite::pluck('id_comite');
+        $comites = Comite::pluck('id_comite', 'id_comite');
+        $comitesConAgendas = Agenda::distinct()->pluck('id_comite');
+        // Obtén los id_comite disponibles (los que no tienen agendas asociadas)
+        $comitesDisponibles = Comite::whereNotIn('id_comite', $comitesConAgendas)->pluck('id_comite', 'id_comite');
 
-        return view('agenda.create', compact('agenda', 'comites', 'date_su'));
+        return view('agenda.create', compact('agenda', 'comites', 'date_su', 'comitesConAgendas', 'comitesDisponibles'));
     }
 
     /**
@@ -116,6 +120,7 @@ class AgendaController extends Controller
      */
     public function store(Request $request)
     {
+        // dd($request);
         request()->validate(Agenda::$rules);
         $agenda = Agenda::create($request->all());
 
@@ -133,7 +138,7 @@ class AgendaController extends Controller
     {
         // st::rlog($id_agenda);
         $agenda = Agenda::where('id_agenda', '=', $id_agenda)->firstOrFail();
-        $comites = Comite::pluck('id_comite');
+        $comites = Comite::pluck('id_comite', 'id_comite');
 
         return view('agenda.show', compact('agenda', 'comites'));
     }
@@ -149,9 +154,11 @@ class AgendaController extends Controller
     {
         $titulo = '';
         $agenda = Agenda::where('id_agenda', '=', $id_agenda)->firstOrFail();
-        $comites = Comite::pluck('id_comite');
-
-        return view('agenda.edit', compact('agenda', 'comites'));
+        $comites = Comite::pluck('id_comite', 'id_comite');
+        $comitesConAgendas = Agenda::distinct()->pluck('id_comite');
+        $comitesDisponibles = Comite::pluck('id_comite', 'id_comite');
+        // dd($comitesConAgendas);
+        return view('agenda.edit', compact('agenda', 'comites', 'comitesConAgendas', 'comitesDisponibles'));
     }
 
     /**

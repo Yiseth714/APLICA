@@ -29,7 +29,6 @@ class Motivocitacione extends Model
     static $rules = [
 		'id_motivo_citacion' => 'required',
 		'es_falta' => 'required',
-        'reglamento' => 'required',
 		'solicitante' => 'required',
 		'justificacion' => 'required',
 		'prioridad' => 'required',
@@ -44,7 +43,7 @@ class Motivocitacione extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_motivo_citacion','es_falta','reglamento','solicitante','justificacion','prioridad','usermod_at','status_at'];
+    protected $fillable = ['id_motivo_citacion','es_falta','solicitante','justificacion','prioridad','usermod_at','status_at'];
 
 
     /**
