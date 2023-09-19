@@ -55,9 +55,8 @@
                                 <tr>
                                     <th><b>Id</b></th>
                                     <th><b>¿Es Falta?</b></th>
-                                    <th><b>Solicitante</b></th>
+                                    <th><b>Instructor Solicitante</b></th>
                                     <th><b>Prioridad</b></th>
-                                    <th><b>Apartado Reglamento</b></th>
                                     <th><b>Justificación</b></th>
                                     <th><b>Modificado</b></th>
                                     <th><b>Estado</b></th>
@@ -72,7 +71,6 @@
                                         <td>{{ $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'No, Reconocimiento' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->solicitante }} - {{ $motivocitacione->solicitanteUsuario->nombre }} {{ $motivocitacione->solicitanteUsuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->prioridad === 'U' ? 'Urgente' : 'Mediana' }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $motivocitacione->reglamento }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->justificacion }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>

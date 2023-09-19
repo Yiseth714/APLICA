@@ -71,15 +71,6 @@
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label class="control-label text-left col-md-3">Reglamento</label>
-            <div class="col-md-12">
-                {{ Form::textarea('reglamento', $motivocitacione->reglamento, ['class' => 'form-control' . ($errors->has('reglamento') ? ' is-invalid' : ''), 'placeholder' => 'Cite a continuación los items relacionados con el reglamento para la solicitud del comité', 'style' => 'width:100%; height:100px;']) }}
-                {!! $errors->first('reglamento', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
-        </div>
-    </div>
-    <div class="col-md-12">
-        <div class="form-group row">
             <label class="control-label text-left col-md-3">Justificación</label>
             <div class="col-md-12">
                 {{ Form::textarea('justificacion', $motivocitacione->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => 'Relacione a continuación los motivos o acciones por las cuales solicita el comité', 'style' => 'width:100%; height:100px;']) }}

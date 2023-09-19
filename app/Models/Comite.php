@@ -32,19 +32,19 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Comite extends Model
 {
-    
+
     static $rules = [
-		'id_comite' => 'required',
-		'finicio' => 'required',
-		'ffin' => 'required',
-		'descargos' => 'required',
-		'id_tipo_decision' => 'required',
-		'decision' => 'required',
-		'apelacion' => 'required',
-		'id_estado_comite' => 'required',
-		'id_motivo_citacion' => 'required',
-		'usermod_at' => 'required',
-		'status_at' => 'required',
+        'id_comite' => 'required',
+        'finicio' => 'required',
+        // 'descargos' => 'required',
+        'reglamento' => 'required',
+        'id_tipo_decision' => 'required',
+        // 'decision' => 'required',
+        // 'apelacion' => 'required',
+        'id_estado_comite' => 'required',
+        'id_motivo_citacion' => 'required',
+        'usermod_at' => 'required',
+        'status_at' => 'required',
     ];
 
     protected $perPage = 20;
@@ -54,7 +54,7 @@ class Comite extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_comite','finicio','ffin','descargos','id_tipo_decision','decision','apelacion','id_estado_comite','id_motivo_citacion','usermod_at','status_at'];
+    protected $fillable = ['id_comite', 'finicio', 'reglamento', 'descargos', 'id_tipo_decision', 'decision', 'apelacion', 'id_estado_comite', 'id_motivo_citacion', 'usermod_at', 'status_at'];
 
 
     /**
@@ -64,7 +64,7 @@ class Comite extends Model
     {
         return $this->hasMany('App\Models\Agenda', 'id_comite', 'id_comite');
     }
-    
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
@@ -72,7 +72,7 @@ class Comite extends Model
     {
         return $this->hasOne('App\Models\Estadocomite', 'id_estado_comite', 'id_estado_comite');
     }
-    
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
@@ -80,7 +80,7 @@ class Comite extends Model
     {
         return $this->hasOne('App\Models\Motivocitacione', 'id_motivo_citacion', 'id_motivo_citacion');
     }
-    
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
@@ -88,7 +88,7 @@ class Comite extends Model
     {
         return $this->hasMany('App\Models\Planmejoramiento', 'id_comite', 'id_comite');
     }
-    
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
@@ -96,7 +96,7 @@ class Comite extends Model
     {
         return $this->hasOne('App\Models\Tipodecisione', 'id_tipo_decision', 'id_tipo_decision');
     }
-    
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
@@ -104,6 +104,20 @@ class Comite extends Model
     {
         return $this->hasMany('App\Models\Trazacomite', 'id_comite', 'id_comite');
     }
-    
 
+    public function solicitanteMotivo()
+    {
+        return $this->belongsTo(Motivocitacione::class, 'solicitante', 'id_motivo_citacion');
+    }
+
+    public function usuario()
+    {
+        return $this->belongsTo(Usuario::class, 'solicitante');
+    }
+
+    // En el modelo Comite
+    public function motivocitaciones()
+    {
+        return $this->belongsTo(Motivocitacione::class, 'id_motivo_citacion', 'id_motivo_citacion');
+    }
 }

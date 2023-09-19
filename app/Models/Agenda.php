@@ -25,7 +25,7 @@ class Agenda extends Model
     
     static $rules = [
 		'id_agenda' => 'required',
-		'id_comite' => 'required',
+		'id_comite' => 'nullable',
 		'fecha' => 'required',
 		'hora' => 'required',
 		'usermod_at' => 'required',

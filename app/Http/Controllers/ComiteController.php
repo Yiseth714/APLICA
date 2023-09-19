@@ -57,11 +57,16 @@ class ComiteController extends Controller
         $id_estado_comite       = isset($_GET['id_estado_comite']) ? $_GET['id_estado_comite'] : '';
         $id_motivo_citacion     = isset($_GET['id_motivo_citacion']) ? $_GET['id_motivo_citacion'] : '';
 
+        $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
+            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
+            ->where('motivocitaciones.status_at', 'A')
+            ->pluck('solicitante_nombre', 'id_motivo_citacion');
+
         $comites = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
         })
             ->when($status_at, function ($query) use ($status_at) {
-                return $query->orWhere('status_at', $status_at);
+                return $query->orWhere('comites.status_at', $status_at);
             })
             ->when($comite, function ($query) use ($comite) {
                 return $query->orWhere('id_comite', $comite);
@@ -76,7 +81,7 @@ class ComiteController extends Controller
                 return $query->orWhere('descargos', $descargos);
             })
             ->when($id_tipo_decision, function ($query) use ($id_tipo_decision) {
-                return $query->orWhere('id_tipo_decision', $id_tipo_decision);
+                return $query->orWhere('comites.id_tipo_decision', $id_tipo_decision);
             })
             ->when($decision, function ($query) use ($decision) {
                 return $query->orWhere('decision', $decision);
@@ -85,16 +90,22 @@ class ComiteController extends Controller
                 return $query->orWhere('apelacion', $apelacion);
             })
             ->when($id_estado_comite, function ($query) use ($id_estado_comite) {
-                return $query->orWhere('id_estado_comite', $id_estado_comite);
+                return $query->orWhere('comites.id_estado_comite', $id_estado_comite);
             })
             ->when($id_motivo_citacion, function ($query) use ($id_motivo_citacion) {
                 return $query->orWhere('id_motivo_citacion', $id_motivo_citacion);
             })
 
-            ->where('status_at', 'A')
+            ->where('comites.status_at', 'A')
+
+            ->join('estadocomites', 'comites.id_estado_comite', '=', 'estadocomites.id_estado_comite')
+            ->join('tipodecisiones', 'comites.id_tipo_decision', '=', 'tipodecisiones.id_tipo_decision')
+
+            ->select('comites.*', 'estadocomites.nombre as nombre_estado', 'tipodecisiones.nombre as nombre_tipo_decision')
+
             ->paginate();
 
-        return view('comite.index', compact('comites', 'finicioList', 'comitesList', 'ffinList', 'descargosList', 'userModAtList', 'idTipoDecisionesList', 'decisionList', 'apelacionList', 'idEstadoList', 'idMotivoCitacionList'))
+        return view('comite.index', compact('motivocitaciones', 'comites', 'finicioList', 'comitesList', 'ffinList', 'descargosList', 'userModAtList', 'idTipoDecisionesList', 'decisionList', 'apelacionList', 'idEstadoList', 'idMotivoCitacionList'))
             ->with('i', (request()->input('page', 1) - 1) * $comites->perPage());
     }
 
@@ -112,9 +123,16 @@ class ComiteController extends Controller
         $comite->updated_at = date('Y-m-d h:i:s');
         $comite->status_at = 'A';
         $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
+        $decisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
         $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
-        $motivocitaciones = Motivocitacione::pluck('justificacion', 'id_motivo_citacion');
-        return view('comite.create', compact('comite', 'tipodecisiones', 'motivocitaciones', 'estadocomites'));
+        // $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante) AS solicitante, id_motivo_citacion")
+        // ->pluck('solicitante', 'id_motivo_citacion');
+        $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
+            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
+            ->where('motivocitaciones.status_at', 'A')
+            ->pluck('solicitante_nombre', 'id_motivo_citacion');
+
+        return view('comite.create', compact('comite', 'decisiones', 'tipodecisiones', 'motivocitaciones', 'estadocomites'));
     }
 
     /**
@@ -127,7 +145,10 @@ class ComiteController extends Controller
     {
         request()->validate(Comite::$rules);
 
+        // dd($request->all());
         $comite = Comite::create($request->all());
+        $idMotivoCitacion = $request->input('id_motivo_citacion');
+        Motivocitacione::where('id_motivo_citacion', $idMotivoCitacion)->update(['status_at' => 'B']);
 
         return redirect()->route('comites.index')
             ->with('success', 'Comite creado correctamente.');
@@ -144,7 +165,11 @@ class ComiteController extends Controller
         $comite = Comite::where('id_comite', '=', $id_comite)->firstOrFail();
         $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
         $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
-        $motivocitaciones = Motivocitacione::pluck('justificacion', 'id_motivo_citacion');
+        $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
+            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
+            ->where('motivocitaciones.status_at', 'A')
+            ->pluck('solicitante_nombre', 'id_motivo_citacion');
+            
         return view('comite.show', compact('comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones'));
     }
 

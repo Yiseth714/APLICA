@@ -146,7 +146,9 @@ Route::resource('comites', ComiteController::class)->middleware('auth');
 
 Route::get('/calendar', [AgendaController::class, 'calendar'])->middleware('auth')->name('calendar');
 Route::post('returnDataCaledar', [AgendaController::class, 'returnDataCaledar']);
-Route::get('agendaCrear/{date}', [AgendaController::class, 'create']);
+Route::get('agendaCrear/{date}', [ComiteController::class, 'create']);
+Route::get('agendas/create', [AgendaController::class, 'create'])->middleware('auth')->name('agendas.create');
+Route::get('agendas/{id_agenda}/edit', [AgendaController::class, 'edit'])->middleware('auth')->name('agendas.edit');
 
 // Rutas relacionadas al modulo de seguimieno a paractica
 Route::resource('practicas', PracticaController::class)->middleware('auth');
@@ -161,3 +163,4 @@ Route::resource('visitas', Visita::class)->middleware('auth');
 Auth::routes();
 
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
+
