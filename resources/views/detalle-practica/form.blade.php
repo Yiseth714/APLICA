@@ -19,8 +19,12 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Id Practica</label>
+                @if(empty($detallePractica->id_practica))
                 {{ Form::select('id_practica', $idPractica, $idPractica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                 {!! $errors->first('id_practica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                @else 
+                {{ Form::text('id_practica', $detallePractica->id_practica, ['class' => 'form-control', 'readonly' => true]) }}
+                @endif
             </div>
         </div>
 
@@ -28,8 +32,12 @@
         <div class="col-md-6">
             <div class="form-group">
                 <label>Id Usuario</label>
+                @if(empty($detallePractica->id_usuario))
                 {{ Form::select('id_usuario', $idUsuario, $detallePractica->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}    
+                @else
+                {{ Form::text('id_usuario', $detallePractica->id_usuario, ['class' => 'form-control', 'readonly' =>true]) }} 
+                @endif
             </div>
         </div>
 
