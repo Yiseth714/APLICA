@@ -20,7 +20,7 @@
 <!-- ============================================================== -->
 
         @includeif('partials.errors')
-        <form method="POST" action="{{ route('asignacion_ambientes.update', $asignacion_ambientes->id_asignacion_ambiente) }}"  role="form" enctype="multipart/form-data">
+        <form method="POST" action="{{ route('asignacion_ambientes.update', $asignacion_ambiente->id_asignacion_ambiente) }}"  role="form" enctype="multipart/form-data">
             <div class="card ">
                 <div class="card-body">
                     @csrf

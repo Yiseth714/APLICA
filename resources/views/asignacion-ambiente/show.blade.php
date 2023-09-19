@@ -1,56 +1,106 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ $asignacionAmbiente->name ?? "{{ __('Show') Asignacion Ambiente" }}
-@endsection
-
 @section('content')
-    <section class="content container-fluid">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div class="float-left">
-                            <span class="card-title">{{ __('Show') }} Asignacion Ambiente</span>
-                        </div>
-                        <div class="float-right">
-                            <a class="btn btn-primary" href="{{ route('asignacion-ambientes.index') }}"> {{ __('Back') }}</a>
-                        </div>
-                    </div>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Ambientes</strong></li>
+                <li class="breadcrumb-item"><strong>Asignacion de Ambientes</strong></li>
+            </ol>
+        </div>
+    </div>
+    <!-- ============================================================== -->
+    {{-- <section class="content container-fluid"> --}}
 
+    @includeif('partials.errors')
+    <form method="POST" action="{{ route('asignacion_ambientes.update', $asignacion_ambiente->id_asignacion_ambiente) }}" role="form"
+        enctype="multipart/form-data">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
                     <div class="card-body">
-                        
-                        <div class="form-group">
-                            <strong>Id Asignacion Ambiente:</strong>
-                            {{ $asignacionAmbiente->id_asignacion_ambiente }}
+
+                        <div class="float-right">
+                            <a href="{{ route('asignacion_ambientes.index') }}" class="btn btn-circle btn-success float-right mr-2"
+                                data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                         </div>
-                        <div class="form-group">
-                            <strong>Fingreso:</strong>
-                            {{ $asignacionAmbiente->fingreso }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Fentrega:</strong>
-                            {{ $asignacionAmbiente->fentrega }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Solicitante:</strong>
-                            {{ $asignacionAmbiente->solicitante }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Id Ambiente:</strong>
-                            {{ $asignacionAmbiente->id_ambiente }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Usermod At:</strong>
-                            {{ $asignacionAmbiente->usermod_at }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Status At:</strong>
-                            {{ $asignacionAmbiente->status_at }}
-                        </div>
+
+                        <h4 class="card-title"><b>FORMULARIO DE ASIGNACION DE AMBIENTES</b></h4>
+                        <h6 class="card-subtitle">Asignacion de ambientes formativos</h6>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Código de Asignación</label>
+                                    {{ Form::text('id_asignacion_ambiente', $asignacion_ambiente->id_asignacion_ambiente, ['class' => 'form-control' . ($errors->has('id_asignacion_ambiente') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Fecha de ingreso</label>
+                                    {{ Form::date('fingreso', $asignacion_ambiente->fingreso, ['class' => 'form-control' . ($errors->has('fingreso') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                                    {!! $errors->first('fingreso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Fecha de entrega</label>
+                                    {{ Form::date('fentrega', $asignacion_ambiente->fentrega, ['class' => 'form-control' . ($errors->has('fentrega') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                                    {!! $errors->first('fingreso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label">Solicitante</label>
+                                    {{ Form::select('solicitante', $usuarios, $asignacion_ambiente->solicitante, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Usuario']) }}
+                                    {!! $errors->first('solicitante', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label">Ambiente</label>
+                                    {{ Form::select('id_ambiente', $ambientes, $asignacion_ambiente->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Ambiente']) }}
+                                    {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                                </div>
+                            </div>
+                            
+                            <div class="card-header bg-success">
+                                <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+                            </div>
+                            <hr>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Creado</label>
+                                    {{ Form::text('created_at', $asignacion_ambiente->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Actualizado</label>
+                                    {{ Form::text('updated_at', $asignacion_ambiente->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Modificado</label>
+                                    {{ Form::text('usermod_at', $asignacion_ambiente->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Estado</label>
+                                    {{ Form::text('status_at', $asignacion_ambiente->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                        </div>  
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </form>
 @endsection

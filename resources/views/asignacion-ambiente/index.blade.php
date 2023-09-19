@@ -71,7 +71,7 @@
                                         <td>{{ $asignacion_ambiente->fingreso }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->fentrega }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->solicitante }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asignacion_ambiente->id_ambiente }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->ambiente->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
@@ -86,7 +86,7 @@
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
-                                                    onClick="updateStatus('updateStatusAmbi', {{ $asignacion_ambiente->id_asignacion_ambiente }})"><i
+                                                    onClick="updateStatus('updateStatusAsigAmbi', {{ $asignacion_ambiente->id_asignacion_ambiente }})"><i
                                                         class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>
