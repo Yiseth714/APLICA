@@ -90,7 +90,7 @@ Route::post('updateStatusDese', [DesercioneController::class, 'updateStatus']);
 Route::post('updateStatusTnovAmbi', [TipoNovAmbienteController::class, 'updateStatus']);
 Route::post('updateStatusMoci', [MotivocitacioneController::class, 'updateStatus']);
 Route::post('updateStatusInvent', [InventarioController::class, 'updateStatus']);
-
+Route::post('updateStatusAsigAmbi', [AsignacionAmbienteController::class, 'updateStatus']);
 
 //Rutas de formulario de Asistencias
 Route::resource('areas', AreaController::class)->middleware('auth');
