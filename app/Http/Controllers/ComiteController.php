@@ -9,6 +9,7 @@ use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
+use App\Models\Agenda;
 use App\Models\Estadocomite;
 use App\Models\Motivocitacione;
 use App\Models\Tipodecisione;
@@ -114,7 +115,7 @@ class ComiteController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
         $titulo = '';
         $comite = new Comite();
@@ -149,7 +150,14 @@ class ComiteController extends Controller
         $comite = Comite::create($request->all());
         $idMotivoCitacion = $request->input('id_motivo_citacion');
         Motivocitacione::where('id_motivo_citacion', $idMotivoCitacion)->update(['status_at' => 'B']);
-
+        $agenda = new Agenda();
+        $agenda->id_agenda = Sql::getMaxId('agendas', 'id_agenda');
+        $agenda->usermod_at = Auth::user()->id_usuario;
+        $agenda->status_at = 'A';
+        $agenda->id_comite = $comite->id_comite;
+        $agenda->fecha = $comite->finicio;
+        $agenda->save();
+        
         return redirect()->route('comites.index')
             ->with('success', 'Comite creado correctamente.');
     }

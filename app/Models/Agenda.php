@@ -27,7 +27,7 @@ class Agenda extends Model
 		'id_agenda' => 'required',
 		'id_comite' => 'nullable',
 		'fecha' => 'required',
-		'hora' => 'required',
+		// 'hora' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];

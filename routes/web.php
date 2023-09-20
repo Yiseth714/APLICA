@@ -147,7 +147,7 @@ Route::resource('comites', ComiteController::class)->middleware('auth');
 Route::get('/calendar', [AgendaController::class, 'calendar'])->middleware('auth')->name('calendar');
 Route::post('returnDataCaledar', [AgendaController::class, 'returnDataCaledar']);
 Route::get('agendaCrear/{date}', [ComiteController::class, 'create']);
-Route::get('agendas/create', [AgendaController::class, 'create'])->middleware('auth')->name('agendas.create');
+Route::get('agendas/create', [ComiteController::class, 'create'])->middleware('auth')->name('agendas.create');
 Route::get('agendas/{id_agenda}/edit', [AgendaController::class, 'edit'])->middleware('auth')->name('agendas.edit');
 
 // Rutas relacionadas al modulo de seguimieno a paractica
