@@ -118,6 +118,9 @@ class AsignacionAmbienteController extends Controller
     {
         // st::rlog($id_asignacion_ambiente);
         $asignacion_ambiente = AsignacionAmbiente::where('id_asignacion_ambiente', '=', $id_asignacion_ambiente)->firstOrFail();
+        $usuarios = Usuario::where('id_rol', 3) // ID del rol de instructor
+        ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+        ->pluck('nombre_completo', 'id_usuario');        
         return view('asignacion-ambiente.show', compact('asignacion_ambiente'));
     }
 
@@ -130,12 +133,12 @@ class AsignacionAmbienteController extends Controller
     public function edit($id_asignacion_ambiente)
     {
         $titulo = '';
-        $asignacion_ambiente = AsignacionAmbiente::where('id_asignacion_ambiente', '=', $id_asignacion_ambiente)->firstOrFail();
+        $asignacion_ambientes = AsignacionAmbiente::where('id_asignacion_ambiente', '=', $id_asignacion_ambiente)->firstOrFail();
         $usuarios = Usuario::where('id_rol', 3) // ID del rol de instructor
         ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
         ->pluck('nombre_completo', 'id_usuario');
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
-        return view('asignacion-ambiente.edit', compact('asignacion_ambiente', 'usuarios','ambientes'));
+        return view('asignacion-ambiente.edit', compact('asignacion_ambientes', 'usuarios','ambientes'));
     }
 
     /**
