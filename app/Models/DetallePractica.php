@@ -100,6 +100,14 @@ class DetallePractica extends Model
     {
         return $this->hasOne('App\Models\Practica', 'id_practica', 'id_practica');
     }
+
+      /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function usuario()
+    {
+        return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
+    }
     
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne

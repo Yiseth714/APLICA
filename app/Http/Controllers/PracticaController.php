@@ -204,11 +204,13 @@ class PracticaController extends Controller
     public function updateStatus()
     {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
+        
         if (!empty($id)) {
             Practica::where('id_practica', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('practica.index')->with('success', 'Ficha academica inactiva correctamente');
     }
+    
     public function destroy($id_practica)
     {
         $practica = Practica::where('id_practica', '=', $id_practica)->delete();

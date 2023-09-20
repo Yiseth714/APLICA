@@ -309,4 +309,5 @@ class QueryFunctions
     {
         return Practica::select('responsable')->distinct()->get();
     }
+    
 }
