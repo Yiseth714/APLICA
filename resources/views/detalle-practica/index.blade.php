@@ -50,11 +50,11 @@
                         }, 5000);
                     </script>
                     <div class="table-responsive m-t-40 pb-2">
-                        <table id="example23" class="display nowrap table-hover table-striped table-bordered" 
+                        <table id="example23" class="display nowrap table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">
                             <thead class="thead">
                                 <tr>
-                                    <th><b >Ficha academica</b></th>
+                                    <th><b>Ficha academica</b></th>
                                     <th><b>Usuario</b></th>
                                     <th><b>Nit Empresa</b></th>
                                     <th><b>Empresa</b></th>
@@ -76,21 +76,25 @@
                             <tbody>
                                 @foreach ($detallePracticas as $detallePractica)
                                     <tr>
-                                        <td>{{ $detallePractica->practica->id_ficha_academica}}</td>
-                                        <td>{{ $detallePractica->usuario->nombre}} {{ $detallePractica->usuario->apellido}}</td>
+                                        <td>{{ $detallePractica->practica->id_ficha_academica }}</td>
+                                        <td>{{ $detallePractica->usuario->nombre }}
+                                            {{ $detallePractica->usuario->apellido }}</td>
                                         <td>{{ $detallePractica->nit_empresa }}</td>
                                         <td>{{ $detallePractica->nom_empresa }}</td>
                                         <td>{{ $detallePractica->especialidad }}</td>
-                                        <td>{{ $detallePractica->id_tipo_practica === 1 ? 'Pasantia' : ($detallePractica->id_tipo_practica === 2 ? 'Contrato de aprendizaje' : ($detallePractica->id_tipo_practica === 3 ? 'Vinculación laboral' : 'Proyecto productivo')) }}</td>                                        
+                                        <td>{{ $detallePractica->id_tipo_practica === 1 ? 'Pasantia' : ($detallePractica->id_tipo_practica === 2 ? 'Contrato de aprendizaje' : ($detallePractica->id_tipo_practica === 3 ? 'Vinculación laboral' : ($detallePractica->id_tipo_practica === 4 ? 'Proyecto productivo' : ''))) }}
+                                        </td>
                                         <td>{{ $detallePractica->finicio }}</td>
                                         <td>{{ $detallePractica->ffin }}</td>
-                                        <td>{{ $detallePractica->jornada === 'm' ? 'Mixta' : ($detallePractica->jornada === 'd' ? 'Diurna' : 'Nocturna') }}</td>
-                                        <td>{{ $detallePractica->id_etapa === 1 ? 'Practica' : 'Lectiva - Practica' }}</td>
+                                        <td>{{ $detallePractica->jornada === 'm' ? 'Mixta' : ($detallePractica->jornada === 'd' ? 'Diurna' : ($detallePractica->jornada === 'n' ? 'Nocturna' : '')) }}
+                                        </td>
+                                        <td>{{ $detallePractica->id_etapa === 1 ? 'Practica' : ($detallePractica->id_etapa === 2 ? 'Lectiva - Practica' : '') }}
+                                        </td>
                                         <td>{{ $detallePractica->cod_municipio }}</td>
                                         <td>{{ $detallePractica->bitacora }}</td>
                                         <td>{{ $detallePractica->observacion }}</td>
                                         <td>{{ $detallePractica->usermod_at }}</td>
-                                        <td>{{ $detallePractica->status_at  === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $detallePractica->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a
