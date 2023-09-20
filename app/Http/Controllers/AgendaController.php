@@ -101,13 +101,21 @@ class AgendaController extends Controller
         $agenda = new Agenda();
         $agenda->id_agenda = Sql::getMaxId('agendas', 'id_agenda');
         $agenda->usermod_at = Auth::user()->id_usuario;
-        $agenda->updated_at = date('Y-m-d h:i:s');
         $agenda->status_at = 'A';
+        $agenda->updated_at = date('Y-m-d h:i:s');
         $agenda->fecha = $date_su;
         $comites = Comite::pluck('id_comite', 'id_comite');
         $comitesConAgendas = Agenda::distinct()->pluck('id_comite');
         // Obtén los id_comite disponibles (los que no tienen agendas asociadas)
         $comitesDisponibles = Comite::whereNotIn('id_comite', $comitesConAgendas)->pluck('id_comite', 'id_comite');
+
+        $idComite = $request->input('id_comite');
+        // Crea el comité
+        $comite = Comite::find($idComite);
+        // Asigna el id_comite al modelo de agenda
+        $agenda->id_comite = $comite->id_comite;
+        // Asigna la fecha del comité al modelo de agenda
+        $agenda->fecha = $comite->finicio;
 
         return view('agenda.create', compact('agenda', 'comites', 'date_su', 'comitesConAgendas', 'comitesDisponibles'));
     }
