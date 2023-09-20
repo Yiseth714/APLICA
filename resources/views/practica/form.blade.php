@@ -7,15 +7,21 @@
 <h4 class="card-title"><b>FORMULARIO DE CREACIÓN DE PRÁCTICAS</b></h4>
 <h6 class="card-subtitle">Gestión de prácticas para registro en el sistema</h6>
 <hr>
-
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            <label>Id Práctica</label>
-            {{ Form::text('id_practica', $practica->id_practica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            <label>Responsable</label>
+            {{ Form::select('responsable', $usuarios, $practica->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-
+    <div class="col-md-6">
+        <div class="form-group">
+            {{ Form::label('observacion') }}
+            {{ Form::text('observacion', $practica->observacion, ['class' => 'form-control' . ($errors->has('observacion') ? ' is-invalid' : ''), 'placeholder' => 'Observacion']) }}
+            {!! $errors->first('observacion', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+    </div>
 
     @if (empty($practica->id_ficha_academica))
         <div class="col-md-6">
@@ -34,24 +40,14 @@
     @else
         <div class="col-md-6">
             <div class="form-group">
-                <label for="id_ficha_academica">Id Ficha Academica</label>
-                {{ Form::text('id_ficha_academica', $practica->id_ficha_academica, ['class' => 'form-control', 'readonly' => true]) }}
+                {{ Form::text('id_ficha_academica', $practica->id_ficha_academica, ['class' => 'form-control', 'readonly' => true, 'hidden' => true]) }}
             </div>
         </div>
     @endif
 
     <div class="col-md-6">
         <div class="form-group">
-            <label>Responsable</label>
-            {{ Form::select('responsable', $usuarios, $practica->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            {{ Form::label('observacion') }}
-            {{ Form::text('observacion', $practica->observacion, ['class' => 'form-control' . ($errors->has('observacion') ? ' is-invalid' : ''), 'placeholder' => 'Observacion']) }}
-            {!! $errors->first('observacion', '<div class="invalid-feedback">:message</div>') !!}
+            {{ Form::text('id_practica', $practica->id_practica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly', 'hidden']) }}
         </div>
     </div>
 

@@ -45,6 +45,8 @@
                                 <strong>{{ __('FILTRO DE AMBIENTES') }}</strong>
                             @elseif($filtro == 'Practicas')
                                 <strong>{{ __('FILTRO DE PRACTICAS') }}</strong>
+                            @elseif($filtro == 'Detalle-practicas')
+                                <strong>{{ __('FILTRO DETALLE PRACTICAS') }}</strong>
                             @elseif($filtro == 'Solicitudes')
                                 <strong>{{ __('FILTRO DE SOLICITUD DE COMITÉ') }}</strong>
                             @endif
@@ -173,6 +175,10 @@
                             @include('general.filtros.filtro-ficha_academica') --}}
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Detalle-practicas')
+                            @include('general.filtros.filtro-status_at')
+                            @include('general.filtros.filtro-id_usuario')
+                            
                         @endif
                     </div>
                     <div class="modal-footer">

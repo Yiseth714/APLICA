@@ -1,12 +1,12 @@
 @extends('layouts.app')
 
-{{-- @php
-    $filtro = 'Practicas';
+@php
+    $filtro = 'Detalle-practicas';
 @endphp
 
 @php
-    $status_at = 'Practicas';
-@endphp --}}
+    $status_at = 'DetallePracticas';
+@endphp
 
 @section('content')
     <div class="row page-titles">
@@ -25,11 +25,15 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
+                        <a href="{{ route('practicas.index') }}" class="btn btn-circle btn-success   mr-2"
+                            data-placement="left" title="Regresar"><i class="fa fa-arrow-left"></i>
+                        </a>
                         <a href="{{ route('detalle-practica.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="right" title="Asignar practica a un aprendiz "><i
                                 class="fa fa-fw fa-file"></i></a>
-                        <a href="{{ route('practicas.index') }}" class="btn btn-circle btn-success float-right mr-2"
-                            data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
+                        @if (!request()->route()->hasParameter('id_practica'))
+                            @include('general.filtros.index')
+                        @endif
                     </div>
                     <h4 class="card-title"><b>FORMULARIO SEGUIMIENTO ETAPA PRACTICA</b></h4>
                     <h6 class="card-subtitle">Seguimiento etapa practica por Aprendiz</h6>
@@ -46,50 +50,47 @@
                         }, 5000);
                     </script>
                     <div class="table-responsive m-t-40 pb-2">
-                        <table id="example23" class="display nowrap table-hover table-striped table-bordered"
+                        <table id="example23" class="display nowrap table-hover table-striped table-bordered" 
                             cellspacing="0" width="100%">
                             <thead class="thead">
                                 <tr>
-                                    <th>Id Detalle Practica</th>
-                                    <th>Id Practica</th>
-                                    <th>Id Usuario</th>
-                                    <th>Nit Empresa</th>
-                                    <th>Nom Empresa</th>
-                                    <th>Especialidad</th>
-                                    <th>Id Tipo Practica</th>
-                                    <th>Finicio</th>
-                                    <th>Ffin</th>
-                                    <th>Jornada</th>
-                                    <th>Id Etapa</th>
-                                    <th>Cod Municipio</th>
-                                    <th>Id Estado Practicante</th>
-                                    <th>Bitacora</th>
-                                    <th>Observacion</th>
-                                    <th>Usermod At</th>
-                                    <th>Status At</th>
-                                    <th>Acciones</th>
+                                    <th><b >Ficha academica</b></th>
+                                    <th><b>Usuario</b></th>
+                                    <th><b>Nit Empresa</b></th>
+                                    <th><b>Empresa</b></th>
+                                    <th><b>Especialidad</b></th>
+                                    <th><b>Tipo de Practica</b></th>
+                                    <th><b>Fecha inicial</b></th>
+                                    <th><b>Fecha final</b></th>
+                                    <th><b>Jornada</b></th>
+                                    <th><b>Etapa</b></th>
+                                    <th><b>Municipio</b></th>
+                                    <th><b>Ultima bitacora</b></th>
+                                    <th><b>Observaciones</b></th>
+                                    <th><b>Usermod At</b></th>
+                                    <th><b>Estado</b></th>
+                                    <th><b>Acciones</b></th>
+                                </tr>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($detallePracticas as $detallePractica)
                                     <tr>
-                                        <td>{{ $detallePractica->id_detalle_practica }}</td>
-                                        <td>{{ $detallePractica->id_practica }}</td>
-                                        <td>{{ $detallePractica->id_usuario }}</td>
+                                        <td>{{ $detallePractica->practica->id_ficha_academica}}</td>
+                                        <td>{{ $detallePractica->usuario->nombre}} {{ $detallePractica->usuario->apellido}}</td>
                                         <td>{{ $detallePractica->nit_empresa }}</td>
                                         <td>{{ $detallePractica->nom_empresa }}</td>
                                         <td>{{ $detallePractica->especialidad }}</td>
-                                        <td>{{ $detallePractica->id_tipo_practica }}</td>
+                                        <td>{{ $detallePractica->id_tipo_practica === 1 ? 'Pasantia' : ($detallePractica->id_tipo_practica === 2 ? 'Contrato de aprendizaje' : ($detallePractica->id_tipo_practica === 3 ? 'Vinculación laboral' : 'Proyecto productivo')) }}</td>                                        
                                         <td>{{ $detallePractica->finicio }}</td>
                                         <td>{{ $detallePractica->ffin }}</td>
-                                        <td>{{ $detallePractica->jornada }}</td>
-                                        <td>{{ $detallePractica->id_etapa }}</td>
+                                        <td>{{ $detallePractica->jornada === 'm' ? 'Mixta' : ($detallePractica->jornada === 'd' ? 'Diurna' : 'Nocturna') }}</td>
+                                        <td>{{ $detallePractica->id_etapa === 1 ? 'Practica' : 'Lectiva - Practica' }}</td>
                                         <td>{{ $detallePractica->cod_municipio }}</td>
-                                        <td>{{ $detallePractica->id_estado_practicante }}</td>
                                         <td>{{ $detallePractica->bitacora }}</td>
                                         <td>{{ $detallePractica->observacion }}</td>
                                         <td>{{ $detallePractica->usermod_at }}</td>
-                                        <td>{{ $detallePractica->status_at }}</td>
+                                        <td>{{ $detallePractica->status_at  === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a
@@ -101,7 +102,7 @@
                                                         class="fa fa-fw fa-edit" style="font-size:20px;color:#df8b08;"></i>
                                                 </a>
                                                 <a href=""
-                                                    onClick="updateStatus('updateStatusDetallePractica', {{ $detallePractica->id_detalle_practica }})"><i
+                                                    onClick="updateStatus('updateStatusDetePrac', {{ $detallePractica->id_detalle_practica }})"><i
                                                         class="fa fa-fw fa-trash" style="font-size:20px;color:#C14061;"></i>
                                                 </a>
                                             </div>
@@ -114,7 +115,7 @@
                     </div>
                 </div>
             </div>
-            {!! $detallePracticas->links() !!}
+
         </div>
     </div>
 @endsection
