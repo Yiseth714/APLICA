@@ -13,34 +13,34 @@
     <div class="col-md-6">
         <div class="form-group">
             <label>Código de Asignación</label>
-            {{ Form::text('id_asignacion_ambiente', $asignacion_ambiente->id_asignacion_ambiente, ['class' => 'form-control' . ($errors->has('id_asignacion_ambiente') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            {{ Form::text('id_asignacion_ambiente', $asignacion_ambientes->id_asignacion_ambiente, ['class' => 'form-control' . ($errors->has('id_asignacion_ambiente') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
             <label>Fecha de ingreso</label>
-            {{ Form::date('fingreso', $asignacion_ambiente->fingreso, ['class' => 'form-control' . ($errors->has('fingreso') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {{ Form::date('fingreso', $asignacion_ambientes->fingreso, ['class' => 'form-control' . ($errors->has('fingreso') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('fingreso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
             <label>Fecha de entrega</label>
-            {{ Form::date('fentrega', $asignacion_ambiente->fentrega, ['class' => 'form-control' . ($errors->has('fentrega') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {{ Form::date('fentrega', $asignacion_ambientes->fentrega, ['class' => 'form-control' . ($errors->has('fentrega') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('fingreso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Solicitante</label>
-            {{ Form::select('solicitante', $usuarios, $asignacion_ambiente->solicitante, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Usuario']) }}
+            {{ Form::select('solicitante', $usuarios, $asignacion_ambientes->solicitante, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Usuario']) }}
             {!! $errors->first('solicitante', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Ambiente</label>
-            {{ Form::select('id_ambiente', $ambientes, $asignacion_ambiente->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Ambiente']) }}
+            {{ Form::select('id_ambiente', $ambientes, $asignacion_ambientes->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Ambiente']) }}
             {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
@@ -53,25 +53,25 @@
     <div class="col-md-6">
         <div class="form-group">
             <label>Creado</label>
-            {{ Form::text('created_at', $asignacion_ambiente->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            {{ Form::text('created_at', $asignacion_ambientes->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
             <label>Actualizado</label>
-            {{ Form::text('updated_at', $asignacion_ambiente->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            {{ Form::text('updated_at', $asignacion_ambientes->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
             <label>Modificado</label>
-            {{ Form::text('usermod_at', $asignacion_ambiente->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            {{ Form::text('usermod_at', $asignacion_ambientes->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
             <label>Estado</label>
-            {{ Form::text('status_at', $asignacion_ambiente->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            {{ Form::text('status_at', $asignacion_ambientes->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
 </div>
