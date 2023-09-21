@@ -171,7 +171,7 @@ class DetallePracticaController extends Controller
     {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
-            Practica::where('id_detalle_practica', '=', $id)->update(array('status_at' => 'B'));
+            DetallePractica::where('id_detalle_practica', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('detalle-practica.index')->with('success', ' Se inactivo el aprendiz de manera correcta correctamente');
     }
