@@ -41,6 +41,7 @@ class DetallePracticaController extends Controller
      */
     public function detallePracticaPorFicha($id_practica)
     {
+        
         $detallePracticas = DetallePractica::where('id_practica', $id_practica)->paginate();
 
         return view('detalle-practica.index', compact('detallePracticas'))
@@ -143,18 +144,16 @@ class DetallePracticaController extends Controller
      */
     public function update(Request $request, $id_detalle_practica)
     {
-        /*  dd($request); */
+      
         request()->validate(DetallePractica::$rules);
         $detallePracticaActualizar = request()->except(['_token', '_method']);
         DetallePractica::where('id_detalle_practica', '=', $id_detalle_practica)->update($detallePracticaActualizar);
+        $id_practica = $request->id_practica;
+        
+        return Redirect::route('detallePracticaPorFicha',$id_practica);
+        
 
-        $detallePracticas = DetallePractica::where('id_practica', $request->id_practica)->paginate();
-
-
-        return view('detalle-practica.index', compact('detallePracticas'))
-            ->with('i', (request()->input('page', 1) - 1) * $detallePracticas->perPage());
     }
-
 
     /**
      * @param int $id_detalle_practica  

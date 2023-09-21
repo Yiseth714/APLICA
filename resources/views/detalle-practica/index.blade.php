@@ -31,9 +31,10 @@
                         <a href="{{ route('detalle-practica.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="right" title="Asignar practica a un aprendiz "><i
                                 class="fa fa-fw fa-file"></i></a>
-                        @if (!request()->route()->hasParameter('id_practica'))
-                            @include('general.filtros.index')
-                        @endif
+                                @if (!request()->route()->hasParameter('id_practica'))
+                                @include('general.filtros.index')
+                            @endif
+    
                     </div>
                     <h4 class="card-title"><b>FORMULARIO SEGUIMIENTO ETAPA PRACTICA</b></h4>
                     <h6 class="card-subtitle">Seguimiento etapa practica por Aprendiz</h6>
