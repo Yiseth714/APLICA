@@ -87,7 +87,7 @@
                                         <td>{{ $asistencia->hinicio }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->hfin }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->instructor }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asistencia->ambiente }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asistencia->nombre_ambiente}}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>

@@ -27,7 +27,7 @@
         <div class="form-group">
             <label>Fecha de entrega</label>
             {{ Form::date('fentrega', $asignacion_ambientes->fentrega, ['class' => 'form-control' . ($errors->has('fentrega') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('fingreso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            {!! $errors->first('fentrega', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
