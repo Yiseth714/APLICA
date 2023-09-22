@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property $hinicio
  * @property $hfin
  * @property $instructor
- * @property $ambiente
+ * @property $id_ambiente
  * @property $usermod_at
  * @property $status_at
  * @property $created_at
@@ -34,7 +34,7 @@ class Asistencia extends Model
         'hinicio' => 'required',
         'hfin' => 'required',
         'instructor' => 'required',
-        'ambiente' => 'required',
+        'id_ambiente' => 'required',
         'usermod_at' => 'required',
         'status_at' => 'required',
     ];
@@ -46,7 +46,7 @@ class Asistencia extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_asistencia', 'id_ficha_academica', 'fecha', 'hinicio', 'hfin', 'instructor', 'ambiente', 'usermod_at', 'status_at'];
+    protected $fillable = ['id_asistencia', 'id_ficha_academica', 'fecha', 'hinicio', 'hfin', 'instructor', 'id_ambiente', 'usermod_at', 'status_at'];
 
 
     /**
@@ -73,5 +73,10 @@ class Asistencia extends Model
     public function fichaAcademicaAsistencia()
     {
         return $this->belongsTo(Fichaacademica::class, 'id_ficha_academica', 'id_ficha_academica');
+    }
+
+    public function ambientes()
+    {
+        return $this->hasOne(Ambiente::class, 'id_ambiente', 'id_ambiente');
     }
 }

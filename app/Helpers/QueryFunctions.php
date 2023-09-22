@@ -148,7 +148,7 @@ class QueryFunctions
 
     public function getAmbienteAsistencias($class, $table)
     {
-        return Asistencia::select('ambiente')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+        return Asistencia::select('id_ambiente')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
 
     public function getAsistencias()

@@ -84,8 +84,8 @@
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Ambiente</label>
-            {{ Form::text('ambiente', $asistencia->ambiente, ['id' => 'id_ambiente', 'class' => 'form-control' . ($errors->has('ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            {{ Form::select('id_ambiente', $ambientes, $asistencia->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Ambiente']) }}
+            {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-3">
