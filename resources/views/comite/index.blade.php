@@ -53,7 +53,7 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Estado Comité</b></th>
                                     <th><b>Nombre Aprendiz</b></th>
                                     <th style="text-align:center;"><b>Instructor Solicitante</b></th>
@@ -64,15 +64,13 @@
                                     <th><b>Decisiones a llevar a cabo</b></th>
                                     <th><b>Apelación</b></th>
                                     <th><b>Decisión Comité</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($comites as $comite)
                                     <tr>
-                                        <td>{{ $comite->id_comite }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $comite->id_comite }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->nombre_estado }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->nombre_aprendiz }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>({{ $comite->id_motivo_citacion }})&nbsp;&nbsp;&nbsp;{{ $comite->motivocitaciones->solicitante }}
@@ -86,11 +84,8 @@
                                         <td>{{ $comite->decision }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->apelacion }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->nombre_tipo_decision }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $comite->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $comite->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
-
                                         <td>
-                                            <div style="text-align:center">
+                                            <div style="text-align:right">
                                                 <a href="{{ route('comites.show', $comite->id_comite) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

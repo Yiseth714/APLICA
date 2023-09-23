@@ -62,8 +62,7 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-
-                                    <th><b>Id Ruta Desercion</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Usuario</b></th>
                                     <th><b>Situación de riesgo</b></th>
                                     <th><b>Causa de la situación de riesgo</b></th>
@@ -71,16 +70,13 @@
                                     <th><b>Persona a quien se escaló el caso</b></th>
                                     <th><b>Acciones adelantadas</b></th>
                                     <th><b>Estado aprendiz final trimestre</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($deserciones as $desercione)
                                     <tr>
-
-                                        <td>{{ $desercione->id_desercion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $desercione->id_desercion }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->situacion_riesgo }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->causa_situacion_riesgo }}&nbsp;&nbsp;&nbsp;</td>
@@ -88,10 +84,8 @@
                                         <td>{{ $desercione->persona_recibe_caso }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->acciones_adelantadas }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->estado_aprendiz_final_trimestre }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $desercione->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $desercione->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-                                            <div style="text-align:center">
+                                            <div style="text-align:right">
                                                 <a href="{{ route('deserciones.show', $desercione->id_desercion) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

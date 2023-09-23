@@ -99,7 +99,7 @@
                                         <td>
                                             <div style="text-align:right">
                                                 <a
-                                                    href="{{ route('detalle-practica.show', $detallePractica->id_detalle_practica) }}"><i
+                                                    href="{{ route('visitas.index') }}"><i
                                                         class="fa fa-fw fa-eye" style="font-size:20px;color:#145da7;"></i>
                                                 </a>
                                                 <a

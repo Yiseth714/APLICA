@@ -53,24 +53,20 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id Area</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Nombre del Area</b></th>
                                     <th><b>Descripción</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($areas as $area)
                                     <tr>
-                                        <td>{{ $area->id_area }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $area->id_area }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $area->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $area->descripcion }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $area->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $area->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-                                            <div style="text-align:center">
+                                            <div style="text-align:right">
                                                 <a href="{{ route('areas.show', $area->id_area) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
