@@ -1,44 +1,74 @@
-<div class="box box-info padding-1">
-    <div class="box-body">
-        
-        <div class="form-group">
-            {{ Form::label('id_visita') }}
-            {{ Form::text('id_visita', $visita->id_visita, ['class' => 'form-control' . ($errors->has('id_visita') ? ' is-invalid' : ''), 'placeholder' => 'Id Visita']) }}
-            {!! $errors->first('id_visita', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('id_detalle_practica') }}
-            {{ Form::text('id_detalle_practica', $visita->id_detalle_practica, ['class' => 'form-control' . ($errors->has('id_detalle_practica') ? ' is-invalid' : ''), 'placeholder' => 'Id Detalle Practica']) }}
-            {!! $errors->first('id_detalle_practica', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('fecha') }}
-            {{ Form::text('fecha', $visita->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'Fecha']) }}
-            {!! $errors->first('fecha', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('atendido') }}
-            {{ Form::text('atendido', $visita->atendido, ['class' => 'form-control' . ($errors->has('atendido') ? ' is-invalid' : ''), 'placeholder' => 'Atendido']) }}
-            {!! $errors->first('atendido', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('observaciones') }}
-            {{ Form::text('observaciones', $visita->observaciones, ['class' => 'form-control' . ($errors->has('observaciones') ? ' is-invalid' : ''), 'placeholder' => 'Observaciones']) }}
-            {!! $errors->first('observaciones', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('usermod_at') }}
-            {{ Form::text('usermod_at', $visita->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => 'Usermod At']) }}
-            {!! $errors->first('usermod_at', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('status_at') }}
-            {{ Form::text('status_at', $visita->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => 'Status At']) }}
-            {!! $errors->first('status_at', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
+<div class="float-right">
+    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
+            class="fa fa-save"></i></button>
+    <a href="{{ route('visitas.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
+        title="Regresar"><i class="fa fa-undo"></i></a>
 
+</div>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
+<h6 class="card-subtitle">Visitas seguimiento a práctica</h6>
+<hr>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Registro</label>
+            {{ Form::text('id_visita', $visita->id_visita, ['class' => 'form-control' . ($errors->has('id_visita') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
     </div>
-    <div class="box-footer mt20">
-        <button type="submit" class="btn btn-primary">{{ __('Submit') }}</button>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Fecha Visita</label>
+            {{ Form::date('fecha', $visita->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group row">
+            <label class="control-label text-left col-md-3">Atendido por</label>
+            <div class="col-md-12">
+                {{ Form::textarea('atendido', $visita->atendido, ['class' => 'form-control' . ($errors->has('atendido') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
+                {!! $errors->first('atendido', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group row">
+            <label class="control-label text-left col-md-3">Observaciones</label>
+            <div class="col-md-12">
+                {{ Form::textarea('descripcion', $visita->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
+                {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+    </div>
+
+    <div class="card-header bg-success">
+        <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+    </div>
+    <hr>
+
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Creado</label>
+            {{ Form::text('created_at', $visita->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Actualizado</label>
+            {{ Form::text('updated_at', $visita->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Modificado</label>
+            {{ Form::text('usermod_at', $visita->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Estado</label>
+            {{ Form::text('status_at', $visita->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
     </div>
 </div>

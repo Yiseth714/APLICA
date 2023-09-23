@@ -1,57 +1,99 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ $visita->name ?? "{{ __('Show') Visita" }}
-@endsection
-
 @section('content')
-    <section class="content container-fluid">
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Seguimiento Prácticas</strong></li>
+                <li class="breadcrumb-item active"><strong>Visitas</strong></li>
+            </ol>
+        </div>
+    </div>
+    <!-- ============================================================== -->
+
+    @includeif('partials.errors')
+    <form method="POST" action="{{ route('visitas.update', $visita->id_visita) }}" role="form" enctype="multipart/form-data">
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-12">
                 <div class="card">
-                    <div class="card-header">
-                        <div class="float-left">
-                            <span class="card-title">{{ __('Show') }} Visita</span>
-                        </div>
-                        <div class="float-right">
-                            <a class="btn btn-primary" href="{{ route('visitas.index') }}"> {{ __('Back') }}</a>
-                        </div>
-                    </div>
-
                     <div class="card-body">
-                        
-                        <div class="form-group">
-                            <strong>Id Visita:</strong>
-                            {{ $visita->id_visita }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Id Detalle Practica:</strong>
-                            {{ $visita->id_detalle_practica }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Fecha:</strong>
-                            {{ $visita->fecha }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Atendido:</strong>
-                            {{ $visita->atendido }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Observaciones:</strong>
-                            {{ $visita->observaciones }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Usermod At:</strong>
-                            {{ $visita->usermod_at }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Status At:</strong>
-                            {{ $visita->status_at }}
+
+                        <div class="float-right">
+                            <a href="{{ route('visitas.index') }}" class="btn btn-circle btn-success float-right mr-2"
+                                data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                         </div>
 
+                        <h4 class="card-title"><b>FORMULARIO DE VISITAS SEGUIMIENTO A PRACTICAS</b></h4>
+                        <h6 class="card-subtitle">Visitas de control y seguimiento</h6>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Registro</label>
+                                    {{ Form::text('id_visita', $visita->id_visita, ['class' => 'form-control' . ($errors->has('id_visita') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Fecha de Visita</label>
+                                    {{ Form::date('fecha', $visita->nomfechabre, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group row">
+                                    <label class="control-label text-left col-md-3">Atendido por</label>
+                                    <div class="col-md-12">
+                                        {{ Form::textvisita('atendido', $visita->atendido, ['class' => 'form-control' . ($errors->has('atendido') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled', 'style' => 'width:100%; height:100px;']) }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group row">
+                                    <label class="control-label text-left col-md-3">Observaciones</label>
+                                    <div class="col-md-12">
+                                        {{ Form::textvisita('observaciones', $visita->observaciones, ['class' => 'form-control' . ($errors->has('observaciones') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled', 'style' => 'width:100%; height:100px;']) }}
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="card-header bg-success">
+                                <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+                            </div>
+                            <hr>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Creado</label>
+                                    {{ Form::text('created_at', $visita->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Actualizado</label>
+                                    {{ Form::text('updated_at', $visita->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Modificado</label>
+                                    {{ Form::text('usermod_at', $visita->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Estado</label>
+                                    {{ Form::text('status_at', $visita->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </form>
 @endsection

@@ -32,15 +32,17 @@ use App\Http\Controllers\TipoNovAmbienteController;
 /*Practicas */
 use App\Http\Controllers\PracticaController;
 use App\Http\Controllers\DetallePracticaController;
+use App\Http\Controllers\VisitaController;
+use App\Models\DetallePractica;
+use App\Models\Practica;
+
 
 /*Comites */
 use App\Http\Controllers\ComiteController;
 use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\DesercioneController;
 use App\Http\Controllers\MotivocitacioneController;
-use App\Models\DetallePractica;
-use App\Models\Practica;
-use App\Models\Visita;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -154,15 +156,11 @@ Route::get('agendas/{id_agenda}/edit', [AgendaController::class, 'edit'])->middl
 
 // Rutas relacionadas al modulo de seguimieno a paractica
 Route::resource('practicas', PracticaController::class)->middleware('auth');
+Route::resource('visitas', VisitaController::class)->middleware('auth');
+Route::resource('detalle-practica', DetallePracticaController::class)->middleware('auth');
 
 Route::get('crear', [PracticaController::class, 'create'])->name('practica.create');
 Route::get('index', [PracticaController::class, 'index'])->name('practica.index');
-
-Route::resource('detalle-practica', DetallePracticaController::class)->middleware('auth');
 Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::class, 'detallePracticaPorFicha'])->name('detallePracticaPorFicha');
-Route::resource('visitas', Visita::class)->middleware('auth');
 
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
