@@ -36,6 +36,7 @@ class Comite extends Model
     static $rules = [
         'id_comite' => 'required',
         'finicio' => 'required',
+        'hora' => 'required',
         'nombre_aprendiz' => 'required',
         // 'descargos' => 'required',
         'reglamento' => 'required',
@@ -55,7 +56,7 @@ class Comite extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_comite', 'nombre_aprendiz', 'finicio', 'reglamento', 'descargos', 'id_tipo_decision', 'decision', 'apelacion', 'id_estado_comite', 'id_motivo_citacion', 'usermod_at', 'status_at'];
+    protected $fillable = ['id_comite', 'hora', 'nombre_aprendiz', 'finicio', 'reglamento', 'descargos', 'id_tipo_decision', 'decision', 'apelacion', 'id_estado_comite', 'id_motivo_citacion', 'usermod_at', 'status_at'];
 
 
     /**

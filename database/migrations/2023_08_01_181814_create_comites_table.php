@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('id_comite');
             $table->string('nombre_aprendiz',100);
             $table->date('finicio');
+            $table->char('hora',5);
             $table->longText('descargos');
             $table->longText('reglamento');
             $table->integer('id_tipo_decision');
