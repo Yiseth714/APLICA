@@ -10,10 +10,11 @@
     <meta name="description" content="SENNOVA - Aplica Pro">
     <meta name="author" content="Centro de Automatización Industrial">
     <meta name="csrf-token" content="{{ csrf_token() }}" />
+    
+    <title>SENNOVA - Aplica Pro</title>
+    
     <!-- Favicon icon -->
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/favicon.png') }}">
-    <title>SENNOVA - Aplica Pro</title>
-    @vite(['resources/sass/app.scss'])
     <!-- Bootstrap Core CSS -->
     <link href="{{ asset('assets/plugins/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
     <!-- Calendar CSS -->
@@ -28,7 +29,6 @@
     <link href="{{ asset('assets/plugins/chartist-js/dist/chartist.min.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/plugins/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/plugins/dropify/dist/css/dropify.min.css') }}" rel="stylesheet">
-    
     <!-- Custom CSS -->
     <link href="{{ asset('resources/css/style.css') }}" rel="stylesheet">
     <!-- You can change the theme colors from here -->
