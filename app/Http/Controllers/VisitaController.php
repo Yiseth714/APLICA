@@ -3,7 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\Visita;
+use App\Models\RepositorySql as Sql;
+use App\Helpers\QueryFunctions;
+use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Http\Debug_Structure as st;
+
 
 /**
  * Class VisitaController
@@ -11,6 +17,13 @@ use Illuminate\Http\Request;
  */
 class VisitaController extends Controller
 {
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -18,10 +31,29 @@ class VisitaController extends Controller
      */
     public function index()
     {
-        $visitas = Visita::paginate();
+        $class = Visita::class;
+        $table = 'visitas';
+        $userModAtList = $this->queryFunctions->getUsermodAt($class, $table);
 
-        return view('visita.index', compact('visitas'))
-            ->with('i', (request()->input('page', 1) - 1) * $visitas->perPage());
+        $visitasList    = $this->queryFunctions->getVisitas();
+        $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $atendido    = isset($_GET['atendido']) ? $_GET['atendido'] : '';
+
+        $visitas = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($atendido, function ($query) use ($atendido) {
+                return $query->orWhere('atendido', 'LIKE', '%' . $atendido . '%');
+            })
+            ->where('status_at', 'A')
+            ->paginate();
+
+
+        return view('visita.index', compact('visitas', 'userModAtList', 'visitasList'))->with('i', (request()->input('page', 1) - 1) * $visitas->perPage());
     }
 
     /**
@@ -31,7 +63,12 @@ class VisitaController extends Controller
      */
     public function create()
     {
+        $titulo = '';
         $visita = new Visita();
+        $visita->id_visita = Sql::getMaxId('visitas', 'id_visita');
+        $visita->usermod_at = Auth::user()->id_usuario;
+        $visita->updated_at = date('Y-m-d h:i:s');
+        $visita->status_at = 'A';
         return view('visita.create', compact('visita'));
     }
 
@@ -44,36 +81,33 @@ class VisitaController extends Controller
     public function store(Request $request)
     {
         request()->validate(Visita::$rules);
-
         $visita = Visita::create($request->all());
-
-        return redirect()->route('visitas.index')
-            ->with('success', 'Visita created successfully.');
+        return redirect()->route('visitas.index')->with('success', 'Visita creada correctamente.');
     }
 
     /**
      * Display the specified resource.
      *
-     * @param  int $id
+     * @param  int $id_visita
      * @return \Illuminate\Http\Response
      */
-    public function show($id)
+    public function show($id_visita)
     {
-        $visita = Visita::find($id);
-
+        // st::rlog($id_visita);
+        $visita = Visita::where('id_visita', '=', $id_visita)->firstOrFail();
         return view('visita.show', compact('visita'));
     }
 
     /**
      * Show the form for editing the specified resource.
      *
-     * @param  int $id
+     * @param  int $id_visita
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit($id_visita)
     {
-        $visita = Visita::find($id);
-
+        $titulo = '';
+        $visita = Visita::where('id_visita', '=', $id_visita)->firstOrFail();
         return view('visita.edit', compact('visita'));
     }
 
@@ -84,26 +118,35 @@ class VisitaController extends Controller
      * @param  Visita $visita
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, Visita $visita)
+    public function update(Request $request, $id_visita)
     {
         request()->validate(Visita::$rules);
+        request()->usermod_at = Auth::user()->id_usuario;
+        request()->updated_at = date('Y-m-d h:i:s');
 
-        $visita->update($request->all());
-
-        return redirect()->route('visitas.index')
-            ->with('success', 'Visita updated successfully');
+        $datosForm = request()->except(['_token', '_method']);
+        Visita::where('id_visita', '=', $id_visita)->update($datosForm);
+        return redirect()->route('visitas.index')->with('success', 'Visita actualizada correctamente');
     }
 
     /**
-     * @param int $id
+     * @param int $id_visita
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
-    public function destroy($id)
+    public function destroy($id_visita)
     {
-        $visita = Visita::find($id)->delete();
+        //$visita = Visita::where('id_visita', $id_visita)->delete();
+        Visita::where('id_visita', '=', $id_visita)->update(array('status_at' => 'B'));
+        return redirect()->route('visitas.index')->with('success', 'Visita deleted successfully');
+    }
 
-        return redirect()->route('visitas.index')
-            ->with('success', 'Visita deleted successfully');
+    public function updateStatus()
+    {
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            Visita::where('id_visita', '=', $id)->update(array('status_at' => 'B'));
+        }
+        return redirect()->route('visitas.index')->with('success', 'Visita inactiva correctamente');
     }
 }

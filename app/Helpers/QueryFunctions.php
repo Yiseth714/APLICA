@@ -25,6 +25,7 @@ use App\Models\AsignacionAmbiente;
 use App\Models\Motivocitacione;
 use App\Models\Practica;
 use App\Models\TipoNovAmbiente;
+use App\Models\Visita;
 use Illuminate\Support\Facades\DB;
 
 class QueryFunctions
@@ -74,6 +75,11 @@ class QueryFunctions
     public function getAreas()
     {
         return Area::all();
+    }
+
+    public function getVisitas()
+    {
+        return Visita::all();
     }
 
     public function getTiponovedades()

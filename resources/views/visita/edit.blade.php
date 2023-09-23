@@ -1,31 +1,32 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ __('Update') }} Visita
-@endsection
+@php
+    $titulo = "EDITAR VISITA"
+@endphp
 
 @section('content')
-    <section class="content container-fluid">
-        <div class="">
-            <div class="col-md-12">
+<!-- ============================================================== -->
+<!-- Bread crumb and right sidebar toggle -->
+<!-- ============================================================== -->
+<div class="row page-titles">
+    <div class="col-md-12 align-self-center">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+            <li class="breadcrumb-item"><strong>Seguimiento Prácticas</strong></li>
+            <li class="breadcrumb-item active"><strong>Visitas</strong></li>
+        </ol>
+    </div>
+</div>
+<!-- ============================================================== -->
 
-                @includeif('partials.errors')
-
-                <div class="card card-default">
-                    <div class="card-header">
-                        <span class="card-title">{{ __('Update') }} Visita</span>
-                    </div>
-                    <div class="card-body">
-                        <form method="POST" action="{{ route('visitas.update', $visita->id) }}"  role="form" enctype="multipart/form-data">
-                            {{ method_field('PATCH') }}
-                            @csrf
-
-                            @include('visita.form')
-
-                        </form>
-                    </div>
+        @includeif('partials.errors')
+        <form method="POST" action="{{ route('visitas.update', $visita->id_visita) }}"  role="form" enctype="multipart/form-data">
+            <div class="card ">
+                <div class="card-body">
+                    @csrf
+                    {{ method_field('PATCH') }}
+                    @include('visita.form')
                 </div>
             </div>
-        </div>
-    </section>
+        </form>
 @endsection
