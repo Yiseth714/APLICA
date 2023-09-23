@@ -23,12 +23,12 @@ $(document).ready(function() {
                 dataType: 'json',
                 success:function(data){
                     let events = [];
-                    if(!!data.result){
+                    if(!!data.result[0]){
                         $.map(data.result, function(r){
                             events.push({
-                                title: r.nombre_actividad,
-                                start: r.finicio,
-                                end: r.ffin,
+                                title: `${r.id_comite_comite} - ${r.nombre_aprendiz_comite}`,
+                                start: r.fecha,
+                                // end: r.ffin,
                                 className: r.className,
                             });
                         });

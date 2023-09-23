@@ -72,7 +72,6 @@ class AgendaController extends Controller
             ->with('i', (request()->input('page', 1) - 1) * $agendas->perPage());
     }
 
-
     public function returnDataCaledar()
     {
         $date = date("Y-m-d H:i:s");
@@ -88,7 +87,6 @@ class AgendaController extends Controller
         return view('agenda.calendar');
     }
 
-
     /**
      * Show the form for creating a new resource.
      *
@@ -103,7 +101,7 @@ class AgendaController extends Controller
         $agenda->usermod_at = Auth::user()->id_usuario;
         $agenda->status_at = 'A';
         $agenda->updated_at = date('Y-m-d h:i:s');
-        $agenda->fecha = $date_su;
+        // $agenda->fecha = $date_su;
         $comites = Comite::pluck('id_comite', 'id_comite');
         $comitesConAgendas = Agenda::distinct()->pluck('id_comite');
         // Obtén los id_comite disponibles (los que no tienen agendas asociadas)
@@ -115,7 +113,7 @@ class AgendaController extends Controller
         // Asigna el id_comite al modelo de agenda
         $agenda->id_comite = $comite->id_comite;
         // Asigna la fecha del comité al modelo de agenda
-        $agenda->fecha = $comite->finicio;
+        $agenda->fecha = $comite->data_su;
 
         return view('agenda.create', compact('agenda', 'comites', 'date_su', 'comitesConAgendas', 'comitesDisponibles'));
     }

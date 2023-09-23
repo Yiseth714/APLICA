@@ -98,4 +98,12 @@ class RepositorySql extends Model{
         ->delete();
     }
 
+    static function getDataCalendarModel(){
+        return $respose = DB::table('agendas')
+                        ->where('agendas.status_at', 'A')
+                        ->join('comites', 'agendas.id_comite', '=', 'comites.id_comite')
+                        ->select('agendas.fecha', 'comites.nombre_aprendiz as nombre_aprendiz_comite', 'comites.id_comite as id_comite_comite')
+                        ->get();
+    }
+
 }
