@@ -89,7 +89,6 @@ Route::post('updateStatusAmbi', [AmbienteController::class, 'updateStatus']);
 Route::post('updateStatusCate', [CategoriaController::class, 'updateStatus']);
 Route::post('updateStatusPrac', [PracticaController::class, 'updateStatus']);
 Route::post('updateStatusDetePrac', [DetallePracticaController::class, 'updateStatus']);
-
 Route::post('updateStatusDese', [DesercioneController::class, 'updateStatus']);
 Route::post('updateStatusTnovAmbi', [TipoNovAmbienteController::class, 'updateStatus']);
 Route::post('updateStatusMoci', [MotivocitacioneController::class, 'updateStatus']);

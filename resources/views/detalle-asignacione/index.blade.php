@@ -34,44 +34,39 @@
                             <table class="table table-striped table-hover">
                                 <thead class="thead">
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Detalle Asignacion</th>
+                                        <th style="text-align:center;"><b>Id</b></th>
 										<th>Id Asignacion Ambiente</th>
 										<th>Id Numero Placa</th>
 										<th>Verificacion</th>
 										<th>Id Tipo Novedad</th>
 										<th>Novedad</th>
 										<th>Solucionado</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
-
-                                        <th></th>
+                                        <th style="text-align:right;"><b>Acciones</b></th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($detalleAsignaciones as $detalleAsignacione)
                                         <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $detalleAsignacione->id_detalle_asignacion }}</td>
+											<td style="text-align:center;">{{ $detalleAsignacione->id_detalle_asignacion }}</td>
 											<td>{{ $detalleAsignacione->id_asignacion_ambiente }}</td>
 											<td>{{ $detalleAsignacione->id_numero_placa }}</td>
 											<td>{{ $detalleAsignacione->verificacion }}</td>
 											<td>{{ $detalleAsignacione->id_tipo_novedad }}</td>
 											<td>{{ $detalleAsignacione->novedad }}</td>
 											<td>{{ $detalleAsignacione->solucionado }}</td>
-											<td>{{ $detalleAsignacione->usermod_at }}</td>
-											<td>{{ $detalleAsignacione->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
-
                                             <td>
-                                                <form action="{{ route('detalle-asignaciones.destroy',$detalleAsignacione->id) }}" method="POST">
-                                                    <a class="btn btn-sm btn-primary " href="{{ route('detalle-asignaciones.show',$detalleAsignacione->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
-                                                    <a class="btn btn-sm btn-success" href="{{ route('detalle-asignaciones.edit',$detalleAsignacione->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
-                                                </form>
+                                                <div style="text-align:right">
+                                                    <a href="{{ route('detalle-asignaciones.show', $detalleAsignacione->id_detalle_asignacion) }}"><i
+                                                            class="fa fa-fw fa-eye"
+                                                            style="font-size:20px;color:#145da7;"></i></a>
+                                                    <a href="{{ route('detalle-asignaciones.edit', $detalleAsignacione->id_detalle_asignacion) }}"><i
+                                                            class="fa fa-fw fa-edit"
+                                                            style="font-size:20px;color:#df8b08;"></i></a>
+                                                    <a href=""
+                                                        onClick=""><i
+                                                            class="fa fa-fw fa-trash"
+                                                            style="font-size:20px;color:#C14061;"></i></a>
+                                                </div>
                                             </td>
                                         </tr>
                                     @endforeach

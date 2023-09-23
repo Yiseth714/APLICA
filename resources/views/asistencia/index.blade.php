@@ -66,32 +66,28 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id Asistencia</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Ficha Académica</b></th>
                                     <th><b>Fecha</b></th>
                                     <th><b>Hora Inicio</b></th>
                                     <th><b>Hora Fin</b></th>
                                     <th><b>Instructor</b></th>
                                     <th><b>Ambiente</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($asistencias as $asistencia)
                                     <tr>
-                                        <td>{{ $asistencia->id_asistencia }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $asistencia->id_asistencia }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->fecha }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->hinicio }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->hfin }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->instructor }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->nombre_ambiente}}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asistencia->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asistencia->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-                                             <div style="text-align:center">
+                                             <div style="text-align:right">
                                                 <a href="{{ route('asistencias.show', $asistencia->id_asistencia) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

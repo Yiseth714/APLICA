@@ -53,22 +53,18 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id Categoría</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Categoría</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($categorias as $categoria)
                                     <tr>
-                                        <td>{{ $categoria->id_categoria }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $categoria->id_categoria }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $categoria->nombre }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $categoria->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $categoria->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-                                            <div style="text-align:center">
+                                            <div style="text-align:right">
                                                 <a href="{{ route('categorias.show', $categoria->id_categoria) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

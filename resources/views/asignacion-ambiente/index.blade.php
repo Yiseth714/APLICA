@@ -54,29 +54,24 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Código de asignación</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Fecha de ingreso</b></th>
                                     <th><b>Fecha de entrega</b></th>
                                     <th><b>Solicitante</b></th>
                                     <th><b>Ambiente</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($asignacion_ambientes as $asignacion_ambiente)
                                     <tr>
-                                        <td>{{ $asignacion_ambiente->id_asignacion_ambiente }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $asignacion_ambiente->id_asignacion_ambiente }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->fingreso }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->fentrega }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->solicitante }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->ambiente->nombre }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asignacion_ambiente->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asignacion_ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-
-                                            <div style="text-align:center">
+                                            <div style="text-align:right">
                                                 <a
                                                     href="{{ route('asignacion_ambientes.show', $asignacion_ambiente->id_asignacion_ambiente) }}"><i
                                                         class="fa fa-fw fa-eye"
