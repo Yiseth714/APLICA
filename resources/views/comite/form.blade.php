@@ -38,11 +38,25 @@
             {!! $errors->first('id_motivo_citacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-3">
         <div class="form-group">
             <label>Fecha Inicio</label>
             {{ Form::date('finicio', $comite->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('finicio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="form-group">
+            <label class="control-label">Hora Inicio</label>
+            {{ Form::text('hora', $comite->hora, ['class' => 'form-control' . ($errors->has('hora') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('hora', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Decisión Comité</label>
+            {{ Form::select('id_tipo_decision', $tipodecisiones, $comite->id_tipo_decision, ['class' => 'form-control' . ($errors->has('id_tipo_decision') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_tipo_decision', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-12">
@@ -81,14 +95,7 @@
             </div>
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            <label>Decisión Comité</label>
-            {{ Form::select('id_tipo_decision', $tipodecisiones, $comite->id_tipo_decision, ['class' => 'form-control' . ($errors->has('id_tipo_decision') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_tipo_decision', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-        </div>
-    </div>
-    
+        
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>

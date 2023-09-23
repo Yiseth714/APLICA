@@ -166,6 +166,7 @@ class ComiteController extends Controller
         $agenda->status_at = 'A';
         $agenda->id_comite = $comite->id_comite;
         $agenda->fecha = $comite->finicio;
+        $agenda->hora = $comite->hora;
         $agenda->save();
 
         return redirect()->route('comites.index')

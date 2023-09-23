@@ -114,6 +114,7 @@ class AgendaController extends Controller
         $agenda->id_comite = $comite->id_comite;
         // Asigna la fecha del comité al modelo de agenda
         $agenda->fecha = $comite->data_su;
+        $agenda->hora = $comite->hora;
 
         return view('agenda.create', compact('agenda', 'comites', 'date_su', 'comitesConAgendas', 'comitesDisponibles'));
     }

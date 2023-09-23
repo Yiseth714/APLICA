@@ -58,6 +58,7 @@
                                     <th><b>Nombre Aprendiz</b></th>
                                     <th style="text-align:center;"><b>Instructor Solicitante</b></th>
                                     <th><b>Fecha Inicio</b></th>
+                                    <th><b>Hora Inicio</b></th>
                                     <th><b>Reglamento</b></th>
                                     <th><b>Descargos</b></th>
                                     <th><b>Decisiones a llevar a cabo</b></th>
@@ -79,6 +80,7 @@
                                             {{ $comite->motivocitaciones->solicitanteUsuario->apellido }}&nbsp;&nbsp;&nbsp;
                                         </td>
                                         <td>{{ $comite->finicio }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->hora }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->reglamento }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->descargos }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->decision }}&nbsp;&nbsp;&nbsp;</td>
