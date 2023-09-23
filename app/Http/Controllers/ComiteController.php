@@ -110,6 +110,14 @@ class ComiteController extends Controller
             ->with('i', (request()->input('page', 1) - 1) * $comites->perPage());
     }
 
+    public function returnDataCaledar()
+    {
+        $date = date("Y-m-d H:i:s");
+        $date2 = date('Y-m-d H:i:s', strtotime($date . ' +1 day'));
+        $datos_calendar = Sql::getDataCalendarModel();
+        $data_res['result'] = $datos_calendar;
+        echo json_encode($data_res);
+    }
     /**
      * Show the form for creating a new resource.
      *
@@ -119,10 +127,12 @@ class ComiteController extends Controller
     {
         $titulo = '';
         $comite = new Comite();
+        // dd($comite);
         $comite->id_comite = Sql::getMaxId('comites', 'id_comite');
         $comite->usermod_at = Auth::user()->id_usuario;
         $comite->updated_at = date('Y-m-d h:i:s');
         $comite->status_at = 'A';
+        $comite->finicio = $date_su = $request->route('date');
         $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
         $decisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
         $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
@@ -157,7 +167,7 @@ class ComiteController extends Controller
         $agenda->id_comite = $comite->id_comite;
         $agenda->fecha = $comite->finicio;
         $agenda->save();
-        
+
         return redirect()->route('comites.index')
             ->with('success', 'Comite creado correctamente.');
     }
@@ -177,7 +187,7 @@ class ComiteController extends Controller
             ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
             ->where('motivocitaciones.status_at', 'A')
             ->pluck('solicitante_nombre', 'id_motivo_citacion');
-            
+
         return view('comite.show', compact('comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones'));
     }
 

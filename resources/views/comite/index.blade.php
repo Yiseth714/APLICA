@@ -55,6 +55,7 @@
                                 <tr>
                                     <th><b>Id</b></th>
                                     <th><b>Estado Comité</b></th>
+                                    <th><b>Nombre Aprendiz</b></th>
                                     <th style="text-align:center;"><b>Instructor Solicitante</b></th>
                                     <th><b>Fecha Inicio</b></th>
                                     <th><b>Reglamento</b></th>
@@ -72,6 +73,7 @@
                                     <tr>
                                         <td>{{ $comite->id_comite }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->nombre_estado }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->nombre_aprendiz }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>({{ $comite->id_motivo_citacion }})&nbsp;&nbsp;&nbsp;{{ $comite->motivocitaciones->solicitante }}
                                             - {{ $comite->motivocitaciones->solicitanteUsuario->nombre }} -
                                             {{ $comite->motivocitaciones->solicitanteUsuario->apellido }}&nbsp;&nbsp;&nbsp;

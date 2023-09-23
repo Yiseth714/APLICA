@@ -26,6 +26,13 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
+            <label>Nombre Aprendiz</label>
+            {{ Form::text('nombre_aprendiz', $comite->nombre_aprendiz, ['class' => 'form-control' . ($errors->has('nombre_aprendiz') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('nombre_aprendiz', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
             <label>Instructor Solicitante</label>
             {{ Form::select('id_motivo_citacion', $motivocitaciones, $comite->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_motivo_citacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
