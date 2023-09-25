@@ -47,35 +47,25 @@
                             <table class="table table-striped table-hover">
                                 <thead class="thead">
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Plan Mejoramiento</th>
-										<th>Id Comite</th>
+										<th style="text-align:center;">Id</th>
+										<th>Comite</th>
 										<th>Actividad</th>
 										<th>Fecha Entrega</th>
 										<th>Responsable</th>
 										<th>Evidencia</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
-
-                                        <th></th>
+                                        <th style="text-align:right;">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($planmejoramientos as $planmejoramiento)
                                         <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $planmejoramiento->id_plan_mejoramiento }}</td>
+											<td style="text-align:center;">{{ $planmejoramiento->id_plan_mejoramiento }}</td>
 											<td>{{ $planmejoramiento->id_comite }}</td>
 											<td>{{ $planmejoramiento->actividad }}</td>
 											<td>{{ $planmejoramiento->fecha_entrega }}</td>
 											<td>{{ $planmejoramiento->responsable }}</td>
 											<td>{{ $planmejoramiento->evidencia }}</td>
-											<td>{{ $planmejoramiento->usermod_at }}</td>
-											<td>{{ $planmejoramiento->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
-
-                                            <td>
+                                            <td style="text-align:right;">
                                                 <form action="{{ route('planmejoramientos.destroy',$planmejoramiento->id) }}" method="POST">
                                                     <a class="btn btn-sm btn-primary " href="{{ route('planmejoramientos.show',$planmejoramiento->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
                                                     <a class="btn btn-sm btn-success" href="{{ route('planmejoramientos.edit',$planmejoramiento->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>

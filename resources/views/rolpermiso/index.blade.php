@@ -53,24 +53,20 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Rol</b></th>
                                     <th><b>Permiso</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($rolpermisos as $rolpermiso)
                                     <tr>
-                                        <td>{{ $rolpermiso->id }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $rolpermiso->id }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $rolpermiso->role->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $rolpermiso->permiso->nombre }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $rolpermiso->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $rolpermiso->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-                                             <div style="text-align:center">
+                                             <div style="text-align:right;">
                                                 <a href="{{ route('rolpermisos.show', $rolpermiso->id) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

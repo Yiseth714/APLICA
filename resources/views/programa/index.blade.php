@@ -53,26 +53,22 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Area</b></th>
                                     <th><b>Programa</b></th>
                                     <th><b>Coordinador</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($programas as $programa)
                                     <tr>
-                                        <td>{{ $programa->id_programa }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $programa->id_programa }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $programa->area->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $programa->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $programa->coordinador }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $programa->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $programa->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-                                             <div style="text-align:center">
+                                             <div style="text-align:right;">
                                                 <a href="{{ route('programas.show', $programa->id_programa) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

@@ -54,22 +54,18 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Tipo de novedad</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($tipo_nov_ambientes as $tipo_nov_ambiente)
                                     <tr>
-                                        <td>{{ $tipo_nov_ambiente->id_tipo_novedad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $tipo_nov_ambiente->id_tipo_novedad }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $tipo_nov_ambiente->nombre }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $tipo_nov_ambiente->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $tipo_nov_ambiente->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-                                            <div style="text-align:center">
+                                            <div style="text-align:right;">
                                                 <a
                                                     href="{{ route('tipo_nov_ambientes.show', $tipo_nov_ambiente->id_tipo_novedad) }}"><i
                                                         class="fa fa-fw fa-eye"

@@ -34,33 +34,23 @@
                             <table class="table table-striped table-hover">
                                 <thead class="thead">
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Traza Comite</th>
-										<th>Id Comite</th>
+										<th style="text-align:center;">Id</th>
+										<th>Comite</th>
 										<th>Fecha</th>
-										<th>Id Estado Comite</th>
+										<th>Estado Comite</th>
 										<th>Responsable</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
-
-                                        <th></th>
+                                        <th style="text-align:right;">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($trazacomites as $trazacomite)
                                         <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $trazacomite->id_traza_comite }}</td>
+											<td style="text-align:center;">{{ $trazacomite->id_traza_comite }}</td>
 											<td>{{ $trazacomite->id_comite }}</td>
 											<td>{{ $trazacomite->fecha }}</td>
 											<td>{{ $trazacomite->id_estado_comite }}</td>
 											<td>{{ $trazacomite->responsable }}</td>
-											<td>{{ $trazacomite->usermod_at }}</td>
-											<td>{{ $trazacomite->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
-
-                                            <td>
+                                            <td style="text-align:right;">
                                                 <form action="{{ route('trazacomites.destroy',$trazacomite->id) }}" method="POST">
                                                     <a class="btn btn-sm btn-primary " href="{{ route('trazacomites.show',$trazacomite->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
                                                     <a class="btn btn-sm btn-success" href="{{ route('trazacomites.edit',$trazacomite->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>

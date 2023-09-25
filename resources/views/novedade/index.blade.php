@@ -55,21 +55,19 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Tipo Novedad</b></th>
                                     <th><b>Categoria</b></th>
                                     <th><b>Ficha</b></th>
                                     <th><b>Asistencia</b></th>
                                     <th><b>Usuario</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($novedades as $novedade)
                                     <tr>
-                                        <td>{{ $novedade->id_novedad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $novedade->id_novedad }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $novedade->tiponovedade->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             @switch($novedade->categoria)
@@ -96,10 +94,8 @@
                                         <td>{{ $novedade->asistencia->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $novedade->asistencia->fecha }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $novedade->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $novedade->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $novedade->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-                                             <div style="text-align:center">
+                                             <div style="text-align:right;">
                                                 <a href="{{ route('novedades.show', $novedade->id_novedad) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

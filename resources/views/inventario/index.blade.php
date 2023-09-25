@@ -53,28 +53,24 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Número de placa</b></th>
+                                    <th style="text-align:center;"><b>Número de placa</b></th>
                                     <th><b>Nombre</b></th>
                                     <th><b>Descripción</b></th>
                                     <th><b>Categoria</b></th>
                                     <th><b>Ambiente</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($inventarios as $inventario)
                                     <tr>
-                                        <td>{{ $inventario->id_numero_placa }}</td>
+                                        <td style="text-align:center;">{{ $inventario->id_numero_placa }}</td>
                                         <td>{{ $inventario->nombre }}</td>
                                         <td>{{ $inventario->descripcion }}</td>
                                         <td>{{ $inventario ->categoria->nombre}}</td>
                                         <td>{{ $inventario->ambiente->nombre }}</td>
-                                        <td>{{ $inventario->usermod_at }}</td>
-                                        <td>{{ $inventario->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
                                         <td>
-                                            <div style="text-align:center">
+                                            <div style="text-align:right;">
                                                 <a href="{{ route('inventarios.show', $inventario->id_numero_placa) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

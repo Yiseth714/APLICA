@@ -49,27 +49,22 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id Práctica</b></th>
-                                    <th><b>Id Ficha Académica</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
+                                    <th><b>Ficha Académica</b></th>
                                     <th><b>Responsable</b></th>
                                     <th><b>Observación</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($practicas as $practica)
                                     <tr>
-                                        <td>{{ $practica->id_practica }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $practica->id_practica }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $practica->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $practica->responsable }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $practica->observacion }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $practica->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $practica->status_at }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-
-                                            <div style="text-align:center">
+                                            <div style="text-align:right;">
                                                 <a href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
