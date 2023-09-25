@@ -17,7 +17,7 @@ return new class extends Migration
             
             $table->engine="InnoDB";
             $table->integer('id_documento');
-            $table->integer('id_usuario');
+            $table->string('id_usuario',20);
             $table->char('origen', 3);
             $table->string('nombre',100);
             $table->string('url',255);

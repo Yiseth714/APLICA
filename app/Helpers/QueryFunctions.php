@@ -122,6 +122,11 @@ class QueryFunctions
         return Grupo::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
 
+    public function getUsuarios()
+    {
+        return Usuario::all();
+    }
+
     public function getUsuariosGrupos($class, $table)
     {
         return Grupo::select('id_usuario')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
