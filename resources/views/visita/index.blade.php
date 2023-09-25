@@ -55,6 +55,7 @@
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Fecha Visita</b></th>
+                                    <th><b>Practicante</b></th>
                                     <th><b>Atendido por</b></th>
                                     <th><b>Observaciones</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
@@ -65,6 +66,7 @@
                                     <tr>
                                         <td style="text-align:center;">{{ $visita->id_visita }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $visita->fecha }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $visita->usuario->id_usuario }} - {{ $visita->usuario->nombre }} {{ $visita->usuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $visita->atendido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $visita->observaciones }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>

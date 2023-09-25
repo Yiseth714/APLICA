@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Visita;
+use App\Models\Usuario;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
@@ -34,6 +35,7 @@ class VisitaController extends Controller
         $class = Visita::class;
         $table = 'visitas';
         $userModAtList = $this->queryFunctions->getUsermodAt($class, $table);
+        $usuarioList = $this->queryFunctions->getUsuarios();
 
         $visitasList    = $this->queryFunctions->getVisitas();
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
@@ -53,7 +55,7 @@ class VisitaController extends Controller
             ->paginate();
 
 
-        return view('visita.index', compact('visitas', 'userModAtList', 'visitasList'))->with('i', (request()->input('page', 1) - 1) * $visitas->perPage());
+        return view('visita.index', compact('visitas', 'userModAtList', 'visitasList', 'usuarioList'))->with('i', (request()->input('page', 1) - 1) * $visitas->perPage());
     }
 
     /**
@@ -95,7 +97,10 @@ class VisitaController extends Controller
     {
         // st::rlog($id_visita);
         $visita = Visita::where('id_visita', '=', $id_visita)->firstOrFail();
-        return view('visita.show', compact('visita'));
+        $usuario_visitas   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+        ->pluck('nombre_completo', 'id_usuario');
+
+        return view('visita.show', compact('visita', 'usuario_visitas'));
     }
 
     /**
@@ -108,7 +113,10 @@ class VisitaController extends Controller
     {
         $titulo = '';
         $visita = Visita::where('id_visita', '=', $id_visita)->firstOrFail();
-        return view('visita.edit', compact('visita'));
+        $usuario_visitas   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+        ->pluck('nombre_completo', 'id_usuario');
+
+        return view('visita.edit', compact('visita', 'usuario_visitas'));
     }
 
     /**
@@ -148,5 +156,42 @@ class VisitaController extends Controller
             Visita::where('id_visita', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('visitas.index')->with('success', 'Visita inactiva correctamente');
+    }
+
+    public function getUsuariosSelect2(Request $request)
+    {
+        $search = $request->input('q');
+        $data = Usuario::where('id_usuario', 'LIKE', '%' . $search . '%')
+
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('nombre', 'LIKE', '%' . $search . '%');
+            })
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('apellido', 'LIKE', '%' . $search . '%');
+            })
+
+            ->paginate(20);
+
+        // $data = Usuario::where('nombre', 'LIKE', '%' . $search . '%')->get();
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json($results);
+    }
+
+    public function getUsuarioSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Usuario::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
+
     }
 }

@@ -16,7 +16,7 @@ return new class extends Migration
 
             $table->engine = "InnoDB";
             $table->integer('id_visita');
-            $table->integer('id_detalle_practica');
+            $table->string('id_usuario', 20);
             $table->date('fecha');
             $table->string('atendido',150);
             $table->string('observaciones',1000);

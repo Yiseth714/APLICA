@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 25-09-2023 a las 15:30:51
+-- Tiempo de generación: 25-09-2023 a las 23:28:33
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.2.4
 
@@ -31,7 +31,7 @@ CREATE TABLE `agendas` (
   `id_agenda` int(11) NOT NULL,
   `id_comite` int(11) NOT NULL,
   `fecha` date NOT NULL,
-  `hora` char(255) NOT NULL,
+  `hora` char(255) DEFAULT NULL,
   `usermod_at` int(11) NOT NULL,
   `status_at` char(1) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -227,12 +227,14 @@ INSERT INTO `categorias` (`id_categoria`, `nombre`, `usermod_at`, `status_at`, `
 
 CREATE TABLE `comites` (
   `id_comite` int(11) NOT NULL,
+  `nombre_aprendiz` varchar(100) NOT NULL,
   `finicio` date NOT NULL,
-  `ffin` date NOT NULL,
-  `descargos` longtext NOT NULL,
+  `hora` char(5) NOT NULL,
+  `descargos` longtext DEFAULT NULL,
+  `reglamento` longtext NOT NULL,
   `id_tipo_decision` int(11) NOT NULL,
-  `decision` varchar(2000) NOT NULL,
-  `apelacion` varchar(2000) NOT NULL,
+  `decision` varchar(2000) DEFAULT NULL,
+  `apelacion` varchar(2000) DEFAULT NULL,
   `id_estado_comite` int(11) NOT NULL,
   `id_motivo_citacion` int(11) NOT NULL,
   `usermod_at` int(11) NOT NULL,
@@ -380,6 +382,19 @@ CREATE TABLE `estadocomites` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+--
+-- Volcado de datos para la tabla `estadocomites`
+--
+
+INSERT INTO `estadocomites` (`id_estado_comite`, `nombre`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+(1, 'Agendado', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
+(2, 'Notificado', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
+(3, 'Ejecutado', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
+(4, 'Revisado', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
+(5, 'Aprobado', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
+(6, 'Publicado', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
+(7, 'En Apelación', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55');
 
 -- --------------------------------------------------------
 
@@ -12428,7 +12443,6 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 CREATE TABLE `motivocitaciones` (
   `id_motivo_citacion` int(11) NOT NULL,
   `es_falta` char(1) NOT NULL,
-  `reglamento` varchar(200) NOT NULL,
   `solicitante` int(11) NOT NULL,
   `justificacion` varchar(2000) NOT NULL,
   `prioridad` char(1) NOT NULL,
@@ -36296,7 +36310,7 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 
 CREATE TABLE `visitas` (
   `id_visita` int(11) NOT NULL,
-  `id_detalle_practica` int(11) NOT NULL,
+  `id_usuario` varchar(20) NOT NULL,
   `fecha` date NOT NULL,
   `atendido` varchar(150) NOT NULL,
   `observaciones` varchar(1000) NOT NULL,
@@ -36606,7 +36620,7 @@ ALTER TABLE `usuarios`
 --
 ALTER TABLE `visitas`
   ADD PRIMARY KEY (`id_visita`),
-  ADD KEY `FK_VISITA_DET_PRACTICA` (`id_detalle_practica`);
+  ADD KEY `FK_VISITA_USUARIO` (`id_usuario`);
 
 --
 -- AUTO_INCREMENT de las tablas volcadas
@@ -36781,7 +36795,7 @@ ALTER TABLE `usuarios`
 -- Filtros para la tabla `visitas`
 --
 ALTER TABLE `visitas`
-  ADD CONSTRAINT `FK_VISITA_DET_PRACTICA` FOREIGN KEY (`id_detalle_practica`) REFERENCES `detalle_practicas` (`id_detalle_practica`);
+  ADD CONSTRAINT `FK_VISITA_USUARIO` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`);
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

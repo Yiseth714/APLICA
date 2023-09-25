@@ -44,7 +44,13 @@
                                     {{ Form::date('fecha', $visita->nomfechabre, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            <div class="col-md-12">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Id de usuario y nombre completo</label>
+                                    {{ Form::text('id_usuario', $visita->usuario->id_usuario . '  ' . $visita->usuario->nombre . ' ' . $visita->usuario->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), $errors->has('id_usuario') ? ' is-invalid' : '', 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
                                 <div class="form-group row">
                                     <label class="control-label text-left col-md-3">Atendido por</label>
                                     <div class="col-md-12">
