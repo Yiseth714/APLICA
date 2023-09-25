@@ -387,6 +387,19 @@ CREATE TABLE `estadocomites` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Volcado de datos para la tabla `estadocomites`
+--
+
+INSERT INTO `estadocomites` (`id_estado_comite`, `nombre`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+(1, 'Agendado', 75084677, 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(2, 'Notificado', 75084677, 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(3, 'Ejecutado', 75084677, 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(4, 'Revisado', 75084677, 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(5, 'Aprobado', 75084677, 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(6, 'Publicado', 75084677, 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(7, 'En Apelación', 75084677, 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02');
+
 -- --------------------------------------------------------
 
 --
