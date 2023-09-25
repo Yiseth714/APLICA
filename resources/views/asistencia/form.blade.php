@@ -107,19 +107,19 @@
     <h4 class="card-title"><b>PERSONAL ASISTENTE</b></h4>
     <div class="table-responsive">
         <div class="demo-checkbox">
-            <table class="table color-table success-table">
+            <table id="example2" class="display nowrap table-hover table-striped table-bordered" cellspacing="0" width="100%">
                 <thead>
                     <tr>
-                        <th>Rol</th>
-                        <th>Id Usuario</th>
-                        <th>Asistente</th>
-                        <th>Asistío</th>
-                        <th>Retardo</th>
-                        <th>Excusa</th>
-                        <th>Fuga</th>
-                        <th>No Asistío</th>
-                        <th>Ruta deserción</th>
-                        <th>Nota</th>
+                        <th><b>Rol</b></th>
+                        <th><b>Id Usuario</b></th>
+                        <th><b>Asistente</b></th>
+                        <th style="text-align:left;"><b>Asistío</b></th>
+                        <th style="text-align:left;"><b>Retardo</b></th>
+                        <th style="text-align:left;"><b>Excusa</b></th>
+                        <th style="text-align:left;"><b>Fuga</b></th>
+                        <th style="text-align:left;"><b>No Asistío</b></th>
+                        <th style="text-align:center;"><b>Observación</b></th>
+                        <th style="text-align:center;"><b>Deserción</b></th>
                     </tr>
                 </thead>
                 <tbody>
@@ -164,35 +164,26 @@
                             <td>{{ $data->rol_name }}</td>
                             <td>{{ $data->id_usuario }}</td>
                             <td>{{ $data->user_name }} {{ $data->user_apel }} </td>
-                            <td><input type="checkbox" id="{{ $chk_p }}"
+                            <td style="text-align:center;"><input type="checkbox" id="{{ $chk_p }}"
                                     onclick="validarCheck({{ $data->id_usuario }}, 'p');" class="chk-col-teal"
-                                    {{ $cheched_p }} /><label for="{{ $chk_p }}"></td>
-                            <td><input type="checkbox" id="{{ $chk_r }}"
+                                    {{ $cheched_p }} /><label for="{{ $chk_p }}"></label></td>
+                            <td style="text-align:center;"><input type="checkbox" id="{{ $chk_r }}"
                                     onclick="validarCheck({{ $data->id_usuario }}, 'r');" class="chk-col-light-blue"
-                                    {{ $cheched_r }} /><label for="{{ $chk_r }}"></td>
-                            <td><input type="checkbox" id="{{ $chk_e }}"
+                                    {{ $cheched_r }} /><label for="{{ $chk_r }}"></label></td>
+                            <td style="text-align:center;"><input type="checkbox" id="{{ $chk_e }}"
                                     onclick="validarCheck({{ $data->id_usuario }}, 'e');" class="chk-col-orange"
                                     {{ $cheched_e }} /><label for="{{ $chk_e }}"></label></td>
-                            <td><input type="checkbox" id="{{ $chk_n }}"
+                            <td style="text-align:center;"><input type="checkbox" id="{{ $chk_n }}"
                                     onclick="validarCheck({{ $data->id_usuario }}, 'n');" class="chk-col-orange"
                                     {{ $cheched_n }} /><label for="{{ $chk_n }}"></label></td>
-                            <td><input type="checkbox" id="{{ $chk_f }}"
+                            <td style="text-align:center;"><input type="checkbox" id="{{ $chk_f }}"
                                     onclick="validarCheck({{ $data->id_usuario }}, 'f');" class="chk-col-red"
                                     {{ $cheched_f }} /><label for="{{ $chk_f }}"></label></td>
-
-
-                            <style>
-                                .custom-button {
-                                    width: 150px;
-                                }
-                            </style>
-
-                            <td><a href="{{ route('deserciones.create', ['id_usuario' => $data->id_usuario, 'id_asistencia' => $asistencia->id_asistencia]) }}"
-                                    class="btn btn-danger custom-button">Seguimiento</a></td>
-
-                            <td><button type="button" id="qr_button" class="btn btn-success custom-button"
+                            <td style="text-align:center;"><button type="button" id="qr_button" class="btn btn-success custom-button"
                                     data-toggle="modal" data-target="#note_modal" data-whatever="@mdo"
-                                    onclick="openModalNote({{ $data->id_usuario }});">Observación</button></td>
+                                    onclick="openModalNote({{ $data->id_usuario }});">Editar</button></td>
+                            <td style="text-align:center;"><a href="{{ route('deserciones.create', ['id_usuario' => $data->id_usuario, 'id_asistencia' => $asistencia->id_asistencia]) }}"
+                                    class="btn btn-danger custom-button">Editar</a></td>
                         </tr>
                     @endforeach
                 </tbody>
