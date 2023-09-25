@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Documento;
+use App\Models\Usuario;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
@@ -35,15 +36,17 @@ class DocumentoController extends Controller
         $table = 'documentos';
         $userModAtList  = $this->queryFunctions->getUsermodAt($class, $table);
         $documentosList = $this->queryFunctions->getDocumentos();
+        $usuarioList = $this->queryFunctions->getUsuarios();
         $urlList = $this->queryFunctions->getUrl();
         $nombreDocumentoList = $this->queryFunctions->getNombreDocumento($class, $table);
 
-        $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $id_documento      = isset($_GET['id_documento']) ? $_GET['id_documento'] : '';
-        $id_usuario       = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
-        $url      = isset($_GET['url']) ? $_GET['url'] : '';
-        $nombre    = isset($_GET['nombre']) ? $_GET['nombre'] : '';
+        $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $id_documento       = isset($_GET['id_documento']) ? $_GET['id_documento'] : '';
+        $id_usuario         = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
+        $origen             = isset($_GET['origen']) ? $_GET['origen'] : '';
+        $url                = isset($_GET['url']) ? $_GET['url'] : '';
+        $nombre             = isset($_GET['nombre']) ? $_GET['nombre'] : '';
         /*  $status_at      = !empty($status_at) ? $status_at : 'A'; */
 
         $documentos = $class::when($usermod_at, function ($query) use ($usermod_at) {
@@ -54,6 +57,12 @@ class DocumentoController extends Controller
             })
             ->when($id_documento, function ($query) use ($id_documento) {
                 return $query->orWhere('id_documento', $id_documento);
+            })
+            ->when($id_usuario, function ($query) use ($id_usuario) {
+                return $query->orWhere('id_usuario', $id_usuario);
+            })
+            ->when($origen, function ($query) use ($origen) {
+                return $query->orWhere('origen', $origen);
             })
             ->when($nombre, function ($query) use ($nombre) {
                 return $query->orWhere('nombre', $nombre);
@@ -68,7 +77,7 @@ class DocumentoController extends Controller
             ->paginate();
 
 
-        return view('documento.index', compact('nombreDocumentoList', 'urlList', 'documentos', 'userModAtList', 'documentosList'))->with('i', (request()->input('page', 1) - 1) * $documentos->perPage());
+        return view('documento.index', compact('nombreDocumentoList', 'urlList', 'documentos', 'userModAtList', 'documentosList', 'usuarioList'))->with('i', (request()->input('page', 1) - 1) * $documentos->perPage());
     }
 
     /**
@@ -82,8 +91,10 @@ class DocumentoController extends Controller
         $titulo = '';
         $documento = new Documento();
         $documento->id_documento = Sql::getMaxId('documentos', 'id_documento');
-        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_usuario');
+        $documento->origen = 'DOC';
+        $documento->id_usuario = Auth::user()->id_usuario;
         $documento->usermod_at = Auth::user()->id_usuario;
+        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_usuario');
         $documento->updated_at = date('Y-m-d h:i:s');
         $documento->status_at = 'A';
 
@@ -113,14 +124,13 @@ class DocumentoController extends Controller
         Documento::create([
             'id_documento' => $request->id_documento,
             'id_usuario' => $request->id_usuario,
+            'origen' => $request->origen,
             'nombre' => $request->nombre,
             'url' => $urlFile,
             'created_at' => Auth::user()->id_usuario,
             'usermod_at' => Auth::user()->id_usuario,
             'status_at' => $request->status_at,
             'updated_at' => date('Y-m-d h:i:s'),
-
-            // Resto de los campos del documento
         ]);
 
         return redirect()->route('documentos.index')->with('success', 'Documento creado correctamente.');
@@ -134,8 +144,11 @@ class DocumentoController extends Controller
      */
     public function show($id_documento)
     {
-        $documento = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
-        return view('documento.show', compact('documento'));
+        $documento      = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
+        $usuario_docs   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
+        return view('documento.show', compact('documento', 'usuario_docs'));
     }
 
     /**
@@ -149,7 +162,10 @@ class DocumentoController extends Controller
         $titulo = '';
         $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_usuario');
         $documento = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
-        return view('documento.edit', compact('documento', 'novedadList'));  //con estas dos lineas lo que se está es recuperando la información
+        $usuario_docs   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
+        return view('documento.edit', compact('documento', 'novedadList', 'usuario_docs'));  //con estas dos lineas lo que se está es recuperando la información
     }
 
     /**
@@ -202,5 +218,42 @@ class DocumentoController extends Controller
             Documento::where('id_documento', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('documentos.index')->with('success', 'Documento inactivo correctamente');
+    }
+
+    public function getUsuariosSelect2(Request $request)
+    {
+        $search = $request->input('q');
+        $data = Usuario::where('id_usuario', 'LIKE', '%' . $search . '%')
+
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('nombre', 'LIKE', '%' . $search . '%');
+            })
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('apellido', 'LIKE', '%' . $search . '%');
+            })
+
+            ->paginate(20);
+
+        // $data = Usuario::where('nombre', 'LIKE', '%' . $search . '%')->get();
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json($results);
+    }
+
+    public function getUsuarioSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Usuario::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
+
     }
 }

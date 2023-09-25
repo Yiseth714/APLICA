@@ -56,10 +56,10 @@ class Documento extends Model
 
 
   /**
-   * @return \Illuminate\Database\Eloquent\Relations\HasOne
-   */
-  public function novedade()
-  {
-    return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
-  }
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function usuario()
+    {
+        return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
+    }
 }

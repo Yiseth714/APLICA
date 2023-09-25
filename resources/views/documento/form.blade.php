@@ -10,27 +10,28 @@
 <hr>
 
 <div class="row">
-    <div class="col-md-6">
+    <div class="col-md-3">
         <div class="form-group">
             <label>Id Documento</label>
             {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_documento') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-9">
         <div class="form-group">
-            <label>Usuario</label>
-            {{ Form::select('id_usuario', $usuarioList, $documento->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            <label>Id de usuario y nombre completo</label>
+            <select id="id_usuario_select2" class="form-control" name="id_usuario"
+                data-default="{{ $documento->id_usuario }}" style="width: 100%"></select>
             {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    <div class="col-md-12">
+    <div class="col-md-3">
         <div class="form-group">
             <label>Módulo Origen</label>
-            {{ Form::text('origen', $documento->origen, ['class' => 'form-control' . ($errors->has('origen') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {{ Form::text('origen', $documento->origen, ['class' => 'form-control' . ($errors->has('origen') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             {!! $errors->first('origen', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    <div class="col-md-12">
+    <div class="col-md-9">
         <div class="form-group">
             <label>Nombre del Documento</label>
             {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
@@ -97,6 +98,51 @@
             } else {
                 // Si no hay URL anterior, ocultamos el campo de entrada de archivo
                 oldFileInput.style.display = 'none';
+            }
+        });
+    </script>
+
+<script>
+        $(document).ready(function() {
+            // Initialize Select2
+            $('#id_usuario_select2').select2({
+                placeholder: 'Buscar un usuario por cédula o nombre',
+                ajax: {
+                    url: '{{ url('get/grupos/usuarios') }}',
+                    dataType: 'json',
+                    delay: 250,
+
+                    data: function(params) {
+                        return {
+                            q: params.term // Send the search query as 'q' parameter to the server
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+
+            });
+
+            var defaultValue = $('#id_usuario_select2').data('default');
+            if (defaultValue) {
+                // Fetch the text for the default value from the server
+                $.ajax({
+                    url: '{{ url('get/grupos/usuarios/id') }}',
+                    dataType: 'json',
+                    data: {
+                        id: defaultValue
+                    },
+                    success: function(data) {
+                        if (data && data.text) {
+                            var option = new Option(data.text, data.id, true, true);
+                            $('#id_usuario_select2').append(option).trigger('change');
+                        }
+                    }
+                });
             }
         });
     </script>
