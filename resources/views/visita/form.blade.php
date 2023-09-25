@@ -24,6 +24,14 @@
         </div>
     </div>
     <div class="col-md-12">
+        <div class="form-group">
+            <label>Practicante</label>
+            <select id="id_usuario_select2" class="form-control" name="id_usuario"
+                data-default="{{ $visita->id_usuario }}" style="width: 100%"></select>
+            {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-12">
         <div class="form-group row">
             <label class="control-label text-left col-md-3">Atendido por</label>
             <div class="col-md-12">
@@ -71,4 +79,48 @@
             {{ Form::text('status_at', $visita->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
+    <script>
+        $(document).ready(function() {
+            // Initialize Select2
+            $('#id_usuario_select2').select2({
+                placeholder: 'Buscar un usuario por cédula o nombre',
+                ajax: {
+                    url: '{{ url('get/grupos/usuarios') }}',
+                    dataType: 'json',
+                    delay: 250,
+
+                    data: function(params) {
+                        return {
+                            q: params.term // Send the search query as 'q' parameter to the server
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+
+            });
+
+            var defaultValue = $('#id_usuario_select2').data('default');
+            if (defaultValue) {
+                // Fetch the text for the default value from the server
+                $.ajax({
+                    url: '{{ url('get/grupos/usuarios/id') }}',
+                    dataType: 'json',
+                    data: {
+                        id: defaultValue
+                    },
+                    success: function(data) {
+                        if (data && data.text) {
+                            var option = new Option(data.text, data.id, true, true);
+                            $('#id_usuario_select2').append(option).trigger('change');
+                        }
+                    }
+                });
+            }
+        });
+    </script>
 </div>
