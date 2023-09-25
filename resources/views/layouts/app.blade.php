@@ -177,7 +177,6 @@
                         <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false">
                                 <i class="mdi mdi-account"></i><span class="hide-menu">Gestión de Usuarios</span></a>
                             <ul aria-expanded="false" class="collapse">
-
                                 <li><a class="nav-link"
                                         href="{{ route('users.index1') }}">{{ __('Cuentas de Acceso') }}</a>
                                 </li>
@@ -193,10 +192,8 @@
                                 <li><a class="nav-link"
                                         href="{{ route('rolpermisos.index') }}">{{ __('Configurar Permiso') }}</a>
                                 </li>
-
                             </ul>
                         </li>
-
                         <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                     class="mdi mdi-checkbox-marked-outline"></i><span
                                     class="hide-menu">Asistencia</span></a>
@@ -206,65 +203,59 @@
 
                                 <li><a href="{{ route('programas.index') }}">{{ __('Programas') }}</a></li>
 
-                                <li><a href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a>
-                                </li>
+                                <li><a href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a></li>
 
                                 <li><a href="{{ route('grupos.index') }}">{{ __('Grupos') }}</a></li>
 
                                 <li><a href="{{ route('asistencias.index') }}">{{ __('Asistencias') }}</a></li>
 
-
-
-                                <li><a class="has-arrow waves-effect waves-dark" href="#"
-                                        aria-expanded="false"><span class="hide-menu">Ausentismo</span></a>
-                                    <ul aria-expanded="false" class="collapse">
-                                        <li><a href="{{ route('novedades.index') }}">Novedades</a></li>
-                                        <li><a href="{{ route('tiponovedades.index') }}">Tipo Novedad</a></li>
-                                        <li><a href="{{ route('documentos.index') }}">Documentos</a></li>
-
-                                </li>
+                                <li><a href="{{ route('novedades.index') }}">Novedades</a></li>
+                                
+                                <li><a href="{{ route('tiponovedades.index') }}">Tipo Novedad</a></li>
+                                
+                                <li><a href="{{ route('documentos.index') }}">Documentos</a></li>
+                            
                             </ul>
-                    </ul>
-                    </li>
-                    <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
-                        <ul aria-expanded="false" class="collapse">
-                            <li><a href="{{ route('motivocitaciones.index') }}">{{ __('Solicitud') }}</a></li>
-                            <li><a href="{{ route('agendas.index') }}">{{ __('Agenda') }}</a></li>
-                            <li><a href="{{ route('comites.index') }}">{{ __('Comite') }}</a></li>
-                            <li><a class="nav-link" href="#">Seguimiento</a></li>
-                            <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>
-                        </ul>
-                    </li>
-                    <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento Prac.</span></a>
-                        <ul aria-expanded="false" class="collapse">
-                            <li><a href="{{ route('practicas.index') }}">{{ __('Practicas') }}</a></li>
-                            <li><a href="{{ route('visitas.index') }}">{{ __('Visitas') }}</a></li>
-                            <li><a href="{{ route('documentos.index') }}">{{ __('Documentos') }}</a></li>
-                        </ul>
-                    </li>
-                    <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                class="mdi mdi-weather-night"></i><span class="hide-menu">Horas
-                                Nocturnas</span></a></li>
-                    <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a>
-                        <ul aria-expanded="false" class="collapse">
-                                <li><a href="{{ route('ambientes.index') }}">{{ __('Ambientes') }}</a></li>
-                                <li><a href="{{ route('categorias.index') }}">{{ __('Categorias') }}</a></li>
-                                <li><a href="{{ route('inventarios.index') }}">{{ __('Inventarios') }}</a></li>
-                                <li><a href="{{ route('asignacion_ambientes.index') }}">{{ __('Asignaciones') }}</a></li>
-                                <li><a href="{{ route('tipo_nov_ambientes.index') }}">{{ __('Novedades') }}</a></li>
-                        </ul>
-                    </li>
-                    <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
-                    <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
-                        <ul aria-expanded="false" class="collapse">
-                            <li><a class="nav-link" href="#">{{ __('Manual de Usuario') }}</a></li>
-                            <ul>
-                    </li>
+                        </li>
+                        <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-sitemap"></i><span class="hide-menu">Comité Organizador</span></a>
+                            <ul aria-expanded="false" class="collapse">
+                                <li><a href="{{ route('motivocitaciones.index') }}">{{ __('Solicitud') }}</a></li>
+                                <li><a href="{{ route('agendas.index') }}">{{ __('Agenda') }}</a></li>
+                                <li><a href="{{ route('comites.index') }}">{{ __('Comite') }}</a></li>
+                                <li><a class="nav-link" href="#">Seguimiento</a></li>
+                                <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>
+                            </ul>
+                        </li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento Prac.</span></a>
+                            <ul aria-expanded="false" class="collapse">
+                                <li><a href="{{ route('practicas.index') }}">{{ __('Practicas') }}</a></li>
+                                <li><a href="{{ route('visitas.index') }}">{{ __('Visitas') }}</a></li>
+                                <li><a href="{{ route('documentos.index') }}">{{ __('Documentos') }}</a></li>
+                            </ul>
+                        </li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-weather-night"></i><span class="hide-menu">Horas
+                                    Nocturnas</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a>
+                            <ul aria-expanded="false" class="collapse">
+                                    <li><a href="{{ route('ambientes.index') }}">{{ __('Ambientes') }}</a></li>
+                                    <li><a href="{{ route('categorias.index') }}">{{ __('Categorias') }}</a></li>
+                                    <li><a href="{{ route('inventarios.index') }}">{{ __('Inventarios') }}</a></li>
+                                    <li><a href="{{ route('asignacion_ambientes.index') }}">{{ __('Asignaciones') }}</a></li>
+                                    <li><a href="{{ route('tipo_nov_ambientes.index') }}">{{ __('Novedades') }}</a></li>
+                            </ul>
+                        </li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
+                            <ul aria-expanded="false" class="collapse">
+                                <li><a class="nav-link" href="#">{{ __('Manual de Usuario') }}</a></li>
+                                <ul>
+                        </li>
                     </ul>
                 </nav>
                 <!-- End Sidebar navigation -->
