@@ -36,13 +36,12 @@ class DocumentoController extends Controller
         $userModAtList  = $this->queryFunctions->getUsermodAt($class, $table);
         $documentosList = $this->queryFunctions->getDocumentos();
         $urlList = $this->queryFunctions->getUrl();
-        $tipoNovedadList = $this->queryFunctions->getTipoNovedadNovedades($class, $table);
         $nombreDocumentoList = $this->queryFunctions->getNombreDocumento($class, $table);
 
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $id_documento      = isset($_GET['id_documento']) ? $_GET['id_documento'] : '';
-        $id_novedad       = isset($_GET['id_novedad']) ? $_GET['id_novedad'] : '';
+        $id_usuario       = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
         $url      = isset($_GET['url']) ? $_GET['url'] : '';
         $nombre    = isset($_GET['nombre']) ? $_GET['nombre'] : '';
         /*  $status_at      = !empty($status_at) ? $status_at : 'A'; */
@@ -69,7 +68,7 @@ class DocumentoController extends Controller
             ->paginate();
 
 
-        return view('documento.index', compact('nombreDocumentoList', 'urlList', 'documentos', 'userModAtList', 'documentosList', 'tipoNovedadList'))->with('i', (request()->input('page', 1) - 1) * $documentos->perPage());
+        return view('documento.index', compact('nombreDocumentoList', 'urlList', 'documentos', 'userModAtList', 'documentosList'))->with('i', (request()->input('page', 1) - 1) * $documentos->perPage());
     }
 
     /**
@@ -83,7 +82,7 @@ class DocumentoController extends Controller
         $titulo = '';
         $documento = new Documento();
         $documento->id_documento = Sql::getMaxId('documentos', 'id_documento');
-        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_novedad');
+        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_usuario');
         $documento->usermod_at = Auth::user()->id_usuario;
         $documento->updated_at = date('Y-m-d h:i:s');
         $documento->status_at = 'A';
@@ -113,7 +112,7 @@ class DocumentoController extends Controller
         
         Documento::create([
             'id_documento' => $request->id_documento,
-            'id_novedad' => $request->id_novedad,
+            'id_usuario' => $request->id_usuario,
             'nombre' => $request->nombre,
             'url' => $urlFile,
             'created_at' => Auth::user()->id_usuario,
@@ -148,7 +147,7 @@ class DocumentoController extends Controller
     public function edit($id_documento)
     {
         $titulo = '';
-        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_novedad');
+        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_usuario');
         $documento = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
         return view('documento.edit', compact('documento', 'novedadList'));  //con estas dos lineas lo que se está es recuperando la información
     }
@@ -173,7 +172,7 @@ class DocumentoController extends Controller
         }
         Documento::where('id_documento', '=', $id_documento)->update([
             'id_documento' => $request->id_documento,
-            'id_novedad' => $request->id_novedad,
+            'id_usuario' => $request->id_usuario,
             'nombre' => $request->nombre,
             'url' => $urlFile,
             'usermod_at' => Auth::user()->id_usuario,

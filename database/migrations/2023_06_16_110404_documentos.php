@@ -17,14 +17,15 @@ return new class extends Migration
             
             $table->engine="InnoDB";
             $table->integer('id_documento');
-            $table->integer('id_novedad');
+            $table->integer('id_usuario');
+            $table->char('origen', 3);
             $table->string('nombre',100);
             $table->string('url',255);
             $table->string('usermod_at',20);
             $table->char('status_at',1);
             $table->timestamps();
 
-            //$table->foreign('id_novedad')->references('id_novedad')->on('novedad')->onDelete("restrict");
+            //$table->foreign('id_usuario')->references('id_usuario')->on('novedad')->onDelete("restrict");
 
         });
     }

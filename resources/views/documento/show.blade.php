@@ -29,7 +29,7 @@
                         </div>
 
                         <h4 class="card-title"><b>FORMULARIO DE DOCUMENTO</b></h4>
-                        <h6 class="card-subtitle">Documentos asociados a las novedades</h6>
+                        <h6 class="card-subtitle">Registro de documentos adjuntos vinculados a un usuario</h6>
 
                         <div class="row">
                             <div class="col-md-6">
@@ -40,8 +40,14 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Id Novedad</label>
-                                    {{ Form::text('id_novedad', $documento->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    <label>Módulo Origen</label>
+                                    {{ Form::text('origen', $documento->origen, ['class' => 'form-control' . ($errors->has('origen') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Usuario</label>
+                                    {{ Form::text('id_usuario', $documento->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -50,7 +56,7 @@
                                     {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Documento</label>
                                     <div class="d-flex align-items-center">
