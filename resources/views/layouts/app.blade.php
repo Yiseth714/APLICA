@@ -241,6 +241,7 @@
                         <ul aria-expanded="false" class="collapse">
                             <li><a href="{{ route('practicas.index') }}">{{ __('Practicas') }}</a></li>
                             <li><a href="{{ route('visitas.index') }}">{{ __('Visitas') }}</a></li>
+                            <li><a href="{{ route('documentos.index') }}">{{ __('Documentos') }}</a></li>
                         </ul>
                     </li>
                     <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i

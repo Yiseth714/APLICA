@@ -6,7 +6,7 @@
 </div>
 
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
-<h6 class="card-subtitle">Documentos asociados a las novedades de los usuarios</h6>
+<h6 class="card-subtitle">Registro de documentos adjuntos vinculados a un usuario</h6>
 <hr>
 
 <div class="row">
@@ -18,11 +18,16 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Novedad</label>
-            {{-- DE ESTA MANERA SE GENERA LA CONSULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE
-                OTRA TABLA --}}
-            {{ Form::select('id_novedad', $novedadList, $documento->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            <label>Usuario</label>
+            {{ Form::select('id_usuario', $usuarioList, $documento->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group">
+            <label>Módulo Origen</label>
+            {{ Form::text('origen', $documento->origen, ['class' => 'form-control' . ($errors->has('origen') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('origen', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-12">

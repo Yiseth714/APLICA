@@ -34,7 +34,7 @@
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO DE DOCUMENTOS ADJUNTOS</b></h4>
-                    <h6 class="card-subtitle">Registro de documentos adjuntos vinculados a novedades de asistencia</h6>
+                    <h6 class="card-subtitle">Registro de documentos adjuntos vinculados a un usuario</h6>
 
                     @if ($message = Session::get('success'))
                         <div class="alert alert-success" id="success-message">
@@ -55,7 +55,8 @@
                             <thead>
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
-                                    <th><b>Novedad</b></th>
+                                    <th><b>Usuario</b></th>
+                                    <th><b>Origen</b></th>
                                     <th><b>Nombre</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
@@ -64,7 +65,8 @@
                                 @foreach ($documentos as $documento)
                                     <tr>
                                         <td style="text-align:center;">{{ $documento->id_documento }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $documento->id_novedad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $documento->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $documento->origen }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $documento->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:right">
