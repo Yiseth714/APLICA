@@ -47,25 +47,19 @@
                             <table class="table table-striped table-hover">
                                 <thead class="thead">
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Name</th>
+                                        <th style="text-align:center;">Id</th>
+                                        <th>Name</th>
 										<th>Email</th>
-										<th>Id Usuario</th>
-
-                                        <th></th>
+                                        <th style="text-align:right;">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($users as $user)
                                         <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
+                                            <td style="text-align:center;">{{ $user->id_usuario }}</td>
 											<td>{{ $user->name }}</td>
 											<td>{{ $user->email }}</td>
-											<td>{{ $user->id_usuario }}</td>
-
-                                            <td>
+                                            <td style="text-align:right;">
                                                 <form action="{{ route('users.destroy',$user->id) }}" method="POST">
                                                     <a class="btn btn-sm btn-primary " href="{{ route('users.show',$user->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
                                                     <a class="btn btn-sm btn-success" href="{{ route('users.edit',$user->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>

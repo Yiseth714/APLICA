@@ -55,7 +55,7 @@
                             cellspacing="0" width="100%">
                             <thead class="thead">
                                 <tr>
-                                    <th><b>Ficha academica</b></th>
+                                    <th style="text-align:center;"><b>Ficha academica</b></th>
                                     <th><b>Usuario</b></th>
                                     <th><b>Nit Empresa</b></th>
                                     <th><b>Empresa</b></th>
@@ -68,16 +68,14 @@
                                     <th><b>Municipio</b></th>
                                     <th><b>Ultima bitacora</b></th>
                                     <th><b>Observaciones</b></th>
-                                    <th><b>Usermod At</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($detallePracticas as $detallePractica)
                                     <tr>
-                                        <td>{{ $detallePractica->practica->id_ficha_academica }}</td>
+                                        <td style="text-align:center;">{{ $detallePractica->practica->id_ficha_academica }}</td>
                                         <td>{{ $detallePractica->usuario->nombre }}
                                             {{ $detallePractica->usuario->apellido }}</td>
                                         <td>{{ $detallePractica->nit_empresa }}</td>

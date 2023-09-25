@@ -55,24 +55,20 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Ficha</b></th>
                                     <th><b>Usuario</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th><b>Estado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($grupos as $grupo)
                                     <tr>
-                                        <td>{{ $grupo->id_grupo }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $grupo->id_grupo }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $grupo->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $grupo->usuario->id_usuario }} - {{ $grupo->usuario->nombre }} {{ $grupo->usuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $grupo->usermod_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $grupo->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-                                             <div style="text-align:center">
+                                             <div style="text-align:right;">
                                                 <a href="{{ route('grupos.show', $grupo->id_grupo) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

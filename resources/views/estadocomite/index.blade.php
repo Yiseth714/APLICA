@@ -34,27 +34,17 @@
                             <table class="table table-striped table-hover">
                                 <thead class="thead">
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Estado Comite</th>
+										<th style="text-align:center;">Id</th>
 										<th>Nombre</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
-
-                                        <th></th>
+                                        <th style="text-align:right;">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($estadocomites as $estadocomite)
                                         <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $estadocomite->id_estado_comite }}</td>
+                                            <td style="text-align:center;">{{ $estadocomite->id_estado_comite }}</td>
 											<td>{{ $estadocomite->nombre }}</td>
-											<td>{{ $estadocomite->usermod_at }}</td>
-											<td>{{ $estadocomite->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
-
-                                            <td>
+                                            <td style="text-align:right;">
                                                 <form action="{{ route('estadocomites.destroy',$estadocomite->id) }}" method="POST">
                                                     <a class="btn btn-sm btn-primary " href="{{ route('estadocomites.show',$estadocomite->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
                                                     <a class="btn btn-sm btn-success" href="{{ route('estadocomites.edit',$estadocomite->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>

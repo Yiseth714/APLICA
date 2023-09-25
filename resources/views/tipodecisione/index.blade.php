@@ -34,27 +34,17 @@
                             <table class="table table-striped table-hover">
                                 <thead class="thead">
                                     <tr>
-                                        <th>No</th>
-                                        
-										<th>Id Tipo Decision</th>
+										<th style="text-align:center;">Id</th>
 										<th>Nombre</th>
-										<th>Usermod At</th>
-										<th>Status At</th>
-
-                                        <th></th>
+                                        <th style="text-align:right;">Acciones</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     @foreach ($tipodecisiones as $tipodecisione)
                                         <tr>
-                                            <td>{{ ++$i }}</td>
-                                            
-											<td>{{ $tipodecisione->id_tipo_decision }}</td>
+											<td style="text-align:center;">{{ $tipodecisione->id_tipo_decision }}</td>
 											<td>{{ $tipodecisione->nombre }}</td>
-											<td>{{ $tipodecisione->usermod_at }}</td>
-											<td>{{ $tipodecisione->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
-
-                                            <td>
+                                            <td style="text-align:right;">
                                                 <form action="{{ route('tipodecisiones.destroy',$tipodecisione->id) }}" method="POST">
                                                     <a class="btn btn-sm btn-primary " href="{{ route('tipodecisiones.show',$tipodecisione->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
                                                     <a class="btn btn-sm btn-success" href="{{ route('tipodecisiones.edit',$tipodecisione->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>

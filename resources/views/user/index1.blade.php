@@ -53,26 +53,22 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th><b>Id</b></th>
+                                    <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Cuenta</b></th>
                                     <th><b>Usuario</b></th>
                                     <th><b>Documento Identidad</b></th>
-                                    <th><b>Creado</b></th>
-                                    <th><b>Modificado</b></th>
-                                    <th style="text-align:center;"><b>Acciones</b></th>
+                                    <th style="text-align:right;""><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($users as $user)
                                     <tr>
-                                        <td>{{ $user->id }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $user->id }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $user->email }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $user->name }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $user->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $user->created_at }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $user->updated_at }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-                                             <div style="text-align:center">
+                                             <div style="text-align:right;">
                                                 <a href="{{ route('users.show1', $user->id) }}"><i class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('users.edit1', $user->id) }}"><i class="fa fa-fw fa-edit"
