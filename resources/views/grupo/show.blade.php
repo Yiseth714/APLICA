@@ -45,7 +45,7 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Id de usuario y nombre completo</label>
-                                    {{ Form::text('usuario', $grupo->usuario->id_usuario . '  ' . $grupo->usuario->nombre . ' ' . $grupo->usuario->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), $errors->has('usuario') ? ' is-invalid' : '', 'placeholder' => '', 'disabled']) }}
+                                    {{ Form::text('id_usuario', $grupo->usuario->id_usuario . '  ' . $grupo->usuario->nombre . ' ' . $grupo->usuario->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), $errors->has('id_usuario') ? ' is-invalid' : '', 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
 
