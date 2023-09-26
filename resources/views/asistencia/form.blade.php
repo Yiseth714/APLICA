@@ -113,11 +113,11 @@
                         <th><b>Rol</b></th>
                         <th><b>Id Usuario</b></th>
                         <th><b>Asistente</b></th>
-                        <th style="text-align:left;"><b>Asistío</b></th>
+                        <th style="text-align:left;"><b>Asistió</b></th>
                         <th style="text-align:left;"><b>Retardo</b></th>
                         <th style="text-align:left;"><b>Excusa</b></th>
                         <th style="text-align:left;"><b>Fuga</b></th>
-                        <th style="text-align:left;"><b>No Asistío</b></th>
+                        <th style="text-align:left;"><b>No Asistió</b></th>
                         <th style="text-align:center;"><b>Observación</b></th>
                         <th style="text-align:center;"><b>Deserción</b></th>
                     </tr>

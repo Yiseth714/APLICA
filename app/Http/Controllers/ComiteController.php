@@ -125,6 +125,7 @@ class ComiteController extends Controller
      */
     public function create(Request $request)
     {
+        // dd($request);
         $titulo = '';
         $comite = new Comite();
         // dd($comite);
@@ -132,6 +133,8 @@ class ComiteController extends Controller
         $comite->usermod_at = Auth::user()->id_usuario;
         $comite->updated_at = date('Y-m-d h:i:s');
         $comite->status_at = 'A';
+        $comite->id_estado_comite = 1;
+        $comite->id_tipo_decision = 1;
         $comite->finicio = $date_su = $request->route('date');
         $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
         $decisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
@@ -142,8 +145,9 @@ class ComiteController extends Controller
             ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
             ->where('motivocitaciones.status_at', 'A')
             ->pluck('solicitante_nombre', 'id_motivo_citacion');
+        $isCreating = true;
 
-        return view('comite.create', compact('comite', 'decisiones', 'tipodecisiones', 'motivocitaciones', 'estadocomites'));
+        return view('comite.create', compact('comite', 'decisiones', 'tipodecisiones', 'motivocitaciones', 'estadocomites', 'isCreating'));
     }
 
     /**
@@ -204,9 +208,10 @@ class ComiteController extends Controller
         $comite = Comite::where('id_comite', '=', $id_comite)->firstOrFail();
         $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
         $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
-        $motivocitaciones = Motivocitacione::pluck('justificacion', 'id_motivo_citacion');
+        $motivocitaciones = Motivocitacione::pluck('solicitante', 'id_motivo_citacion');
+        $isCreating = false;
 
-        return view('comite.edit', compact('comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones'));
+        return view('comite.edit', compact('comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones', 'isCreating'));
     }
 
     /**

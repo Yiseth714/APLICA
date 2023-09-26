@@ -42,7 +42,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Comité número</label>
-                                    {{ Form::select('id_comite', $comites, $agenda->id_comite, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    <input type="text" class="form-control" value="{{ $comites[$agenda->id_comite] }}" readonly>
                                 </div>
                             </div>
                             <div class="col-md-6">
