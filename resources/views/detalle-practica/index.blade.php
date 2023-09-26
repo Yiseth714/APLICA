@@ -68,6 +68,9 @@
                                     <th><b>Municipio</b></th>
                                     <th><b>Ultima bitacora</b></th>
                                     <th><b>Observaciones</b></th>
+                                    <th><b>Usuario que modifica</b></th>
+                                    <th><b>Estado</b></th>
+
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                                 </tr>
@@ -77,23 +80,23 @@
                                     <tr>
                                         <td style="text-align:center;">{{ $detallePractica->practica->id_ficha_academica }}</td>
                                         <td>{{ $detallePractica->usuario->nombre }}
-                                            {{ $detallePractica->usuario->apellido }}</td>
-                                        <td>{{ $detallePractica->nit_empresa }}</td>
-                                        <td>{{ $detallePractica->nom_empresa }}</td>
-                                        <td>{{ $detallePractica->especialidad }}</td>
+                                            {{ $detallePractica->usuario->apellido }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->nit_empresa }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->nom_empresa }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->especialidad }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->id_tipo_practica === 1 ? 'Pasantia' : ($detallePractica->id_tipo_practica === 2 ? 'Contrato de aprendizaje' : ($detallePractica->id_tipo_practica === 3 ? 'Vinculación laboral' : ($detallePractica->id_tipo_practica === 4 ? 'Proyecto productivo' : ''))) }}
-                                        </td>
-                                        <td>{{ $detallePractica->finicio }}</td>
-                                        <td>{{ $detallePractica->ffin }}</td>
+                                        &nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->finicio }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->ffin }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->jornada === 'm' ? 'Mixta' : ($detallePractica->jornada === 'd' ? 'Diurna' : ($detallePractica->jornada === 'n' ? 'Nocturna' : '')) }}
                                         </td>
                                         <td>{{ $detallePractica->id_etapa === 1 ? 'Practica' : ($detallePractica->id_etapa === 2 ? 'Lectiva - Practica' : '') }}
                                         </td>
-                                        <td>{{ $detallePractica->cod_municipio }}</td>
-                                        <td>{{ $detallePractica->bitacora }}</td>
-                                        <td>{{ $detallePractica->observacion }}</td>
-                                        <td>{{ $detallePractica->usermod_at }}</td>
-                                        <td>{{ $detallePractica->status_at === 'A' ? 'Activo' : 'Inactivo' }}</td>
+                                        <td>{{ $detallePractica->cod_municipio }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->bitacora }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->observacion }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->usermod_at }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a

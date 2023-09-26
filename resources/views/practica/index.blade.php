@@ -61,7 +61,7 @@
                                     <tr>
                                         <td style="text-align:center;">{{ $practica->id_practica }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $practica->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $practica->responsable }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $practica->usuario->nombre }} {{ $practica->usuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $practica->observacion }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:right;">
