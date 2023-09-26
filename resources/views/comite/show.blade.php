@@ -41,9 +41,9 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Estado Comité</label>
-                                    {{ Form::select('id_estado_comite', $estadocomites, $comite->id_estado_comite, ['class' => 'form-control' . ($errors->has('id_estado_comite') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    <input type="text" class="form-control" value="{{ $estadocomites[$comite->id_estado_comite] }}" disabled>
                                 </div>
-                            </div>
+                            </div>                         
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Nombre Aprendiz</label>
@@ -72,7 +72,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Decisión Comité</label>
-                                    {{ Form::select('id_tipo_decision', $tipodecisiones, $comite->id_tipo_decision, ['class' => 'form-control' . ($errors->has('id_tipo_decision') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    <input type="text" class="form-control" value="{{ $tipodecisiones[$comite->id_tipo_decision] }}" disabled>
                                 </div>
                             </div>
                             <div class="col-md-12">

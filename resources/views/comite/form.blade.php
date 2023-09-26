@@ -20,8 +20,8 @@
     <div class="col-md-6">
         <div class="form-group">
             <label>Estado Comité</label>
-            {{ Form::select('id_estado_comite', $estadocomites, $comite->id_estado_comite, ['class' => 'form-control' . ($errors->has('id_estado_comite') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_estado_comite', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            <input type="text" class="form-control" value="{{ $estadocomites[$comite->id_estado_comite] }}" readonly>
+            {{ Form::hidden('id_estado_comite', $comite->id_estado_comite) }}
         </div>
     </div>
     <div class="col-md-6">
@@ -34,10 +34,15 @@
     <div class="col-md-6">
         <div class="form-group">
             <label>Instructor Solicitante</label>
-            {{ Form::select('id_motivo_citacion', $motivocitaciones, $comite->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_motivo_citacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            @if ($isCreating)
+                {{ Form::select('id_motivo_citacion', $motivocitaciones, null, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => 'Seleccione un solicitante']) }}
+            @else
+                <input type="text" class="form-control" value="{{ $motivocitaciones[$comite->id_motivo_citacion] }}" readonly>
+                {{ Form::hidden('id_motivo_citacion', $comite->id_motivo_citacion) }}
+            @endif
         </div>
     </div>
+    
     <div class="col-md-3">
         <div class="form-group">
             <label>Fecha Inicio</label>

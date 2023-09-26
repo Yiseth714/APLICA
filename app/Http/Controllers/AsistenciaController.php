@@ -77,7 +77,7 @@ class AsistenciaController extends Controller
                 return $query->orWhere('instructor', $instructor_asistencia);
             })
             ->when($ambientes, function ($query) use ($ambientes) {
-                return $query->orWhere('id_ambiente', $ambiente);
+                return $query->orWhere('id_ambiente', $ambientes);
             })
             ->when($asistencia, function ($query) use ($asistencia) {
                 return $query->orWhere('id_asistencia', $asistencia);
