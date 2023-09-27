@@ -54,8 +54,9 @@
                             <thead>
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
-                                    <th><b>¿Es Falta?</b></th>
                                     <th><b>Instructor Solicitante</b></th>
+                                    <th><b>Aprendiz Vinculado</b></th>
+                                    <th><b>¿Es Falta?</b></th>
                                     <th><b>Prioridad</b></th>
                                     <th><b>Justificación</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
@@ -65,8 +66,9 @@
                                 @foreach ($motivocitaciones as $motivocitacione)
                                     <tr>
                                         <td style="text-align:center;">{{ $motivocitacione->id_motivo_citacion }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'No, Reconocimiento' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->solicitante }} - {{ $motivocitacione->solicitanteUsuario->nombre }} {{ $motivocitacione->solicitanteUsuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->usuario1->id_usuario }} - {{ $motivocitacione->usuario1->nombre }} {{ $motivocitacione->usuario1->apellido }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'No, Reconocimiento' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->prioridad === 'U' ? 'Urgente' : 'Mediana' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->justificacion }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>

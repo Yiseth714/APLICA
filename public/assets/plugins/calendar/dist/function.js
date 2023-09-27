@@ -26,7 +26,7 @@ $(document).ready(function() {
                     if(!!data.result[0]){
                         $.map(data.result, function(r){
                             events.push({
-                                title: `${r.id_comite_comite} - ${r.nombre_aprendiz_comite}`,
+                                title: `${r.id_comite_comite} - ${r.id_usuario_usuario} - ${r.nombre_usuario} ${r.apellido_usuario}`,
                                 start: r.fecha,
                                 // end: r.ffin,
                                 className: r.className,

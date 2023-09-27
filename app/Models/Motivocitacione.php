@@ -28,6 +28,7 @@ class Motivocitacione extends Model
     
     static $rules = [
 		'id_motivo_citacion' => 'required',
+		'id_usuario' => 'required',
 		'es_falta' => 'required',
 		'solicitante' => 'required',
 		'justificacion' => 'required',
@@ -43,7 +44,7 @@ class Motivocitacione extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_motivo_citacion','es_falta','solicitante','justificacion','prioridad','usermod_at','status_at'];
+    protected $fillable = ['id_motivo_citacion','id_usuario','es_falta','solicitante','justificacion','prioridad','usermod_at','status_at'];
 
 
     /**
@@ -57,6 +58,16 @@ class Motivocitacione extends Model
     public function solicitanteUsuario()
     {
         return $this->belongsTo(Usuario::class, 'solicitante', 'id_usuario');
+    }
+
+    public function usuarios()
+    {
+        return $this->belongsTo(Usuario::class, 'id_usuario', 'id_usuario');
+    }
+
+    public function usuario1()
+    {
+        return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
     }
     
 }

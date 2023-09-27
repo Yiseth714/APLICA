@@ -26,23 +26,22 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Nombre Aprendiz</label>
-            {{ Form::text('nombre_aprendiz', $comite->nombre_aprendiz, ['class' => 'form-control' . ($errors->has('nombre_aprendiz') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('nombre_aprendiz', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
             <label>Instructor Solicitante</label>
             @if ($isCreating)
                 {{ Form::select('id_motivo_citacion', $motivocitaciones, null, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => 'Seleccione un solicitante']) }}
             @else
-                <input type="text" class="form-control" value="{{ $motivocitaciones[$comite->id_motivo_citacion] }}" readonly>
+                <input type="text" class="form-control" value="{{ $motivocitaciones[$comite->id_motivo_citacion] }}"
+                    readonly>
                 {{ Form::hidden('id_motivo_citacion', $comite->id_motivo_citacion) }}
             @endif
         </div>
     </div>
-    
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Aprendiz Vinculado</label>
+            <input type="text" class="form-control" value="{{ $comite->motivocitaciones->id_usuario }} - {{ $comite->motivocitaciones->usuarios->nombre }} {{ $comite->motivocitaciones->usuarios->apellido }}" readonly>
+        </div>
+    </div>
     <div class="col-md-3">
         <div class="form-group">
             <label>Fecha Inicio</label>
@@ -100,7 +99,7 @@
             </div>
         </div>
     </div>
-        
+
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
@@ -130,4 +129,25 @@
             {{ Form::text('status_at', $comite->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
+
+    <script>
+        $(document).ready(function() {
+            $('#id_motivo_citacion').change(function() {
+                var idMotivoCitacion = $(this).val();
+
+                // Realiza una solicitud AJAX para obtener el id_usuario correspondiente al id_motivo_citacion
+                $.ajax({
+                    url: '/obtenerUsuarioPorMotivo/' + idMotivoCitacion,
+                    type: 'GET',
+                    success: function(data) {
+                        // Llena el campo id_usuario con el valor obtenido
+                        $('#id_usuario').val(data.id_usuario);
+                    },
+                    error: function() {
+                        console.log('Error al obtener el id_usuario por motivo de citación.');
+                    }
+                });
+            });
+        });
+    </script>
 </div>

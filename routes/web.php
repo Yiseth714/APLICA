@@ -162,4 +162,5 @@ Route::get('crear', [PracticaController::class, 'create'])->name('practica.creat
 Route::get('index', [PracticaController::class, 'index'])->name('practica.index');
 Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::class, 'detallePracticaPorFicha'])->name('detallePracticaPorFicha');
 
+Route::get('/obtenerUsuarioPorMotivo/{id}', [MotivocitacioneController::class, 'obtenerUsuarioPorMotivo']);
 
