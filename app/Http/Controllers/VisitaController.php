@@ -82,6 +82,7 @@ class VisitaController extends Controller
      */
     public function store(Request $request)
     {
+        //st::rlog($visita);
         request()->validate(Visita::$rules);
         $visita = Visita::create($request->all());
         return redirect()->route('visitas.index')->with('success', 'Visita creada correctamente.');
@@ -95,7 +96,6 @@ class VisitaController extends Controller
      */
     public function show($id_visita)
     {
-        // st::rlog($id_visita);
         $visita = Visita::where('id_visita', '=', $id_visita)->firstOrFail();
         $usuario_visitas   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
         ->pluck('nombre_completo', 'id_usuario');

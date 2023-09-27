@@ -10,20 +10,20 @@
 <hr>
 
 <div class="row">
-    <div class="col-md-6">
+    <div class="col-md-3">
         <div class="form-group">
             <label>Registro</label>
             {{ Form::text('id_visita', $visita->id_visita, ['class' => 'form-control' . ($errors->has('id_visita') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-3">
         <div class="form-group">
             <label>Fecha Visita</label>
             {{ Form::date('fecha', $visita->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    <div class="col-md-12">
+    <div class="col-md-6">
         <div class="form-group">
             <label>Practicante</label>
             <select id="id_usuario_select2" class="form-control" name="id_usuario"
@@ -44,8 +44,8 @@
         <div class="form-group row">
             <label class="control-label text-left col-md-3">Observaciones</label>
             <div class="col-md-12">
-                {{ Form::textarea('descripcion', $visita->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
-                {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                {{ Form::textarea('observaciones', $visita->observaciones, ['class' => 'form-control' . ($errors->has('observaciones') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
+                {!! $errors->first('observaciones', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>
