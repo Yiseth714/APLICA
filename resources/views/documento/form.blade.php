@@ -16,14 +16,6 @@
             {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_documento') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    <div class="col-md-9">
-        <div class="form-group">
-            <label>Id de usuario y nombre completo</label>
-            <select id="id_usuario_select2" class="form-control" name="id_usuario"
-                data-default="{{ $documento->id_usuario }}" style="width: 100%"></select>
-            {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-        </div>
-    </div>
     <div class="col-md-3">
         <div class="form-group">
             <label>Módulo Origen</label>
@@ -31,7 +23,15 @@
             {!! $errors->first('origen', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    <div class="col-md-9">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Id de usuario y nombre completo</label>
+            <select id="id_usuario_select2" class="form-control" name="id_usuario"
+                data-default="{{ $documento->id_usuario }}" style="width: 100%"></select>
+            {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-12">
         <div class="form-group">
             <label>Nombre del Documento</label>
             {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
