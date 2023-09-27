@@ -254,10 +254,19 @@
                                     class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
                             <ul aria-expanded="false" class="collapse">
                                 <li><a class="nav-link" href="#">{{ __('Manual de Usuario') }}</a></li>
-                                <ul>
+                                
+                                <li><a class="nav-link" href="#">{{ __('Manual Técnico') }}</a>
+                                    <ul aria-expanded="false" class="collapse">
+                                        <li><a class="nav-link" href="{{ route('documentos.visorpdf') }}">{{ __('Definiciones UML') }}</a></li>
+                                        <li><a class="nav-link" href="#">{{ __('Análisis') }}</a></li>
+                                        <li><a class="nav-link" href="#">{{ __('Diseño') }}</a></li>
+                                    </ul>
+                                </li>
+                                <li><a class="nav-link" href="#">{{ __('Acerca de') }}</a></li>
+                            <ul>
                         </li>
                     </ul>
-                </nav>
+                </nav> 
                 <!-- End Sidebar navigation -->
             </div>
             <!-- End Sidebar scroll-->

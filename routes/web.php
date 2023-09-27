@@ -110,7 +110,6 @@ Route::resource('tiponovedades', TiponovedadeController::class)->middleware('aut
 Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
 Route::resource('users', UserController::class)->middleware('auth');
-
 Route::resource('deserciones', DesercioneController::class)->middleware('auth');
 
 Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
@@ -153,7 +152,7 @@ Route::get('agendaCrear/{date}', [ComiteController::class, 'create']);
 Route::get('agendas/create', [ComiteController::class, 'create'])->middleware('auth')->name('agendas.create');
 Route::get('agendas/{id_agenda}/edit', [AgendaController::class, 'edit'])->middleware('auth')->name('agendas.edit');
 
-// Rutas relacionadas al modulo de seguimieno a paractica
+//Rutas para formularios de seguimieno a paractica
 Route::resource('practicas', PracticaController::class)->middleware('auth');
 Route::resource('visitas', VisitaController::class)->middleware('auth');
 Route::resource('detalle-practica', DetallePracticaController::class)->middleware('auth');
@@ -164,3 +163,6 @@ Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::
 
 Route::get('/obtenerUsuarioPorMotivo/{id}', [MotivocitacioneController::class, 'obtenerUsuarioPorMotivo']);
 
+//Rutas para formularios modulo de ayudas
+Route::get('/visorpdf', [DocumentoController::class, 'visorpdf'])->middleware('auth')->name('visorpdf');
+Route::post('documentos.visorpdf',  [DocumentoController::class, 'visorpdf'])->name('visorpdf');
