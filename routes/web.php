@@ -164,6 +164,6 @@ Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::
 Route::get('/obtenerUsuarioPorMotivo/{id}', [MotivocitacioneController::class, 'obtenerUsuarioPorMotivo']);
 
 //Rutas para formularios modulo de ayudas
-Route::get('/visorpdf', [DocumentoController::class, 'visorpdf'])->middleware('auth')->name('documentos.visorpdf');
+Route::get('/visorpdf/{pdf}', [DocumentoController::class, 'visorpdf'])->middleware('auth')->name('documentos.visorpdf');
 
 

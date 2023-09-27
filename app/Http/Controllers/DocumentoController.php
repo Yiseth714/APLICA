@@ -86,10 +86,10 @@ class DocumentoController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-    public function visorpdf()
+    public function visorpdf($pdf)
     {
-        $titulo = '';
-        return view('documento.visorpdf');
+        $ruta = '../../docs/' . $pdf;
+        return view('documento.visorpdf', compact('ruta'));
     }
 
     /**

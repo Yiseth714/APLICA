@@ -257,9 +257,9 @@
                                 
                                 <li><a class="nav-link" href="#">{{ __('Manual Técnico') }}</a>
                                     <ul aria-expanded="false" class="collapse">
-                                        <li><a class="nav-link" href="{{ route('documentos.visorpdf') }}">{{ __('Definiciones UML') }}</a></li>
-                                        <li><a class="nav-link" href="#">{{ __('Análisis') }}</a></li>
-                                        <li><a class="nav-link" href="#">{{ __('Diseño') }}</a></li>
+                                        <li><a class="nav-link" href="{{ route('documentos.visorpdf', 'SGPS_Definicion.pdf') }}">{{ __('Definiciones UML') }}</a></li>
+                                        <li><a class="nav-link" href="{{ route('documentos.visorpdf', 'SGPS_Analisis.pdf') }}">{{ __('Análisis') }}</a></li>
+                                        <li><a class="nav-link" href="{{ route('documentos.visorpdf', 'SGPS_Disenio.pdf') }}">{{ __('Diseño') }}</a></li>
                                     </ul>
                                 </li>
                                 <li><a class="nav-link" href="#">{{ __('Acerca de') }}</a></li>
