@@ -51,5 +51,4 @@ class Visita extends Model
     {
         return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
     }
-    
 }
