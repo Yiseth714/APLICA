@@ -56,6 +56,12 @@
                                     {{ Form::text('prioridad', $motivocitacione->prioridad === 'U' ? 'Urgente' : 'Mediana', ['class' => 'form-control' . ($errors->has('prioridad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Aprendiz Vinculado</label>
+                                    {{ Form::text('id_usuario', $motivocitacione->id_usuario . ' - ' . $motivocitacione->usuarios->nombre . ' ' . $motivocitacione->usuarios->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), $errors->has('id_usuario') ? ' is-invalid' : '', 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
                             <div class="col-md-12">
                                 <div class="form-group row">
                                     <label class="control-label text-left col-md-3">Justificación</label>

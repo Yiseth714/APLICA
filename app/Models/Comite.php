@@ -37,7 +37,6 @@ class Comite extends Model
         'id_comite' => 'required',
         'finicio' => 'required',
         'hora' => 'required',
-        'nombre_aprendiz' => 'required',
         // 'descargos' => 'required',
         'reglamento' => 'required',
         'id_tipo_decision' => 'required',
@@ -56,7 +55,7 @@ class Comite extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_comite', 'hora', 'nombre_aprendiz', 'finicio', 'reglamento', 'descargos', 'id_tipo_decision', 'decision', 'apelacion', 'id_estado_comite', 'id_motivo_citacion', 'usermod_at', 'status_at'];
+    protected $fillable = ['id_comite', 'hora', 'finicio', 'reglamento', 'descargos', 'id_tipo_decision', 'decision', 'apelacion', 'id_estado_comite', 'id_motivo_citacion', 'usermod_at', 'status_at'];
 
 
     /**
@@ -121,5 +120,10 @@ class Comite extends Model
     public function motivocitaciones()
     {
         return $this->belongsTo(Motivocitacione::class, 'id_motivo_citacion', 'id_motivo_citacion');
+    }
+
+    public function usuarios()
+    {
+        return $this->belongsTo(Usuario::class, 'id_usuario', 'id_usuario');
     }
 }

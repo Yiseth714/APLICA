@@ -72,7 +72,8 @@
                                     <tr>
                                         <td style="text-align:center;">{{ $comite->id_comite }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->nombre_estado }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $comite->nombre_aprendiz }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $comite->motivocitacione->id_usuario }} - {{ $comite->motivocitaciones->usuarios->nombre }} {{ $comite->motivocitaciones->usuarios->apellido }}&nbsp;&nbsp;&nbsp;
+                                        </td>
                                         <td>({{ $comite->id_motivo_citacion }})&nbsp;&nbsp;&nbsp;{{ $comite->motivocitaciones->solicitante }}
                                             - {{ $comite->motivocitaciones->solicitanteUsuario->nombre }} -
                                             {{ $comite->motivocitaciones->solicitanteUsuario->apellido }}&nbsp;&nbsp;&nbsp;

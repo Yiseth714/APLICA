@@ -90,13 +90,7 @@ class MotivocitacioneController extends Controller
         $solicitantes = Usuario::where('id_rol', 3) // ID del rol de instructor
             ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
-        // $usuarios = Usuario::whereIn('id_rol', [3])
-        // ->pluck('nombre', 'id_usuario')
-        // ->map(function ($nombre, $id_usuario) {
-        //     $apellido = Usuario::where('id_usuario', $id_usuario)->value('apellido');
-        //     return $id_usuario . ' - ' . $nombre . ' ' . $apellido;
-        // });
-        // // HACER LO MISMO CON EL CREATE DE PROGRAMA
+        $usuarios = Sql::getUserSolicitud($motivocitacione->id_motivo_citacion);
 
         return view('motivocitacione.create', compact('motivocitacione', 'solicitantes'));
     }
@@ -189,5 +183,42 @@ class MotivocitacioneController extends Controller
             Motivocitacione::where('id_motivo_citacion', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('motivocitaciones.index')->with('success', 'Solicitud inactiva correctamente');
+    }
+
+    public function getUsuariosSelect2(Request $request)
+    {
+        $search = $request->input('q');
+        $data = Usuario::where('id_usuario', 'LIKE', '%' . $search . '%')
+
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('nombre', 'LIKE', '%' . $search . '%');
+            })
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('apellido', 'LIKE', '%' . $search . '%');
+            })
+
+            ->paginate(20);
+
+        // $data = Usuario::where('nombre', 'LIKE', '%' . $search . '%')->get();
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json($results);
+    }
+
+    public function getUsuarioSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Usuario::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
+
     }
 }

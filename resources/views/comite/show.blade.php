@@ -46,8 +46,8 @@
                             </div>                         
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Nombre Aprendiz</label>
-                                    {{ Form::text('nombre_aprendiz', $comite->nombre_aprendiz, ['class' => 'form-control' . ($errors->has('nombre_aprendiz') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    <label>Aprendiz Vinculado</label>
+                                    <input type="text" class="form-control" value="{{ $comite->motivocitaciones->id_usuario }} - {{ $comite->motivocitaciones->usuarios->nombre }} {{ $comite->motivocitaciones->usuarios->apellido }}" disabled>
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -56,7 +56,6 @@
                                     <input type="text" class="form-control" value="{{ $comite->motivocitaciones->solicitante }} - {{ $comite->motivocitaciones->solicitanteUsuario->nombre }} {{ $comite->motivocitaciones->solicitanteUsuario->apellido }}" disabled>
                                 </div>
                             </div>
-                            
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Fecha Inicio</label>

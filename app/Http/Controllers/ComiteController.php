@@ -139,6 +139,7 @@ class ComiteController extends Controller
         $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
         $decisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
         $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
+        $usuarios = Sql::getUserSolicitud($comite->id_motivo_citacion);
         // $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante) AS solicitante, id_motivo_citacion")
         // ->pluck('solicitante', 'id_motivo_citacion');
         $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
@@ -147,7 +148,7 @@ class ComiteController extends Controller
             ->pluck('solicitante_nombre', 'id_motivo_citacion');
         $isCreating = true;
 
-        return view('comite.create', compact('comite', 'decisiones', 'tipodecisiones', 'motivocitaciones', 'estadocomites', 'isCreating'));
+        return view('comite.create', compact('usuarios', 'comite', 'decisiones', 'tipodecisiones', 'motivocitaciones', 'estadocomites', 'isCreating'));
     }
 
     /**
@@ -254,4 +255,15 @@ class ComiteController extends Controller
         }
         return redirect()->route('comites.index')->with('success', 'Comité inactivo correctamente');
     }
+
+    // public function obtenerUsuarioPorMotivo($id)
+    // {
+    //     $motivoCitacion = Motivocitacione::find($id);
+
+    //     if ($motivoCitacion) {
+    //         return response()->json(['id_usuario' => $motivoCitacion->id_usuario]);
+    //     } else {
+    //         return response()->json(['id_usuario' => null]);
+    //     }
+    // }
 }
