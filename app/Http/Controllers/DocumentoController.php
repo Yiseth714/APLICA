@@ -79,6 +79,18 @@ class DocumentoController extends Controller
 
         return view('documento.index', compact('nombreDocumentoList', 'urlList', 'documentos', 'userModAtList', 'documentosList', 'usuarioList'))->with('i', (request()->input('page', 1) - 1) * $documentos->perPage());
     }
+    
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int $id
+     * @return \Illuminate\Http\Response
+     */
+    public function visorpdf()
+    {
+        $titulo = '';
+        return view('documento.visorpdf');
+    }
 
     /**
      * Show the form for creating a new resource.
