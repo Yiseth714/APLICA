@@ -32,13 +32,13 @@
                         <h6 class="card-subtitle">Registro de documentos adjuntos vinculados a un usuario</h6>
 
                         <div class="row">
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Id Documento</label>
                                     {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label>Módulo Origen</label>
                                     {{ Form::text('origen', $documento->origen, ['class' => 'form-control' . ($errors->has('origen') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
@@ -50,7 +50,7 @@
                                     {{ Form::text('id_usuario', $documento->usuario->id_usuario . '  ' . $documento->usuario->nombre . ' ' . $documento->usuario->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-12">
                                 <div class="form-group">
                                     <label>Nombre de documento</label>
                                     {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
