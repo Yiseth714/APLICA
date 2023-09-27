@@ -308,8 +308,8 @@
                         <img src="{{ asset('assets/images/logo-footer.png') }}" class="dark-logo" />
                     </div>
                     <strong><br>
-                        <span style="font-size: 17px;">© 2023 Aplica Pro by Centro de Automatización Industrial Sena
-                            Regional Caldas</span></strong>
+                        <span style="font-size: 15px;">© 2023 Aplica Pro by
+                        Centro de Automatización Industrial Sena Regional Caldas</span></strong>
                 </footer>
                 <!-- ============================================================== -->
                 <!-- End footer -->
