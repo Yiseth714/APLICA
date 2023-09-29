@@ -1,10 +1,3 @@
-<div class="float-right">
-    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
-            class="fa fa-save"></i></button>
-    <a href="{{ route('asignacion_ambientes.index') }}" class="btn btn-circle btn-success float-right mr-2"
-        data-placement="left"><i class="fa fa-undo"></i></a>
-
-</div>
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Asignación de Ambientes</h6>
 <hr>
@@ -60,13 +53,13 @@
 
     <!-- formulario para reflejar el inventario del ambiente-->
 
-    <div class="table table-auto">
-        <table id="example2" class="display nowrap table-hover table-striped table-bordered" cellspacing="0" width="95%">
+    <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+        <table id="example2" class="display nowrap table-hover table table-striped table-sm" cellspacing="0" width="95%">
             <thead>
                 <tr class="header-row">
                     <th style="text-align:center;"><b>Número de placa</b></th>
                     <th><b>Nombre</b></th>
-                    <th style="text-align:right;"><b>Acciones</b></th>
+                    <th style="text-align:center;"><b>Acciones</b></th>
                 </tr>
             </thead>
             <tbody>
@@ -75,33 +68,13 @@
                         <td style="text-align:center;">{{ $inventario->id_numero_placa }}</td>
                         <td>{{ $inventario->nombre }}</td>
                         <td>
-                        <a href="/ruta-a-tu-pagina" class="btn btn-primary">Novedad</a>
+                            <a href="/ruta-a-tu-pagina" class="btn btn-primary">Novedad</a>
                         </td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
     </div>
-
-    <!--------------------------------------------------------->
-
-    <!-- script para darle funcionalidad a la agrupacion de elementos-->
-    <script>
-        $(document).ready(function () {
-            $(".header-row").click(function () {
-                $(this).nextUntil(".header-row").toggle();
-            });
-        });
-    </script>
-    <script>
-        import $ from 'jquery';
-
-        // Ahora puedes utilizar jQuery en tu código
-        $(document).ready(function() {
-            // Tu código jQuery aquí
-        });
-    </script>
-    <!----------------------------------------------------------------->
 
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
