@@ -41,19 +41,24 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Estado Comité</label>
-                                    <input type="text" class="form-control" value="{{ $estadocomites[$comite->id_estado_comite] }}" disabled>
-                                </div>
-                            </div>                         
-                            <div class="col-md-6">
-                                <div class="form-group">
-                                    <label>Aprendiz Vinculado</label>
-                                    <input type="text" class="form-control" value="{{ $comite->motivocitaciones->id_usuario }} - {{ $comite->motivocitaciones->usuarios->nombre }} {{ $comite->motivocitaciones->usuarios->apellido }}" disabled>
+                                    <input type="text" class="form-control"
+                                        value="{{ $estadocomites[$comite->id_estado_comite] }}" disabled>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Instructor Solicitante</label>
-                                    <input type="text" class="form-control" value="{{ $comite->motivocitaciones->solicitante }} - {{ $comite->motivocitaciones->solicitanteUsuario->nombre }} {{ $comite->motivocitaciones->solicitanteUsuario->apellido }}" disabled>
+                                    <input type="text" class="form-control"
+                                        value="{{ $comite->motivocitaciones->solicitante }} - {{ $comite->motivocitaciones->solicitanteUsuario->nombre }} {{ $comite->motivocitaciones->solicitanteUsuario->apellido }}"
+                                        disabled>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label>Aprendiz Vinculado</label>
+                                    <input type="text" class="form-control"
+                                        value="{{ $comite->motivocitaciones->id_usuario }} - {{ $comite->motivocitaciones->usuarios->nombre }} {{ $comite->motivocitaciones->usuarios->apellido }}"
+                                        disabled>
                                 </div>
                             </div>
                             <div class="col-md-3">
@@ -71,7 +76,8 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Decisión Comité</label>
-                                    <input type="text" class="form-control" value="{{ $tipodecisiones[$comite->id_tipo_decision] }}" disabled>
+                                    <input type="text" class="form-control"
+                                        value="{{ $tipodecisiones[$comite->id_tipo_decision] }}" disabled>
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -106,7 +112,23 @@
                                     </div>
                                 </div>
                             </div>
-                            
+
+                            <hr>
+                            <h4 class="card-title"><b>PARTES VINCULADAS AL COMITÉ</b></h4>
+                            <div class="table-responsive">
+                                <div class="demo-checkbox">
+                                    <table class="table color-table info-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Rol</th>
+                                                <th>Id Usuario</th>
+                                                <th>Asistente</th>
+                                            </tr>
+                                        </thead>
+                                    </table>
+                                </div>
+                            </div>
+
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                             </div>

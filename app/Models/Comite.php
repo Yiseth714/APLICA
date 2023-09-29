@@ -66,6 +66,11 @@ class Comite extends Model
         return $this->hasMany('App\Models\Agenda', 'id_comite', 'id_comite');
     }
 
+    public function partes()
+    {
+        return $this->hasMany('App\Models\Parte', 'id_comite', 'id_comite');
+    }
+
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */

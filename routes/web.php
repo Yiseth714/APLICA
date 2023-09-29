@@ -42,7 +42,7 @@ use App\Http\Controllers\ComiteController;
 use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\DesercioneController;
 use App\Http\Controllers\MotivocitacioneController;
-
+use App\Http\Controllers\ParteController;
 
 /*
 |--------------------------------------------------------------------------
@@ -146,11 +146,13 @@ Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middlew
 Route::resource('motivocitaciones', MotivocitacioneController::class)->middleware('auth');
 Route::resource('agendas', AgendaController::class)->middleware('auth');
 Route::resource('comites', ComiteController::class)->middleware('auth');
+Route::resource('partes', ParteController::class)->middleware('auth');
 
 Route::get('/calendar', [AgendaController::class, 'calendar'])->middleware('auth')->name('calendar');
 Route::post('returnDataCaledar', [ComiteController::class, 'returnDataCaledar']);
 Route::get('agendaCrear/{date}', [ComiteController::class, 'create']);
 Route::get('agendas/create', [ComiteController::class, 'create'])->middleware('auth')->name('agendas.create');
+Route::get('partes/create', [ComiteController::class, 'create'])->middleware('auth')->name('partes.create');
 Route::get('agendas/{id_agenda}/edit', [AgendaController::class, 'edit'])->middleware('auth')->name('agendas.edit');
 
 //Rutas para formularios de seguimieno a paractica
@@ -162,9 +164,7 @@ Route::get('crear', [PracticaController::class, 'create'])->name('practica.creat
 Route::get('index', [PracticaController::class, 'index'])->name('practica.index');
 Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::class, 'detallePracticaPorFicha'])->name('detallePracticaPorFicha');
 
-Route::get('/obtenerUsuarioPorMotivo/{id}', [MotivocitacioneController::class, 'obtenerUsuarioPorMotivo']);
+Route::get('/obtenerUsuarioPorMotivo/{id_motivo_citacion}', [ComiteController::class, 'obtenerUsuarioPorMotivo']);
 
 //Rutas para formularios modulo de ayudas
 Route::get('/visorpdf/{pdf}', [DocumentoController::class, 'visorpdf'])->middleware('auth')->name('documentos.visorpdf');
-
-

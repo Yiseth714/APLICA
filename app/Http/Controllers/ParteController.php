@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Comite;
 use App\Models\Parte;
+use App\Models\RepositorySql as Sql;
+use App\Models\Usuario;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 /**
  * Class ParteController
@@ -29,10 +33,28 @@ class ParteController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
+        $titulo = '';
         $parte = new Parte();
-        return view('parte.create', compact('parte'));
+        $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
+        $parte->usermod_at = Auth::user()->id_usuario;
+        $parte->status_at = 'A';
+        $parte->updated_at = date('Y-m-d h:i:s');
+        // $agenda->fecha = $date_su;
+        $comites = Comite::pluck('id_comite', 'id_comite');
+        // $comitesConPartes = Parte::distinct()->pluck('id_comite');
+        // // Obtén los id_comite disponibles (los que no tienen agendas asociadas)
+        // $comitesDisponibles = Comite::whereNotIn('id_comite', $comitesConPartes)->pluck('id_comite', 'id_comite');
+
+        $idComite = $request->input('id_comite');
+        // Crea el comité
+        $comite = Comite::find($idComite);
+        // Asigna el id_comite al modelo de agenda
+        $parte->id_comite = $comite->id_comite;
+        // Asigna la fecha del comité al modelo de agenda
+
+        return view('agenda.create', compact('parte', 'comites'));
     }
 
     /**
@@ -105,5 +127,18 @@ class ParteController extends Controller
 
         return redirect()->route('partes.index')
             ->with('success', 'Parte deleted successfully');
+    }
+
+    public function getUsuarioSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Usuario::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
+
     }
 }
