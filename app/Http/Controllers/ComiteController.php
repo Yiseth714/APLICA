@@ -184,15 +184,25 @@ class ComiteController extends Controller
 
         $id_usuarios = $request->input('id_usuario');
 
-        foreach ($id_usuarios as $id_usuario) {
-            $parte = new Parte();
-            $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
-            $parte->usermod_at = Auth::user()->id_usuario;
-            $parte->status_at = 'A';
-            $parte->id_comite = $comite->id_comite;
-            $parte->id_usuario = $id_usuario;
-            $parte->save();
+        if ($id_usuarios !== null) {
+            foreach ($id_usuarios as $id_usuario) {
+                $parte = new Parte();
+                $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
+                $parte->usermod_at = Auth::user()->id_usuario;
+                $parte->status_at = 'A';
+                $parte->id_comite = $comite->id_comite;
+                $parte->id_usuario = $id_usuario;
+                $parte->save();
+            }
         }
+
+        // Verifica si se han añadido al menos una parte vinculada
+        if ($id_usuarios !== null && count($id_usuarios) > 0) {
+            // Si se ha añadido al menos una parte vinculada, actualiza el estado del comité
+            $comite->id_estado_comite = 2;
+            $comite->save();
+        }
+
 
         return redirect()->route('comites.index')
             ->with('success', 'Comite creado correctamente.');
@@ -207,6 +217,7 @@ class ComiteController extends Controller
      */
     public function show($id_comite)
     {
+        $partes = [];
         $comite = Comite::where('id_comite', '=', $id_comite)->firstOrFail();
         $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
         $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
@@ -215,7 +226,13 @@ class ComiteController extends Controller
             ->where('motivocitaciones.status_at', 'A')
             ->pluck('solicitante_nombre', 'id_motivo_citacion');
 
-        return view('comite.show', compact('comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones'));
+        $partes = Parte::where('partes.id_comite', $id_comite)
+            ->where('partes.status_at', 'A')
+            ->join('usuarios', 'partes.id_usuario', '=', 'usuarios.id_usuario')
+            ->select('partes.id_usuario', 'usuarios.nombre', 'usuarios.apellido', 'partes.status_at')
+            ->get();
+
+        return view('comite.show', compact('partes', 'comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones'));
     }
 
     /**

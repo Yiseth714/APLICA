@@ -105,43 +105,46 @@
                 {!! $errors->first('apelacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="form-group row">
-               
-                    <label>Partes Vinculadas</label>
-                    <select id="id_partes" class="form-control" name="id_usuario"></select>
-                
-                <div class="col-md-2">
-                    <button id="add-user-button" type="button" class="btn btn-circle btn-success float-right mr-2"
-                        title="Adicionar Partes"><i class="fa fa-plus"></i></button>
-                </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group row">
+            <label class="control-label text-left col-md-6">Partes Vinculadas</label>
+            <div class="col-md-12">
+                <select id="id_partes" class="form-control" name="id_usuario"></select>
             </div>
         </div>
     </div>
+    <div class="form-group row">
+        <button id="add-user-button" type="button" class="btn btn-primary float-right" title="Adicionar Partes">
+            <i class="fa fa-plus"></i> Adicionar Partes
+        </button>
+    </div>
+</div>
 
-    <br>
-    <h4 class="card-title"><b>PARTES VINCULADAS AL COMITÉ</b></h4>
+<br>
+<h4 class="card-title"><b>PARTES VINCULADAS AL COMITÉ</b></h4>
+<div class="row">
     <div class="table-responsive">
         <div class="demo-checkbox">
             <table class="table color-table info-table">
                 <thead>
                     <tr>
-                        <th>Id Usuario</th>
-                        <th>Parte Vinculada</th>
+                        <th style="text-align:center;">Id Usuario</th>
+                        <th style="text-align:center;">Parte Vinculada</th>
                         <th>Estado</th>
-                        <th>Acciones</th>
+                        <th style="text-align:center;">Acciones</th>
                     </tr>
                 </thead>
                 <tbody id="user-input-container">
                     {{-- {{ dd($partes) }} --}}
                     @foreach ($partes as $parte)
                         <tr>
-                            <td>{{ $parte->id_usuario }}</td>
-                            <td>{{ $parte->nombre }} {{ $parte->apellido }}</td>
+                            <td style="text-align:center;">{{ $parte->id_usuario }}</td>
+                            <td style="text-align:center;">{{ $parte->nombre }} {{ $parte->apellido }}</td>
                             <td class='status_at_text'>{{ $parte->status_at }}</td>
-                            <td>
-                                <button class="cambiar-estado btn btn-sm btn-warning" type='button'>Cambiar
-                                    estado</button>
+                            <td style="text-align:center;">
+                                <button class="cambiar-estado btn btn-sm btn-warning" type='button'>Eliminar
+                                    vinculado</button>
                                 <input name='id_usuario[]' value='{{ $parte->id_usuario }}' type='hidden'>
                                 <input name='status_at_usuarios[]' value='{{ $parte->status_at }}' type='hidden'
                                     class='status_at_usuarios'>
@@ -243,26 +246,25 @@
                 if (selectedOption) {
                     const idParte = selectedOption.id; // Obtener el ID del elemento seleccionado
                     const textParte = selectedOption.text.split('-')[1]
-                        .trim(); // Dividir y eliminar espacios en blanco alrededor // Eliminar el formato adicional
+                        .trim(); // Dividir y eliminar espacios en blanco alrededor del nombre
 
                     const userRow = $('<tr></tr>');
 
-                    // const idColumn = $('<td></td>').text(userCounter);
-                    // userRow.append(idColumn);
-
-                    const idParteColumn = $('<td></td>').text(idParte); // Mostrar ID en la tabla
+                    const idParteColumn = $('<td style="text-align:center;"></td>').text(
+                        idParte); // Mostrar ID en la tabla
                     userRow.append(idParteColumn);
 
-                    const textParteColumn = $('<td></td>').text(
+                    const textParteColumn = $('<td style="text-align:center;"></td>').text(
                         textParte); // Mostrar solo el nombre en la tabla
                     userRow.append(textParteColumn);
 
-                    const textStatusColumn = $('<td></td>').text(
-                        textParte); // Mostrar solo el nombre en la tabla
+                    const textStatusColumn = $('<td></td>').text('A'); // Establecer el estado como "A"
                     userRow.append(textStatusColumn);
 
-                    const deleteButtonColumn = $('<td></td>'); // Columna para el botón de eliminación
-                    const deleteButton = $('<button class="btn btn-sm btn-danger">Eliminar vinculado</button>');
+                    const deleteButtonColumn = $(
+                        '<td style="text-align:center;"></td>'); // Columna para el botón de eliminación
+                    const deleteButton = $(
+                        '<button class="btn btn-sm btn-danger">Eliminar vinculado</button>');
 
                     // Manejar el evento de clic para eliminar la fila
                     deleteButton.click(function() {
@@ -274,15 +276,15 @@
 
                     const userInput = $('<input></input>', {
                         'type': 'hidden',
-                        'name': 'id_usuario[]', // Cambiar el nombre del campo
-                        'value': idParte // Agregar el valor de idParte al campo de entrada del usuario sin placeholder
+                        'name': 'id_usuario[]',
+                        'value': idParte
                     });
                     userRow.append(userInput);
 
                     const userInputStatus = $('<input></input>', {
                         'type': 'hidden',
-                        'name': 'status_at_usuarios[]', // Cambiar el nombre del campo
-                        'value': 'A' // Agregar el valor de idParte al campo de entrada del usuario sin placeholder
+                        'name': 'status_at_usuarios[]',
+                        'value': 'A'
                     });
                     userRow.append(userInputStatus);
 
