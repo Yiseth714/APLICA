@@ -30,7 +30,8 @@
             @if ($isCreating)
                 {{ Form::select('id_motivo_citacion', $motivocitaciones, null, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => 'Seleccione un solicitante']) }}
             @else
-                <input type="text" class="form-control" value="{{ $motivocitaciones[$comite->id_motivo_citacion] }}"
+                <input type="text" class="form-control"
+                    value="{{ $comite->motivocitacione->solicitante }} - {{ $comite->motivocitacione->solicitanteUsuario->nombre }} {{ $comite->motivocitacione->solicitanteUsuario->apellido }}"
                     readonly>
                 {{ Form::hidden('id_motivo_citacion', $comite->id_motivo_citacion) }}
             @endif
@@ -39,7 +40,13 @@
     <div class="col-md-6">
         <div class="form-group">
             <label>Aprendiz Vinculado</label>
-            <input type="text" class="form-control" value="{{ $comite->motivocitaciones->id_usuario }} - {{ $comite->motivocitaciones->usuarios->nombre }} {{ $comite->motivocitaciones->usuarios->apellido }}" readonly>
+            @if ($comite->motivocitacione)
+                <input type="text" class="form-control"
+                    value="{{ $comite->motivocitacione->id_usuario }} - {{ $comite->motivocitacione->usuarios->nombre }} {{ $comite->motivocitacione->usuarios->apellido }}"
+                    readonly>
+            @else
+                <input type="text" class="form-control" value="" readonly>
+            @endif
         </div>
     </div>
     <div class="col-md-3">
@@ -98,7 +105,55 @@
                 {!! $errors->first('apelacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
+        <div class="col-md-6">
+            <div class="form-group row">
+               
+                    <label>Partes Vinculadas</label>
+                    <select id="id_partes" class="form-control" name="id_usuario"></select>
+                
+                <div class="col-md-2">
+                    <button id="add-user-button" type="button" class="btn btn-circle btn-success float-right mr-2"
+                        title="Adicionar Partes"><i class="fa fa-plus"></i></button>
+                </div>
+            </div>
+        </div>
     </div>
+
+    <br>
+    <h4 class="card-title"><b>PARTES VINCULADAS AL COMITÉ</b></h4>
+    <div class="table-responsive">
+        <div class="demo-checkbox">
+            <table class="table color-table info-table">
+                <thead>
+                    <tr>
+                        <th>Id Usuario</th>
+                        <th>Parte Vinculada</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="user-input-container">
+                    {{-- {{ dd($partes) }} --}}
+                    @foreach ($partes as $parte)
+                        <tr>
+                            <td>{{ $parte->id_usuario }}</td>
+                            <td>{{ $parte->nombre }} {{ $parte->apellido }}</td>
+                            <td class='status_at_text'>{{ $parte->status_at }}</td>
+                            <td>
+                                <button class="cambiar-estado btn btn-sm btn-warning" type='button'>Cambiar
+                                    estado</button>
+                                <input name='id_usuario[]' value='{{ $parte->id_usuario }}' type='hidden'>
+                                <input name='status_at_usuarios[]' value='{{ $parte->status_at }}' type='hidden'
+                                    class='status_at_usuarios'>
+                            </td>
+                        </tr>
+                    @endforeach
+                    <!-- User input fields will be added here dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
 
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
@@ -132,21 +187,127 @@
 
     <script>
         $(document).ready(function() {
-            $('#id_motivo_citacion').change(function() {
-                var idMotivoCitacion = $(this).val();
+            // Initialize Select2
+            $('#id_partes').select2({
+                placeholder: 'Buscar un usuario por cédula o nombre',
+                ajax: {
+                    url: '{{ url('get/grupos/usuarios') }}',
+                    dataType: 'json',
+                    delay: 250,
 
-                // Realiza una solicitud AJAX para obtener el id_usuario correspondiente al id_motivo_citacion
-                $.ajax({
-                    url: '/obtenerUsuarioPorMotivo/' + idMotivoCitacion,
-                    type: 'GET',
-                    success: function(data) {
-                        // Llena el campo id_usuario con el valor obtenido
-                        $('#id_usuario').val(data.id_usuario);
+                    data: function(params) {
+                        return {
+                            q: params.term // Send the search query as 'q' parameter to the server
+                        };
                     },
-                    error: function() {
-                        console.log('Error al obtener el id_usuario por motivo de citación.');
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+
+            });
+
+            var defaultValue = $('#id_partes').data('default');
+            if (defaultValue) {
+                // Fetch the text for the default value from the server
+                $.ajax({
+                    url: '{{ url('get/grupos/usuarios/id') }}',
+                    dataType: 'json',
+                    data: {
+                        id: defaultValue
+                    },
+                    success: function(data) {
+                        if (data && data.text) {
+                            var option = new Option(data.text, data.id, true, true);
+                            $('#id_partes').append(option).trigger('change');
+                        }
                     }
                 });
+            }
+        });
+    </script>
+
+    <script>
+        $(document).ready(function() {
+            const userContainer = $('#user-input-container');
+            const addUserButton = $('#add-user-button');
+            const idParteSelect = $('#id_partes');
+            let userCounter = 1;
+
+            addUserButton.click(function() {
+                const selectedOption = idParteSelect.select2('data')[0]; // Obtener el elemento seleccionado
+
+                if (selectedOption) {
+                    const idParte = selectedOption.id; // Obtener el ID del elemento seleccionado
+                    const textParte = selectedOption.text.split('-')[1]
+                        .trim(); // Dividir y eliminar espacios en blanco alrededor // Eliminar el formato adicional
+
+                    const userRow = $('<tr></tr>');
+
+                    // const idColumn = $('<td></td>').text(userCounter);
+                    // userRow.append(idColumn);
+
+                    const idParteColumn = $('<td></td>').text(idParte); // Mostrar ID en la tabla
+                    userRow.append(idParteColumn);
+
+                    const textParteColumn = $('<td></td>').text(
+                        textParte); // Mostrar solo el nombre en la tabla
+                    userRow.append(textParteColumn);
+
+                    const textStatusColumn = $('<td></td>').text(
+                        textParte); // Mostrar solo el nombre en la tabla
+                    userRow.append(textStatusColumn);
+
+                    const deleteButtonColumn = $('<td></td>'); // Columna para el botón de eliminación
+                    const deleteButton = $('<button class="btn btn-sm btn-danger">Eliminar vinculado</button>');
+
+                    // Manejar el evento de clic para eliminar la fila
+                    deleteButton.click(function() {
+                        userRow.remove(); // Eliminar la fila de la tabla
+                    });
+
+                    deleteButtonColumn.append(deleteButton);
+                    userRow.append(deleteButtonColumn);
+
+                    const userInput = $('<input></input>', {
+                        'type': 'hidden',
+                        'name': 'id_usuario[]', // Cambiar el nombre del campo
+                        'value': idParte // Agregar el valor de idParte al campo de entrada del usuario sin placeholder
+                    });
+                    userRow.append(userInput);
+
+                    const userInputStatus = $('<input></input>', {
+                        'type': 'hidden',
+                        'name': 'status_at_usuarios[]', // Cambiar el nombre del campo
+                        'value': 'A' // Agregar el valor de idParte al campo de entrada del usuario sin placeholder
+                    });
+                    userRow.append(userInputStatus);
+
+                    userContainer.append(userRow);
+
+                    userCounter++;
+                }
+            });
+            // Manejar el evento de clic en el botón "Cambiar estado"
+            $('body').on('click', '.cambiar-estado', function() {
+                const inputField = $(this).siblings(
+                    '.status_at_usuarios');
+                const statusField = $(this).parent().parent().find(
+                    '.status_at_text'); // Obtener el campo de entrada relacionado
+                const currentValue = inputField.val(); // Obtener el valor actual del campo
+
+                // console.log(statusField);
+                // Realizar el toggle entre "A" y "B"
+                if (currentValue === 'A') {
+                    inputField.val('B');
+                    statusField.text('B');
+                } else if (currentValue === 'B') {
+                    inputField.val('A');
+                    statusField.text('A');
+                }
             });
         });
     </script>

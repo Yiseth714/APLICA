@@ -20,24 +20,28 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Parte extends Model
 {
-    
-    static $rules = [
-		'id_parte' => 'required',
-		'id_comite' => 'required',
-		'id_usuario' => 'required',
-		'usermod_at' => 'required',
-		'status_at' => 'required',
-    ];
 
-    protected $perPage = 20;
+  protected $primaryKey = 'id_parte';
+  
+  static $rules = [
+    'id_parte' => 'required',
+    'id_comite' => 'required',
+    // 'id_usuario' => 'required'
+    'usermod_at' => 'required',
+    'status_at' => 'required',
+  ];
 
-    /**
-     * Attributes that should be mass-assignable.
-     *
-     * @var array
-     */
-    protected $fillable = ['id_parte','id_comite','id_usuario','usermod_at','status_at'];
+  protected $perPage = 20;
 
+  /**
+   * Attributes that should be mass-assignable.
+   *
+   * @var array
+   */
+  protected $fillable = ['id_parte', 'id_comite', 'id_usuario', 'usermod_at', 'status_at'];
 
-
+  public function comite()
+  {
+    return $this->hasOne('App\Models\Comite', 'id_comite', 'id_comite');
+  }
 }

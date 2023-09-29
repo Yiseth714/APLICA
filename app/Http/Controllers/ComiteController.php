@@ -12,7 +12,9 @@ use App\Http\Debug_Structure as st;
 use App\Models\Agenda;
 use App\Models\Estadocomite;
 use App\Models\Motivocitacione;
+use App\Models\Parte;
 use App\Models\Tipodecisione;
+use App\Models\Usuario;
 
 /**
  * Class ComiteController
@@ -127,6 +129,7 @@ class ComiteController extends Controller
     {
         // dd($request);
         $titulo = '';
+        $partes = [];
         $comite = new Comite();
         // dd($comite);
         $comite->id_comite = Sql::getMaxId('comites', 'id_comite');
@@ -148,7 +151,7 @@ class ComiteController extends Controller
             ->pluck('solicitante_nombre', 'id_motivo_citacion');
         $isCreating = true;
 
-        return view('comite.create', compact('usuarios', 'comite', 'decisiones', 'tipodecisiones', 'motivocitaciones', 'estadocomites', 'isCreating'));
+        return view('comite.create', compact('partes', 'usuarios', 'comite', 'decisiones', 'tipodecisiones', 'motivocitaciones', 'estadocomites', 'isCreating'));
     }
 
     /**
@@ -159,12 +162,17 @@ class ComiteController extends Controller
      */
     public function store(Request $request)
     {
+        // Valida los datos del comité
         request()->validate(Comite::$rules);
 
-        // dd($request->all());
+        // Crea el comité
         $comite = Comite::create($request->all());
+
+        // Actualiza el estado de la motivación citada
         $idMotivoCitacion = $request->input('id_motivo_citacion');
         Motivocitacione::where('id_motivo_citacion', $idMotivoCitacion)->update(['status_at' => 'B']);
+
+        // Crea una nueva agenda
         $agenda = new Agenda();
         $agenda->id_agenda = Sql::getMaxId('agendas', 'id_agenda');
         $agenda->usermod_at = Auth::user()->id_usuario;
@@ -174,9 +182,22 @@ class ComiteController extends Controller
         $agenda->hora = $comite->hora;
         $agenda->save();
 
+        $id_usuarios = $request->input('id_usuario');
+
+        foreach ($id_usuarios as $id_usuario) {
+            $parte = new Parte();
+            $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
+            $parte->usermod_at = Auth::user()->id_usuario;
+            $parte->status_at = 'A';
+            $parte->id_comite = $comite->id_comite;
+            $parte->id_usuario = $id_usuario;
+            $parte->save();
+        }
+
         return redirect()->route('comites.index')
             ->with('success', 'Comite creado correctamente.');
     }
+
 
     /**
      * Display the specified resource.
@@ -206,13 +227,19 @@ class ComiteController extends Controller
     public function edit($id_comite)
     {
         $titulo = '';
-        $comite = Comite::where('id_comite', '=', $id_comite)->firstOrFail();
+        // $comite = Comite::where('id_comite', '=', $id_comite)->firstOrFail();
+        $comite = Comite::where('id_comite', $id_comite)->with('motivocitacione.solicitanteUsuario')->firstOrFail();
         $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
         $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
         $motivocitaciones = Motivocitacione::pluck('solicitante', 'id_motivo_citacion');
         $isCreating = false;
+        $partes = Parte::where('partes.id_comite', $id_comite)
+            ->where('partes.status_at', 'A')
+            ->join('usuarios', 'partes.id_usuario', '=', 'usuarios.id_usuario')
+            ->select('partes.id_usuario', 'usuarios.nombre', 'usuarios.apellido', 'partes.status_at')
+            ->get();
 
-        return view('comite.edit', compact('comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones', 'isCreating'));
+        return view('comite.edit', compact('partes', 'comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones', 'isCreating'));
     }
 
     /**
@@ -227,9 +254,47 @@ class ComiteController extends Controller
         request()->validate(Comite::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
-        // $comite->update($request->all());
-        $datosForm = request()->except(['_token', '_method']);
+
+        $datosForm = request()->except(['_token', '_method', 'id_usuario', 'status_at_usuarios']);
         Comite::where('id_comite', '=', $id_comite)->update($datosForm);
+        Agenda::where('id_comite', $id_comite)->update([
+            'fecha' => $request->finicio, 'hora' => $request->hora
+        ]);
+
+        $id_usuarios = $request->input('id_usuario');
+        $status_ats = $request->input('status_at_usuarios');
+        // dd($status_ats);
+        // Parte::where('id_comite', $id_comite)->delete();
+
+        foreach ($id_usuarios as $index => $id_usuario) {
+
+            // Obtener el valor de status_at correspondiente al usuario actual
+            $status_at = $status_ats[$index];
+
+            // Verifica si ya existe un registro con el mismo comite_id y user_id
+            $existingParte = Parte::where('id_comite', $id_comite)
+                ->where('id_usuario', $id_usuario)
+                ->first();
+
+            if (!$existingParte) {
+                // Si no existe, crea un nuevo registro
+                $parte = new Parte();
+                $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
+                $parte->usermod_at = Auth::user()->id_usuario;
+                $parte->status_at = $status_at; // Asigna el valor de status_at correspondiente
+                $parte->id_comite = $id_comite;
+                $parte->id_usuario = $id_usuario;
+                $parte->save();
+            } elseif ($existingParte->status_at === 'B') {
+                // Si el estado actual es "B", actualiza el estado del registro existente a "A"
+                $existingParte->status_at = 'A'; // Cambiar a "A" en lugar de "$status_at"
+                $existingParte->save();
+            } else {
+                $existingParte->status_at = $status_at; // Cambiar a "A" en lugar de "$status_at"
+                $existingParte->save();
+            }
+        }
+
         return redirect()->route('comites.index')
             ->with('success', 'Comite actualizado correctamente');
     }
@@ -256,14 +321,68 @@ class ComiteController extends Controller
         return redirect()->route('comites.index')->with('success', 'Comité inactivo correctamente');
     }
 
-    // public function obtenerUsuarioPorMotivo($id)
-    // {
-    //     $motivoCitacion = Motivocitacione::find($id);
+    public function obtenerUsuarioPorMotivo($id_motivo_citacion)
+    {
+        // Realiza la consulta para obtener el id_usuario correspondiente
+        $id_usuario = Motivocitacione::where('id_motivo_citacion', $id_motivo_citacion)->value('id_usuario');
 
-    //     if ($motivoCitacion) {
-    //         return response()->json(['id_usuario' => $motivoCitacion->id_usuario]);
-    //     } else {
-    //         return response()->json(['id_usuario' => null]);
-    //     }
+        // Devuelve el id_usuario como respuesta JSON
+        return response()->json(['id_usuario' => $id_usuario]);
+    }
+
+    // Método en tu controlador
+    // public function obtenerUsuarioPorMotivo($id_motivo_citacion)
+    // {
+    //     // Realiza la lógica para obtener el id_usuario en función del id_motivo_citacion
+    //     $id_usuario = Motivocitacione::find($id_motivo_citacion)->id_usuario; // Ajusta esto según tu estructura de datos
+
+    //     // Devuelve el id_usuario en formato JSON
+    //     return response()->json(['id_usuario' => $id_usuario]);
     // }
+
+    public function getUsuariosSelect2(Request $request)
+    {
+        $search = $request->input('q');
+        $data = Usuario::where('id_usuario', 'LIKE', '%' . $search . '%')
+
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('nombre', 'LIKE', '%' . $search . '%');
+            })
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('apellido', 'LIKE', '%' . $search . '%');
+            })
+
+            ->paginate(20);
+
+        // $data = Usuario::where('nombre', 'LIKE', '%' . $search . '%')->get();
+
+        $results = [];
+
+        foreach ($data as $item) {
+            $results[] = [
+                'text' => '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido,
+                'id' => $item->id_usuario,
+                'data' => [
+                    'id' => $item->id_usuario,
+                    'text' => $item->nombre . ' ' . $item->apellido,
+                ],
+            ];
+        }
+
+        return response()->json($results);
+
+        return response()->json($results);
+    }
+
+    public function getUsuarioSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Usuario::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
+    }
 }
