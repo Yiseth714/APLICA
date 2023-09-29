@@ -55,8 +55,9 @@
                             <thead>
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
-                                    <th><b>Fecha de ingreso</b></th>
-                                    <th><b>Fecha de entrega</b></th>
+                                    <th><b>Fecha</b></th>
+                                    <th><b>Hora de ingreso</b></th>
+                                    <th><b>Hora de salida</b></th>
                                     <th><b>Solicitante</b></th>
                                     <th><b>Ambiente</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
@@ -66,8 +67,9 @@
                                 @foreach ($asignacion_ambientes as $asignacion_ambiente)
                                     <tr>
                                         <td style="text-align:center;">{{ $asignacion_ambiente->id_asignacion_ambiente }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asignacion_ambiente->fingreso }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asignacion_ambiente->fentrega }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->fecha }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->horaI }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->horaS }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->solicitante }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->ambiente->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>

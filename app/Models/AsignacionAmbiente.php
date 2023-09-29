@@ -8,8 +8,9 @@ use Illuminate\Database\Eloquent\Model;
  * Class AsignacionAmbiente
  *
  * @property $id_asignacion_ambiente
- * @property $fingreso
- * @property $fentrega
+ * @property $fecha
+ * @property $horaI
+ * @property $horaS
  * @property $solicitante
  * @property $id_ambiente
  * @property $usermod_at
@@ -28,8 +29,9 @@ class AsignacionAmbiente extends Model
     
     static $rules = [
 		'id_asignacion_ambiente' => 'required',
-		'fingreso' => 'required',
-		'fentrega' => 'required',
+		'fecha' => 'required',
+		'horaI' => 'required',
+        'horaS' => 'required',
 		'solicitante' => 'required',
 		'id_ambiente' => 'required',
 		'usermod_at' => 'required',
@@ -43,7 +45,7 @@ class AsignacionAmbiente extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_asignacion_ambiente','fingreso','fentrega','solicitante','id_ambiente','usermod_at','status_at'];
+    protected $fillable = ['id_asignacion_ambiente','fecha','horaI','horaS','solicitante','id_ambiente','usermod_at','status_at'];
 
 
     /**

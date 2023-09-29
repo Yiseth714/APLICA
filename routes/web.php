@@ -168,3 +168,7 @@ Route::get('/obtenerUsuarioPorMotivo/{id_motivo_citacion}', [ComiteController::c
 
 //Rutas para formularios modulo de ayudas
 Route::get('/visorpdf/{pdf}', [DocumentoController::class, 'visorpdf'])->middleware('auth')->name('documentos.visorpdf');
+
+Auth::routes();
+
+Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

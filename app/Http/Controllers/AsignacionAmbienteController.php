@@ -12,6 +12,7 @@ use App\Http\Debug_Structure as st;
 use App\Models\Ambiente;
 use App\Models\Fichaacademica;
 use App\Models\Usuario;
+use App\Models\Inventario;
 
 /**
  * Class AsignacionAmbienteController
@@ -40,8 +41,9 @@ class AsignacionAmbienteController extends Controller
         $usermod_at           = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at            = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $id_asignacion_ambiente  = isset($_GET['id_asignacion_ambiente']) ? $_GET['id_asignacion_ambiente'] : '';
-        $fingreso               = isset($_GET['fingreso']) ? $_GET['fingreso'] : '';
-        $fentrega          = isset($_GET['fentrega']) ? $_GET['fentrega'] : '';
+        $fecha               = isset($_GET['fecha']) ? $_GET['fecha'] : '';
+        $horaI          = isset($_GET['horaI']) ? $_GET['horaI'] : '';
+        $horaS          = isset($_GET['horaS']) ? $_GET['horaS'] : '';
         $solicitante         = isset($_GET['solicitante']) ? $_GET['solicitante'] : '';
         $id_ambiente     = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
         
@@ -55,11 +57,14 @@ class AsignacionAmbienteController extends Controller
             ->when($id_asignacion_ambiente, function ($query) use ($id_asignacion_ambiente) {
                 return $query->orWhere('id_asignacion_ambiente', $id_asignacion_ambiente);
             })
-            ->when($fingreso, function ($query) use ($fingreso) {
-                return $query->orWhere('fingreso', $fingreso);
+            ->when($fecha, function ($query) use ($fecha) {
+                return $query->orWhere('fecha', $fecha);
             })
-            ->when($fentrega, function ($query) use ($fentrega) {
-                return $query->orWhere('fingreso', $fentrega);
+            ->when($horaI, function ($query) use ($horaI) {
+                return $query->orWhere('horaI', $horaI);
+            })
+            ->when($horaS, function ($query) use ($horaS) {
+                return $query->orWhere('horaS', $horaS);
             })
             ->when($solicitante, function ($query) use ($solicitante) {
                 return $query->orWhere('solicitante', $solicitante);
@@ -92,7 +97,9 @@ class AsignacionAmbienteController extends Controller
         ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
         ->pluck('nombre_completo', 'id_usuario');
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
-        return view('asignacion-ambiente.create', compact('asignacion_ambientes', 'usuarios', 'ambientes'));
+        // Consulta el inventario donde el ID del ambiente sea igual al ID de ambiente en la asignación
+        $inventarios = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)->get();
+        return view('asignacion-ambiente.create', compact('asignacion_ambientes', 'usuarios', 'ambientes','inventarios'));
     }
     
     /**
@@ -118,11 +125,15 @@ class AsignacionAmbienteController extends Controller
     {
         // st::rlog($id_asignacion_ambiente);
         $asignacion_ambiente = AsignacionAmbiente::where('id_asignacion_ambiente', '=', $id_asignacion_ambiente)->firstOrFail();
+    
         $usuarios = Usuario::where('id_rol', 3) // ID del rol de instructor
         ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
         ->pluck('nombre_completo', 'id_usuario'); 
-        $ambientes = Ambiente::pluck('nombre', 'id_ambiente');       
-        return view('asignacion-ambiente.show', compact('asignacion_ambiente', 'usuarios', 'ambientes'));
+
+        $ambientes = Ambiente::pluck('nombre', 'id_ambiente');    
+        // Consulta el inventario donde el ID del ambiente sea igual al ID de ambiente en la asignación
+        $inventarios = Inventario::where('id_ambiente', $asignacion_ambiente->id_ambiente)->get();
+        return view('asignacion-ambiente.show', compact('asignacion_ambiente', 'usuarios', 'ambientes', 'inventarios'));
     }
 
     /**
@@ -139,7 +150,8 @@ class AsignacionAmbienteController extends Controller
         ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
         ->pluck('nombre_completo', 'id_usuario');
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
-        return view('asignacion-ambiente.edit', compact('asignacion_ambientes', 'usuarios','ambientes'));
+        $inventarios = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)->get();
+        return view('asignacion-ambiente.edit', compact('asignacion_ambientes', 'usuarios','ambientes','inventarios'));
     }
 
     /**
