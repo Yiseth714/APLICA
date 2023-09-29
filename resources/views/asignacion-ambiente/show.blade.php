@@ -41,16 +41,23 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Fecha de ingreso</label>
-                                    {{ Form::date('fingreso', $asignacion_ambiente->fingreso, ['class' => 'form-control' . ($errors->has('fingreso') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
-                                    {!! $errors->first('fingreso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                                    <label>Fecha</label>
+                                    {{ Form::date('fecha', $asignacion_ambiente->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Fecha de entrega</label>
-                                    {{ Form::date('fentrega', $asignacion_ambiente->fentrega, ['class' => 'form-control' . ($errors->has('fentrega') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
-                                    {!! $errors->first('fentrega', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                                    <label class="control-label">Hora de ingreso</label>
+                                    {{ Form::text('horaI', $asignacion_ambiente->horaI, ['class' => 'form-control' . ($errors->has('horaI') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    {!! $errors->first('horaI', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-group">
+                                    <label class="control-label">Hora de salida</label>
+                                    {{ Form::text('horaS', $asignacion_ambiente->horaS, ['class' => 'form-control' . ($errors->has('horaS') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    {!! $errors->first('horaS', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
                             <div class="col-md-6">

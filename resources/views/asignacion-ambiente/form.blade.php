@@ -18,16 +18,23 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Fecha de ingreso</label>
-            {{ Form::date('fingreso', $asignacion_ambientes->fingreso, ['class' => 'form-control' . ($errors->has('fingreso') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('fingreso', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            <label>Fecha</label>
+            {{ Form::date('fecha', $asignacion_ambientes->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-3">
         <div class="form-group">
-            <label>Fecha de entrega</label>
-            {{ Form::date('fentrega', $asignacion_ambientes->fentrega, ['class' => 'form-control' . ($errors->has('fentrega') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('fentrega', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            <label class="control-label">Hora de ingreso</label>
+            {{ Form::text('horaI', $asignacion_ambientes->horaI, ['class' => 'form-control' . ($errors->has('horaI') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('horaI', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="form-group">
+            <label class="control-label">Hora de salida</label>
+            {{ Form::text('horaS', $asignacion_ambientes->horaS, ['class' => 'form-control' . ($errors->has('horaS') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('horaS', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
@@ -44,7 +51,58 @@
             {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    
+
+    <hr>
+    <div class="card-header bg-success">
+        <h4 class="m-b-0 text-white">INVENTARIO DEL AMBIENTE</h4>
+    </div>
+    <hr>
+
+    <!-- formulario para reflejar el inventario del ambiente-->
+
+    <div class="table table-auto">
+        <table id="example2" class="display nowrap table-hover table-striped table-bordered" cellspacing="0" width="95%">
+            <thead>
+                <tr class="header-row">
+                    <th style="text-align:center;"><b>Número de placa</b></th>
+                    <th><b>Nombre</b></th>
+                    <th style="text-align:right;"><b>Acciones</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($inventarios as $inventario)
+                    <tr>
+                        <td style="text-align:center;">{{ $inventario->id_numero_placa }}</td>
+                        <td>{{ $inventario->nombre }}</td>
+                        <td>
+                        <a href="/ruta-a-tu-pagina" class="btn btn-primary">Novedad</a>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+
+    <!--------------------------------------------------------->
+
+    <!-- script para darle funcionalidad a la agrupacion de elementos-->
+    <script>
+        $(document).ready(function () {
+            $(".header-row").click(function () {
+                $(this).nextUntil(".header-row").toggle();
+            });
+        });
+    </script>
+    <script>
+        import $ from 'jquery';
+
+        // Ahora puedes utilizar jQuery en tu código
+        $(document).ready(function() {
+            // Tu código jQuery aquí
+        });
+    </script>
+    <!----------------------------------------------------------------->
+
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
