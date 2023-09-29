@@ -26,7 +26,7 @@ class Parte extends Model
   static $rules = [
     'id_parte' => 'required',
     'id_comite' => 'required',
-    // 'id_usuario' => 'required'
+    'id_usuario' => 'required',
     'usermod_at' => 'required',
     'status_at' => 'required',
   ];
