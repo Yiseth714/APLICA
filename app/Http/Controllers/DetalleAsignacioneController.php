@@ -10,8 +10,11 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
 use App\Models\Ambiente;
-use App\Models\Fichaacademica;
 use App\Models\Usuario;
+use App\Models\Inventario;
+use App\Models\AsignacionAmbiente;
+use App\Models\TipoNovAmbiente;
+
 
 /**
  * Class DetalleAsignacioneController
@@ -96,9 +99,10 @@ class DetalleAsignacioneController extends Controller
         $detalle_asignaciones->usermod_at = Auth::user()->id_usuario;
         $detalle_asignaciones->updated_at = date('Y-m-d h:i:s');
         $detalle_asignaciones->status_at = 'A';
-        $fichaacademicas = Fichaacademica::pluck('descripcion', 'novedad');
-        $ambientes = Ambiente::pluck('nombre', 'id_tipo_novedad');
-        return view('asignacion-ambiente.create', compact('detalle_asignaciones', 'usuarios', 'fichaacademicas', 'ambientes'));
+        $asignacion_ambientes = AsignacionAmbiente::pluck('solicitante', 'id_asignacion_ambiente');
+        $inventarios = Inventario::pluck('nombre', 'id_numero_placa');
+        $tipo_nov_ambientes = TipoNovAmbiente::pluck('nombre', 'id_tipo_novedad');
+        return view('detalle-asignacione.create', compact('detalle_asignaciones', 'asignacion_ambientes', 'inventarios','tipo_nov_ambientes'));
     }
     
     /**
@@ -110,8 +114,8 @@ class DetalleAsignacioneController extends Controller
     public function store(Request $request)
     {
         request()->validate(DetalleAsignacione::$rules);
-        $asignacion_ambiente = DetalleAsignacione::create($request->all());
-        return redirect()->route('detalle_asignaciones.index')->with('success', 'Asignacion de Ambiente creado correctamente.');
+        $detalle_asignaciones = DetalleAsignacione::create($request->all());
+        return redirect()->route('detalle_asignacion_ambientes.index')->with('success', 'Novedad de ambiente creada correctamente.');
     }
 
     /**
@@ -123,8 +127,8 @@ class DetalleAsignacioneController extends Controller
     public function show($id_detalle_asignacion)
     {
         // st::rlog($id_detalle_asignacion);
-        $asignacion_ambiente = DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->firstOrFail();
-        return view('asignacion-ambiente.show', compact('asignacion_ambiente'));
+        $detalle_asignaciones = DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->firstOrFail();
+        return view('detalle-asignacione.show', compact('detalle_asignaciones'));
     }
 
     /**
@@ -136,13 +140,11 @@ class DetalleAsignacioneController extends Controller
     public function edit($id_detalle_asignacion)
     {
         $titulo = '';
-        $asignacion_ambiente = DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->firstOrFail();
-        $usuarios = Usuario::where('id_rol', 3) // ID del rol de instructor
-        ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-        ->pluck('nombre_completo', 'id_usuario');
-        $fichaacademicas = Fichaacademica::pluck('descripcion', 'novedad');
-        $ambientes = Ambiente::pluck('nombre', 'id_tipo_novedad');
-        return view('asignacion-ambiente.edit', compact('asignacion_ambiente', 'usuarios','fichaacademicas','ambientes'));
+        $detalle_asignaciones = DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->firstOrFail();
+        $asignacion_ambientes = AsignacionAmbiente::pluck('solicitante', 'id_asignacion_ambiente');
+        $inventarios = Inventario::pluck('nombre', 'id_numero_placa');
+        $tipo_nov_ambientes = TipoNovAmbiente::pluck('nombre', 'id_tipo_novedad');
+        return view('asignacion-ambiente.edit', compact('asignacion_ambientes', 'inventarios','tipo_nov_ambientes'));
     }
 
     /**
@@ -160,7 +162,7 @@ class DetalleAsignacioneController extends Controller
 
         $datosForm = request()->except(['_token','_method']);
         DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->update($datosForm);
-        return redirect()->route('detalle_asignaciones.index')->with('success', 'Asignacion de Ambiente actualizada correctamente');
+        return redirect()->route('detalle_asignacion_ambientes.index')->with('success', 'Novedad de Ambiente actualizada correctamente');
     }
 
     /**
@@ -172,7 +174,7 @@ class DetalleAsignacioneController extends Controller
     {
         //$asignacion_ambiente = DetalleAsignacione::where('id_detalle_asignacion', $id_detalle_asignacion)->delete();
         DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->update(array('status_at' => 'B'));
-        return redirect()->route('detalle_asignaciones.index')->with('success', 'Asignacion de Ambiente deleted successfully');
+        return redirect()->route('detalle_asignacion_ambientes.index')->with('success', 'Novedad de Ambiente deleted successfully');
     }
 
     public function updateStatus(){
@@ -180,7 +182,7 @@ class DetalleAsignacioneController extends Controller
         if (!empty($id)) {
             DetalleAsignacione::where('id_detalle_asignacion', '=', $id)->update(array('status_at' => 'B'));
         }
-        return redirect()->route('detalle_asignaciones.index')->with('success', 'Asignacion de Ambiente inactiva correctamente');
+        return redirect()->route('detalle_asignacion_ambientes.index')->with('success', 'Novedad de Ambiente inactiva correctamente');
 
     }
 

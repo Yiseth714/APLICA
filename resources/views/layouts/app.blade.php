@@ -245,7 +245,8 @@
                                     <li><a href="{{ route('categorias.index') }}">{{ __('Categorias') }}</a></li>
                                     <li><a href="{{ route('inventarios.index') }}">{{ __('Inventarios') }}</a></li>
                                     <li><a href="{{ route('asignacion_ambientes.index') }}">{{ __('Asignaciones') }}</a></li>
-                                    <li><a href="{{ route('tipo_nov_ambientes.index') }}">{{ __('Novedades') }}</a></li>
+                                    <li><a href="{{ route('detalle_asignacion_ambientes.index') }}">{{ __('Novedades') }}</a></li>
+                                    <li><a href="{{ route('tipo_nov_ambientes.index') }}">{{ __('Tipo de Novedad') }}</a></li>
                             </ul>
                         </li>
                         <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
