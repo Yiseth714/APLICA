@@ -22,6 +22,7 @@ use App\Models\Ambiente;
 use App\Models\Categoria;
 use App\Models\Inventario;
 use App\Models\AsignacionAmbiente;
+use App\Models\DetalleAsignacione;
 use App\Models\Motivocitacione;
 use App\Models\Practica;
 use App\Models\TipoNovAmbiente;
@@ -303,6 +304,11 @@ class QueryFunctions
     public function getAsignacionAmbientes()
     {
         return AsignacionAmbiente::all();
+    }
+
+    public function getDetalleAsignacion()
+    {
+        return DetalleAsignacione::all();
     }
 
     public function getTipoNovAmbientes()

@@ -26,7 +26,7 @@ use App\Http\Controllers\AmbienteController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\InventarioController;
 use App\Http\Controllers\AsignacionAmbienteController;
-use App\Http\Controllers\DetalleAsignacionController;
+use App\Http\Controllers\DetalleAsignacioneController;
 use App\Http\Controllers\TipoNovAmbienteController;
 
 /*Practicas */
@@ -94,6 +94,7 @@ Route::post('updateStatusTnovAmbi', [TipoNovAmbienteController::class, 'updateSt
 Route::post('updateStatusMoci', [MotivocitacioneController::class, 'updateStatus']);
 Route::post('updateStatusInvent', [InventarioController::class, 'updateStatus']);
 Route::post('updateStatusAsigAmbi', [AsignacionAmbienteController::class, 'updateStatus']);
+Route::post('updateStatusDetalleAsig', [DetalleAsignacioneController::class, 'updateStatus']);
 Route::post('updateStatusVisita', [VisitaController::class, 'updateStatus']);
 
 //Rutas de formulario de Asistencias

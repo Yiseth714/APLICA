@@ -1,54 +1,93 @@
-<div class="box box-info padding-1">
-    <div class="box-body">
-        
-        <div class="form-group">
-            {{ Form::label('id_detalle_asignacion') }}
-            {{ Form::text('id_detalle_asignacion', $detalleAsignacione->id_detalle_asignacion, ['class' => 'form-control' . ($errors->has('id_detalle_asignacion') ? ' is-invalid' : ''), 'placeholder' => 'Id Detalle Asignacion']) }}
-            {!! $errors->first('id_detalle_asignacion', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('id_asignacion_ambiente') }}
-            {{ Form::text('id_asignacion_ambiente', $detalleAsignacione->id_asignacion_ambiente, ['class' => 'form-control' . ($errors->has('id_asignacion_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Id Asignacion Ambiente']) }}
-            {!! $errors->first('id_asignacion_ambiente', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('id_numero_placa') }}
-            {{ Form::text('id_numero_placa', $detalleAsignacione->id_numero_placa, ['class' => 'form-control' . ($errors->has('id_numero_placa') ? ' is-invalid' : ''), 'placeholder' => 'Id Numero Placa']) }}
-            {!! $errors->first('id_numero_placa', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('verificacion') }}
-            {{ Form::text('verificacion', $detalleAsignacione->verificacion, ['class' => 'form-control' . ($errors->has('verificacion') ? ' is-invalid' : ''), 'placeholder' => 'Verificacion']) }}
-            {!! $errors->first('verificacion', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('id_tipo_novedad') }}
-            {{ Form::text('id_tipo_novedad', $detalleAsignacione->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => 'Id Tipo Novedad']) }}
-            {!! $errors->first('id_tipo_novedad', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('novedad') }}
-            {{ Form::text('novedad', $detalleAsignacione->novedad, ['class' => 'form-control' . ($errors->has('novedad') ? ' is-invalid' : ''), 'placeholder' => 'Novedad']) }}
-            {!! $errors->first('novedad', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('solucionado') }}
-            {{ Form::text('solucionado', $detalleAsignacione->solucionado, ['class' => 'form-control' . ($errors->has('solucionado') ? ' is-invalid' : ''), 'placeholder' => 'Solucionado']) }}
-            {!! $errors->first('solucionado', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('usermod_at') }}
-            {{ Form::text('usermod_at', $detalleAsignacione->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => 'Usermod At']) }}
-            {!! $errors->first('usermod_at', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('status_at') }}
-            {{ Form::text('status_at', $detalleAsignacione->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => 'Status At']) }}
-            {!! $errors->first('status_at', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
+<h6 class="card-subtitle">Novedades de Asignacion</h6>
+<hr>
 
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Id</label>
+            {{ Form::text('id_detalle_asignacion', $detalle_asignaciones->id_detalle_asignacion, ['class' => 'form-control' . ($errors->has('id_detalle_asignacion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
     </div>
-    <div class="box-footer mt20">
-        <button type="submit" class="btn btn-primary">{{ __('Submit') }}</button>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label class="control-label">Id de asignacion</label>
+            {{ Form::select('id_asignacion_ambiente', $asignacion_ambientes, $detalle_asignaciones->id_asignacion_ambiente, ['class' => 'form-control' . ($errors->has('id_asignacion_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Asignacion']) }}
+            {!! $errors->first('id_asignacion_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label class="control-label">Numero de placa</label>
+            {{ Form::select('id_numero_placa', $inventarios, $detalle_asignaciones->id_numero_placa, ['class' => 'form-control' . ($errors->has('id_numero_placa') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Placa']) }}
+            {!! $errors->first('id_numero_placa', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label class="control-label">Fue verificado?</label>
+            <select class="form-control {{ $errors->has('verificacion') ? 'is-invalid' : '' }}" name="verificacion">
+                <option value="si">Sí</option>
+                <option value="no">No</option>
+            </select>
+            {!! $errors->first('verificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label class="control-label">Tipo de novedad</label>
+            {{ Form::select('id_tipo_novedad', $tipo_nov_ambientes, $detalle_asignaciones->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Tipo de novedad']) }}
+            {!! $errors->first('id_tipo_novedad	', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group row">
+            <label class="control-label text-left col-md-3">Novedad</label>
+            <div class="col-md-12">
+                {{ Form::textarea('novedad', $detalle_asignaciones->novedad, ['class' => 'form-control' . ($errors->has('novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
+                {!! $errors->first('novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label class="control-label">Fue solucionado?</label>
+            <select class="form-control {{ $errors->has('solucionado') ? 'is-invalid' : '' }}" name="solucionado">
+                <option value="si">Sí</option>
+                <option value="no">No</option>
+            </select>
+            {!! $errors->first('solucionado', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    
+    <hr>
+    <div class="card-header bg-success">
+        <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+    </div>
+    <hr>
+
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Creado</label>
+            {{ Form::text('created_at', $detalle_asignaciones->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Actualizado</label>
+            {{ Form::text('updated_at', $detalle_asignaciones->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Modificado</label>
+            {{ Form::text('usermod_at', $detalle_asignaciones->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Estado</label>
+            {{ Form::text('status_at', $detalle_asignaciones->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
     </div>
 </div>
