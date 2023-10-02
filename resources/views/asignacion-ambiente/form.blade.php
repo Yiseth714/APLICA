@@ -1,3 +1,11 @@
+<div class="float-right">
+    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
+            class="fa fa-save"></i></button>
+    <a href="{{ route('asignacion_ambientes.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
+        title="Regresar"><i class="fa fa-undo"></i></a>
+
+</div>
+
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Asignación de Ambientes</h6>
 <hr>
@@ -44,14 +52,48 @@
             {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-
+    @php
+        if (count($inventariosCant) != 0) {
+    @endphp
     <hr>
     <div class="card-header bg-success">
-        <h4 class="m-b-0 text-white">INVENTARIO DEL AMBIENTE</h4>
+        <h4 class="m-b-0 text-white">INVENTARIO DEL AMBIENTE POR CANTIDADES</h4>
     </div>
     <hr>
 
-    <!-- formulario para reflejar el inventario del ambiente-->
+    <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+        <table id="example2" class="display nowrap table-hover table table-striped table-sm" cellspacing="0" width="95%">
+            <thead>
+                <tr class="header-row">
+                    <th style="text-align:center;">
+                    <th><b>Nombre</b></th>
+                    <th><b>Cantidad</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($inventariosCant as $inventario)
+                    <tr>
+                        <td style="text-align:center;">{{ $inventario->id_numero_placa }}</td>
+                        <td>{{ $inventario->nombre }}</td>
+                        <td>{{ $inventario->cantidad}}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+    @php
+        }
+        if (count($inventarios) != 0) {
+    @endphp
+        <!-- formulario para reflejar el inventario del ambiente-->
+    <div>
+        <h4></h4>
+    </div>
+    <hr>
+    <div class="card-header bg-success">
+        <h4 class="m-b-0 text-white">INVENTARIO DEL AMBIENTE DETALLADO</h4>
+    </div>
+    <hr>
 
     <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
         <table id="example2" class="display nowrap table-hover table table-striped table-sm" cellspacing="0" width="95%">
@@ -75,6 +117,9 @@
             </tbody>
         </table>
     </div>
+    @php
+        }
+    @endphp
 
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>

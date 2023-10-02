@@ -99,8 +99,10 @@ class DetalleAsignacioneController extends Controller
         $detalle_asignaciones->usermod_at = Auth::user()->id_usuario;
         $detalle_asignaciones->updated_at = date('Y-m-d h:i:s');
         $detalle_asignaciones->status_at = 'A';
-        $asignacion_ambientes = AsignacionAmbiente::pluck('solicitante', 'id_asignacion_ambiente');
-        $inventarios = Inventario::pluck('nombre', 'id_numero_placa');
+        $asignacion_ambientes = AsignacionAmbiente::selectRaw("CONCAT(id_asignacion_ambiente, ' - ', solicitante) AS id_usuario, id_asignacion_ambiente")
+        ->pluck('id_usuario', 'id_asignacion_ambiente');
+        $inventarios = Inventario::selectRaw("CONCAT(id_numero_placa, ' - ', nombre) AS elemento, id_numero_placa")
+        ->pluck('elemento', 'id_numero_placa');
         $tipo_nov_ambientes = TipoNovAmbiente::pluck('nombre', 'id_tipo_novedad');
         return view('detalle-asignacione.create', compact('detalle_asignaciones', 'asignacion_ambientes', 'inventarios','tipo_nov_ambientes'));
     }

@@ -1,3 +1,9 @@
+<div class="float-right">
+    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
+            class="fa fa-save"></i></button>
+    <a href="{{ route('detalle_asignacion_ambientes.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
+        title="Regresar"><i class="fa fa-undo"></i></a>
+</div>
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Novedades de Asignacion</h6>
 <hr>
@@ -23,16 +29,28 @@
             {!! $errors->first('id_numero_placa', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            <label class="control-label">Fue verificado?</label>
-            <select class="form-control {{ $errors->has('verificacion') ? 'is-invalid' : '' }}" name="verificacion">
-                <option value="si">Sí</option>
-                <option value="no">No</option>
-            </select>
-            {!! $errors->first('verificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label">Fue verificado?</label>
+                <select class="form-control {{ $errors->has('verificacion') ? 'is-invalid' : '' }}" name="verificacion">
+                    <option value="si">Sí</option>
+                    <option value="no">No</option>
+                </select>
+                {!! $errors->first('verificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
         </div>
-    </div>
+        <div class="col-md-6">
+            <div class="form-group">
+                <label class="control-label">Fue solucionado?</label>
+                <select class="form-control {{ $errors->has('solucionado') ? 'is-invalid' : '' }}" name="solucionado">
+                    <option value="si">Sí</option>
+                    <option value="no">No</option>
+                </select>
+                {!! $errors->first('solucionado', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Tipo de novedad</label>
@@ -47,16 +65,6 @@
                 {{ Form::textarea('novedad', $detalle_asignaciones->novedad, ['class' => 'form-control' . ($errors->has('novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            <label class="control-label">Fue solucionado?</label>
-            <select class="form-control {{ $errors->has('solucionado') ? 'is-invalid' : '' }}" name="solucionado">
-                <option value="si">Sí</option>
-                <option value="no">No</option>
-            </select>
-            {!! $errors->first('solucionado', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     
