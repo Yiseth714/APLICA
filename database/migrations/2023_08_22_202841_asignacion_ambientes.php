@@ -17,8 +17,8 @@ return new class extends Migration
             $table->engine = "InnoDB";
             $table->integer('id_asignacion_ambiente');
             $table->date('fecha');
-            $table->string('horaI',5);
-            $table->string('horaS',5);
+            $table->char('horaI',5);
+            $table->char('horaS',5);
             $table->string('solicitante',20);
             $table->integer('id_ambiente');
             $table->string('usermod_at',20);
