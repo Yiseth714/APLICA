@@ -44,4 +44,9 @@ class Parte extends Model
   {
     return $this->hasOne('App\Models\Comite', 'id_comite', 'id_comite');
   }
+
+  public function usuario()
+  {
+    return $this->hasMany('App\Models\Usuario', 'id_usuario', 'id_usuario');
+  }
 }
