@@ -197,17 +197,16 @@ class ComiteController extends Controller
         }
 
         // Verifica si se han añadido al menos una parte vinculada
-        if ($id_usuarios !== null && count($id_usuarios) > 0) {
-            // Si se ha añadido al menos una parte vinculada, actualiza el estado del comité
-            $comite->id_estado_comite = 2;
-            $comite->save();
-        }
+        // if ($id_usuarios !== null && count($id_usuarios) > 0) {
+        //     // Si se ha añadido al menos una parte vinculada, actualiza el estado del comité
+        //     $comite->id_estado_comite = 2;
+        //     $comite->save();
+        // }
 
 
         return redirect()->route('comites.index')
             ->with('success', 'Comite creado correctamente.');
     }
-
 
     /**
      * Display the specified resource.
@@ -346,16 +345,6 @@ class ComiteController extends Controller
         // Devuelve el id_usuario como respuesta JSON
         return response()->json(['id_usuario' => $id_usuario]);
     }
-
-    // Método en tu controlador
-    // public function obtenerUsuarioPorMotivo($id_motivo_citacion)
-    // {
-    //     // Realiza la lógica para obtener el id_usuario en función del id_motivo_citacion
-    //     $id_usuario = Motivocitacione::find($id_motivo_citacion)->id_usuario; // Ajusta esto según tu estructura de datos
-
-    //     // Devuelve el id_usuario en formato JSON
-    //     return response()->json(['id_usuario' => $id_usuario]);
-    // }
 
     public function getUsuariosSelect2(Request $request)
     {

@@ -183,6 +183,9 @@ class AgendaController extends Controller
 
         $datosForm = request()->except(['_token', '_method']);
         Agenda::where('id_agenda', '=', $id_agenda)->update($datosForm);
+        Comite::where('id_comite', $id_agenda)->update([
+            'finicio' => $request->fecha, 'hora' => $request->hora
+        ]);
 
         return redirect()->route('agendas.index')
             ->with('success', 'Agenda actualizada correctamente');
