@@ -28,8 +28,7 @@
                 <div class="card-body">
                     <div class="float-right">
                         <a href="{{ route('asignacion_ambientes.create') }}" class="btn btn-circle btn-success float-right"
-                            data-placement="left" title="Crear nueva asignacion de ambiente"><i
-                                class="fa fa-fw fa-file"></i></a>
+                            data-placement="left" title="Crear nueva asignacion de ambiente"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>
 

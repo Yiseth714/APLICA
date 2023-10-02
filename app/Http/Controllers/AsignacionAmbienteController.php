@@ -99,7 +99,12 @@ class AsignacionAmbienteController extends Controller
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
         // Consulta el inventario donde el ID del ambiente sea igual al ID de ambiente en la asignación
         $inventarios = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)->get();
-        return view('asignacion-ambiente.create', compact('asignacion_ambientes', 'usuarios', 'ambientes','inventarios'));
+        $inventariosCant = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)
+        ->selectRaw("nombre, COUNT(*) as cantidad")
+        ->groupBy('nombre')
+        ->orderBy('nombre')
+        ->get();
+        return view('asignacion-ambiente.create', compact('asignacion_ambientes', 'usuarios', 'ambientes','inventarios','inventariosCant'));
     }
     
     /**
@@ -151,7 +156,12 @@ class AsignacionAmbienteController extends Controller
         ->pluck('nombre_completo', 'id_usuario');
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
         $inventarios = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)->get();
-        return view('asignacion-ambiente.edit', compact('asignacion_ambientes', 'usuarios','ambientes','inventarios'));
+        $inventariosCant = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)
+        ->selectRaw("nombre, COUNT(*) as cantidad")
+        ->groupBy('nombre')
+        ->orderBy('nombre')
+        ->get();
+        return view('asignacion-ambiente.edit', compact('asignacion_ambientes', 'usuarios','ambientes','inventarios','inventariosCant'));
     }
 
     /**
