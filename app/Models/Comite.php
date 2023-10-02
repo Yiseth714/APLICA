@@ -32,7 +32,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Comite extends Model
 {
-
+    
+    // protected $primaryKey = 'id_comite';
+    
     static $rules = [
         'id_comite' => 'required',
         'finicio' => 'required',
