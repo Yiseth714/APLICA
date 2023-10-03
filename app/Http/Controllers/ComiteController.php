@@ -130,6 +130,7 @@ class ComiteController extends Controller
         // dd($request);
         $titulo = '';
         $partes = [];
+        $estado = 0;
         $comite = new Comite();
         // dd($comite);
         $comite->id_comite = Sql::getMaxId('comites', 'id_comite');
@@ -164,7 +165,6 @@ class ComiteController extends Controller
     {
         // Valida los datos del comité
         request()->validate(Comite::$rules);
-
         // Crea el comité
         $comite = Comite::create($request->all());
 
@@ -181,6 +181,8 @@ class ComiteController extends Controller
         $agenda->fecha = $comite->finicio;
         $agenda->hora = $comite->hora;
         $agenda->save();
+
+        $estado = 0;
 
         $id_usuarios = $request->input('id_usuario');
 
@@ -275,49 +277,45 @@ class ComiteController extends Controller
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 
+        $estado = 0;
         $datosForm = request()->except(['_token', '_method', 'id_usuario', 'status_at_usuarios']);
         Comite::where('id_comite', '=', $id_comite)->update($datosForm);
         Agenda::where('id_comite', $id_comite)->update([
             'fecha' => $request->finicio, 'hora' => $request->hora
         ]);
 
-        $id_usuarios = array(
-            'id_usuario' => ''
-        );
-
         $id_usuarios = $request->input('id_usuario');
         $status_ats = $request->input('status_at_usuarios');
-        // dd($status_ats);
-        // Parte::where('id_comite', $id_comite)->delete();
 
-        foreach ($id_usuarios as $index => $id_usuario) {
+        if ($id_usuarios !== null) {
+            foreach ($id_usuarios as $index => $id_usuario) {
+                // Obtener el valor de status_at correspondiente al usuario actual
+                $status_at = $status_ats[$index];
 
-            // Obtener el valor de status_at correspondiente al usuario actual
-            $status_at = $status_ats[$index];
+                // Verifica si ya existe un registro con el mismo comite_id y user_id
+                $existingParte = Parte::where('id_comite', $id_comite)
+                    ->where('id_usuario', $id_usuario)
+                    ->first();
 
-            // Verifica si ya existe un registro con el mismo comite_id y user_id
-            $existingParte = Parte::where('id_comite', $id_comite)
-                ->where('id_usuario', $id_usuario)
-                ->first();
-
-            if (!$existingParte) {
-                // Si no existe, crea un nuevo registro
-                $parte = new Parte();
-                $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
-                $parte->usermod_at = Auth::user()->id_usuario;
-                $parte->status_at = $status_at; // Asigna el valor de status_at correspondiente
-                $parte->id_comite = $id_comite;
-                $parte->id_usuario = $id_usuario;
-                $parte->save();
-            } elseif ($existingParte->status_at === 'B') {
-                // Si el estado actual es "B", actualiza el estado del registro existente a "A"
-                $existingParte->status_at = 'A'; // Cambiar a "A" en lugar de "$status_at"
-                $existingParte->save();
-            } else {
-                $existingParte->status_at = $status_at; // Cambiar a "A" en lugar de "$status_at"
-                $existingParte->save();
+                if (!$existingParte) {
+                    // Si no existe, crea un nuevo registro
+                    $parte = new Parte();
+                    $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
+                    $parte->usermod_at = Auth::user()->id_usuario;
+                    $parte->status_at = $status_at; // Asigna el valor de status_at correspondiente
+                    $parte->id_comite = $id_comite;
+                    $parte->id_usuario = $id_usuario;
+                    $parte->save();
+                } elseif ($existingParte->status_at === 'B') {
+                    // Si el estado actual es "B", actualiza el estado del registro existente a "A"
+                    $existingParte->status_at = 'A'; // Cambiar a "A" en lugar de "$status_at"
+                    $existingParte->save();
+                } else {
+                    $existingParte->status_at = $status_at; // Cambiar a "A" en lugar de "$status_at"
+                    $existingParte->save();
+                }
+                $estado = '2';
             }
-            $estado = '2';
         }
 
         if ($request->decision != null) {
@@ -333,6 +331,7 @@ class ComiteController extends Controller
         return redirect()->route('comites.index')
             ->with('success', 'Comite actualizado correctamente');
     }
+
 
     /**
      * @param int $id
