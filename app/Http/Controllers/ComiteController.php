@@ -194,15 +194,19 @@ class ComiteController extends Controller
                 $parte->id_usuario = $id_usuario;
                 $parte->save();
             }
+            $estado = '2';
         }
 
-        // Verifica si se han añadido al menos una parte vinculada
-        // if ($id_usuarios !== null && count($id_usuarios) > 0) {
-        //     // Si se ha añadido al menos una parte vinculada, actualiza el estado del comité
-        //     $comite->id_estado_comite = 2;
-        //     $comite->save();
-        // }
 
+        if ($request->decision != null) {
+            $estado = '3';
+        }
+
+        if ($estado > 0) {
+            Comite::where('id_comite', $request->id_comite)->update([
+                'id_estado_comite' => $estado
+            ]);
+        }
 
         return redirect()->route('comites.index')
             ->with('success', 'Comite creado correctamente.');
@@ -277,6 +281,10 @@ class ComiteController extends Controller
             'fecha' => $request->finicio, 'hora' => $request->hora
         ]);
 
+        $id_usuarios = array(
+            'id_usuario' => ''
+        );
+
         $id_usuarios = $request->input('id_usuario');
         $status_ats = $request->input('status_at_usuarios');
         // dd($status_ats);
@@ -309,6 +317,17 @@ class ComiteController extends Controller
                 $existingParte->status_at = $status_at; // Cambiar a "A" en lugar de "$status_at"
                 $existingParte->save();
             }
+            $estado = '2';
+        }
+
+        if ($request->decision != null) {
+            $estado = '3';
+        }
+
+        if ($estado > 0) {
+            Comite::where('id_comite', $request->id_comite)->update([
+                'id_estado_comite' => $estado
+            ]);
         }
 
         return redirect()->route('comites.index')
