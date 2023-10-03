@@ -115,7 +115,7 @@
         </div>
     </div>
     <div class="form-group row">
-        <button id="add-user-button" type="button" class="btn btn-primary float-right" title="Adicionar Partes">
+        <button id="add-user-button" type="button" class="btn btn-warning float-right" title="Adicionar Partes">
             <i class="fa fa-plus"></i> Adicionar Partes
         </button>
     </div>
