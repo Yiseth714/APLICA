@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @php
-    $filtro = 'Detalle_Asignacion';
+    $filtro = 'detalle_asignaciones';
 @endphp
 
 @php
-    $status_at = 'Detalle_Asignacion';
+    $status_at = 'detalle_asignaciones';
 @endphp
 
 @section('content')
@@ -65,27 +65,27 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                @foreach ($detalle_asignaciones as $detalle_asignacione)
+                                @foreach ($detalle_asignaciones as $detalle_asignacion)
                                     <tr>
-                                        <td style="text-align:center;">{{ detalle_asignaciones->id_detalle_asignacion }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ detalle_asignaciones->asignacion_ambientes->id_asignacion_ambiente }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ detalle_asignaciones->inventario->id_numero_placa }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ detalle_asignaciones->verificacion }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ detalle_asignaciones->tipo_nov_ambientes->id_tipo_novedad }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ detalle_asignaciones->novedad }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ detalle_asignaciones->solucionado }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">{{ $detalle_asignacion->id_detalle_asignacion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $detalle_asignacion->id_asignacion_ambiente }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $detalle_asignacion->inventario->id_numero_placa }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $detalle_asignacion->verificacion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $detalle_asignacion->id_tipo_novedad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $detalle_asignacion->novedad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $detalle_asignacion->solucionado }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a
-                                                    href="{{ route('detalle_asignacion_ambientes.show', detalle_asignaciones->id_detalle_asignacion) }}"><i
+                                                    href="{{ route('detalle_asignacion_ambientes.show', $detalle_asignacion->id_detalle_asignacion) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
                                                 <a
-                                                    href="{{ route('detalle_asignacion_ambientes.edit', detalle_asignaciones->id_detalle_asignacion) }}"><i
+                                                    href="{{ route('detalle_asignacion_ambientes.edit', $detalle_asignacion->id_detalle_asignacion) }}"><i
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
-                                                    onClick="updateStatus('updateStatusDetalleAsig', {{ detalle_asignaciones->id_detalle_asignacion }})"><i
+                                                    onClick="updateStatus('updateStatusDetalleAsig', {{ $detalle_asignacion->id_detalle_asignacion }})"><i
                                                         class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>
