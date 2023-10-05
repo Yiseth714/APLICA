@@ -30,17 +30,21 @@ class MotivocitacioneController extends Controller
      */
     public function index()
     {
-        $class                 = Motivocitacione::class;
-        $table                 = 'motivocitaciones';
-        $userModAtList         = $this->queryFunctions->getUsermodAt($class, $table);
-        $motivoCitacionesList  = $this->queryFunctions->getMotivoCitaciones();
+        $class                  = Motivocitacione::class;
+        $table                  = 'motivocitaciones';
+        $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
+        $idMotivoCitacionList   = $this->queryFunctions->getIdMotivoCitacionComites($class, $table);
+        $motivoCitacionesList   = $this->queryFunctions->getMotivoSolicitud($class, $table);
+        $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $esFalta                = isset($_GET['es_falta']) ? $_GET['es_falta'] : '';
+        $prioridad              = isset($_GET['prioridad']) ? $_GET['prioridad'] : '';
+        $id_motivo_citacion     = isset($_GET['id_motivo_citacion']) ? $_GET['id_motivo_citacion'] : '';
 
-        $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        // $programa       = isset($_GET['nombre']) ? $_GET['nombre'] : '';
-        // $id_area        = isset($_GET['id_area']) ? $_GET['id_area'] : '';
-        // $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
-        $solicitante    = isset($_GET['solicitante']) ? $_GET['solicitante'] : '';
+        $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
+            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
+            ->where('motivocitaciones.status_at', 'A')
+            ->pluck('solicitante_nombre', 'id_motivo_citacion');
 
         $usuario = Usuario::selectRaw("CONCAT(nombre, ' ', apellido) AS nombre_completo")
             ->pluck('nombre_completo');
@@ -51,25 +55,22 @@ class MotivocitacioneController extends Controller
             ->when($status_at, function ($query) use ($status_at) {
                 return $query->orWhere('status_at', $status_at);
             })
-            ->when($solicitante, function ($query, $solicitante) {
-                return $query->orWhere('solicitante', $solicitante);
+            ->when($id_motivo_citacion, function ($query) use ($id_motivo_citacion) {
+                return $query->orWhere('id_motivo_citacion', $id_motivo_citacion);
             })
-            // ->when($programa, function ($query) use ($programa) {
-            //     return $query->orWhere('nombre', $programa);
-            // })
-            // ->when($id_area, function ($query) use ($id_area) {
-            //     return $query->orWhere('id_area', $id_area);
-            // })
-            // ->when($descripcion, function ($query) use ($descripcion) {
-            //     return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
-            // })
+            ->when($esFalta, function ($query) use ($esFalta) {
+                return $query->orWhere('es_falta', $esFalta);
+            })
+            ->when($prioridad, function ($query) use ($prioridad) {
+                return $query->orWhere('prioridad', $prioridad);
+            })
             /* ->when($id_permiso, function ($query) use ($id_permiso) {
             return $query->orWhere('id_permiso', $id_permiso);
         }) */
             ->where('status_at', 'A')
             ->paginate();
 
-        return view('motivocitacione.index', compact('motivocitaciones', 'motivoCitacionesList', 'userModAtList'))
+        return view('motivocitacione.index', compact('motivocitaciones', 'idMotivoCitacionList', 'userModAtList', 'motivoCitacionesList'))
             ->with('i', (request()->input('page', 1) - 1) * $motivocitaciones->perPage());
     }
 
@@ -203,7 +204,7 @@ class MotivocitacioneController extends Controller
 
         $results = [];
         foreach ($data as $item) {
-            $results[] = ['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
+            $results[] = ['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
         }
 
         return response()->json($results);
@@ -215,10 +216,9 @@ class MotivocitacioneController extends Controller
         $item = Usuario::find($id);
 
         if ($item) {
-            return response()->json(['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
         }
 
         return response()->json(null);
-
     }
 }
