@@ -15,6 +15,7 @@
             {{ Form::text('id_detalle_asignacion', $detalle_asignaciones->id_detalle_asignacion, ['class' => 'form-control' . ($errors->has('id_detalle_asignacion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
+    
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Id de asignacion</label>

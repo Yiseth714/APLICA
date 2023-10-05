@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Support\Collection;
 use App\Models\AsignacionAmbiente;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
@@ -161,6 +162,7 @@ class AsignacionAmbienteController extends Controller
         ->groupBy('nombre')
         ->orderBy('nombre')
         ->get();
+        
         return view('asignacion-ambiente.edit', compact('asignacion_ambientes', 'usuarios','ambientes','inventarios','inventariosCant'));
     }
 
