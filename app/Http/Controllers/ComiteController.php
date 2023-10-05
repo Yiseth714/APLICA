@@ -37,9 +37,9 @@ class ComiteController extends Controller
     {
         $class = Comite::class;
         $table = 'comites';
-        $comitesList            = $this->queryFunctions->getAgendas();
+        $comitesList            = $this->queryFunctions->getComites();
         $finicioList            = $this->queryFunctions->getFechaInicioComites($class, $table);
-        $ffinList               = $this->queryFunctions->getFechaFinComites($class, $table);
+        $horasList              = $this->queryFunctions->getHorasComites($class, $table);
         $descargosList          = $this->queryFunctions->getDescargosComites($class, $table);
         $idTipoDecisionesList   = $this->queryFunctions->getIdTipoDecisionComites($class, $table);
         $decisionList           = $this->queryFunctions->getDecisionComites($class, $table);
@@ -50,9 +50,12 @@ class ComiteController extends Controller
 
         $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $comite                 = isset($_GET['id_comite']) ? $_GET['id_comite'] : '';
+        $comite                 = isset($_GET['id_comite']) ? Comite::where('id_comite', $_GET['id_comite'])
+                                ->where('status_at', 'A')
+                                ->pluck('id_comite')
+                                ->first() : '';
         $finicio                = isset($_GET['finicio']) ? $_GET['finicio'] : '';
-        $ffin                   = isset($_GET['ffin']) ? $_GET['ffin'] : '';
+        $hora                   = isset($_GET['hora']) ? $_GET['hora'] : '';
         $descargos              = isset($_GET['descargos']) ? $_GET['descargos'] : '';
         $id_tipo_decision       = isset($_GET['id_tipo_decision']) ? $_GET['id_tipo_decision'] : '';
         $decision               = isset($_GET['decision']) ? $_GET['decision'] : '';
@@ -77,8 +80,8 @@ class ComiteController extends Controller
             ->when($finicio, function ($query) use ($finicio) {
                 return $query->orWhere('finicio', $finicio);
             })
-            ->when($ffin, function ($query) use ($ffin) {
-                return $query->orWhere('ffin', $ffin);
+            ->when($hora, function ($query) use ($hora) {
+                return $query->orWhere('hora', $hora);
             })
             ->when($descargos, function ($query) use ($descargos) {
                 return $query->orWhere('descargos', $descargos);
@@ -108,7 +111,7 @@ class ComiteController extends Controller
 
             ->paginate();
 
-        return view('comite.index', compact('motivocitaciones', 'comites', 'finicioList', 'comitesList', 'ffinList', 'descargosList', 'userModAtList', 'idTipoDecisionesList', 'decisionList', 'apelacionList', 'idEstadoList', 'idMotivoCitacionList'))
+        return view('comite.index', compact('motivocitaciones', 'comites', 'finicioList', 'comitesList', 'descargosList', 'userModAtList', 'idTipoDecisionesList', 'decisionList', 'apelacionList', 'idEstadoList', 'idMotivoCitacionList', 'horasList'))
             ->with('i', (request()->input('page', 1) - 1) * $comites->perPage());
     }
 

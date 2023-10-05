@@ -59,6 +59,7 @@ class DesercioneController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
+
     public function create(Request $request)
     {
         $idUsuario = $request->input('id_usuario');
@@ -69,13 +70,15 @@ class DesercioneController extends Controller
         $deserciones->status_at = 'A';
         $deserciones->id_usuario = $idUsuario;
         $data = $this->queryFunctions->getValidarDesercionUsuario($idUsuario);
+        $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
 
         if ($data && $data[0]->id_usuario == $idUsuario) {
             return redirect()->route('asistencias.index')
-            ->with('danger', 'El aprendiz ya cuenta con ruta de deserción registrada.');
-           
+                ->with('danger', 'El aprendiz ya cuenta con ruta de deserción registrada.');
         } else {
-            return view('desercione.create', compact('deserciones', 'idUsuario', 'data'));
+            return view('desercione.create', compact('deserciones', 'idUsuario', 'data', 'usuario_grupo'));
         }
     }
 
@@ -104,8 +107,10 @@ class DesercioneController extends Controller
     public function show($id_desercion)
     {
         $deserciones = Desercione::where('id_desercion', '=', $id_desercion)->firstOrFail();
+        $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
 
-        return view('desercione.show', compact('deserciones'));
+        return view('desercione.show', compact('deserciones', 'usuario_grupo'));
     }
 
     /**
@@ -118,8 +123,10 @@ class DesercioneController extends Controller
     {
         $titulo = '';
         $deserciones = Desercione::where('id_desercion', '=', $id_desercion)->firstOrFail();
+        $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
 
-        return view('desercione.edit', compact('deserciones'));
+        return view('desercione.edit', compact('deserciones', 'usuario_grupo'));
     }
 
     /**

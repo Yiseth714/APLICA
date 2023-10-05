@@ -51,7 +51,8 @@
                                 <strong>{{ __('FILTRO DE SOLICITUD DE COMITÉ') }}</strong>
                             @endif
                         </h5>
-                        <button type="button" class="btn-close" data-dismiss="modal" aria-label="Cerrar"></button>
+                        <button type="button" class="fa fa-close float-right mr-2" data-placement="left" data-dismiss="modal"
+                        title="Regresar"></a></button>
                     </div>
 
                     <div class="modal-body">
@@ -141,7 +142,6 @@
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Agendas')
                             @include('general.filtros.filtro-id_agenda')
-                            @include('general.filtros.filtro-id_comite')
                             @include('general.filtros.filtro-fecha_agenda')
                             @include('general.filtros.filtro-hora_agenda')
                             @include('general.filtros.filtro-usermod_at')
@@ -149,13 +149,11 @@
                         @elseif($filtro == 'Comites')
                             @include('general.filtros.filtro-id_comite')
                             @include('general.filtros.filtro-finicio')
-                            @include('general.filtros.filtro-ffin')
-                            @include('general.filtros.filtro-descargos_comite')
-                            @include('general.filtros.filtro-id_tipo_decision')
-                            @include('general.filtros.filtro-decision')
-                            @include('general.filtros.filtro-apelacion')
+                            @include('general.filtros.filtro-hora_comite')
                             @include('general.filtros.filtro-id_estado_comite')
+                            @include('general.filtros.filtro-descargos_comite')
                             @include('general.filtros.filtro-id_motivo_citacion')
+                            @include('general.filtros.filtro-id_tipo_decision')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Ambientes')
@@ -171,8 +169,9 @@
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Solicitudes')
-                            {{-- @include('general.filtros.filtro-responsable')
-                            @include('general.filtros.filtro-ficha_academica') --}}
+                            @include('general.filtros.filtro-id_motivo_citacion')
+                            @include('general.filtros.filtro-falta_comite')
+                            @include('general.filtros.filtro-prioridad_comite')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Detalle-practicas')

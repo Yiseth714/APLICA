@@ -23,8 +23,10 @@ use App\Models\Categoria;
 use App\Models\Inventario;
 use App\Models\AsignacionAmbiente;
 use App\Models\DetalleAsignacione;
+use App\Models\Estadocomite;
 use App\Models\Motivocitacione;
 use App\Models\Practica;
+use App\Models\Tipodecisione;
 use App\Models\TipoNovAmbiente;
 use App\Models\Visita;
 use Illuminate\Support\Facades\DB;
@@ -45,13 +47,26 @@ class QueryFunctions
             ->get();
     }
 
+    public function getIdMotivoCitacionComites($class, $table)
+    {
+        return Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
+            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
+            ->where('motivocitaciones.status_at', 'A')
+            ->pluck('solicitante_nombre', 'id_motivo_citacion');
+    }
+
+
     public function getValidarDesercionUsuario($idUsuario)
     {
+        $sql = DB::table('deserciones')
+            ->join('usuarios', 'deserciones.id_usuario', '=', 'usuarios.id_usuario')
+            ->select('deserciones.id_usuario', 'usuarios.nombre', 'usuarios.apellido')
+            ->where('deserciones.id_usuario', $idUsuario)
+            ->first();
 
-        $sql =  DB::select('select id_usuario from deserciones where id_usuario = ?', [$idUsuario]);
-        
         return $sql;
     }
+
 
     public function getRoles()
     {
@@ -221,7 +236,7 @@ class QueryFunctions
 
     public function getFechasAgendas($class, $table)
     {
-        return Agenda::select('fecha')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+        return Agenda::select('fecha')->distinct()->get();
     }
 
     public function getHorasAgendas($class, $table)
@@ -236,12 +251,12 @@ class QueryFunctions
 
     public function getFechaInicioComites()
     {
-        return Comite::select('finicio');
+        return Comite::where('status_at', 'A')->distinct()->pluck('finicio');
     }
 
-    public function getFechaFinComites()
+    public function getHorasComites($class, $table)
     {
-        return Comite::select('ffin');
+        return Comite::select('hora')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
 
     public function getDescargosComites()
@@ -251,7 +266,7 @@ class QueryFunctions
 
     public function getIdTipoDecisionComites()
     {
-        return Comite::select('id_tipo_decision');
+        return Tipodecisione::all();
     }
 
     public function getDecisionComites()
@@ -266,17 +281,17 @@ class QueryFunctions
 
     public function getIdEstadoComites()
     {
-        return Comite::select('id_estado_comite');
-    }
-
-    public function getIdMotivoCitacionComites()
-    {
-        return Comite::select('id_motivo_citacion');
+        return Estadocomite::all();
     }
 
     public function getMotivoCitaciones()
     {
         return Motivocitacione::all();
+    }
+
+    public function getMotivoSolicitud($class, $table)
+    {
+        return Motivocitacione::select('es_falta')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
 
     /*MODULO DE AMBIENTES*/
@@ -326,5 +341,4 @@ class QueryFunctions
     {
         return Practica::select('responsable')->distinct()->get();
     }
-    
 }
