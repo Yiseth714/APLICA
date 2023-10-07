@@ -74,7 +74,7 @@ class DesercioneController extends Controller
             ->pluck('nombre_completo', 'id_usuario');
 
 
-        if ($data && $data[0]->id_usuario == $idUsuario) {
+        if ($data->id_usuario == $idUsuario) {
             return redirect()->route('asistencias.index')
                 ->with('danger', 'El aprendiz ya cuenta con ruta de deserción registrada.');
         } else {

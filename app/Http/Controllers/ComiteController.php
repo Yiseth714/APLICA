@@ -65,7 +65,7 @@ class ComiteController extends Controller
 
         $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
             ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
-            ->where('motivocitaciones.status_at', 'A')
+            ->where('motivocitaciones.status_at', 'B')
             ->pluck('solicitante_nombre', 'id_motivo_citacion');
 
         $comites = $class::when($usermod_at, function ($query) use ($usermod_at) {
