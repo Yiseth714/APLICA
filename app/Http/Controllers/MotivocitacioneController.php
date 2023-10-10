@@ -82,6 +82,7 @@ class MotivocitacioneController extends Controller
     public function create()
     {
         $titulo = '';
+        $partes = [];
         $motivocitacione = new Motivocitacione();
         $motivocitacione->id_motivo_citacion = Sql::getMaxId('motivocitaciones', 'id_motivo_citacion');
         $motivocitacione->usermod_at = Auth::user()->id_usuario;
@@ -93,7 +94,7 @@ class MotivocitacioneController extends Controller
             ->pluck('nombre_completo', 'id_usuario');
         $usuarios = Sql::getUserSolicitud($motivocitacione->id_motivo_citacion);
 
-        return view('motivocitacione.create', compact('motivocitacione', 'solicitantes'));
+        return view('motivocitacione.create', compact('partes', 'motivocitacione', 'solicitantes'));
     }
 
     /**
@@ -214,6 +215,38 @@ class MotivocitacioneController extends Controller
     {
         $id = $request->input('id');
         $item = Usuario::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
+    }
+
+    public function getPartesSelect2(Request $request)
+    {
+        $search = $request->input('q');
+        $data = Usuario::where('id_rol', 3) // Agregar el filtro por id_rol
+            ->where(function ($query) use ($search) {
+                $query->where('id_usuario', 'LIKE', '%' . $search . '%')
+                    ->orWhere('nombre', 'LIKE', '%' . $search . '%')
+                    ->orWhere('apellido', 'LIKE', '%' . $search . '%');
+            })
+            ->paginate(20);
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_usuario, 'text' => '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido];
+        }
+
+        return response()->json($results);
+    }
+
+    public function getParteSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Usuario::where('id_rol', 3) // Agregar el filtro por id_rol
+            ->find($id);
 
         if ($item) {
             return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
