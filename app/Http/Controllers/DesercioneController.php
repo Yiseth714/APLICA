@@ -73,10 +73,10 @@ class DesercioneController extends Controller
         $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
-
-        if ($data->id_usuario == $idUsuario) {
-            return redirect()->route('asistencias.index')
-                ->with('danger', 'El aprendiz ya cuenta con ruta de deserción registrada.');
+        if ($data !== null && $data->id_usuario == $idUsuario) {
+            $idAsistencia = request('id_asistencia');
+            return redirect()->route('asistencias.edit', ['asistencia' => $idAsistencia])
+                ->with('danger', 'El aprendiz ya cuenta con ruta de deserción registrada en esta asistencia.');
         } else {
             return view('desercione.create', compact('deserciones', 'idUsuario', 'data', 'usuario_grupo'));
         }
