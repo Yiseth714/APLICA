@@ -92,7 +92,7 @@
                                         </td>
                                         <td>{{ $detallePractica->id_etapa === 1 ? 'Practica' : ($detallePractica->id_etapa === 2 ? 'Lectiva - Practica' : '') }}
                                         </td>
-                                        <td>{{ $detallePractica->cod_municipio }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->cod_municipio == 1 ? 'Manizales': ($detallePractica->cod_municipio == 2 ? 'La Dorada' : ($detallePractica->cod_municipio == 3 ? 'Villa Maria' : '' ) ) }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->bitacora }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->observacion }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->usermod_at }}&nbsp;&nbsp;</td>

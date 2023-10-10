@@ -75,7 +75,7 @@ class DetallePracticaController extends Controller
         $detallePractica->status_at = 'A';
         $detallePractica->updated_at = now();
         $idPractica = Practica::pluck('id_ficha_academica', 'id_practica');
-        $idUsuario = Usuario::pluck('nombre', 'id_usuario');
+        $idUsuario = Usuario::pluck('nombre', 'id_usuario')->take(100);
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre', 'id_tipo_practica');
         $idEtapa = DB::table('etapas')->pluck('nombre', 'id_etapa');
         $codigoMunicipioNombre = DB::table('municipios')->pluck('nombre', 'cod_municipio');
