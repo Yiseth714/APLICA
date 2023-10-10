@@ -55,39 +55,39 @@
                                     <label class="control-label">Estado del Ambiente</label>
                                     <div class="form-check">
                                         <label class="custom-control custom-radio">
-                                            <input id="estado_ambiente" name="estado_ambiente" type="radio" checked
-                                                class="custom-control-input" value="H" disabled>
+                                            <input id="estado_ambiente_habilitado" name="estado_ambiente" type="radio" {{ $ambiente->estado_ambiente === 'H' ? 'checked' : '' }} class="custom-control-input" value="H" disabled>
                                             <span class="custom-control-indicator"></span>
                                             <span class="custom-control-description">Habilitado</span>
                                         </label><br>
                                         <label class="custom-control custom-radio">
-                                            <input id="estado_ambiente" name="estado_ambiente" type="radio"
-                                                class="custom-control-input" value="I" disabled>
+                                            <input id="estado_ambiente_inhabilitado" name="estado_ambiente" type="radio" {{ $ambiente->estado_ambiente === 'I' ? 'checked' : '' }} class="custom-control-input" value="I" disabled>
                                             <span class="custom-control-indicator"></span>
                                             <span class="custom-control-description">Inhabilitado</span>
                                         </label>
+                                        {!! $errors->first('estado_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                     </div>
                                 </div>
                             </div>
+
                             <div class="col-md-3">
                                 <div class="form-group">
                                     <label class="control-label">Tipo Ambiente</label>
                                     <div class="form-check">
                                         <label class="custom-control custom-radio">
-                                            <input id="tipo_ambiente" name="tipo_ambiente" type="radio" checked
-                                                class="custom-control-input" value="E" disabled>
+                                            <input id="tipo_ambiente_externo" name="tipo_ambiente" type="radio" {{ $ambiente->tipo_ambiente === 'E' ? 'checked' : '' }} class="custom-control-input" value="E" disabled>
                                             <span class="custom-control-indicator"></span>
                                             <span class="custom-control-description">Externo</span>
                                         </label><br>
                                         <label class="custom-control custom-radio">
-                                            <input id="tipo_ambiente" name="tipo_ambiente" type="radio"
-                                                class="custom-control-input" value="I" disabled>
+                                            <input id="tipo_ambiente_interno" name="tipo_ambiente" type="radio" {{ $ambiente->tipo_ambiente === 'I' ? 'checked' : '' }} class="custom-control-input" value="I" disabled>
                                             <span class="custom-control-indicator"></span>
                                             <span class="custom-control-description">Interno</span>
                                         </label>
+                                        {!! $errors->first('tipo_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                     </div>
                                 </div>
                             </div>
+
                             <div class="col-md-12">
                                 <div class="form-group row">
                                     <label class="control-label text-left col-md-3">Descripción</label>

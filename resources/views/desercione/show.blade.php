@@ -33,14 +33,16 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Id Ruta Deserción</label>
+                                    <label>Id</label>
                                     {{ Form::text('id_desercion', $deserciones->id_desercion, ['class' => 'form-control' . ($errors->has('id_desercion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Usuario</label>
-                                    {{ Form::text('id_usuario', $deserciones->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    <label>Aprendiz Vinculado</label>
+                                    <input type="text" class="form-control"
+                                        value="{{ $deserciones->usuario->id_usuario }} - {{ $deserciones->usuario->nombre }} {{ $deserciones->usuario->apellido }}"
+                                        disabled>
                                 </div>
                             </div>
                             <div class="col-md-12">

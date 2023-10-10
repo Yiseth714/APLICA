@@ -8,25 +8,16 @@
 <h6 class="card-subtitle">Gestión de prácticas para registro en el sistema</h6>
 <hr>
 <div class="row">
-    <div class="col-md-6">
+    <div class="col-md-3">
         <div class="form-group">
-            <label>Responsable</label>
-            {{ Form::select('responsable', $usuarios, $practica->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            <label for="id_ficha_academica">Id</label>
+            {{ Form::text('id_practica', $practica->id_practica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            {{ Form::label('observacion') }}
-            {{ Form::text('observacion', $practica->observacion, ['class' => 'form-control' . ($errors->has('observacion') ? ' is-invalid' : ''), 'placeholder' => 'Observacion']) }}
-            {!! $errors->first('observacion', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-    </div>
-
     @if (empty($practica->id_ficha_academica))
-        <div class="col-md-6">
+        <div class="col-md-3">
             <div class="form-group">
-                <label for="id_ficha_academica">Id Ficha Academica</label>
+                <label for="id_ficha_academica">Ficha Academica</label>
                 <input type="text" list="fichas-list" name="id_ficha_academica" id="id_ficha_academica"
                     class="form-control">
                 <datalist id="fichas-list">
@@ -36,20 +27,28 @@
                 </datalist>
             </div>
         </div>
-        {{-- {{ Form::select('id_ficha_academica', $fichasAcademicas, null, ['class' => 'form-control']) }} --}}
     @else
-        <div class="col-md-6">
+        <div class="col-md-3">
             <div class="form-group">
                 {{ Form::text('id_ficha_academica', $practica->id_ficha_academica, ['class' => 'form-control', 'readonly' => true, 'hidden' => true]) }}
             </div>
         </div>
     @endif
-
     <div class="col-md-6">
         <div class="form-group">
-            {{ Form::text('id_practica', $practica->id_practica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly', 'hidden']) }}
+            <label>Responsable</label>
+            {{ Form::select('responsable', $usuarios, $practica->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
+    <div class="col-md-12">
+        <div class="form-group">
+            {{ Form::label('observacion') }}
+            {{ Form::textarea('observacion', $practica->observacion, ['class' => 'form-control' . ($errors->has('observacion') ? ' is-invalid' : ''), 'placeholder' => 'Describa aquí observaciones generales']) }}
+            {!! $errors->first('observacion', '<div class="invalid-feedback">:message</div>') !!}
+        </div>
+    </div>
+    
 
     <div class="card-header bg-success mb-4">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>

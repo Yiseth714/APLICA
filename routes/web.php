@@ -135,6 +135,9 @@ Route::get('/get/grupos/usuarios/id', [GrupoController::class, 'getUsuarioSelect
 Route::get('/get/asistencias/instructores', [AsistenciaController::class, 'getInstructoresSelect2']);
 Route::get('/get/asistencias/instructores/id', [AsistenciaController::class, 'getInstructorSelect2']);
 
+Route::get('/get/partes/usuarios', [MotivocitacioneController::class, 'getPartesSelect2']);
+Route::get('/get/partes/usuarios/id', [MotivocitacioneController::class, 'getParteSelect2']);
+
 //Rutas de formulario de ambientes
 Route::resource('ambientes', AmbienteController::class)->middleware('auth');
 Route::resource('categorias', CategoriaController::class)->middleware('auth');

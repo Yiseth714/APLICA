@@ -49,6 +49,7 @@ class DetalleAsignacioneController extends Controller
         $id_tipo_novedad     = isset($_GET['id_tipo_novedad']) ? $_GET['id_tipo_novedad'] : '';
         $novedad      = isset($_GET['novedad']) ? $_GET['novedad'] : '';
         $solucionado      = isset($_GET['solucionado']) ? $_GET['solucionado'] : '';
+        $tipo_nov_ambientes = TipoNovAmbiente::select('nombre')->where('id_tipo_novedad', $id_tipo_novedad)->get();
 
         $detalle_asignaciones = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -83,7 +84,7 @@ class DetalleAsignacioneController extends Controller
             ->paginate();
 
 
-        return view('detalle-asignacione.index', compact('detalle_asignaciones', 'userModAtList','detalle_asignacioneList'))->with('i', (request()->input('page', 1) - 1) * $detalle_asignaciones->perPage());
+        return view('detalle-asignacione.index', compact('detalle_asignaciones', 'userModAtList','detalle_asignacioneList','tipo_nov_ambientes'))->with('i', (request()->input('page', 1) - 1) * $detalle_asignaciones->perPage());
     }
 
      /**
@@ -92,21 +93,22 @@ class DetalleAsignacioneController extends Controller
      * @return \Illuminate\Http\Response
      */
     public function create()
-    {
-        $titulo = '';
-        $detalle_asignaciones = new DetalleAsignacione();
-        $detalle_asignaciones->id_detalle_asignacion = Sql::getMaxId('detalle_asignaciones', 'id_detalle_asignacion'); 
-        $detalle_asignaciones->usermod_at = Auth::user()->id_usuario;
-        $detalle_asignaciones->updated_at = date('Y-m-d h:i:s');
-        $detalle_asignaciones->status_at = 'A';
-        $asignacion_ambientes = AsignacionAmbiente::selectRaw("CONCAT(id_asignacion_ambiente, ' - ', solicitante) AS id_usuario, id_asignacion_ambiente")
+{
+    $titulo = '';
+    $detalle_asignaciones = new DetalleAsignacione();
+    $detalle_asignaciones->id_detalle_asignacion = Sql::getMaxId('detalle_asignaciones', 'id_detalle_asignacion'); 
+    $detalle_asignaciones->usermod_at = Auth::user()->id_usuario;
+    $detalle_asignaciones->updated_at = date('Y-m-d h:i:s');
+    $detalle_asignaciones->status_at = 'A';
+    $asignacion_ambientes = AsignacionAmbiente::selectRaw("CONCAT(id_asignacion_ambiente, ' - ', solicitante) AS id_usuario, id_asignacion_ambiente")
         ->pluck('id_usuario', 'id_asignacion_ambiente');
-        $inventarios = Inventario::selectRaw("CONCAT(id_numero_placa, ' - ', nombre) AS elemento, id_numero_placa")
+    $inventarios = Inventario::selectRaw("CONCAT(id_numero_placa, ' - ', nombre) AS elemento, id_numero_placa")
         ->pluck('elemento', 'id_numero_placa');
-        $tipo_nov_ambientes = TipoNovAmbiente::pluck('nombre', 'id_tipo_novedad');
-        return view('detalle-asignacione.create', compact('detalle_asignaciones', 'asignacion_ambientes', 'inventarios','tipo_nov_ambientes'));
-    }
-    
+    $tipo_nov_ambientes = TipoNovAmbiente::pluck('nombre', 'id_tipo_novedad');
+
+    return view('detalle-asignacione.create', compact('detalle_asignaciones', 'asignacion_ambientes', 'inventarios', 'tipo_nov_ambientes'));
+}
+
     /**
      * Store a newly created resource in storage.
      *
@@ -130,7 +132,12 @@ class DetalleAsignacioneController extends Controller
     {
         // st::rlog($id_detalle_asignacion);
         $detalle_asignaciones = DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->firstOrFail();
-        return view('detalle-asignacione.show', compact('detalle_asignaciones'));
+        $asignacion_ambientes = AsignacionAmbiente::selectRaw("CONCAT(id_asignacion_ambiente, ' - ', solicitante) AS id_usuario, id_asignacion_ambiente")
+        ->pluck('id_usuario', 'id_asignacion_ambiente');
+        $inventarios = Inventario::selectRaw("CONCAT(id_numero_placa, ' - ', nombre) AS elemento, id_numero_placa")
+        ->pluck('elemento', 'id_numero_placa');
+        $tipo_nov_ambientes = TipoNovAmbiente::pluck('nombre', 'id_tipo_novedad');
+        return view('detalle-asignacione.show', compact('detalle_asignaciones', 'asignacion_ambientes', 'inventarios','tipo_nov_ambientes'));
     }
 
     /**
@@ -143,10 +150,12 @@ class DetalleAsignacioneController extends Controller
     {
         $titulo = '';
         $detalle_asignaciones = DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->firstOrFail();
-        $asignacion_ambientes = AsignacionAmbiente::pluck('solicitante', 'id_asignacion_ambiente');
-        $inventarios = Inventario::pluck('nombre', 'id_numero_placa');
+        $asignacion_ambientes = AsignacionAmbiente::selectRaw("CONCAT(id_asignacion_ambiente, ' - ', solicitante) AS id_usuario, id_asignacion_ambiente")
+        ->pluck('id_usuario', 'id_asignacion_ambiente');
+        $inventarios = Inventario::selectRaw("CONCAT(id_numero_placa, ' - ', nombre) AS elemento, id_numero_placa")
+        ->pluck('elemento', 'id_numero_placa');
         $tipo_nov_ambientes = TipoNovAmbiente::pluck('nombre', 'id_tipo_novedad');
-        return view('asignacion-ambiente.edit', compact('asignacion_ambientes', 'inventarios','tipo_nov_ambientes'));
+        return view('detalle-asignacione.edit', compact('detalle_asignaciones', 'asignacion_ambientes','inventarios','tipo_nov_ambientes'));
     }
 
     /**

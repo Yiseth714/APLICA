@@ -63,7 +63,7 @@
                             <thead>
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
-                                    <th><b>Usuario</b></th>
+                                    <th><b>Aprendiz Vinculado</b></th>
                                     <th><b>Situación de riesgo</b></th>
                                     <th><b>Causa de la situación de riesgo</b></th>
                                     <th><b>¿Escaló el caso?</b></th>
@@ -77,7 +77,7 @@
                                 @foreach ($deserciones as $desercione)
                                     <tr>
                                         <td style="text-align:center;">{{ $desercione->id_desercion }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $desercione->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $desercione->usuario->id_usuario }} - {{ $desercione->usuario->nombre }} {{ $desercione->usuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->situacion_riesgo }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->causa_situacion_riesgo }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->escala_caso === 'S' ? 'Sí' : 'No' }}&nbsp;&nbsp;&nbsp;</td>

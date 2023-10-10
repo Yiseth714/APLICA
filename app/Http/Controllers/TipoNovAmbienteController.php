@@ -38,7 +38,7 @@ class TipoNovAmbienteController extends Controller
         $tipo_nov_ambientesList      = $this->queryFunctions->getTipoNovAmbientes();
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $tipo_nov_ambiente           = isset($_GET['nombre']) ? $_GET['nombre'] : '';
+        $tipo_nov_ambientes           = isset($_GET['nombre']) ? $_GET['nombre'] : '';
 
         $tipo_nov_ambientes = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -46,8 +46,8 @@ class TipoNovAmbienteController extends Controller
             ->when($status_at, function ($query) use ($status_at) {
                 return $query->orWhere('status_at', $status_at);
             })
-            ->when($tipo_nov_ambiente, function ($query) use ($tipo_nov_ambiente) {
-                return $query->orWhere('nombre', $tipo_nov_ambiente);
+            ->when($tipo_nov_ambientes, function ($query) use ($tipo_nov_ambientes) {
+                return $query->orWhere('nombre', $tipo_nov_ambientes);
             })
 
             ->where('status_at', 'A')

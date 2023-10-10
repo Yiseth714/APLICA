@@ -24,18 +24,18 @@
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            <label>Id Ruta Deserción</label>
+            <label>Id</label>
             {{ Form::text('id_desercion', $deserciones->id_desercion, ['class' => 'form-control' . ($errors->has('id_desercion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             {!! $errors->first('id_desercion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>ID Usuario</label>
+            <label>Aprendiz Vinculado</label>
             @if (request('id_asistencia'))
                 {{ Form::text('id_usuario', $idUsuario, ['class' => 'form-control', 'readonly']) }}
             @else
-                {{ Form::text('id_usuario', $deserciones->id_usuario, ['class' => 'form-control', 'readonly']) }}
+                {{ Form::text('id_usuario', $deserciones->usuario->id_usuario . ' - ' . $deserciones->usuario->nombre . ' ' . $deserciones->usuario->apellido, ['class' => 'form-control', 'readonly']) }}
             @endif
         </div>
     </div>

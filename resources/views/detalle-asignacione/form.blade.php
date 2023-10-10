@@ -15,6 +15,7 @@
             {{ Form::text('id_detalle_asignacion', $detalle_asignaciones->id_detalle_asignacion, ['class' => 'form-control' . ($errors->has('id_detalle_asignacion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
+    
     <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Id de asignacion</label>
@@ -30,26 +31,27 @@
         </div>
     </div>
 
-        <div class="col-md-6">
-            <div class="form-group">
-                <label class="control-label">Fue verificado?</label>
-                <select class="form-control {{ $errors->has('verificacion') ? 'is-invalid' : '' }}" name="verificacion">
-                    <option value="si">Sí</option>
-                    <option value="no">No</option>
-                </select>
-                {!! $errors->first('verificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label class="control-label">Fue verificado?</label>
+            <select class="form-control {{ $errors->has('verificacion') ? 'is-invalid' : ''}}" name="verificacion">
+                <option value="si" {{ old('verificacion', $detalle_asignaciones->verificacion) === 'si' ? 'selected' : '' }}>Sí</option>
+                <option value="no" {{ old('verificacion', $detalle_asignaciones->verificacion) === 'no' ? 'selected' : '' }}>No</option>
+            </select>
+            {!! $errors->first('verificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
-        <div class="col-md-6">
-            <div class="form-group">
-                <label class="control-label">Fue solucionado?</label>
-                <select class="form-control {{ $errors->has('solucionado') ? 'is-invalid' : '' }}" name="solucionado">
-                    <option value="si">Sí</option>
-                    <option value="no">No</option>
-                </select>
-                {!! $errors->first('solucionado', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
+    </div>
+                            
+    <div class="col-md-6">
+        <div class="form-group">
+            <label class="control-label">Fue solucionado?</label>
+            <select class="form-control {{ $errors->has('solucionado') ? 'is-invalid' : '' }}" name="solucionado">
+                <option value="si" {{ old('solucionado', $detalle_asignaciones->solucionado) === 'si' ? 'selected' : '' }}>Sí</option>
+                <option value="no" {{ old('solucionado', $detalle_asignaciones->solucionado) === 'no' ? 'selected' : '' }}>No</option>
+            </select>
+            {!! $errors->first('solucionado', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
+    </div>
 
     <div class="col-md-6">
         <div class="form-group">

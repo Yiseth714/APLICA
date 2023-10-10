@@ -1,4 +1,4 @@
-<div class="mb-3">
+<div class="form-group">
     <!-- Estos son los campos del modal -->
     <label for="filtro-descripcion_ambiente" class="form-label"><strong>Describa el ambiente</strong></label>
     <input type="text" class="form-control form-control-sm" name="descripcion" placeholder="Describa brevemente el área"

@@ -110,7 +110,7 @@
                         <td style="text-align:center;">{{ $inventario->id_numero_placa }}</td>
                         <td>{{ $inventario->nombre }}</td>
                         <td>
-                            <a href="/ruta-a-tu-pagina" class="btn btn-primary">Novedad</a>
+                        <a href="{{ route('detalle_asignacion_ambientes.create', ['id_asignacion_ambiente' => $asignacion_ambientes->id_asignacion_ambiente]) }}" class="btn btn-primary">Novedad</a>
                         </td>
                     </tr>
                 @endforeach

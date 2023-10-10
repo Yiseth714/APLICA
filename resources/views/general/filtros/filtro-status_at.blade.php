@@ -20,7 +20,7 @@
         </strong></label>
     <select class="form-control" id="filtro-status_at" name="status_at">
         <option value="">Seleccione un estado</option>
-        <option value="A" {{ isset($_GET['status_at']) && $_GET['status_at'] == 'A' ? 'selected' : '' }}>A</option>
-        <option value="B" {{ isset($_GET['status_at']) && $_GET['status_at'] == 'B' ? 'selected' : '' }}>B</option>
+        <option value="A" {{ isset($_GET['status_at']) && $_GET['status_at'] == 'A' ? 'selected' : '' }}>A (Activo)</option>
+        <option value="B" {{ isset($_GET['status_at']) && $_GET['status_at'] == 'B' ? 'selected' : '' }}>B (Inactivo)</option>
     </select>
 </div>

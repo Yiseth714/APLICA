@@ -1,4 +1,4 @@
-<div class="mb-3">
+<div class="form-group">
     <!-- Estos son los campos del modal -->
     <label for="filtro-descripcion_permiso" class="form-label"><strong>Describa el Permiso</strong></label>
     <input type="text" class="form-control form-control-sm" name="descripcion_permiso"
