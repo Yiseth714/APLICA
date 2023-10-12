@@ -68,7 +68,7 @@
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Ficha Académica</b></th>
-                                    <th><b>Fecha</b></th>
+                                    <th><b>Fecha de la asistencia</b></th>
                                     <th><b>Hora Inicio</b></th>
                                     <th><b>Hora Fin</b></th>
                                     <th><b>Instructor</b></th>
@@ -84,7 +84,7 @@
                                         <td>{{ $asistencia->fecha }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->hinicio }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->hfin }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asistencia->instructor }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asistencia->instructor }} - {{ $asistencia->instructorUsuario->nombre }} {{ $asistencia->instructorUsuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->nombre_ambiente}}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:right">

@@ -111,7 +111,7 @@
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Asistencias')
-                            @include('general.filtros.filtro-id_asistencia')
+                            {{-- @include('general.filtros.filtro-id_asistencia') --}}
                             @include('general.filtros.filtro-ficha_academica')
                             @include('general.filtros.filtro-fecha_asistencia')
                             @include('general.filtros.filtro-hora_inicio_asistencia')

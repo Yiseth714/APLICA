@@ -42,8 +42,15 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label class="control-label">Ficha Académica</label>
-                                    {{ Form::text('id_ficha_academica', $asistencia->id_ficha_academica . ' - ' . $asistencia->fichaAcademicaAsistencia->descripcion, ['class'  
-                                    => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    {{ Form::text(
+                                        'id_ficha_academica',
+                                        $asistencia->id_ficha_academica . ' - ' . $asistencia->fichaAcademicaAsistencia->descripcion,
+                                        [
+                                            'class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''),
+                                            'placeholder' => '',
+                                            'disabled',
+                                        ],
+                                    ) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -54,7 +61,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="control-label">Fecha</label>
+                                    <label class="control-label">Fecha de la asistencia</label>
                                     {{ Form::date('fecha', $asistencia->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy', 'disabled']) }}
                                 </div>
                             </div>
@@ -77,8 +84,10 @@
                                     {{ Form::text('hfin', $asistencia->hfin, ['class' => 'form-control' . ($errors->has('hfin') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
+                        </div>
 
-                            <hr>
+                        <br>
+                        <div class="row">
                             <h4 class="card-title"><b>PERSONAL ASISTENTE</b></h4>
                             <div class="table-responsive">
                                 <div class="demo-checkbox">
@@ -103,7 +112,7 @@
                                                     $chk_e = 'md_checkbox_e_' . $data->id_usuario;
                                                     $chk_n = 'md_checkbox_n_' . $data->id_usuario;
                                                     $chk_f = 'md_checkbox_f_' . $data->id_usuario;
-                                                    
+
                                                     $cheched_p = ' disabled ';
                                                     $cheched_r = ' disabled ';
                                                     $cheched_e = ' disabled ';
@@ -124,7 +133,7 @@
                                                     if ($data->falto == '1') {
                                                         $cheched_f = ' checked disabled ';
                                                     }
-                                                    
+
                                                 @endphp
                                                 <tr>
                                                     <td>{{ $data->rol_name }}</td>
@@ -156,7 +165,10 @@
                                     </table>
                                 </div>
                             </div>
+                        </div>
 
+                        <br>
+                        <div class="row">
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                             </div>

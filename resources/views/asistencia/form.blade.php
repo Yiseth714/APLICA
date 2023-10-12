@@ -1,21 +1,22 @@
 @if ($message = Session::get('success'))
-<div class="alert alert-success" id="success-message">
-    <p>{{ $message }}</p>
-</div>
+    <div class="alert alert-success" id="success-message">
+        <p>{{ $message }}</p>
+    </div>
 @endif
 <script>
-setTimeout(function() {
-    document.querySelectorAll('.alert.alert-success').forEach(function(element) {
-        element.style.display = 'none';
-    });
-}, 5000);
+    setTimeout(function() {
+        document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+            element.style.display = 'none';
+        });
+    }, 5000);
 </script>
 
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
             class="fa fa-save"></i></button>
     <button type="button" id="qr_button" class="btn btn-circle btn-success float-right mr-2" data-toggle="modal"
-        data-target="#exampleModal" data-whatever="@mdo" title="Escanear código QR"><i class="fa fa-qrcode"></i></button>
+        data-target="#exampleModal" data-whatever="@mdo" title="Escanear código QR"><i
+            class="fa fa-qrcode"></i></button>
     <a href="{{ route('asistencias.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
         title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
@@ -73,10 +74,24 @@ setTimeout(function() {
             {{ Form::text('id_asistencia', $asistencia->id_asistencia, ['id' => 'id_asistencia', 'class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    <div class="col-md-6">
+    {{-- <div class="col-md-6">
         <div class="form-group">
             <label class="control-label">Ficha Académica</label>
             {{ Form::select('id_ficha_academica', $fichas_academicas, $asistencia->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div> --}}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Ficha Académica</label>
+            <select id="id_ficha_academica_select2" class="form-control" name="id_ficha_academica" style="width: 100%">
+                @foreach ($fichasacademicasList as $ficha)
+                    <option value="{{ $ficha->id_ficha_academica }}"
+                        {{ $ficha->id_ficha_academica == $asistencia->id_ficha_academica ? 'selected' : '' }}>
+                        {{ $ficha->id_ficha_academica }} - {{ $ficha->descripcion }}
+                    </option>
+                @endforeach
+            </select>
             {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
@@ -89,7 +104,7 @@ setTimeout(function() {
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">Fecha</label>
+            <label class="control-label">Fecha de la asistencia</label>
             {{ Form::date('fecha', $asistencia->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
             {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
@@ -115,12 +130,15 @@ setTimeout(function() {
             {!! $errors->first('hfin', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
+</div>
 
-    <hr>
-    <h4 class="card-title"><b>PERSONAL ASISTENTE</b></h4>
+<h4 class="card-title"><br><b>PERSONAL ASISTENTE</b></h4>
+<div class="row">
     <div class="table-responsive">
         <div class="demo-checkbox">
-            <table id="example2" class="display nowrap table-hover table-striped table-bordered" cellspacing="0" width="100%">
+            <table id="example2"
+                class="display nowrap table-hover table-striped table-bordered table color-table info-table"
+                cellspacing="0" width="100%">
                 <thead>
                     <tr>
                         <th><b>Rol</b></th>
@@ -164,7 +182,7 @@ setTimeout(function() {
                             if ($data->falto == '1') {
                                 $cheched_f = ' checked ';
                             }
-                            
+
                             if (empty($data->participo) && empty($data->retardo) && empty($data->excusa) && empty($data->fuga) && empty($data->falto)) {
                                 $cheched_p = '';
                                 $cheched_r = '';
@@ -192,10 +210,12 @@ setTimeout(function() {
                             <td style="text-align:center;"><input type="checkbox" id="{{ $chk_f }}"
                                     onclick="validarCheck({{ $data->id_usuario }}, 'f');" class="chk-col-red"
                                     {{ $cheched_f }} /><label for="{{ $chk_f }}"></label></td>
-                            <td style="text-align:center;"><button type="button" id="qr_button" class="btn btn-success custom-button"
-                                    data-toggle="modal" data-target="#note_modal" data-whatever="@mdo"
+                            <td style="text-align:center;"><button type="button" id="qr_button"
+                                    class="btn btn-success custom-button" data-toggle="modal"
+                                    data-target="#note_modal" data-whatever="@mdo"
                                     onclick="openModalNote({{ $data->id_usuario }});">Editar</button></td>
-                            <td style="text-align:center;"><a href="{{ route('deserciones.create', ['id_usuario' => $data->id_usuario, 'id_asistencia' => $asistencia->id_asistencia]) }}"
+                            <td style="text-align:center;"><a
+                                    href="{{ route('deserciones.create', ['id_usuario' => $data->id_usuario, 'id_asistencia' => $asistencia->id_asistencia]) }}"
                                     class="btn btn-danger custom-button">Editar</a></td>
                         </tr>
                     @endforeach
@@ -203,7 +223,10 @@ setTimeout(function() {
             </table>
         </div>
     </div>
+</div>
 
+<br>
+<div class="row">
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
@@ -255,6 +278,51 @@ setTimeout(function() {
                     window.location.href = button.getAttribute('href');
                 });
             });
+        });
+    </script>
+
+    <script>
+        $(document).ready(function() {
+            // Initialize Select2
+            $('#id_ficha_academica_select2').select2({
+                placeholder: 'Buscar una ficha por código o nombre',
+                ajax: {
+                    url: '{{ url('get/asistencias/fichas') }}',
+                    dataType: 'json',
+                    delay: 250,
+
+                    data: function(params) {
+                        return {
+                            q: params.term // Send the search query as 'q' parameter to the server
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+
+            });
+
+            var defaultValue = $('#id_ficha_academica_select2').data('default');
+            if (defaultValue) {
+                // Fetch the text for the default value from the server
+                $.ajax({
+                    url: '{{ url('get/asistencias/fichas/id') }}',
+                    dataType: 'json',
+                    data: {
+                        id: defaultValue
+                    },
+                    success: function(data) {
+                        if (data && data.text) {
+                            var option = new Option(data.text, data.id, true, true);
+                            $('#id_ficha_academica_select2').append(option).trigger('change');
+                        }
+                    }
+                });
+            }
         });
     </script>
 </div>
