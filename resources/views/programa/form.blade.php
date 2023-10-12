@@ -13,7 +13,8 @@
     <div class="col-md-6">
         <div class="form-group">
             <label>Registro</label>
-            {{ Form::text('id_programa', $programa->id_programa, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            {{ Form::text('id_programa', $programa->id_programa, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_programa', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
@@ -25,23 +26,23 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Nombre</label>
+            <label>Nombre del Programa</label>
             {{ Form::text('nombre', $programa->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Coordinador</label>
-            {{ Form::select('coordinador', $usuarios, $programa->coordinador, ['class' => 'form-control' . ($errors->has('coordinador') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            <label>Coordinador del Programa</label>
+            {{ Form::select('coordinador', $coordinadores, $programa->coordinador, ['class' => 'form-control' . ($errors->has('coordinador') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('coordinador', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label class="control-label text-left col-md-3">Descripción</label>
+            <label class="control-label text-left col-md-3">Descripción del Programa</label>
             <div class="col-md-12">
-                {{ Form::text('descripcion', $programa->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                {{ Form::textarea('descripcion', $programa->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => 'Campo utilizado para ingresar la descripción del programa', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>

@@ -57,7 +57,7 @@
                                     <th><b>Cuenta</b></th>
                                     <th><b>Usuario</b></th>
                                     <th><b>Documento Identidad</b></th>
-                                    <th style="text-align:right;""><b>Acciones</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>

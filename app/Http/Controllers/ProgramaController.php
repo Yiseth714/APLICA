@@ -31,11 +31,13 @@ class ProgramaController extends Controller
      */
     public function index()
     {
-        $class          = Programa::class;
-        $table          = 'programas';
-        $userModAtList  = $this->queryFunctions->getUsermodAt($class, $table);
-        $programasList  = $this->queryFunctions->getProgramas();
-        $areasList      = $this->queryFunctions->getAreas();
+        $class                  = Programa::class;
+        $table                  = 'programas';
+        $programa = [];
+        $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
+        $programasList          = $this->queryFunctions->getProgramas();
+        $areasList              = $this->queryFunctions->getAreas();
+        $coordinadoresList      = $this->queryFunctions->getCoordinadoresProgramas($class, $table);
 
 
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
@@ -46,8 +48,9 @@ class ProgramaController extends Controller
         $coordinador    = isset($_GET['coordinador']) ? $_GET['coordinador'] : '';
         /*  $status_at      = !empty($status_at) ? $status_at : 'A'; */
 
-        $coordinadores = Usuario::where('id_rol', '=', '2')
-            ->get();
+        $coordinadores = Usuario::where('id_rol', 2) // ID del rol de coordinador
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
 
         $programas = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -67,13 +70,11 @@ class ProgramaController extends Controller
             ->when($descripcion, function ($query) use ($descripcion) {
                 return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
             })
-            /* ->when($id_permiso, function ($query) use ($id_permiso) {
-            return $query->orWhere('id_permiso', $id_permiso);
-        }) */
+
             ->where('status_at', 'A')
             ->paginate();
 
-        return view('programa.index', compact('programas', 'userModAtList', 'programasList', 'coordinadores', 'areasList'))->with('i', (request()->input('page', 1) - 1) * $programas->perPage());
+        return view('programa.index', compact('programa', 'programas', 'userModAtList', 'programasList', 'coordinadores', 'areasList', 'coordinadoresList'))->with('i', (request()->input('page', 1) - 1) * $programas->perPage());
     }
 
     /**
@@ -85,13 +86,17 @@ class ProgramaController extends Controller
     {
         $titulo = '';
         $programa = new Programa();
-        $programa->id_programa = Sql::getMaxId('programas', 'id_programa');
+        // $programa->id_programa = Sql::getMaxId('programas', 'id_programa');
         $programa->usermod_at = Auth::user()->id_usuario;
         $programa->updated_at = date('Y-m-d h:i:s');
         $programa->status_at = 'A';
         $areas = Area::pluck('nombre', 'id_area');
         $usuarios = Usuario::pluck('nombre', 'id_usuario');
-        return view('programa.create', compact('programa', 'areas', 'usuarios'));
+        $coordinadores = Usuario::where('id_rol', 2) // ID del rol de instructor
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
+        return view('programa.create', compact('programa', 'areas', 'usuarios', 'coordinadores'));
     }
 
     /**
@@ -118,7 +123,11 @@ class ProgramaController extends Controller
         $programa = Programa::where('id_programa', '=', $id_programa)->firstOrFail();
         $areas = Area::pluck('nombre', 'id_area');
         $usuarios = Usuario::pluck('nombre', 'id_usuario');
-        return view('programa.show', compact('programa', 'areas', 'usuarios'));
+        $coordinadores = Usuario::where('id_rol', 2) // ID del rol de coordinador
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
+        return view('programa.show', compact('programa', 'areas', 'usuarios', 'coordinadores'));
     }
 
     /**
@@ -133,7 +142,11 @@ class ProgramaController extends Controller
         $programa = Programa::where('id_programa', '=', $id_programa)->firstOrFail();
         $areas = Area::pluck('nombre', 'id_area');
         $usuarios = Usuario::pluck('nombre', 'id_usuario');
-        return view('programa.edit', compact('programa', 'areas', 'usuarios'));
+        $coordinadores = Usuario::where('id_rol', 2) // ID del rol de coordinador
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
+        return view('programa.edit', compact('programa', 'areas', 'usuarios', 'coordinadores'));
     }
 
     /**
@@ -173,4 +186,5 @@ class ProgramaController extends Controller
         }
         return redirect()->route('programas.index')->with('success', 'Programa inactivo correctamente');
     }
+    
 }

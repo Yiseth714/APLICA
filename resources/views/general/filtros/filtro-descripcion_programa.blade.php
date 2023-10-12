@@ -1,5 +1,4 @@
 <div class="form-group">
-    <!-- Estos son los campos del modal -->
     <label for="filtro-descripcion_programa" class="form-label">
         <strong>Describa el programa</strong>
     </label>

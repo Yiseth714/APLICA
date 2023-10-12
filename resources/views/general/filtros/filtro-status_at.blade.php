@@ -1,6 +1,7 @@
 <div class="form-group">
     <label for="filtro-status_at"><strong>
             {{ $status_at == 'Usuarios' ? 'Estado del usuario' : '' }}
+            {{ $status_at == 'Cuentas' ? 'Estado de la cuenta de usuario' : '' }}
             {{ $status_at == 'Roles' ? 'Estado del rol' : '' }}
             {{ $status_at == 'Permisos' ? 'Estado del permiso' : '' }}
             {{ $status_at == 'Configurar-Permiso' ? 'Estado del rol-permiso' : '' }}

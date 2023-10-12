@@ -61,5 +61,9 @@ class Programa extends Model
         return $this->hasMany('App\Models\Fichaacademica', 'id_programa', 'id_programa');
     }
     
+    public function usuarios()
+    {
+        return $this->belongsTo(Usuario::class, 'id_usuario', 'id_usuario');
+    }
 
 }

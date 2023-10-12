@@ -12,14 +12,14 @@
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            <label>Id Grupo</label>
+            <label>Id</label>
             {{ Form::text('id_grupo', $grupo->id_grupo, ['class' => 'form-control' . ($errors->has('id_grupo') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             {!! $errors->first('id_grupo', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Id Ficha Académica</label>
+            <label>Código Ficha Académica</label>
             {{ Form::text('id_ficha_academica', $grupo->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>

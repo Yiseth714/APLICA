@@ -23,6 +23,12 @@ use Illuminate\Support\Facades\Hash;
 class UserController extends Controller
 {
 
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
     /**
      * Display a listing of the resource.
      *
@@ -34,7 +40,7 @@ class UserController extends Controller
         return view('user.profile', compact('users'));
     }
 
-    
+
     public function status()
     {
         $users = User::paginate();
@@ -48,7 +54,7 @@ class UserController extends Controller
         $date = new Collection;
         $date->start = Carbon::now();
         $date->end = Carbon::now();
-       // st::rlog($date);
+        // st::rlog($date);
         return view('user.viewer', compact('data_note', 'date'));
     }
 
@@ -57,13 +63,6 @@ class UserController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    // public function index()
-    // {
-    //     $users = User::where('status_at', 'A')->paginate();
-
-    //     return view('user.index', compact('users'))
-    //         ->with('i', (request()->input('page', 1) - 1) * $users->perPage());
-    // }
 
     /**
      * Display a listing of the resource.
@@ -72,9 +71,33 @@ class UserController extends Controller
      */
     public function index1()
     {
-        $users = User::where('status_at', 'A')->paginate();
+        $class = User::class;
+        $table = 'users';
+        $usersList              = $this->queryFunctions->getUsers();
+        $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
 
-        return view('user.index1', compact('users'))->with('i', (request()->input('page', 1) - 1) * $users->perPage());
+        $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $nombre                 = isset($_GET['name']) ? $_GET['name'] : '';
+        $id_usuario             = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
+
+        $users = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('users.status_at', $status_at);
+            })
+            ->when($nombre, function ($query) use ($nombre) {
+                return $query->orWhere('name', 'LIKE', '%' . $nombre . '%');
+            })
+            ->when($id_usuario, function ($query) use ($id_usuario) {
+                return $query->orWhere('users.id_usuario', 'LIKE', '%' . $id_usuario . '%');
+            })
+
+            ->where('users.status_at', 'A')
+            ->paginate();
+
+        return view('user.index1', compact('users', 'usersList', 'userModAtList'))->with('i', (request()->input('page', 1) - 1) * $users->perPage());
     }
 
     /**

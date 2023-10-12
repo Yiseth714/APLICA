@@ -17,6 +17,8 @@
                                 <strong>{{ __('FILTRO DE USUARIOS') }}</strong>
                             @elseif($filtro == 'Roles')
                                 <strong>{{ __('FILTRO DE ROLES') }}</strong>
+                            @elseif($filtro == 'Cuentas')
+                                <strong>{{ __('FILTRO DE CUENTAS DE USUARIO') }}</strong>
                             @elseif($filtro == 'Permisos')
                                 <strong>{{ __('FILTRO DE PERMISOS') }}</strong>
                             @elseif($filtro == 'Configurar-Permiso')
@@ -51,8 +53,8 @@
                                 <strong>{{ __('FILTRO DE SOLICITUD DE COMITÉ') }}</strong>
                             @endif
                         </h5>
-                        <button type="button" class="fa fa-close float-right mr-2" data-placement="left" data-dismiss="modal"
-                        title="Regresar"></a></button>
+                        <button type="button" class="fa fa-close float-right mr-2" data-placement="left"
+                            data-dismiss="modal" title="Regresar"></a></button>
                     </div>
 
                     <div class="modal-body">
@@ -61,6 +63,11 @@
                             @include('general.filtros.filtro-rol')
                             @include('general.filtros.filtro-nombre')
                             @include('general.filtros.filtro-apellido')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif ($filtro == 'Cuentas')
+                            @include('general.filtros.filtro-id_usuario')
+                            @include('general.filtros.filtro-name')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif ($filtro == 'Roles')
@@ -99,7 +106,6 @@
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Grupos')
-                            @include('general.filtros.filtro-id_grupo')
                             @include('general.filtros.filtro-ficha_academica')
                             @include('general.filtros.filtro-id_usuario_grupo')
                             @include('general.filtros.filtro-usermod_at')
@@ -177,7 +183,6 @@
                         @elseif($filtro == 'Detalle-practicas')
                             @include('general.filtros.filtro-status_at')
                             @include('general.filtros.filtro-id_usuario')
-                            
                         @endif
                     </div>
                     <div class="modal-footer">

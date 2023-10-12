@@ -28,6 +28,7 @@ use App\Models\Motivocitacione;
 use App\Models\Practica;
 use App\Models\Tipodecisione;
 use App\Models\TipoNovAmbiente;
+use App\Models\User;
 use App\Models\Visita;
 use Illuminate\Support\Facades\DB;
 
@@ -73,6 +74,11 @@ class QueryFunctions
         return Role::all();
     }
 
+    public function getUsers()
+    {
+        return User::all();
+    }
+
     public function getPermisos()
     {
         return Permiso::all();
@@ -106,6 +112,17 @@ class QueryFunctions
     public function getProgramas()
     {
         return Programa::all();
+    }
+
+    public function getCoordinadoresProgramas($class, $table)
+    {
+        $coordinadores = DB::table('programas')
+            ->select('programas.coordinador', DB::raw('CONCAT(usuarios.nombre, " ", usuarios.apellido) AS nombre_completo'))
+            ->join('usuarios', 'programas.coordinador', '=', 'usuarios.id_usuario')
+            ->distinct()
+            ->get();
+
+        return $coordinadores;
     }
 
     public function getFichas()
