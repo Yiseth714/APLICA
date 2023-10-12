@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Helpers\QueryFunctions;
 use App\Models\RepositorySql as Sql;
 use App\Models\Motivocitacione;
+use App\Models\Parte;
 use App\Models\Usuario;
 use Illuminate\Database\PDO\SqlServerDriver;
 use Illuminate\Http\Request;
@@ -107,6 +108,19 @@ class MotivocitacioneController extends Controller
     {
         request()->validate(Motivocitacione::$rules);
         $motivocitacione = Motivocitacione::create($request->all());
+
+        $id_usuarios = $request->input('id_usuario');
+
+        if ($id_usuarios !== null) {
+            foreach ($id_usuarios as $id_usuario) {
+                $parte = new Parte();
+                $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
+                $parte->usermod_at = Auth::user()->id_usuario;
+                $parte->status_at = 'A';
+                $parte->id_usuario = $id_usuario;
+                $parte->save();
+            }
+        }
 
         return redirect()->route('motivocitaciones.index')
             ->with('success', 'Solicitud creada correctamente.');

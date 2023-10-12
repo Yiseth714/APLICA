@@ -61,7 +61,7 @@ class UsuarioController extends Controller
                 return $query->orWhere('apellido', 'LIKE', '%' . $apellido . '%');
             })
             ->when($id_usuario, function ($query) use ($id_usuario) {
-                return $query->orWhere('id_usuario', $id_usuario);
+                return $query->orWhere('usuarios.id_usuario', 'LIKE', '%' . $id_usuario . '%');
             })
 
             ->where('status_at', 'A')

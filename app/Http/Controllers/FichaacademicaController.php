@@ -64,7 +64,7 @@ class FichaacademicaController extends Controller
                 return $query->orWhere('id_ficha_academica', $ficha_academica);
             })
             ->when($finicio, function ($query) use ($finicio) {
-                return $query->orWhere('finicio', $finicio);
+                return $query->orWhere('finicio', 'LIKE', '%' . $finicio . '%');
             })
             ->when($ffin, function ($query) use ($ffin) {
                 return $query->orWhere('ffin', $ffin);
@@ -88,7 +88,7 @@ class FichaacademicaController extends Controller
     {
         $titulo = '';
         $fichaacademica = new Fichaacademica();
-        $fichaacademica->id_ficha_academica = Sql::getMaxId('fichaacademicas', 'id_ficha_academica');
+        // $fichaacademica->id_ficha_academica = Sql::getMaxId('fichaacademicas', 'id_ficha_academica');
         $fichaacademica->usermod_at = Auth::user()->id_usuario;
         $fichaacademica->updated_at = date('Y-m-d h:i:s');
         $fichaacademica->status_at = 'A';

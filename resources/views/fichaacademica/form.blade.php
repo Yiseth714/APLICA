@@ -40,10 +40,10 @@
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label class="control-label text-left col-md-3">Descripción</label>
+            <label class="control-label text-left col-md-3">Descripción de la ficha académica</label>
             <div class="col-md-12">
-                {{ Form::text('descripcion', $fichaacademica->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-                {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                {{ Form::textarea('descripcion', $fichaacademica->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
+                {!! $errors->first('ffin', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
     </div>

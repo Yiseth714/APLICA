@@ -58,14 +58,14 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group row">
-                                    <label class="control-label text-left col-md-3">Descripción</label>
+                                    <label class="control-label text-left col-md-3">Descripción de la ficha académica</label>
                                     <div class="col-md-12">
-                                        {{ Form::text('descripcion', $fichaacademica->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                        {{ Form::textarea('descripcion', $fichaacademica->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled', 'style' => 'width:100%; height:100px;']) }}
                                     </div>
                                 </div>
                             </div>
-                            <hr>
 
+                            <hr>
                             <h4 class="card-title"><b>LISTADO DE PERSONAL VINCULADO</b></h4>
                             <div class="table-responsive">
                                 <div class="demo-checkbox">
