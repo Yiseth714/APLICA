@@ -34,7 +34,7 @@ class GrupoController extends Controller
         $table                  = 'grupos';
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
         $fichasAcademicasList   = $this->queryFunctions->getFichasGrupo($class, $table);
-        $gruposList             = $this->queryFunctions->getGrupos();
+        // $gruposList             = $this->queryFunctions->getGrupos();
         $usuariosList           = $this->queryFunctions->getUsuariosGrupos($class, $table);
 
         $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
@@ -42,7 +42,7 @@ class GrupoController extends Controller
 
         $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $grupo              = isset($_GET['id_grupo']) ? $_GET['id_grupo'] : '';
+        // $grupo              = isset($_GET['id_grupo']) ? $_GET['id_grupo'] : '';
         $ficha_academica    = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
         $usuario_grupo      = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
         /*   $status_at          = !empty($status_at) ? $status_at : 'A'; */
@@ -53,20 +53,20 @@ class GrupoController extends Controller
             ->when($status_at, function ($query) use ($status_at) {
                 return $query->orWhere('status_at', $status_at);
             })
-            ->when($grupo, function ($query) use ($grupo) {
-                return $query->orWhere('id_grupo', $grupo);
-            })
+            // ->when($grupo, function ($query) use ($grupo) {
+            //     return $query->orWhere('id_grupo', $grupo);
+            // })
             ->when($ficha_academica, function ($query) use ($ficha_academica) {
                 return $query->orWhere('id_ficha_academica', $ficha_academica);
             })
             ->when($usuario_grupo, function ($query) use ($usuario_grupo) {
-                return $query->orWhere('id_usuario', $usuario_grupo);
+                return $query->orWhere('id_usuario', 'LIKE', '%' . $usuario_grupo . '%');
             })
 
             ->where('status_at', 'A')
             ->paginate();
 
-        return view('grupo.index', compact('grupos', 'userModAtList', 'gruposList', 'fichasAcademicasList', 'usuariosList'))->with('i', (request()->input('page', 1) - 1) * $grupos->perPage());
+        return view('grupo.index', compact('grupos', 'userModAtList', 'fichasAcademicasList', 'usuariosList'))->with('i', (request()->input('page', 1) - 1) * $grupos->perPage());
     }
 
     /**

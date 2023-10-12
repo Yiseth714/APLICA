@@ -55,8 +55,8 @@
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Area</b></th>
-                                    <th><b>Programa</b></th>
-                                    <th><b>Coordinador</b></th>
+                                    <th><b>Nombre del Programa</b></th>
+                                    <th><b>Coordinador del Programa</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
@@ -66,7 +66,7 @@
                                         <td style="text-align:center;">{{ $programa->id_programa }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $programa->area->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $programa->nombre }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $programa->coordinador }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $coordinadores[$programa->coordinador] ?? 'Coordinador no encontrado' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:right;">
                                                 <a href="{{ route('programas.show', $programa->id_programa) }}"><i

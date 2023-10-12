@@ -56,8 +56,8 @@
                             <thead>
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
-                                    <th><b>Ficha</b></th>
-                                    <th><b>Usuario</b></th>
+                                    <th><b>Código Ficha Académica</b></th>
+                                    <th><b>Id usuario y nombre completo</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
