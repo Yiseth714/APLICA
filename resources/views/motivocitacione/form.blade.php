@@ -125,7 +125,7 @@
                             <td style="text-align:center;">
                                 <button class="cambiar-estado btn btn-sm btn-warning" type='button'>Eliminar
                                     vinculado</button>
-                                <input name='id_usuario[]' value='{{ $parte->id_usuario }}' type='hidden'>
+                                <input name='id_datos_usuario[]' value='{{ $parte->id_usuario }}' type='hidden'>
                                 <input name='status_at_usuarios[]' value='{{ $parte->status_at }}' type='hidden'
                                     class='status_at_usuarios'>
                             </td>
@@ -349,7 +349,7 @@
 
                     const userInput = $('<input></input>', {
                         'type': 'hidden',
-                        'name': 'id_usuario[]',
+                        'name': 'id_datos_usuario[]',
                         'value': idParte
                     });
                     userRow.append(userInput);

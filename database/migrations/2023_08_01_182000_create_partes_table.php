@@ -18,6 +18,7 @@ return new class extends Migration
             $table->integer('id_parte');
             $table->integer('id_comite');
             $table->string('id_usuario',20);
+            $table->integer('id_motivo_citacion');
             $table->string('usermod_at',20);
             $table->char('status_at', 1);
             $table->timestamps();

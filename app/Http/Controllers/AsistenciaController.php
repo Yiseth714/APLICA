@@ -35,10 +35,10 @@ class AsistenciaController extends Controller
     {
         $class = Asistencia::class;
         $table = 'asistencias';
-        $asistenciasList        = $this->queryFunctions->getAsistencias();
+        // $asistenciasList        = $this->queryFunctions->getAsistencias();
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
         $fichasAcademicasList   = $this->queryFunctions->getFichasAsistencias($class, $table);
-        $fechasList             = $this->queryFunctions->getFechasAsistencias($class, $table);
+        // $fechasList             = $this->queryFunctions->getFechasAsistencias($class, $table);
         $instructoresList       = $this->queryFunctions->getInstructorAsistencias($class, $table);
         $ambientesList          = $this->queryFunctions->getAmbienteAsistencias($class, $table);
         $horaInicioList         = $this->queryFunctions->getHoraInicioAsistencias($class, $table);
@@ -46,13 +46,11 @@ class AsistenciaController extends Controller
 
         $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $asistencia             = isset($_GET['id_asistencia']) ? $_GET['id_asistencia'] : '';
         $fecha_asistencia       = isset($_GET['fecha']) ? $_GET['fecha'] : '';
         $hora_ini_asistencia    = isset($_GET['hinicio']) ? $_GET['hinicio'] : '';
         $hora_fin_asistencia    = isset($_GET['hfin']) ? $_GET['hfin'] : '';
         $instructor_asistencia  = isset($_GET['instructor']) ? $_GET['instructor'] : '';
-        $ambientes               = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
-        $asistencia             = isset($_GET['id_asistencia']) ? $_GET['id_asistencia'] : '';
+        $ambientes              = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
         $ficha_academica        = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
         /* $status_at              = !empty($status_at) ? $status_at : 'A'; */
         $asistencias = $class::when($usermod_at, function ($query) use ($usermod_at) {
@@ -65,7 +63,7 @@ class AsistenciaController extends Controller
                 return $query->orWhere('id_ficha_academica', $ficha_academica);
             })
             ->when($fecha_asistencia, function ($query) use ($fecha_asistencia) {
-                return $query->orWhere('fecha', $fecha_asistencia);
+                return $query->orWhere('fecha', 'LIKE', '%' . $fecha_asistencia . '%');
             })
             ->when($hora_ini_asistencia, function ($query) use ($hora_ini_asistencia) {
                 return $query->orWhere('hinicio', $hora_ini_asistencia);
@@ -77,10 +75,7 @@ class AsistenciaController extends Controller
                 return $query->orWhere('instructor', $instructor_asistencia);
             })
             ->when($ambientes, function ($query) use ($ambientes) {
-                return $query->orWhere('id_ambiente', $ambientes);
-            })
-            ->when($asistencia, function ($query) use ($asistencia) {
-                return $query->orWhere('id_asistencia', $asistencia);
+                return $query->orWhere('asistencias.id_ambiente', $ambientes);
             })
 
             ->where('asistencias.status_at', 'A')
@@ -89,7 +84,7 @@ class AsistenciaController extends Controller
             ->select('asistencias.*', 'ambientes.nombre as nombre_ambiente')
             ->paginate();
 
-        return view('asistencia.index', compact('instructoresList', 'asistencias', 'fechasList', 'userModAtList', 'fichasAcademicasList', 'asistenciasList', 'horaInicioList', 'horaFinList', 'ambientesList','ambientes'))->with('i', (request()->input('page', 1) - 1) * $asistencias->perPage());
+        return view('asistencia.index', compact('instructoresList', 'asistencias', 'userModAtList', 'fichasAcademicasList', 'horaInicioList', 'horaFinList', 'ambientesList', 'ambientes'))->with('i', (request()->input('page', 1) - 1) * $asistencias->perPage());
     }
 
     /**
@@ -113,9 +108,12 @@ class AsistenciaController extends Controller
 
         $fichas_academicas = Fichaacademica::selectRaw("CONCAT(id_ficha_academica, ' - ', descripcion) AS descripcion, id_ficha_academica")
             ->pluck('descripcion', 'id_ficha_academica');
-        $ambientes = Ambiente::pluck('nombre', 'id_ambiente'); 
 
-        return view('asistencia.create', compact('asistencia', 'data_group', 'instructores', 'fichas_academicas', 'ambientes'));
+        $fichasacademicasList = [];
+
+        $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
+
+        return view('asistencia.create', compact('asistencia', 'data_group', 'instructores', 'fichas_academicas', 'ambientes', 'fichasacademicasList'));
     }
 
     /**
@@ -241,12 +239,12 @@ class AsistenciaController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(Asistencia::$rules); 
+        request()->validate(Asistencia::$rules);
         $asistencia = Asistencia::create($request->all());
-        $ambientes = Ambiente::pluck('nombre', 'id_ambiente'); 
+        $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
         return redirect()->route('asistencias.index')->with('success', 'Asistencia creada correctamente.');
     }
-    
+
     /**
      * Display the specified resource.
      *
@@ -260,16 +258,16 @@ class AsistenciaController extends Controller
         $data_group = Sql::getGroup($id_ficha);
 
         $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
-        ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
         $fichas_academicas = Fichaacademica::selectRaw("CONCAT(id_ficha_academica, ' - ', descripcion) AS descripcion, id_ficha_academica")
-        ->pluck('descripcion', 'id_ficha_academica');
-        $ambientes = Ambiente::pluck('nombre', 'id_ambiente'); 
-        
+            ->pluck('descripcion', 'id_ficha_academica');
+        $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
+
         return view('asistencia.show', compact('asistencia', 'data_group', 'instructores', 'fichas_academicas', 'ambientes'));
     }
-    
+
     /**
      * Show the form for editing the specified resource.
      *
@@ -282,16 +280,15 @@ class AsistenciaController extends Controller
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
         $id_ficha = $asistencia->id_ficha_academica;
         $data_group = Sql::getGroup($id_ficha);
-        
+
         $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
-        ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
-            $fichas_academicas = Fichaacademica::selectRaw("CONCAT(id_ficha_academica, ' - ', descripcion) AS descripcion, id_ficha_academica")
-            ->pluck('descripcion', 'id_ficha_academica');
-        $ambientes = Ambiente::pluck('nombre', 'id_ambiente'); 
-        
-        return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichas_academicas', 'ambientes'));
+        $fichasacademicasList = FichaAcademica::all();
+        $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
+
+        return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichasacademicasList', 'ambientes'));
     }
 
     /**
@@ -330,5 +327,38 @@ class AsistenciaController extends Controller
             Asistencia::where('id_asistencia', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('asistencias.index')->with('success', 'Asistencia inactiva correctamente');
+    }
+
+    public function getFichasSelect2(Request $request)
+    {
+        $search = $request->input('q');
+        $data = Fichaacademica::where('id_ficha_academica', 'LIKE', '%' . $search . '%')
+
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('descripcion', 'LIKE', '%' . $search . '%');
+            })
+
+            ->paginate(20);
+
+        // $data = Usuario::where('nombre', 'LIKE', '%' . $search . '%')->get();
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_ficha_academica, 'text' =>  '( ' . $item->id_ficha_academica . ' ) - ' . $item->descripcion]; // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json($results);
+    }
+
+    public function getFichaSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Fichaacademica::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_ficha_academica, 'text' =>  '( ' . $item->id_ficha_academica . ' ) - ' . $item->descripcion]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
     }
 }

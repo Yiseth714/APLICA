@@ -187,12 +187,26 @@ class QueryFunctions
 
     public function getInstructorAsistencias($class, $table)
     {
-        return Asistencia::select('instructor')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+        $instructores = DB::table('asistencias')
+            ->select('asistencias.instructor', DB::raw('CONCAT(usuarios.nombre, " ", usuarios.apellido) AS nombre_completo'))
+            ->join('usuarios', 'asistencias.instructor', '=', 'usuarios.id_usuario')
+            ->distinct()
+            ->get();
+
+        return $instructores;
     }
 
+    // public function getAmbienteAsistencias($class, $table)
+    // {
+    //     return Asistencia::all();  //con esta creo listas que sean de campos intermedios 
+    // }
+    
     public function getAmbienteAsistencias($class, $table)
     {
-        return Asistencia::select('id_ambiente')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+        return $class::join('ambientes as a', "$table.id_ambiente", '=', 'a.id_ambiente')
+            ->select('a.id_ambiente', 'a.nombre')
+            ->distinct()
+            ->get();
     }
 
     public function getAsistencias()

@@ -109,15 +109,17 @@ class MotivocitacioneController extends Controller
         request()->validate(Motivocitacione::$rules);
         $motivocitacione = Motivocitacione::create($request->all());
 
-        $id_usuarios = $request->input('id_usuario');
+        $datos = $request->input('id_datos_usuario');
 
-        if ($id_usuarios !== null) {
-            foreach ($id_usuarios as $id_usuario) {
+        if ($datos !== null) {
+
+            foreach ($datos as $usuario) {
                 $parte = new Parte();
                 $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
                 $parte->usermod_at = Auth::user()->id_usuario;
                 $parte->status_at = 'A';
-                $parte->id_usuario = $id_usuario;
+                $parte->id_usuario = $usuario;
+                $parte->id_motivo_citacion = $motivocitacione->id_motivo_citacion;
                 $parte->save();
             }
         }
@@ -139,7 +141,14 @@ class MotivocitacioneController extends Controller
             ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
-        return view('motivocitacione.show', compact('motivocitacione', 'solicitantes'));
+        $partes = Parte::where('partes.id_motivo_citacion', $id_motivo_citacion)
+            ->where('partes.status_at', 'A')
+            ->join('usuarios', 'partes.id_usuario', '=', 'usuarios.id_usuario')
+            ->select('partes.id_usuario', 'usuarios.nombre', 'usuarios.apellido', 'partes.status_at')
+            ->get();
+
+
+        return view('motivocitacione.show', compact('motivocitacione', 'solicitantes', 'partes'));
     }
 
     /**
@@ -155,8 +164,13 @@ class MotivocitacioneController extends Controller
         $solicitantes = Usuario::where('id_rol', 3) // ID del rol de instructor
             ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
+        $partes = Parte::where('partes.id_motivo_citacion', $id_motivo_citacion)
+            ->where('partes.status_at', 'A')
+            ->join('usuarios', 'partes.id_usuario', '=', 'usuarios.id_usuario')
+            ->select('partes.id_usuario', 'usuarios.nombre', 'usuarios.apellido', 'partes.status_at')
+            ->get();
 
-        return view('motivocitacione.edit', compact('motivocitacione', 'solicitantes'));
+        return view('motivocitacione.edit', compact('motivocitacione', 'solicitantes', 'partes'));
     }
 
     /**
@@ -172,11 +186,44 @@ class MotivocitacioneController extends Controller
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 
-        $datosForm = request()->except(['_token', '_method']);
+        $datosForm = request()->except(['_token', '_method', 'id_datos_usuario', 'status_at_usuarios']);
         Motivocitacione::where('id_motivo_citacion', '=', $id_motivo_citacion)->update($datosForm);
 
+        $datos = $request->input('id_datos_usuario');
+        $status_ats = $request->input('status_at_usuarios');
+
+        if ($datos !== null) {
+            foreach ($datos as $index => $usuario) {
+                // Obtener el valor de status_at correspondiente al usuario actual
+                $status_at = $status_ats[$index];
+
+                // Verifica si ya existe un registro con el mismo comite_id y user_id
+                $existingParte = Parte::where('id_motivo_citacion', $id_motivo_citacion)
+                    ->where('id_usuario', $usuario)
+                    ->first();
+
+                if (!$existingParte) {
+                    // Si no existe, crea un nuevo registro
+                    $parte = new Parte();
+                    $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
+                    $parte->usermod_at = Auth::user()->id_usuario;
+                    $parte->status_at = $status_at; // Asigna el valor de status_at correspondiente
+                    $parte->id_usuario = $usuario;
+                    $parte->id_motivo_citacion = $id_motivo_citacion;
+                    $parte->save();
+                } elseif ($existingParte->status_at === 'B') {
+                    // Si el estado actual es "B", actualiza el estado del registro existente a "A"
+                    $existingParte->status_at = 'A'; // Cambiar a "A" en lugar de "$status_at"
+                    $existingParte->save();
+                } else {
+                    $existingParte->status_at = $status_at; // Cambiar a "A" en lugar de "$status_at"
+                    $existingParte->save();
+                }
+            }
+        }
+
         return redirect()->route('motivocitaciones.index')
-            ->with('success', 'Solcitud creada correctamente');
+            ->with('success', 'Solcitud actualizada correctamente');
     }
 
     /**

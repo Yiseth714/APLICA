@@ -121,8 +121,7 @@
     </div>
 </div>
 
-<br>
-<h4 class="card-title"><b>PARTES VINCULADAS AL COMITÉ</b></h4>
+<h4 class="card-title"><br><b>PARTES VINCULADAS AL COMITÉ</b></h4>
 <div class="row">
     <div class="table-responsive">
         <div class="demo-checkbox">
@@ -156,8 +155,10 @@
             </table>
         </div>
     </div>
+</div>
 
-
+<br>
+<div class="row">
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>

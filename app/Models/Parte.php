@@ -22,11 +22,12 @@ class Parte extends Model
 {
 
   protected $primaryKey = 'id_parte';
-  
+
   static $rules = [
     'id_parte' => 'required',
     // 'id_comite' => 'required',
     'id_usuario' => 'required',
+    // 'id_motivo_citacion' => 'required',
     'usermod_at' => 'required',
     'status_at' => 'required',
   ];
@@ -38,7 +39,7 @@ class Parte extends Model
    *
    * @var array
    */
-  protected $fillable = ['id_parte', 'id_comite', 'id_usuario', 'usermod_at', 'status_at'];
+  protected $fillable = ['id_parte', 'id_comite', 'id_usuario', 'id_motivo_citacion', 'usermod_at', 'status_at'];
 
   public function comite()
   {
