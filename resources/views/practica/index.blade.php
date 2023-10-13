@@ -29,8 +29,8 @@
                         <a href="{{ route('detalle-practica.index') }}" class="btn btn-circle btn-success float-left mr-2"
                             data-placement="left" title="ver practicas por aprendiz"><i class="fa fa-fw fa-users"></i></a>
                     </div>
-                    <h4 class="card-title"><b>FORMULARIO DE PRÁCTICAS</b></h4>
-                    <h6 class="card-subtitle">Administración de etapa práctica</h6>
+                    <h4 class="card-title"><b>FORMULARIO DE GESTORES Y PRACTICAS</b></h4>
+                    <h6 class="card-subtitle">Administración de etapa práctica y asignación de gestores</h6>
 
                     @if ($message = Session::get('success'))
                         <div class="alert alert-success" id="success-message">
@@ -49,25 +49,28 @@
                             cellspacing="0" width="100%">
                             <thead>
                                 <tr>
-                                    <th style="text-align:center;"><b>Id</b></th>
+
                                     <th><b>Ficha Académica</b></th>
-                                    <th><b>Responsable</b></th>
+                                    <th><b>Gestor de la Ficha</b></th>
                                     <th><b>Observación</b></th>
+                                    <th style="text-align: center"><b>Seguimiento a práctica</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($practicas as $practica)
                                     <tr>
-                                        <td style="text-align:center;">{{ $practica->id_practica }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $practica->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $practica->usuario->nombre }} {{ $practica->usuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $practica->observacion }}&nbsp;&nbsp;&nbsp;</td>
+
+                                        <td>{{ $practica->id_ficha_academica }}&nbsp;&nbsp;</td>
+                                        <td>{{ $practica->usuario->nombre }}
+                                            {{ $practica->usuario->apellido }}&nbsp;&nbsp;</td>
+                                        <td>{{ $practica->observacion }}&nbsp;&nbsp;</td>
+                                        <td style="text-align: center"><a href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
+                                                    class="fa fa-fw fa-eye" style="font-size:20px;color:#145da7;"></i></a>
+                                        </td>
                                         <td>
                                             <div style="text-align:right;">
-                                                <a href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
-                                                        class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#145da7;"></i></a>
+
                                                 <a href="{{ route('practicas.edit', $practica->id_practica) }}"><i
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
