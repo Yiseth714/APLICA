@@ -29,7 +29,7 @@
                         <a href="{{ route('detalle-practica.index') }}" class="btn btn-circle btn-success float-left mr-2"
                             data-placement="left" title="ver practicas por aprendiz"><i class="fa fa-fw fa-users"></i></a>
                     </div>
-                    <h4 class="card-title"><b>FORMULARIO DE GESTORES Y PRACTICAS</b></h4>
+                    <h4 class="card-title"><b>FORMULARIO ASIGNACIÓN DE GESTORES Y PRÁCTICAS</b></h4>
                     <h6 class="card-subtitle">Administración de etapa práctica y asignación de gestores</h6>
 
                     @if ($message = Session::get('success'))
@@ -50,26 +50,28 @@
                             <thead>
                                 <tr>
 
-                                    <th><b>Ficha Académica</b></th>
+                                    <th style="text-align: center"><b>Ficha Académica</b></th>
                                     <th><b>Gestor de la Ficha</b></th>
                                     <th><b>Observación</b></th>
                                     <th style="text-align: center"><b>Seguimiento a práctica</b></th>
-                                    <th style="text-align:right;"><b>Acciones</b></th>
+                                    <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($practicas as $practica)
                                     <tr>
 
-                                        <td>{{ $practica->id_ficha_academica }}&nbsp;&nbsp;</td>
+                                        <td style="text-align: center">{{ $practica->id_ficha_academica }}&nbsp;&nbsp;</td>
                                         <td>{{ $practica->usuario->nombre }}
                                             {{ $practica->usuario->apellido }}&nbsp;&nbsp;</td>
                                         <td>{{ $practica->observacion }}&nbsp;&nbsp;</td>
                                         <td style="text-align: center"><a href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
-                                                    class="fa fa-fw fa-eye" style="font-size:20px;color:#145da7;"></i></a>
+                                            class="fa fa-building-o" style="font-size:15px;color:#106e56;"></i><i
+                                            class="fa fa-building-o" style="font-size:20px;color:#145da7;"></i><i
+                                            class="fa fa-building-o" style="font-size:15px;color:#106e56;"></i></a>
                                         </td>
                                         <td>
-                                            <div style="text-align:right;">
+                                            <div style="text-align:center;">
 
                                                 <a href="{{ route('practicas.edit', $practica->id_practica) }}"><i
                                                         class="fa fa-fw fa-edit"

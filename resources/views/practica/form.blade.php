@@ -4,8 +4,8 @@
     <a href="{{ route('practicas.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
         title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
-<h4 class="card-title"><b>FORMULARIO DE CREACIÓN DE PRÁCTICAS</b></h4>
-<h6 class="card-subtitle">Gestión de prácticas para registro en el sistema</h6>
+<h4 class="card-title"><b>FORMULARIO PARA ASIGNAR UN GESTOR A UNA FICHA</b></h4>
+<h6 class="card-subtitle">Asignación de Gestor y creacion de prácticas por ficha académica</h6>
 <hr>
 <div class="row">
     <div class="col-md-3">
