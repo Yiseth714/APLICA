@@ -53,7 +53,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Prioridad</label>
-                                    {{ Form::text('prioridad', $motivocitacione->prioridad === 'U' ? 'Urgente' : 'Mediana', ['class' => 'form-control' . ($errors->has('prioridad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    {{ Form::text('prioridad', $motivocitacione->prioridad === 'A' ? 'Alta' : 'Baja', ['class' => 'form-control' . ($errors->has('prioridad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">

@@ -112,7 +112,7 @@ class MotivocitacioneController extends Controller
         $datos = $request->input('id_datos_usuario');
 
         if ($datos !== null) {
-
+            
             foreach ($datos as $usuario) {
                 $parte = new Parte();
                 $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
