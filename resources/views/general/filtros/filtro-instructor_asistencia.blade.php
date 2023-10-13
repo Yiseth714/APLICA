@@ -5,7 +5,7 @@
         @foreach ($instructoresList as $item)
             <option value="{{ $item->instructor }}"
                 {{ isset($_GET['instructor']) && $_GET['instructor'] == $item->instructor ? 'selected' : '' }}>
-                {{ $item->instructor }}
+                {{ $item->instructor }} - {{ $item->nombre_completo }}
             </option>
         @endforeach
     </select>

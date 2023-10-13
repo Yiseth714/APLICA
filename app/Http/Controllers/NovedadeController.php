@@ -114,10 +114,10 @@ class NovedadeController extends Controller
     {
         $id_asistencia = '';
         $asistencia = Asistencia::where('id_ficha_academica', '=', $request->id_ficha_academica)
-                                    ->where('fecha', '=', $request->fechadia)
-                                    ->first();
+            ->where('fecha', '=', $request->fechadia)
+            ->first();
 
-        if($asistencia !== null){
+        if ($asistencia !== null) {
 
             $id_asistencia  = $asistencia->id_asistencia;
             $id_documento   = Sql::getMaxId('documentos', 'id_documento');
@@ -127,7 +127,7 @@ class NovedadeController extends Controller
             if ($request->hasFile('file')) {
                 $urlFile = $request->file('file')->store('uploads/documentos', 'public');
             }
-            
+
             $novedade = Novedade::create([
                 'id_novedad' => $request->id_novedad,
                 'id_tipo_novedad' => $request->id_tipo_novedad,
@@ -147,7 +147,7 @@ class NovedadeController extends Controller
                     'id_documento' => $id_documento,
                     'id_usuario' => $request->id_usuario,
                     'origen' => 'ASI',
-                    'nombre' => $request->id_usuario . '_File_'.date('Y-m-d h:i:s'),
+                    'nombre' => $request->id_usuario . '_File_' . date('Y-m-d h:i:s'),
                     'url' => $urlFile,
                     'created_at' => Auth::user()->id_usuario,
                     'usermod_at' => Auth::user()->id_usuario,
@@ -157,8 +157,7 @@ class NovedadeController extends Controller
             }
 
             return redirect()->route('novedades.index')->with('success', 'Novedad creada correctamente.');
-        }
-        else {
+        } else {
             return redirect()->route('novedades.create')->with('error', 'FALLO: Novedad requiere asistencia valida.');
         }
     }
@@ -172,11 +171,11 @@ class NovedadeController extends Controller
     public function show($id_novedad)
     {
         $novedade = Novedade::where('id_novedad', '=', $id_novedad)->firstOrFail();
-
+        $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
         $asis_nove = Asistencia::selectRaw("CONCAT(id_asistencia, ' - ', fecha, ' ', hinicio, ' / ', hfin) AS asistenciaDia, id_asistencia")
             ->pluck('asistenciaDia', 'id_asistencia');
 
-        return view('novedade.show', compact('novedade', 'asis_nove'));
+        return view('novedade.show', compact('novedade', 'asis_nove', 'tiponovedade'));
     }
 
     /**

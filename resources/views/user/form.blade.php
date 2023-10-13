@@ -18,7 +18,7 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Id Usuario</label>
+            <label>Documento de identidad</label>
             {{ Form::text('id_usuario', $users->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>

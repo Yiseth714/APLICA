@@ -53,18 +53,18 @@
             <hr style="border: 0; border-top: 2px solid rgb(229, 235, 239); margin: 0; padding: 0;">
             <div class="form-check text-center">
                 <label class="custom-control custom-radio">
-                    <input id="prioridad" name="prioridad" type="radio" value="U"
-                        {{ old('prioridad') === 'U' || $motivocitacione->prioridad === 'U' ? 'checked' : '' }}
+                    <input id="prioridad" name="prioridad" type="radio" value="A"
+                        {{ old('prioridad') === 'A' || $motivocitacione->prioridad === 'A' ? 'checked' : '' }}
                         class="custom-control-input">
                     <span class="custom-control-indicator"></span>
-                    <span class="custom-control-description">Urgente</span>
+                    <span class="custom-control-description">Alta</span>
                 </label>
                 <label class="custom-control custom-radio">
-                    <input id="prioridad" name="prioridad" type="radio" value="M"
-                        {{ old('prioridad') === 'M' || $motivocitacione->prioridad === 'M' ? 'checked' : '' }}
+                    <input id="prioridad" name="prioridad" type="radio" value="B"
+                        {{ old('prioridad') === 'B' || $motivocitacione->prioridad === 'B' ? 'checked' : '' }}
                         class="custom-control-input">
                     <span class="custom-control-indicator"></span>
-                    <span class="custom-control-description">Mediana</span>
+                    <span class="custom-control-description">Baja</span>
                 </label>
                 {!! $errors->first('prioridad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
@@ -125,7 +125,7 @@
                             <td style="text-align:center;">
                                 <button class="cambiar-estado btn btn-sm btn-warning" type='button'>Eliminar
                                     vinculado</button>
-                                <input name='id_usuario[]' value='{{ $parte->id_usuario }}' type='hidden'>
+                                <input name='id_datos_usuario[]' value='{{ $parte->id_usuario }}' type='hidden'>
                                 <input name='status_at_usuarios[]' value='{{ $parte->status_at }}' type='hidden'
                                     class='status_at_usuarios'>
                             </td>
@@ -349,7 +349,7 @@
 
                     const userInput = $('<input></input>', {
                         'type': 'hidden',
-                        'name': 'id_usuario[]',
+                        'name': 'id_datos_usuario[]',
                         'value': idParte
                     });
                     userRow.append(userInput);

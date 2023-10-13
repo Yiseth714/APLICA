@@ -53,7 +53,7 @@
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label>Prioridad</label>
-                                    {{ Form::text('prioridad', $motivocitacione->prioridad === 'U' ? 'Urgente' : 'Mediana', ['class' => 'form-control' . ($errors->has('prioridad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    {{ Form::text('prioridad', $motivocitacione->prioridad === 'A' ? 'Alta' : 'Baja', ['class' => 'form-control' . ($errors->has('prioridad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -70,6 +70,44 @@
                                     </div>
                                 </div>
                             </div>
+                        </div>
+
+                        <br>
+                        <h4 class="card-title"><b>PARTES VINCULADAS AL COMITÉ</b></h4>
+                        <div class="row">
+                            <div class="table-responsive">
+                                <div class="demo-checkbox">
+                                    <table class="table color-table info-table">
+                                        <thead>
+                                            <tr>
+                                                <th style="text-align:center;">Id Usuario</th>
+                                                <th style="text-align:center;">Parte Vinculada</th>
+                                                <th>Estado</th>
+                                                <th style="text-align:center;">Acciones</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="user-input-container">
+                                            {{-- {{ dd($partes) }} --}}
+                                            @foreach ($partes as $parte)
+                                                <tr>
+                                                    <td style="text-align:center;">{{ $parte->id_usuario }}</td>
+                                                    <td style="text-align:center;">{{ $parte->nombre }}
+                                                        {{ $parte->apellido }}</td>
+                                                    <td class='status_at_text'>{{ $parte->status_at }}</td>
+                                                    <td style="text-align:center;">
+                                                        <input name='id_datos_usuario[]' value='{{ $parte->id_usuario }}'
+                                                            type='hidden'>
+                                                        <input name='status_at_usuarios[]' value='{{ $parte->status_at }}'
+                                                            type='hidden' class='status_at_usuarios'>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                            <!-- User input fields will be added here dynamically -->
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
 
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>

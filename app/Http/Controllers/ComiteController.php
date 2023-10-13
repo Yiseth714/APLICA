@@ -187,15 +187,21 @@ class ComiteController extends Controller
 
         $estado = 0;
 
+        Parte::where('id_motivo_citacion', $comite->id_motivo_citacion)->update([
+            'id_comite' => $request->id_comite
+        ]);
+
         $id_usuarios = $request->input('id_usuario');
 
         if ($id_usuarios !== null) {
+
             foreach ($id_usuarios as $id_usuario) {
                 $parte = new Parte();
                 $parte->id_parte = Sql::getMaxId('partes', 'id_parte');
                 $parte->usermod_at = Auth::user()->id_usuario;
                 $parte->status_at = 'A';
                 $parte->id_comite = $comite->id_comite;
+                $parte->id_motivo_citacion = $comite->id_motivo_citacion;
                 $parte->id_usuario = $id_usuario;
                 $parte->save();
             }
