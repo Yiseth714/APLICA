@@ -54,9 +54,9 @@
                             <thead>
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
-                                    <th><b>Cuenta</b></th>
+                                    <th><b>Documento de identidad</b></th>
                                     <th><b>Usuario</b></th>
-                                    <th><b>Documento Identidad</b></th>
+                                    <th><b>Cuenta</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
@@ -64,9 +64,9 @@
                                 @foreach ($users as $user)
                                     <tr>
                                         <td style="text-align:center;">{{ $user->id }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $user->email }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $user->name }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $user->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $user->name }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $user->email }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:right;">
                                                 <a href="{{ route('users.show1', $user->id) }}"><i class="fa fa-fw fa-eye"

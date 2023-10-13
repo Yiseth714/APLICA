@@ -75,13 +75,12 @@ class Novedade extends Model
         return $this->hasOne('App\Models\Tiponovedade', 'id_tipo_novedad', 'id_tipo_novedad');
     }
     
-   /*  protected $table = 'novedades';
-    protected $primaryKey = 'id_novedade';
+    // protected $table = 'novedades';
+    // protected $primaryKey = 'id_novedade';
 
-    // Relación con el modelo Usuario
-    public function usuario()
+    //Relación con el modelo Usuario
+    public function usuarios()
     {
-        return $this->belongsTo('App\Models\Usuario', 'id_usuario');
+        return $this->belongsTo(Usuario::class, 'id_usuario', 'id_usuario');
     }
- */
 }

@@ -69,7 +69,7 @@
                                         <td>{{ $motivocitacione->solicitante }} - {{ $motivocitacione->solicitanteUsuario->nombre }} {{ $motivocitacione->solicitanteUsuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->usuario1->id_usuario }} - {{ $motivocitacione->usuario1->nombre }} {{ $motivocitacione->usuario1->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'No, Reconocimiento' }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $motivocitacione->prioridad === 'U' ? 'Urgente' : 'Mediana' }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $motivocitacione->prioridad === 'A' ? 'Alta' : 'Baja' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $motivocitacione->justificacion }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:right;">

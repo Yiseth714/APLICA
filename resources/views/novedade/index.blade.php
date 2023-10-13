@@ -58,8 +58,8 @@
                                     <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Tipo Novedad</b></th>
                                     <th><b>Categoria</b></th>
-                                    <th><b>Ficha</b></th>
-                                    <th><b>Asistencia</b></th>
+                                    <th><b>Ficha Académica</b></th>
+                                    <th><b>Asistencia para el día</b></th>
                                     <th><b>Usuario</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
@@ -93,7 +93,7 @@
                                         </td>
                                         <td>{{ $novedade->asistencia->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $novedade->asistencia->fecha }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $novedade->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $novedade->id_usuario }} - {{ $novedade->usuarios->nombre }} {{ $novedade->usuarios->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:right;">
                                                 <a href="{{ route('novedades.show', $novedade->id_novedad) }}"><i
