@@ -31,10 +31,10 @@
                         <a href="{{ route('detalle-practica.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="right" title="Asignar practica a un aprendiz "><i
                                 class="fa fa-fw fa-file"></i></a>
-                                @if (!request()->route()->hasParameter('id_practica'))
-                                @include('general.filtros.index')
-                            @endif
-    
+                        @if (!request()->route()->hasParameter('id_practica'))
+                            @include('general.filtros.index')
+                        @endif
+
                     </div>
                     <h4 class="card-title"><b>FORMULARIO SEGUIMIENTO ETAPA PRACTICA</b></h4>
                     <h6 class="card-subtitle">Seguimiento etapa practica por Aprendiz</h6>
@@ -56,21 +56,21 @@
                             <thead class="thead">
                                 <tr>
                                     <th style="text-align:center;"><b>Ficha academica</b></th>
-                                    <th><b>Usuario</b></th>
+                                    <th><b>Aprendiz</b></th>
+                                    <th><b>Lider Seguimiento EP</b></th>
+                                    <th><b>Concertación</b></th>
+                                    <th><b>Primer visita</b></th>
+                                    <th><b>Visita Final</b></th>
                                     <th><b>Nit Empresa</b></th>
                                     <th><b>Empresa</b></th>
                                     <th><b>Especialidad</b></th>
-                                    <th><b>Tipo de Practica</b></th>
+                                    <th><b>Alternativa De Etapa Productiva</b></th>
                                     <th><b>Fecha inicial</b></th>
                                     <th><b>Fecha final</b></th>
-                                    <th><b>Jornada</b></th>
-                                    <th><b>Etapa</b></th>
-                                    <th><b>Municipio</b></th>
                                     <th><b>Ultima bitacora</b></th>
+                                    <th><b> # Tel Aprendiz </b></th>
+                                    <th><b>Correo del Aprendiz</b></th>
                                     <th><b>Observaciones</b></th>
-                                    <th><b>Usuario que modifica</b></th>
-                                    <th><b>Estado</b></th>
-
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                                 </tr>
@@ -78,30 +78,32 @@
                             <tbody>
                                 @foreach ($detallePracticas as $detallePractica)
                                     <tr>
-                                        <td style="text-align:center;">{{ $detallePractica->practica->id_ficha_academica }}</td>
+                                        <td style="text-align:center;">{{ $detallePractica->practica->id_ficha_academica }}
+                                        </td>
                                         <td>{{ $detallePractica->usuario->nombre }}
                                             {{ $detallePractica->usuario->apellido }}&nbsp;&nbsp;</td>
+                                            <td>
+                                            {{ $detallePractica->id_usuario_instructor }} 
+                                            </td>
+                                        <td>{{ $detallePractica->fecha_concertacion }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->fecha_primer_visita }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->fecha_visita_final }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->nit_empresa }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->nom_empresa }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->especialidad }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->id_tipo_practica === 1 ? 'Pasantia' : ($detallePractica->id_tipo_practica === 2 ? 'Contrato de aprendizaje' : ($detallePractica->id_tipo_practica === 3 ? 'Vinculación laboral' : ($detallePractica->id_tipo_practica === 4 ? 'Proyecto productivo' : ''))) }}
-                                        &nbsp;&nbsp;</td>
+                                            &nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->finicio }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->ffin }}&nbsp;&nbsp;</td>
-                                        <td>{{ $detallePractica->jornada === 'm' ? 'Mixta' : ($detallePractica->jornada === 'd' ? 'Diurna' : ($detallePractica->jornada === 'n' ? 'Nocturna' : '')) }}
-                                        </td>
-                                        <td>{{ $detallePractica->id_etapa === 1 ? 'Practica' : ($detallePractica->id_etapa === 2 ? 'Lectiva - Practica' : '') }}
-                                        </td>
-                                        <td>{{ $detallePractica->cod_municipio }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->bitacora }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->telefono }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->correo_electronico }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->observacion }}&nbsp;&nbsp;</td>
-                                        <td>{{ $detallePractica->usermod_at }}&nbsp;&nbsp;</td>
-                                        <td>{{ $detallePractica->status_at === 'A' ? 'Activo' : 'Inactivo' }}&nbsp;&nbsp;</td>
+
                                         <td>
                                             <div style="text-align:right">
-                                                <a
-                                                    href="{{ route('visitas.index') }}"><i
-                                                        class="fa fa-fw fa-eye" style="font-size:20px;color:#145da7;"></i>
+                                                <a href="{{ route('visitas.index') }}"><i class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#145da7;"></i>
                                                 </a>
                                                 <a
                                                     href="{{ route('detalle-practica.edit', $detallePractica->id_detalle_practica) }}"><i

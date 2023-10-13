@@ -36,7 +36,7 @@
     @endif
     <div class="col-md-6">
         <div class="form-group">
-            <label>Responsable</label>
+            <label>Gestor</label>
             {{ Form::select('responsable', $usuarios, $practica->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
