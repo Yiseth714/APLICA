@@ -25,7 +25,7 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="{{ route('practicas.index') }}" class="btn btn-circle btn-success   mr-2"
+                        <a href="{{ route('practicas.index') }}" class="btn btn-circle btn-success mr-2"
                             data-placement="left" title="Regresar"><i class="fa fa-arrow-left"></i>
                         </a>
                         <a href="{{ route('detalle-practica.create') }}" class="btn btn-circle btn-success float-right"
