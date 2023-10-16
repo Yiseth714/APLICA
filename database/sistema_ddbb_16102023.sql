@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 29-09-2023 a las 22:47:48
+-- Tiempo de generación: 13-10-2023 a las 20:06:56
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.1.17
 
@@ -129,7 +129,9 @@ CREATE TABLE `asignacion_ambientes` (
 --
 
 INSERT INTO `asignacion_ambientes` (`id_asignacion_ambiente`, `fecha`, `horaI`, `horaS`, `solicitante`, `id_ambiente`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-(1, '2023-09-29', '08:10', '11:55', '1053773821', 6, '1004353464', 'A', '2023-09-29 21:21:21', '2023-09-29 21:21:21');
+(1, '2023-09-19', '2023-', '', '1053773821', 14, '1004353464', 'A', '2023-09-19 21:29:19', '2023-09-21 23:08:33'),
+(2, '2023-09-21', '2023-', '', '1053773821', 2, '1004353464', 'A', '2023-09-21 23:32:08', '2023-09-21 23:32:08'),
+(3, '2023-09-23', '2023-', '', '1053773821', 15, '1004353464', 'A', '2023-09-23 00:45:48', '2023-09-23 00:45:48');
 
 -- --------------------------------------------------------
 
@@ -156,7 +158,7 @@ CREATE TABLE `asistencias` (
 --
 
 INSERT INTO `asistencias` (`id_asistencia`, `id_ficha_academica`, `fecha`, `hinicio`, `hfin`, `instructor`, `id_ambiente`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-(1, 2374479, '2023-08-02', '8:00', '12:00', '1053773821', 18, '75084677', 'A', '2023-08-03 09:07:47', '2023-08-03 09:07:47'),
+(1, 2374479, '2023-08-02', '8:00', '12:00', '1000000852', 18, '75084677', 'A', '2023-08-03 09:07:47', '2023-08-03 09:07:47'),
 (2, 230816, '2023-08-16', '8:00', '12:00', '75084677', 5, '75084677', 'A', '2023-08-17 00:21:04', '2023-08-17 00:21:04'),
 (3, 2454146, '2023-09-23', '8:00', '10:00', '1053773821', 16, '1004353464', 'A', '2023-09-23 01:43:39', '2023-09-23 01:43:39');
 
@@ -226,7 +228,6 @@ INSERT INTO `categorias` (`id_categoria`, `nombre`, `usermod_at`, `status_at`, `
 
 CREATE TABLE `comites` (
   `id_comite` int(11) NOT NULL,
-  `nombre_aprendiz` varchar(100) NOT NULL,
   `finicio` date NOT NULL,
   `hora` char(5) NOT NULL,
   `descargos` longtext DEFAULT NULL,
@@ -283,7 +284,14 @@ CREATE TABLE `deserciones` (
 --
 
 INSERT INTO `deserciones` (`id_desercion`, `id_usuario`, `situacion_riesgo`, `causa_situacion_riesgo`, `escala_caso`, `persona_recibe_caso`, `acciones_adelantadas`, `estado_aprendiz_final_trimestre`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-(1, '1112625498', 'Campo que diligencia Bienestar al aprendiz', 'Campo que diligencia Bienestar al aprendiz', 'S', 'laura pinzon', 'todo bien', 'todo bien', '1053773821', 'A', '2023-09-06 08:39:26', '2023-09-06 08:39:26');
+(1, '1112625498', 'Campo que diligencia Bienestar al aprendiz', 'Campo que diligencia Bienestar al aprendiz', 'S', 'laura pinzon', 'todo bien', 'todo bien', '1053773821', 'A', '2023-09-06 08:39:26', '2023-09-06 08:39:26'),
+(2, '1002546844', 'Se fue para la casa', 'Se fue para la casa', 'S', 'Beatriz Estrada', NULL, NULL, '1053773821', 'A', '2023-10-05 01:12:08', '2023-10-05 01:12:08'),
+(3, '1090332320', 'Cuando se sale del aula', 'Cuando se sale del aula', 'S', 'laura pinzon', NULL, NULL, '1053773821', 'A', '2023-10-05 01:20:52', '2023-10-05 01:20:52'),
+(4, '75103698', 'Cuando se sale del aula', 'Cuando se sale del aula', 'S', 'laura pinzon', NULL, NULL, '1053773821', 'A', '2023-10-05 01:22:04', '2023-10-05 01:22:04'),
+(5, '1053850349', 'Todo se ve bien', 'Todo se ve bien', 'S', 'Hector Ortiz', NULL, NULL, '1053773821', 'A', '2023-10-05 02:47:36', '2023-10-05 02:47:36'),
+(6, '1052378107', 'Todo se ve bien 2', 'Todo se ve bien 2', 'S', 'Jhon Arias', NULL, NULL, '1053773821', 'A', '2023-10-05 02:49:51', '2023-10-05 03:00:00'),
+(7, '1004573175', 'Se porta mal', 'Se porta mal', 'S', 'laura pinzon', NULL, NULL, '1053773821', 'A', '2023-10-06 01:42:11', '2023-10-06 01:42:11'),
+(8, '1075210324', 'No asiste a clase', 'No asiste a clase', 'S', 'Beatriz', NULL, NULL, '1053773821', 'A', '2023-10-10 07:48:54', '2023-10-10 07:48:54');
 
 -- --------------------------------------------------------
 
@@ -315,106 +323,80 @@ CREATE TABLE `detalle_practicas` (
   `id_detalle_practica` int(11) NOT NULL,
   `id_practica` int(11) NOT NULL,
   `id_usuario` varchar(20) NOT NULL,
+  `id_usuario_instructor` varchar(200) DEFAULT NULL,
+  `fecha_concertacion` date DEFAULT NULL,
+  `fecha_primer_visita` date DEFAULT NULL,
+  `fecha_visita_final` date DEFAULT NULL,
   `nit_empresa` varchar(15) DEFAULT NULL,
   `nom_empresa` varchar(100) DEFAULT NULL,
   `especialidad` varchar(100) DEFAULT NULL,
   `id_tipo_practica` int(11) DEFAULT NULL,
   `finicio` date DEFAULT NULL,
   `ffin` date DEFAULT NULL,
-  `jornada` char(3) DEFAULT NULL,
-  `id_etapa` int(11) DEFAULT NULL,
-  `cod_municipio` int(11) DEFAULT NULL,
-  `id_estado_practicante` int(11) DEFAULT NULL,
   `bitacora` date DEFAULT NULL,
+  `correo_electronico` varchar(100) DEFAULT NULL,
+  `telefono` varchar(20) DEFAULT NULL,
   `observacion` varchar(1000) DEFAULT NULL,
-  `usermod_at` varchar(20) NOT NULL,
-  `status_at` char(1) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
+  `updated_at` timestamp NULL DEFAULT NULL,
+  `usermod_at` varchar(20) NOT NULL,
+  `status_at` char(1) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
 -- Volcado de datos para la tabla `detalle_practicas`
 --
 
-INSERT INTO `detalle_practicas` (`id_detalle_practica`, `id_practica`, `id_usuario`, `nit_empresa`, `nom_empresa`, `especialidad`, `id_tipo_practica`, `finicio`, `ffin`, `jornada`, `id_etapa`, `cod_municipio`, `id_estado_practicante`, `bitacora`, `observacion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-(1, 3, '1012323166', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(2, 3, '1043554347', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(3, 3, '1036964299', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(4, 3, '6567565', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(5, 3, '1025533638', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(6, 3, '1007692049', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(7, 3, '1027889144', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(8, 3, '1047409660', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(9, 3, '1030645012', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(10, 3, '45557463', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(11, 3, '1025521128', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(12, 3, '1234991430', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(13, 3, '1108640743', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(14, 3, '1015458206', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(15, 3, '49793031', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(16, 3, '1107038218', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(17, 3, '1015445929', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(18, 3, '1075274075', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(19, 3, '32866935', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(20, 3, '1121907214', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(21, 3, '1235241752', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(22, 3, '1015482139', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(23, 3, '1130642463', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(24, 3, '1001332411', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(25, 3, '80111083', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(26, 3, '1017222544', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(27, 3, '1121830785', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(28, 3, '1020819205', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(29, 3, '79802124', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(30, 3, '1084922452', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(31, 3, '1102488229', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(32, 3, '1102715212', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(33, 3, '43102585', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(34, 3, '1015995776', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(35, 3, '1014273207', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(36, 3, '43809086', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(37, 3, '5479063', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(38, 3, '57469000', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(39, 3, '1015461458', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(40, 3, '1000991148', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(41, 3, '1025462094', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(42, 3, '1112790172', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(43, 3, '1043129309', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(44, 3, '1127957241', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(45, 3, '1140847085', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(46, 3, '1016091677', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(47, 3, '1013102372', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(48, 3, '80177899', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(49, 3, '1102855122', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(50, 3, '1029282847', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(51, 3, '1091673161', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(52, 3, '80162220', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(53, 3, '1193102582', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(54, 3, '80881146', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(55, 3, '1062398237', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(56, 3, '1001111680', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(57, 3, '1022926512', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(58, 3, '1007116568', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(59, 3, '1010236932', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(60, 3, '1023978033', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(61, 3, '1069464966', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(62, 3, '1113698555', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(63, 3, '1003369045', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(64, 3, '1034576859', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(65, 3, '80821586', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(66, 3, '1010188883', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(67, 3, '40036270', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(68, 3, '80491888', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(69, 3, '1085325460', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(70, 3, '53048999', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(71, 3, '1000084719', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(72, 3, '1094945126', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(73, 3, '1053613881', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(74, 3, '1050462267', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(75, 3, '1033489710', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(76, 3, '1073512669', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19'),
-(77, 3, '1032440165', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19');
+INSERT INTO `detalle_practicas` (`id_detalle_practica`, `id_practica`, `id_usuario`, `id_usuario_instructor`, `fecha_concertacion`, `fecha_primer_visita`, `fecha_visita_final`, `nit_empresa`, `nom_empresa`, `especialidad`, `id_tipo_practica`, `finicio`, `ffin`, `bitacora`, `correo_electronico`, `telefono`, `observacion`, `created_at`, `updated_at`, `usermod_at`, `status_at`) VALUES
+(1, 1, '1001934668', 'Kevin Duvan Castro Tamara', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'Se asigna líder de seguimiento', '2023-10-13 21:26:32', '2023-10-13 22:23:32', '75084677', 'A'),
+(2, 1, '1019121905', 'Laura Alejandra Rojas Bolivar', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'P3', '2023-10-13 21:26:32', '2023-10-13 21:44:12', '75084677', 'A'),
+(3, 1, '1193140511', 'Kevin Duvan Castro Tamara', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'P4', '2023-10-13 21:26:32', '2023-10-13 21:44:46', '75084677', 'A'),
+(4, 1, '73130973', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(5, 1, '52957230', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(6, 1, '1063619815', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(7, 1, '1193470859', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(8, 1, '1006030768', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(9, 1, '1065372534', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(10, 1, '73573148', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(11, 1, '1048436638', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(12, 1, '9434295', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(13, 1, '1007593858', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(14, 1, '93478962', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(15, 1, '1073232145', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(16, 1, '1031121403', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(17, 1, '1005851875', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(18, 1, '1007232729', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(19, 1, '1095807768', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(20, 1, '1111801428', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(21, 1, '1118550833', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(22, 1, '10290496', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(23, 1, '80878096', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(24, 1, '1065607796', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(25, 1, '1067728310', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(26, 1, '1041691872', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(27, 1, '1114730048', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(28, 1, '1040744497', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(29, 1, '1083466431', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(30, 1, '13571382', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(31, 1, '1044934134', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(32, 1, '1052838566', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(33, 1, '1001593430', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(34, 1, '1110529230', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(35, 1, '1007854952', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(36, 1, '1091665796', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(37, 1, '1007427414', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(38, 1, '1047409231', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(39, 1, '18403165', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(40, 1, '1001032623', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(41, 1, '1030575077', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(42, 1, '1075252360', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(43, 1, '1066726395', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(44, 1, '13872353', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:32', '2023-10-13 21:26:32', '75084677', 'A'),
+(45, 1, '80188415', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:33', '2023-10-13 21:26:33', '75084677', 'A'),
+(46, 1, '1073511995', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:33', '2023-10-13 21:26:33', '75084677', 'A'),
+(47, 1, '79954986', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-13 21:26:33', '2023-10-13 21:26:33', '75084677', 'A'),
+(48, 1, '1000047816', 'Jhon Edward Hernandez Orrego', '2023-10-13', '2023-10-13', NULL, '23456789099', 'Nada', 'Nada', NULL, '2023-10-13', '2024-01-13', NULL, 'jehoazul@hotmail.com', '334', 'P4', '2023-10-13 22:32:12', '2023-10-13 22:32:12', '75084677', 'A'),
+(49, 1, '1000084719', 'Kevin Duvan Castro Tamara', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'P3', '2023-10-13 22:35:04', '2023-10-13 22:35:04', '75084677', 'A');
 
 -- --------------------------------------------------------
 
@@ -449,13 +431,6 @@ CREATE TABLE `documentos` (
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Volcado de datos para la tabla `documentos`
---
-
-INSERT INTO `documentos` (`id_documento`, `id_usuario`, `origen`, `nombre`, `url`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-(1, '1000019930', 'DOC', 'cedula', 'uploads/documentos/BH7KrfBhUkAMEMIeKWAQsZ9XXdbEcbK2yQr3ZaI2.pdf', '75084677', 'A', '2023-09-28 01:21:42', '2023-09-28 01:21:42');
 
 -- --------------------------------------------------------
 
@@ -554,6 +529,7 @@ CREATE TABLE `fichaacademicas` (
 --
 
 INSERT INTO `fichaacademicas` (`id_ficha_academica`, `id_programa`, `finicio`, `ffin`, `descripcion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+(123, 12, '2023-10-11', '2023-10-12', 'OTRA', '1053773821', 'A', '2023-10-12 09:55:11', '2023-10-12 09:55:11'),
 (230816, 230816, '2023-08-16', '2023-08-16', 'tecnico aplica', '75084677', 'A', '2023-08-16 19:10:45', '2023-08-16 19:10:45'),
 (2374479, 228106, '2023-08-02', '2023-08-02', 'ANALISIS Y DESARROLLO DE SISTEMAS DE INFORMACION', '75084677', 'A', '2023-08-03 01:24:26', '2023-08-03 01:24:26'),
 (2454135, 224206, '2023-08-02', '2023-08-02', 'MANTENIMIENTO DE EQUIPO BIOMEDICO', '75084677', 'A', '2023-08-03 01:24:26', '2023-08-03 01:24:26'),
@@ -10023,7 +9999,8 @@ INSERT INTO `grupos` (`id_grupo`, `id_ficha_academica`, `id_usuario`, `usermod_a
 (9139, 230816, '75076001', '75084677', 'A', '2023-08-16 19:10:45', '2023-08-16 19:10:45'),
 (9140, 230816, '1059701432', '75084677', 'A', '2023-08-16 19:10:45', '2023-08-16 19:10:45'),
 (9141, 230816, '10897654', '75084677', 'A', '2023-08-16 19:10:45', '2023-08-16 19:10:45'),
-(9142, 230816, '24567890', '75084677', 'A', '2023-08-16 19:10:45', '2023-08-16 19:10:45');
+(9142, 230816, '24567890', '75084677', 'A', '2023-08-16 19:10:45', '2023-08-16 19:10:45'),
+(9143, 2374479, '1053773821', '1053773821', 'A', '2023-10-04 23:46:51', '2023-10-04 23:46:51');
 
 -- --------------------------------------------------------
 
@@ -12531,6 +12508,7 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 
 CREATE TABLE `motivocitaciones` (
   `id_motivo_citacion` int(11) NOT NULL,
+  `id_usuario` varchar(20) NOT NULL,
   `es_falta` char(1) NOT NULL,
   `solicitante` int(11) NOT NULL,
   `justificacion` varchar(2000) NOT NULL,
@@ -12594,8 +12572,9 @@ INSERT INTO `novedades` (`id_novedad`, `id_tipo_novedad`, `categoria`, `id_asist
 
 CREATE TABLE `partes` (
   `id_parte` int(11) NOT NULL,
-  `id_comite` int(11) NOT NULL,
-  `id_usuario` int(11) NOT NULL,
+  `id_comite` int(11) DEFAULT NULL,
+  `id_usuario` varchar(20) NOT NULL,
+  `id_motivo_citacion` int(11) DEFAULT NULL,
   `usermod_at` varchar(20) NOT NULL,
   `status_at` char(1) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -12647,23 +12626,14 @@ CREATE TABLE `permisos` (
 --
 
 INSERT INTO `permisos` (`id_permiso`, `nombre`, `descripcion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+(27, 'Acceso al sistema', 'Permiso para acceso al sistema en general', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:36:33'),
+(28, 'Acceso módulo asistencia', 'Permiso para acceso al módulo asistencia', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:41:26'),
+(29, 'Acceso módulo comité', 'Permiso acceso al módulo de Comité Organizador', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:41:09'),
+(30, 'Acceso módulo prácticas', 'Permiso de acceso al módulo de seguimiento a prácticas de aprendices', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:36:49'),
+(31, 'Acceso módulo nocturnas', 'Permiso de acceso módulo horas nocturnas', '75084677', 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00'),
+(32, 'Acceso módulo ambientes', 'Permiso de acceso al módulo de ambientes (Espacios físicos)', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:41:34'),
 (33, 'Lectura', 'Gestión de datos en modo lectura', '75084677', 'A', '2023-07-04 01:34:16', '2023-07-04 01:37:46'),
-(34, 'Lecto-Escritura', 'Gestión de datos en modo de lectura y escritura', '75084677', 'A', '2023-07-04 01:41:45', '2023-07-04 01:42:28'),
-(1001, 'Acceso modulo gestión de usuarios', 'Permiso para acceso al sistema en general', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:36:33'),
-(1002, 'Acceso módulo asistencia', 'Permiso para acceso al módulo asistencia', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:41:26'),
-(1003, 'Acceso módulo comité', 'Permiso acceso al módulo de Comité Organizador', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:41:09'),
-(1004, 'Acceso módulo prácticas', 'Permiso de acceso al módulo de seguimiento a prácticas de aprendices', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:36:49'),
-(1005, 'Acceso módulo nocturnas', 'Permiso de acceso módulo horas nocturnas', '75084677', 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00'),
-(1006, 'Acceso módulo ambientes', 'Permiso de acceso al módulo de ambientes (Espacios físicos)', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:41:34'),
-(1007, 'Acceso modulo analítica', 'Acceso modulo analítica', '75084677', 'A', '2023-09-28 19:53:54', '2023-09-28 19:53:54'),
-(2001, 'Acceso formulario observador', 'Acceso formulario observador', '75084677', 'A', '2023-09-28 20:02:53', '2023-09-28 20:02:53'),
-(2002, 'Acceso formulario ruta de deserción', 'Acceso formulario ruta de deserción', '75084677', 'A', '2023-09-28 20:04:38', '2023-09-28 20:04:38'),
-(2003, 'Acceso formulario cuentas de acceso', 'Acceso formulario cuentas de acceso', '75084677', 'A', '2023-09-28 20:08:56', '2023-09-28 20:08:56'),
-(2004, 'Acceso formulario usuarios', 'Acceso formulario usuarios', '75084677', 'A', '2023-09-28 20:09:38', '2023-09-28 20:09:38'),
-(2005, 'Acceso formulario perfiles y roles', 'Acceso formulario roles', '75084677', 'A', '2023-09-28 20:10:03', '2023-09-28 20:10:03'),
-(2006, 'Acceso formulario permisos', 'Acceso formulario permisos', '75084677', 'A', '2023-09-28 20:11:24', '2023-09-28 20:11:24'),
-(2007, 'Acceso formulario configurar permiso', 'Acceso formulario configurar permiso', '75084677', 'A', '2023-09-28 20:12:00', '2023-09-28 20:12:00'),
-(2008, 'Acceso formulario áreas', 'Acceso formulario áreas', '75084677', 'A', '2023-09-28 20:12:53', '2023-09-28 20:12:53');
+(34, 'Lecto-Escritura', 'Gestión de datos en modo de lectura y escritura', '75084677', 'A', '2023-07-04 01:41:45', '2023-07-04 01:42:28');
 
 -- --------------------------------------------------------
 
@@ -12725,9 +12695,7 @@ CREATE TABLE `practicas` (
 --
 
 INSERT INTO `practicas` (`id_practica`, `id_ficha_academica`, `responsable`, `observacion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-(1, 2655048, '1053773821', 'pilas', '75084677', 'A', '2023-09-23 10:20:46', '2023-09-23 10:20:46'),
-(2, 2721770, '1053773821', 'Prueba', '75084677', 'B', '2023-09-29 00:44:36', '2023-09-29 00:47:59'),
-(3, 2790845, '1053773821', 'Prueba', '75084677', 'A', '2023-09-29 00:48:19', '2023-09-29 00:48:19');
+(1, 2721235, '1000000852', 'Se asigna gestor a esta ficha', '75084677', 'A', '2023-10-13 21:26:32', '2023-10-13 21:26:32');
 
 -- --------------------------------------------------------
 
@@ -12738,7 +12706,7 @@ INSERT INTO `practicas` (`id_practica`, `id_ficha_academica`, `responsable`, `ob
 CREATE TABLE `programas` (
   `id_programa` int(11) NOT NULL,
   `id_area` int(11) NOT NULL,
-  `nombre` varchar(50) NOT NULL,
+  `nombre` varchar(100) NOT NULL,
   `descripcion` varchar(100) NOT NULL,
   `coordinador` varchar(20) NOT NULL,
   `usermod_at` varchar(20) NOT NULL,
@@ -12752,6 +12720,7 @@ CREATE TABLE `programas` (
 --
 
 INSERT INTO `programas` (`id_programa`, `id_area`, `nombre`, `descripcion`, `coordinador`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+(12, 70001, 'CASADOS CON HIJOS 2', 'CASADOS CON HIJOS 2', '1000086874', '1053773821', 'A', '2023-10-12 05:36:03', '2023-10-12 05:36:03'),
 (121524, 9219, 'Gestion integral del transporte', 'Gestion integral del transporte', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
 (134206, 9219, 'Preseleccion de talento humano mediado por herrami', 'Preseleccion de talento humano mediado por herramientas tic', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
 (223217, 9219, 'Diseño e integracion de automatismos mecatronicos', 'Diseño e integracion de automatismos mecatronicos', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
@@ -12770,7 +12739,7 @@ INSERT INTO `programas` (`id_programa`, `id_area`, `nombre`, `descripcion`, `coo
 (228118, 9219, 'Analisis y desarrollo de software.', 'Analisis y desarrollo de software.', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
 (228122, 9219, 'Programacion de aplicaciones y servicios para la n', 'Programacion de aplicaciones y servicios para la nube', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
 (228126, 9219, 'Procesamiento de pruebas de software', 'Procesamiento de pruebas de software', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
-(230816, 70001, 'tecnico aplica', 'tecnico aplica', 'nini', '75084677', 'A', '2023-08-16 19:10:45', '2023-08-16 19:10:45'),
+(230816, 70001, 'tecnico aplica', 'tecnico aplica', '1000086874', '75084677', 'A', '2023-08-16 19:10:45', '2023-08-16 19:10:45'),
 (233101, 9219, 'Sistemas.', 'Sistemas.', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
 (233104, 9219, 'Programacion de software .', 'Programacion de software .', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
 (513601, 9219, 'Animacion digital', 'Animacion digital', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
@@ -12783,7 +12752,7 @@ INSERT INTO `programas` (`id_programa`, `id_area`, `nombre`, `descripcion`, `coo
 (839101, 9219, 'Mantenimiento de equipos electronicos de consumo m', 'Mantenimiento de equipos electronicos de consumo masivo en audio y video', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
 (2000072, 9219, 'Fundamentos del sistema de gestion de seguridad y ', 'Fundamentos del sistema de gestion de seguridad y salud en el trabajo', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
 (3000035, 9219, 'Word basico', 'Word basico', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
-(11110098, 9219, 'Excel intermedio', 'Excel intermedio', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
+(11110098, 9219, 'Excel intermedio', 'Excel intermedio', '1000099229', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
 (12110081, 9219, 'Liderazgo efectivo', 'Liderazgo efectivo', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
 (12210005, 9219, 'Formulacion de proyectos de investigacion formativ', 'Formulacion de proyectos de investigacion formativa', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
 (12260001, 9219, 'Comunicacion asertiva y efectiva en equipos de tra', 'Comunicacion asertiva y efectiva en equipos de trabajo', '0', '75084677', 'A', '2023-08-02 21:12:23', '2023-08-02 21:12:23'),
@@ -12962,6 +12931,18 @@ CREATE TABLE `tipodecisiones` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Volcado de datos para la tabla `tipodecisiones`
+--
+
+INSERT INTO `tipodecisiones` (`id_tipo_decision`, `nombre`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+(1, 'En proceso', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
+(2, 'Llamado de atención verbal', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
+(3, 'Llamado de atención escrito', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
+(4, 'Plan de Mejoramiento', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
+(5, 'Condicionamiento de matrícula', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
+(6, 'Cancelación Matrícula', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55');
+
 -- --------------------------------------------------------
 
 --
@@ -13027,6 +13008,16 @@ CREATE TABLE `tipo_practicas` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+--
+-- Volcado de datos para la tabla `tipo_practicas`
+--
+
+INSERT INTO `tipo_practicas` (`id_tipo_practica`, `nombre`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+(1, 'Pasantia', '1004684753', 'A', '2023-10-05 13:34:07', '2023-10-05 13:34:07'),
+(2, 'Contrato de aprendizaje', '1004684753', 'A', '2023-10-05 13:34:07', '2023-10-05 13:34:07'),
+(3, 'Vinculación laboral', '1004684753', 'A', '2023-10-05 13:34:07', '2023-10-05 13:34:07'),
+(4, 'Proyecto productivo', '1004684753', 'A', '2023-10-05 13:34:07', '2023-10-05 13:34:07');
+
 -- --------------------------------------------------------
 
 --
@@ -13071,8 +13062,8 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `id_usuario`, `foto`, `usermod_at`, `status_at`) VALUES
-(1, 'Héctor Fabio Londoño Arbelaez', 'mgphector@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', '7AJfjiCrKS2nFYstNoLIZYFvgMLzVjJ8HO7FIUmNuz0G5yBasNaY3dN9HZaU', '2023-06-17 10:11:36', '2023-08-17 00:04:38', '75084677', 'uploads/imagenes/JsVafmmJIWPxAACEb5PwvP5NlozrfMTwEuCKysaH.jpg', '75084677', 'A'),
-(2, 'Jhon Edward Hernandez Orrego', 'jehoazul@hotmail.com', NULL, '$2y$10$pI2Zp3RjhCw5jK3jUCJvN.GRpi/mRlvyvoYKpGhz4M7nwhkcgj.C.', 'JqpdhMULD0RZhomzVBbr8BgGdBAC2YNou1azBXAHM6Iyp7W6Z3oMte6n3JSp', '2023-08-04 22:22:08', '2023-09-05 19:13:31', '1053773821', 'uploads/imagenes/p9mb0xtMbpF7XkCh8jJZ984tHWRnWAtJande8wDD.png', '75084677', 'A'),
+(1, 'Héctor Fabio Londoño Arbelaez', 'mgphector@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', 'NsezKC4cuHZDr9SMrDJx8lVZFcwLbUlmxQjqgRktcBcJ652SrcbxV97N5fDa', '2023-06-17 10:11:36', '2023-08-17 00:04:38', '75084677', 'uploads/imagenes/JsVafmmJIWPxAACEb5PwvP5NlozrfMTwEuCKysaH.jpg', '75084677', 'A'),
+(2, 'Jhon Edward Hernandez Orrego', 'jehoazul@hotmail.com', NULL, '$2y$10$pI2Zp3RjhCw5jK3jUCJvN.GRpi/mRlvyvoYKpGhz4M7nwhkcgj.C.', 'pbLOOHz6QUtkNwEnbaUCBBYyeiRtWIf0ShSyFva4TScZQab36cLGbsAPQZKE', '2023-08-04 22:22:08', '2023-09-05 19:13:31', '1053773821', 'uploads/imagenes/p9mb0xtMbpF7XkCh8jJZ984tHWRnWAtJande8wDD.png', '75084677', 'A'),
 (3, 'Juan Camilo Lopez Velez', 'jc357@misena.edu.co', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', 'bxnewBFXoZPaV5ejVVxAj7J2hqCjm0fe3OyQCpaf5BOaxDMOfwkKB80H4xNZ', '2023-08-16 02:33:25', '2023-08-16 02:33:37', '1004684753', NULL, '75084677', 'A'),
 (4, 'Manuel Alfonso Rodriguez Leon', 'leon231954@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', '9jMPLqmdqmeAeqEWdgaEYSJHDVcxcTnl0vMxKzxtCH5wl5XRnwuPs4B7txTf', '2023-08-16 03:11:04', '2023-09-14 20:50:56', '1004353464', 'uploads/imagenes/RxGUPdz0mTL4TrxmqSSzByT4JI8iK6F800CU4C9X.jpg', '75084677', 'A');
 
@@ -13101,8 +13092,8 @@ CREATE TABLE `usuarios` (
 --
 
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-('1000000852', 4, 'Kevin Duvan', 'Castro Tamara', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1000001046', 4, 'Laura Alejandra', 'Rojas Bolivar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1000000852', 3, 'Kevin Duvan', 'Castro Tamara', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1000001046', 3, 'Laura Alejandra', 'Rojas Bolivar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000004998', 4, 'Brayan Javier', 'Rodriguez Amaya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000007541', 4, 'Nicolas Esteban', 'Pulido Poveda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000017881', 4, 'Juan Sebastian', 'Vargas Mahecha', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -13124,8 +13115,8 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1000084719', 4, 'Maria Camila', 'Cuervo Arboleda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000085978', 4, 'Mariana ', 'Arboleda Salazar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000086339', 4, 'Isabel Cristina', 'Taborda Rios', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1000086874', 4, 'Juan Jose', 'Torres Correa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1000099229', 4, 'Jose David', 'Gomez Bedoya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1000086874', 2, 'Juan Jose', 'Torres Correa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1000099229', 2, 'Jose David', 'Gomez Bedoya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000105088', 4, 'Sandra Marcela', 'Usuga Carvajal', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000105916', 4, 'Jari Johana', 'Rivera Hernandez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000115241', 4, 'Juan Camilo', 'Jaramillo Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -36421,15 +36412,92 @@ CREATE TABLE `visitas` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 --
--- Volcado de datos para la tabla `visitas`
+-- Estructura de tabla para la tabla `modulos`
 --
 
-INSERT INTO `visitas` (`id_visita`, `id_usuario`, `fecha`, `atendido`, `observaciones`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-(1, '1000000852', '2023-09-27', '1', '2', '75084677', 'A', '2023-09-28 01:05:06', '2023-09-28 01:14:00');
+CREATE TABLE `modulos` (
+  `id_modulo` int(11) NOT NULL,
+  `nombre` varchar(80) NOT NULL,
+  `usermod_at` varchar(20) NOT NULL,
+  `status_at` char(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `modulos`
+--
+
+INSERT INTO `modulos` (`id_modulo`, `nombre`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+(1000, 'Gestión de Usuarios', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(2000, 'Asistencia', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(3000, 'Comité Organizador', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(4000, 'Seguimiento a Prácticas', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(6000, 'Ambientes Físicos', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(7000, 'Horas Nocturnas', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(8000, 'Analítica', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(9000, 'Ayudas', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02');
+
+
+CREATE TABLE `formularios` (
+  `id_formulario` int(11) NOT NULL,
+  `id_modulo` int(11) NOT NULL,
+  `nombre` varchar(50) NOT NULL,
+  `usermod_at` varchar(20) NOT NULL,
+  `status_at` char(1) NOT NULL,
+  `created_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `formularios`
+--
+
+INSERT INTO `formularios` (`id_formulario`, `id_modulo`, `nombre`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+(1100, 1000, 'Cuentas de Acceso', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(1200, 1000, 'Usuarios', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(1300, 1000, 'Perfiles y Roles', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(1400, 1000, 'Permisos', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(2100, 2000, 'Areas', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(2200, 2000, 'Programas', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(2300, 2000, 'Fichas Académicas', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(2400, 2000, 'Grupos', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(2500, 2000, 'Asistencias', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(2600, 2000, 'Novedades', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(2700, 2000, 'Tipo de Novedad', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(2800, 2000, 'Documentos', '75084677', 'A', '2023-10-16 16:47:02', '2023-10-16 16:47:02'),
+(3100, 3000, 'Solicitud', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(3200, 3000, 'Agenda', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(3300, 3000, 'Comité', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(3400, 3000, 'Plan de Mejoramiento', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(4100, 4000, 'Práctica y Gestores', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(4200, 4000, 'Visitas', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(4300, 4000, 'Documentos', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(6100, 6000, 'Ambientes', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(6200, 6000, 'Categorias', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(6300, 6000, 'Inventarios', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(6400, 6000, 'Asignaciones', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(6500, 6000, 'Novedades', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(6600, 6000, 'Tipo Novedad', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(9100, 9000, 'Manual del Usuario', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
+(9200, 9000, 'Manual Técnico', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02');
+
 
 --
 -- Índices para tablas volcadas
 --
+
+--
+-- Indices de la tabla `modulos`
+--
+ALTER TABLE `modulos`
+  ADD PRIMARY KEY (`id_modulo`);
+
+--
+-- Indices de la tabla `formularios`
+--
+ALTER TABLE `formularios`
+  ADD PRIMARY KEY (`id_formulario`);
 
 --
 -- Indices de la tabla `agendas`
@@ -36516,10 +36584,7 @@ ALTER TABLE `detalle_asignaciones`
 ALTER TABLE `detalle_practicas`
   ADD PRIMARY KEY (`id_detalle_practica`),
   ADD KEY `FK_DET_PRAC_TPRACTICA` (`id_tipo_practica`),
-  ADD KEY `FK_DET_PRACTICA_ETAPA` (`id_etapa`),
-  ADD KEY `FK_DET_PRAC_MUNICIPIO` (`cod_municipio`),
-  ADD KEY `FK_DET_PRAC_PRACTICA` (`id_practica`),
-  ADD KEY `FK_DET_PRAC_EPRACTICANTE` (`id_estado_practicante`);
+  ADD KEY `FK_DET_PRAC_PRACTICA` (`id_practica`);
 
 --
 -- Indices de la tabla `docplantillas`
@@ -36592,7 +36657,8 @@ ALTER TABLE `migrations`
 -- Indices de la tabla `motivocitaciones`
 --
 ALTER TABLE `motivocitaciones`
-  ADD PRIMARY KEY (`id_motivo_citacion`);
+  ADD PRIMARY KEY (`id_motivo_citacion`),
+  ADD KEY `FK_MOTIVOCITACIONES_USUARIO` (`id_usuario`);
 
 --
 -- Indices de la tabla `municipios`
@@ -36608,6 +36674,14 @@ ALTER TABLE `novedades`
   ADD PRIMARY KEY (`id_novedad`),
   ADD KEY `fk_novedad_asistencia` (`id_asistencia`),
   ADD KEY `fk_novedad_tipo_novedad` (`id_tipo_novedad`);
+
+--
+-- Indices de la tabla `partes`
+--
+ALTER TABLE `partes`
+  ADD PRIMARY KEY (`id_parte`),
+  ADD KEY `FK_PARTE_COMITE` (`id_comite`),
+  ADD KEY `FK_PARTE_USUARIO` (`id_usuario`);
 
 --
 -- Indices de la tabla `password_resets`
@@ -36749,7 +36823,7 @@ ALTER TABLE `failed_jobs`
 -- AUTO_INCREMENT de la tabla `grupos`
 --
 ALTER TABLE `grupos`
-  MODIFY `id_grupo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9143;
+  MODIFY `id_grupo` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9144;
 
 --
 -- AUTO_INCREMENT de la tabla `migrations`
@@ -36814,10 +36888,6 @@ ALTER TABLE `detalle_asignaciones`
 -- Filtros para la tabla `detalle_practicas`
 --
 ALTER TABLE `detalle_practicas`
-  ADD CONSTRAINT `FK_DET_PRACTICA_ETAPA` FOREIGN KEY (`id_etapa`) REFERENCES `etapas` (`id_etapa`),
-  ADD CONSTRAINT `FK_DET_PRAC_EPRACTICANTE` FOREIGN KEY (`id_estado_practicante`) REFERENCES `estado_practicas` (`id_estado_practicante`),
-  ADD CONSTRAINT `FK_DET_PRAC_MUNICIPIO` FOREIGN KEY (`cod_municipio`) REFERENCES `municipios` (`cod_municipio`),
-  ADD CONSTRAINT `FK_DET_PRAC_PRACTICA` FOREIGN KEY (`id_practica`) REFERENCES `practicas` (`id_practica`),
   ADD CONSTRAINT `FK_DET_PRAC_TPRACTICA` FOREIGN KEY (`id_tipo_practica`) REFERENCES `tipo_practicas` (`id_tipo_practica`);
 
 --
@@ -36847,6 +36917,12 @@ ALTER TABLE `inventarios`
   ADD CONSTRAINT `FK_INVENTARIO_CATEGORIA` FOREIGN KEY (`id_categoria`) REFERENCES `categorias` (`id_categoria`);
 
 --
+-- Filtros para la tabla `motivocitaciones`
+--
+ALTER TABLE `motivocitaciones`
+  ADD CONSTRAINT `FK_MOTIVOCITACIONES_USUARIO` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`);
+
+--
 -- Filtros para la tabla `municipios`
 --
 ALTER TABLE `municipios`
@@ -36858,6 +36934,13 @@ ALTER TABLE `municipios`
 ALTER TABLE `novedades`
   ADD CONSTRAINT `fk_novedad_asistencia` FOREIGN KEY (`id_asistencia`) REFERENCES `asistencias` (`id_asistencia`),
   ADD CONSTRAINT `fk_novedad_tipo_novedad` FOREIGN KEY (`id_tipo_novedad`) REFERENCES `tiponovedades` (`id_tipo_novedad`);
+
+--
+-- Filtros para la tabla `partes`
+--
+ALTER TABLE `partes`
+  ADD CONSTRAINT `FK_PARTE_COMITE` FOREIGN KEY (`id_comite`) REFERENCES `comites` (`id_comite`),
+  ADD CONSTRAINT `FK_PARTE_USUARIO` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`);
 
 --
 -- Filtros para la tabla `planmejoramientos`
