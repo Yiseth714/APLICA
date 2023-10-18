@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Permiso;
+use App\Models\Role;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
@@ -36,8 +37,10 @@ class PermisoController extends Controller
 
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $nombre         = isset($_GET['permiso']) ? $_GET['permiso'] : '';
-        $descripcion    = isset($_GET['descripcion_permiso']) ? $_GET['descripcion_permiso'] : '';
+        $id_rol         = isset($_GET['id_rol']) ? $_GET['id_rol'] : '';
+        $id_modulo      = isset($_GET['id_modulo']) ? $_GET['id_modulo'] : '';
+        $id_formulario  = isset($_GET['id_formulario']) ? $_GET['id_formulario'] : '';
+        $lectura        = isset($_GET['lectura']) ? $_GET['lectura'] : '';
        
         $permisos = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -45,13 +48,18 @@ class PermisoController extends Controller
             ->when($status_at, function ($query) use ($status_at) {
                 return $query->orWhere('status_at', $status_at);
             })
-            ->when($nombre, function ($query) use ($nombre) {
-                return $query->orWhere('nombre', $nombre);
+            ->when($id_rol, function ($query) use ($id_rol) {
+                return $query->orWhere('id_rol', $id_rol);
             })
-            ->when($descripcion, function ($query) use ($descripcion) {
-                return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
+            ->when($id_modulo, function ($query) use ($id_modulo) {
+                return $query->orWhere('id_modulo', '=', $id_modulo);
             })
-            
+            ->when($id_formulario, function ($query) use ($id_formulario) {
+                return $query->orWhere('id_formulario', '=', $id_formulario);
+            })
+            ->when($lectura, function ($query) use ($lectura) {
+                return $query->orWhere('lectura', '=', $lectura);
+            })
             ->where('status_at', 'A')
             ->paginate();
 
@@ -72,7 +80,10 @@ class PermisoController extends Controller
         $permiso->usermod_at = Auth::user()->id_usuario;
         $permiso->updated_at = date('Y-m-d h:i:s');
         $permiso->status_at = 'A';
-        return view('permiso.create', compact('permiso'));
+        $roles = Role::pluck('nombre', 'id_rol');
+        $modulos = Sql::getModulos();
+        // $formularios = Sql::getFormularios($id_modulo);
+        return view('permiso.create', compact('permiso', 'roles', 'modulos'));
     }
 
     /**
@@ -89,18 +100,6 @@ class PermisoController extends Controller
     }
 
     /**
-     * Display the specified resource.
-     *
-     * @param  int $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id_permiso)
-    {
-        $permiso = Permiso::where('id_permiso', '=', $id_permiso)->firstOrFail();
-        return view('permiso.show', compact('permiso'));
-    }
-
-    /**
      * Show the form for editing the specified resource.
      *
      * @param  int $id
@@ -110,7 +109,10 @@ class PermisoController extends Controller
     {
         $titulo = '';
         $permiso = Permiso::where('id_permiso', '=', $id_permiso)->firstOrFail();
-        return view('permiso.edit', compact('permiso'));
+        $roles = Role::pluck('nombre', 'id_rol');
+        $modulos = Modulo::pluck('nombre', 'id_modulo');
+        $formularios = Formulario::pluck('nombre', 'id_formulario');
+        return view('permiso.edit', compact('permiso', 'roles', 'modulos', 'formularios'));
     }
 
     /**

@@ -18,21 +18,24 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Nombre</label>
-            {{ Form::text('nombre', $permiso->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            <label></label>
         </div>
     </div>
-    <div class="col-md-12">
-        <div class="form-group row">
-            <label>Descripción</label>
-            <div class="col-md-12">
-                {{ Form::textarea('descripcion', $permiso->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
-                {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Perfil / Rol</label>
+            {{ Form::select('id_rol', $roles ,$permiso->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-
+    <div class="col-md-6">
+        <div class="form-group">
+            <label>Módulo del Sistema</label>
+            {{ Form::text('id_modulo',$permiso->id_modulo, ['class' => 'form-control' . ($errors->has('id_modulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_modulo', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>

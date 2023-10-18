@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    $titulo = 'EDITAR PERMISO DE USUARIO';
+    $titulo = 'EDITAR PERMISO PARA UN PERFIL O ROL';
 @endphp
 
 @section('content')

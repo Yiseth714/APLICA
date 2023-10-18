@@ -14,6 +14,19 @@ class RepositorySql extends Model
         return $respose = DB::table($table)->max($id) + 1;
     }
 
+    static function getModulos()
+    {
+        return $respose = DB::table('modulos')->select('id_modulo', 'nombre')->get();
+    }
+
+    static function getFormularios($id_modulo)
+    {
+        return $respose = DB::table('formularios')
+            ->where('formularios.id_modulo', $id_modulo)
+            ->select('id_formulario', 'nombre')
+            ->get();
+    }
+    
     static function getNoteIdUser($id_asistencia, $id_usuario)
     {
         return $respose = DB::table('asistencias_read')

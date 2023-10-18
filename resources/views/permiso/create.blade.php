@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @php
-    $titulo = 'FORMULARIO PARA LA CREACIÓN DE NUEVO PERMISO DE USUARIO';
+    $titulo = 'FORMULARIO PARA LA CREACIÓN DE NUEVO PERMISO PARA UN PERFIL O ROL';
 @endphp
 
 @section('content')
