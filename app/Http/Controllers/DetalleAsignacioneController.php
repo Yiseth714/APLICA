@@ -48,7 +48,7 @@ class DetalleAsignacioneController extends Controller
         $verificacion         = isset($_GET['verificacion']) ? $_GET['verificacion'] : '';
         $id_tipo_novedad     = isset($_GET['id_tipo_novedad']) ? $_GET['id_tipo_novedad'] : '';
         $novedad      = isset($_GET['novedad']) ? $_GET['novedad'] : '';
-        $solucionado      = isset($_GET['solucionado']) ? $_GET['solucionado'] : '';
+        $solucion      = isset($_GET['solucion']) ? $_GET['solucion'] : '';
         $tipo_nov_ambientes = TipoNovAmbiente::select('nombre')->where('id_tipo_novedad', $id_tipo_novedad)->get();
 
         $detalle_asignaciones = $class::when($usermod_at, function ($query) use ($usermod_at) {
@@ -73,11 +73,11 @@ class DetalleAsignacioneController extends Controller
                 return $query->orWhere('id_tipo_novedad', $id_tipo_novedad);
             })
             ->when($novedad, function ($query) use ($novedad) {
-                return $query->orWhere('novedad', $novedad);
+                return $query->orWhere('novedad', 'LIKE', '%'. $novedad .'%');
             })
 
-            ->when($solucionado, function ($query) use ($solucionado) {
-                return $query->orWhere('solucionado', $solucionado);
+            ->when($solucion, function ($query) use ($solucion) {
+                return $query->orWhere('solucion', 'LIKE', '%'. $solucion . '%');
             })
 
             ->where('status_at', 'A')
