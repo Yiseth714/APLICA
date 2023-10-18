@@ -54,8 +54,10 @@
                             <thead>
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
-                                    <th><b>Permiso</b></th>
-                                    <th><b>Descripción</b></th>
+                                    <th><b>Perfil / Rol</b></th>
+                                    <th><b>Módulo</b></th>
+                                    <th><b>Formulario</b></th>
+                                    <th><b>Solo Lectura</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
@@ -63,13 +65,12 @@
                                 @foreach ($permisos as $permiso)
                                     <tr>
                                         <td style="text-align:center;">{{ $permiso->id_permiso }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $permiso->nombre }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $permiso->descripcion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $permiso->id_rol }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $permiso->id_modulo }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $permiso->id_formulario }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $permiso->lectura }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:right;">
-                                                <a href="{{ route('permisos.show', $permiso->id_permiso) }}"><i
-                                                        class="fa fa-fw fa-eye"
-                                                        style="font-size:20px;color:#145da7;"></i></a>
                                                 <a href="{{ route('permisos.edit', $permiso->id_permiso) }}"><i
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>

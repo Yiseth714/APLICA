@@ -17,12 +17,13 @@ return new class extends Migration
 
             $table->engine="InnoDB";
             $table->integer('id_permiso');
-            $table->string('nombre',50);
-            $table->string('descripcion',150);
+            $table->integer('id_rol');
+            $table->integer('id_modulo');
+            $table->integer('id_formulario');
+            $table->char('lectura',1);
             $table->string('usermod_at',20);
             $table->char('status_at',1);
             $table->timestamps();
-            
         });
     }
 

@@ -89,11 +89,6 @@ class QueryFunctions
         return Documento::all();
     }
 
-    public function getRolpermisos()
-    {
-        return Rolpermiso::all();
-    }
-
     public function getAreas()
     {
         return Area::all();
