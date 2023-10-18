@@ -7,11 +7,11 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <!-- Tell the browser to be responsive to screen width -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="SENNOVA - Aplica Pro">
+    <meta name="description" content="SENNOVA - Aplica">
     <meta name="author" content="Centro de Automatización Industrial">
     <meta name="csrf-token" content="{{ csrf_token() }}" />
     
-    <title>SENNOVA - Aplica Pro</title>
+    <title>SENNOVA - Aplica</title>
     
     <!-- Favicon icon -->
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/favicon.png') }}">
@@ -57,7 +57,7 @@
     <div class="preloader">
         <div class="loader">
             <div class="loader__figure"></div>
-            <p class="loader__label">Aplica Pro</p>
+            <p class="loader__label">SENNOVA - Aplica</p>
         </div>
     </div>
 
@@ -87,7 +87,7 @@
                         <!--End Logo icon -->
                         <!-- Logo text --><span>
                             <!-- dark Logo text -->
-                            <img src="{{ asset('assets/images/logo-text.png') }}" alt="homepage" class="dark-logo" />
+                            <img src="{{ asset('assets/images/logo-text-home.png') }}" alt="homepage" class="dark-logo" />
                             <!-- Light Logo text -->
                             <img src="{{ asset('assets/images/logo-light-text.png') }}" class="light-logo"
                                 alt="homepage" />
@@ -305,7 +305,7 @@
                         <img src="{{ asset('assets/images/logo-footer.png') }}" class="dark-logo" />
                     </div>
                     <strong><br>
-                        <span style="font-size: 15px;">© 2023 Aplica Pro by
+                        <span style="font-size: 15px;">© 2023 Aplica by
                         Centro de Automatización Industrial Sena Regional Caldas</span></strong>
                 </footer>
                 <!-- ============================================================== -->
