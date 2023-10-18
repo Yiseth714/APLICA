@@ -21,7 +21,7 @@ return new class extends Migration
             $table->char('verificacion',2);
             $table->integer('id_tipo_novedad');
             $table->string('novedad',300);
-            $table->char('solucionado',2);
+            $table->string('solucion',300);
             $table->string('usermod_at',20);
             $table->char('status_at', 1);
             $table->timestamps();

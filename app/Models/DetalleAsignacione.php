@@ -13,7 +13,7 @@ use Illuminate\Database\Eloquent\Model;
  * @property $verificacion
  * @property $id_tipo_novedad
  * @property $novedad
- * @property $solucionado
+ * @property $solucion
  * @property $usermod_at
  * @property $status_at
  * @property $created_at
@@ -35,19 +35,19 @@ class DetalleAsignacione extends Model
 		'verificacion' => 'required',
 		'id_tipo_novedad' => 'required',
 		'novedad' => 'required',
-		'solucionado' => 'required',
+		'solucion' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
 
-    protected $perPage = 20;
+    protected $perPage = 200;
 
     /**
      * Attributes that should be mass-assignable.
      *
      * @var array
      */
-    protected $fillable = ['id_detalle_asignacion','id_asignacion_ambiente','id_numero_placa','verificacion','id_tipo_novedad','novedad','solucionado','usermod_at','status_at'];
+    protected $fillable = ['id_detalle_asignacion','id_asignacion_ambiente','id_numero_placa','verificacion','id_tipo_novedad','novedad','solucion','usermod_at','status_at'];
 
 
     /**
