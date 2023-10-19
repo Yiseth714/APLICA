@@ -34,11 +34,10 @@ class CategoriaController extends Controller
         $class = Categoria::class;
         $table = 'categorias';
         $userModAtList = $this->queryFunctions->getUsermodAt($class, $table);
+        $categoriasList      = $this->queryFunctions->getCategoriasAmbientes();
 
-        $categoriasList      = $this->queryFunctions->getCategorias();
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $id_categoria   = isset($_GET['id_categoria']) ? $_GET['id_categoria'] : '';
         $categoria      = isset($_GET['nombre']) ? $_GET['nombre'] : '';
 
         $categorias = $class::when($usermod_at, function ($query) use ($usermod_at) {

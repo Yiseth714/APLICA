@@ -38,11 +38,10 @@ class AmbienteController extends Controller
         $localizacionesList   = $this->queryFunctions->getAmbientesLocalizaciones();
         $usermod_at           = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at            = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $id_ambiente          = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
         $nombre               = isset($_GET['nombre']) ? $_GET['nombre'] : '';
         $descripcion          = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
         $localizacion         = isset($_GET['localizacion']) ? $_GET['localizacion'] : '';
-        $id_tipo_ambiente     = isset($_GET['id_tipo_ambiente']) ? $_GET['id_tipo_ambiente'] : '';
+        $tipo_ambiente        = isset($_GET['tipo_ambiente']) ? $_GET['tipo_ambiente'] : '';
         $estado_ambiente      = isset($_GET['estado_ambiente']) ? $_GET['estado_ambiente'] : '';
         
 
@@ -51,9 +50,6 @@ class AmbienteController extends Controller
         })
             ->when($status_at, function ($query) use ($status_at) {
                 return $query->orWhere('status_at', $status_at);
-            })
-            ->when($id_ambiente, function ($query) use ($id_ambiente) {
-                return $query->orWhere('id_ambiente', $id_ambiente);
             })
             ->when($nombre, function ($query) use ($nombre) {
                 return $query->orWhere('nombre', $nombre);
@@ -64,8 +60,8 @@ class AmbienteController extends Controller
             ->when($localizacion, function ($query) use ($localizacion) {
                 return $query->orWhere('localizacion', $localizacion);
             })
-            ->when($id_tipo_ambiente, function ($query) use ($id_tipo_ambiente) {
-                return $query->orWhere('id_tipo_ambiente', $id_tipo_ambiente);
+            ->when($tipo_ambiente, function ($query) use ($tipo_ambiente) {
+                return $query->orWhere('tipo_ambiente', $tipo_ambiente);
             })
             ->when($estado_ambiente, function ($query) use ($estado_ambiente) {
                 return $query->orWhere('estado_ambiente', $estado_ambiente);

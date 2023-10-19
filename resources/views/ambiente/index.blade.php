@@ -55,7 +55,7 @@
                                     <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Nombre</b></th>
                                     <th><b>Descripción</b></th>
-                                    <th><b>Localizacion</b></th>
+                                    <th><b>Localización</b></th>
                                     <th><b>Tipo de Ambiente</b></th>
                                     <th><b>Estado de Ambiente</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
@@ -64,12 +64,12 @@
                             <tbody>
                                 @foreach ($ambientes as $ambiente)
                                     <tr>
-                                        <td style="text-align:center;">{{ $ambiente->id_ambiente }}</td>
-                                        <td>{{ $ambiente->nombre }}</td>
-                                        <td>{{ $ambiente->descripcion }}</td>
-                                        <td>{{ $ambiente->localizacion }}</td>
-                                        <td>{{ $ambiente->tipo_ambiente === 'I' ? 'Interno' : 'Externo' }}</td>
-                                        <td>{{ $ambiente->estado_ambiente === 'H' ? 'Habilitado' : 'Inhabilitado'}}</td>
+                                        <td style="text-align:center;">{{ $ambiente->id_ambiente }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->descripcion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->localizacion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->tipo_ambiente === 'I' ? 'Interno' : 'Externo' }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $ambiente->estado_ambiente === 'H' ? 'Habilitado' : 'Inhabilitado'}}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:right">
                                                 <a href="{{ route('ambientes.show', $ambiente->id_ambiente) }}"><i

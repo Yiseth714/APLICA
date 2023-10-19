@@ -34,16 +34,19 @@ class InventarioController extends Controller
     {
         $class = Inventario::class;
         $table = 'inventarios';
-        $userModAtList = $this->queryFunctions->getUsermodAt($class, $table);
-        $inventariosList  = $this->queryFunctions->getInventarios();
-        $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
-        $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $id_numero_placa    = isset($_GET['id_numero_placa']) ? $_GET['id_numero_placa'] : '';
-        $nombre    = isset($_GET['nombre']) ? $_GET['nombre'] : '';
-        $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
-        $categoria    = isset($_GET['id_categoria']) ? $_GET['id_categoria'] : '';
-        $ambiente	    = isset($_GET['id_ambiente	']) ? $_GET['id_ambiente	'] : '';
-        
+        $userModAtList              = $this->queryFunctions->getUsermodAt($class, $table);
+        $inventariosList            = $this->queryFunctions->getInventarios();
+        $categoriasList             = $this->queryFunctions->getCategoriaInventario($class, $table);
+        $ambienteList               = $this->queryFunctions->getAmbientes();
+        $usermod_at                 = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at                  = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $id_numero_placa            = isset($_GET['id_numero_placa']) ? $_GET['id_numero_placa'] : '';
+        $nombre                     = isset($_GET['nombre']) ? $_GET['nombre'] : '';
+        $descripcion                = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
+        $categoria                  = isset($_GET['id_categoria']) ? $_GET['id_categoria'] : '';
+        $id_ambiente                = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
+        // dd($ambiente);
+
 
         $inventarios = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -52,7 +55,7 @@ class InventarioController extends Controller
                 return $query->orWhere('status_at', $status_at);
             })
             ->when($id_numero_placa, function ($query) use ($id_numero_placa) {
-                return $query->orWhere('id_numero_placa', $id_numero_placa);
+                return $query->orWhere('id_numero_placa', 'LIKE', '%' . $id_numero_placa . '%');
             })
             ->when($nombre, function ($query) use ($nombre) {
                 return $query->orWhere('nombre', $nombre);
@@ -63,18 +66,18 @@ class InventarioController extends Controller
             ->when($categoria, function ($query) use ($categoria) {
                 return $query->orWhere('id_categoria', $categoria);
             })
-            ->when($ambiente	, function ($query) use ($ambiente	) {
-                return $query->orWhere('id_ambiente	', $ambiente	);
+            ->when($id_ambiente, function ($query) use ($id_ambiente) {
+                return $query->orWhere('id_ambiente', $id_ambiente);
             })
 
             ->where('status_at', 'A')
             ->paginate();
 
 
-        return view('inventario.index', compact('inventarios', 'userModAtList', 'inventariosList'))->with('i', (request()->input('page', 1) - 1) * $inventarios->perPage());
+        return view('inventario.index', compact('inventarios', 'userModAtList', 'inventariosList', 'categoriasList', 'ambienteList'))->with('i', (request()->input('page', 1) - 1) * $inventarios->perPage());
     }
 
-     /**
+    /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
@@ -101,7 +104,7 @@ class InventarioController extends Controller
      */
     public function store(Request $request)
     {
-       // request()->validate(Inventario::$rules);
+        // request()->validate(Inventario::$rules);
         $inventario = Inventario::create($request->all());
         return redirect()->route('inventarios.index')->with('success', 'Inventario creado correctamente.');
     }
@@ -134,7 +137,7 @@ class InventarioController extends Controller
         $inventario = Inventario::where('id_numero_placa', '=', $id_numero_placa)->firstOrFail();
         $categoria = Categoria::pluck('nombre', 'id_categoria');
         $ambiente = Ambiente::pluck('nombre', 'id_ambiente');
-        
+
         return view('inventario.edit', compact('inventario', 'categoria', 'ambiente'));
     }
 
@@ -151,7 +154,7 @@ class InventarioController extends Controller
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 
-        $datosForm = request()->except(['_token','_method']);
+        $datosForm = request()->except(['_token', '_method']);
         Inventario::where('id_numero_placa', '=', $id_numero_placa)->update($datosForm);
         return redirect()->route('inventarios.index')->with('success', 'Inventario actualizado correctamente');
     }
@@ -168,13 +171,12 @@ class InventarioController extends Controller
         return redirect()->route('inventarios.index')->with('success', 'Inventario deleted successfully');
     }
 
-    public function updateStatus(){
+    public function updateStatus()
+    {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
             Inventario::where('id_numero_placa', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('inventarios.index')->with('success', 'Inventario inactivo correctamente');
-
     }
-
 }

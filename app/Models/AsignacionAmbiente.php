@@ -31,7 +31,7 @@ class AsignacionAmbiente extends Model
 		'id_asignacion_ambiente' => 'required',
 		'fecha' => 'required',
 		'horaI' => 'required',
-        'horaS' => 'required',
+        // 'horaS' => 'required',
 		'solicitante' => 'required',
 		'id_ambiente' => 'required',
 		'usermod_at' => 'required',
