@@ -51,6 +51,10 @@
                                 <strong>{{ __('FILTRO DETALLE PRACTICAS') }}</strong>
                             @elseif($filtro == 'Solicitudes')
                                 <strong>{{ __('FILTRO DE SOLICITUD DE COMITÉ') }}</strong>
+                            @elseif($filtro == 'Categorias')
+                                <strong>{{ __('FILTRO DE CATEGORIAS DE AMBIENTE') }}</strong>
+                            @elseif($filtro == 'Inventarios')
+                                <strong>{{ __('FILTRO DE INVENTARIOS') }}</strong>
                             @endif
                         </h5>
                         <button type="button" class="fa fa-close float-right mr-2" data-placement="left"
@@ -117,7 +121,7 @@
                             @include('general.filtros.filtro-hora_inicio_asistencia')
                             @include('general.filtros.filtro-hora_fin_asistencia')
                             @include('general.filtros.filtro-instructor_asistencia')
-                            @include('general.filtros.filtro-ambiente')
+                            @include('general.filtros.filtro-ambientes')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Novedades')
@@ -163,10 +167,23 @@
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Ambientes')
-                            @include('general.filtros.filtro-estado_ambiente')
-                            @include('general.filtros.filtro-localizacion_ambiente')
-                            @include('general.filtros.filtro-descripcion_ambiente')
                             @include('general.filtros.filtro-nombre_ambiente')
+                            @include('general.filtros.filtro-descripcion_ambiente')
+                            @include('general.filtros.filtro-localizacion_ambiente')
+                            @include('general.filtros.filtro-estado_ambiente')
+                            @include('general.filtros.filtro-tipo_ambiente')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Categorias')
+                            @include('general.filtros.filtro-categoria')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Inventarios')
+                            @include('general.filtros.filtro-id_numero_placa_inventario')
+                            @include('general.filtros.filtro-nombre_inventario')
+                            @include('general.filtros.filtro-descripcion_inventario')
+                            @include('general.filtros.filtro-categoria_inventario')
+                            @include('general.filtros.filtro-ambientes')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Practicas')

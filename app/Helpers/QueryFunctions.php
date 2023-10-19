@@ -322,6 +322,20 @@ class QueryFunctions
 
     /*MODULO DE AMBIENTES*/
     /***********************************************************/
+    
+    public function getInventarios()
+    {
+        return Inventario::all();
+    }
+    
+    public function getCategoriaInventario($class, $table)
+    {
+        return $class::join('categorias as c', "$table.id_categoria", '=', 'c.id_categoria')
+            ->select('c.id_categoria', 'c.nombre')
+            ->distinct()
+            ->get();
+    }
+
     public function getAmbientes()
     {
         return Ambiente::all();
@@ -329,17 +343,12 @@ class QueryFunctions
 
     public function getAmbientesLocalizaciones()
     {
-        return Ambiente::all();
+        return Ambiente::select('localizacion')->distinct()->get();
     }
 
-    public function getCategorias()
+    public function getCategoriasAmbientes()
     {
         return Categoria::all();
-    }
-
-    public function getInventarios()
-    {
-        return Inventario::all();
     }
 
     public function getAsignacionAmbientes()

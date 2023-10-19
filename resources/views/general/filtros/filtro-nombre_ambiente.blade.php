@@ -5,7 +5,7 @@
         @foreach ($ambientesList as $item)
             <option value="{{ $item->nombre }}"
                 {{ isset($_GET['nombre']) && $_GET['nombre'] == $item->nombre ? 'selected' : '' }}>
-                {{ $item->nombre }}
+                {{ $item->id_ambiente }} - {{ $item->nombre }}
             </option>
         @endforeach
     </select>
