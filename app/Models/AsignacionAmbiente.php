@@ -34,6 +34,7 @@ class AsignacionAmbiente extends Model
         // 'horaS' => 'required',
 		'solicitante' => 'required',
 		'id_ambiente' => 'required',
+        // 'aceptado' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
@@ -45,7 +46,7 @@ class AsignacionAmbiente extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_asignacion_ambiente','fecha','horaI','horaS','solicitante','id_ambiente','usermod_at','status_at'];
+    protected $fillable = ['id_asignacion_ambiente','fecha','horaI','horaS','solicitante','id_ambiente','aceptado','usermod_at','status_at'];
 
 
     /**

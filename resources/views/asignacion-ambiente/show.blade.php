@@ -79,6 +79,12 @@
                                     {!! $errors->first('horaS', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                                 </div>
                             </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">¿Acepta el inventario?</label>
+                                    {{ Form::text('aceptado', $asignacion_ambiente->aceptado === 'S' ? 'Si, acepto a conformidad' : 'No acepto', ['class' => 'form-control' . ($errors->has('aceptado') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
 
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>

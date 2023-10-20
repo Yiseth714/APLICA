@@ -63,6 +63,30 @@
             @endif
         </div>
     </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label class="control-label" style="font-weight: bold; color: #979b9b;">¿Acepta el inventario?</label>
+            <hr style="border: 0; border-top: 2px solid rgb(229, 235, 239); margin: 0; padding: 0;">
+            <div class="form-check text-center">
+                <label class="custom-control custom-radio">
+                    <input id="aceptado" name="aceptado" type="radio" value="S"
+                        {{ old('aceptado') === 'S' || $asignacion_ambientes->aceptado === 'S' ? 'checked' : '' }}
+                        class="custom-control-input">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Si, acepto a conformidad</span>
+                </label>
+                <label class="custom-control custom-radio">
+                    <input id="aceptado" name="aceptado" type="radio" value="N"
+                        {{ old('aceptado') === 'N' || $asignacion_ambientes->aceptado === 'N' ? 'checked' : '' }}
+                        class="custom-control-input">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">No acepto</span>
+                </label>
+                {!! $errors->first('aceptado', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+    </div>
+
     
     @if (count($inventariosCant) != 0)
         <hr>
