@@ -21,6 +21,7 @@ return new class extends Migration
             $table->char('horaS',5);
             $table->string('solicitante',20);
             $table->integer('id_ambiente');
+            $table->char('aceptado',1);
             $table->string('usermod_at',20);
             $table->char('status_at', 1);
             $table->timestamps();

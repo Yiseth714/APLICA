@@ -59,6 +59,7 @@
                                     <th><b>Fecha</b></th>
                                     <th><b>Hora de ingreso</b></th>
                                     <th><b>Hora de salida</b></th>
+                                    <th><b>Inventario Aceptado</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
@@ -71,6 +72,7 @@
                                         <td>{{ $asignacion_ambiente->fecha }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->horaI }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->horaS }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->aceptado === 'S' ? 'Si, acepto a conformidad' : 'No acepto' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a
