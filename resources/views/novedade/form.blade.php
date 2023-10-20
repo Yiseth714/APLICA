@@ -7,19 +7,19 @@
 
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Novedades asociadas a los usuarios del sistema</h6>
-<hr>
+<hr><br>
 
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            <label>Id Novedad</label>
+            <label style="font-weight: bold; color: #979b9b;">Id Novedad</label>
             {{ Form::text('id_novedad', $novedade->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             {{-- {!! $errors->first('id_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!} --}}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Tipo Novedad</label>
+            <label style="font-weight: bold; color: #979b9b;">Tipo Novedad</label>
             {{-- DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE OTRA TABLA --}}
             {{ Form::select('id_tipo_novedad', $tiponovedade, $novedade->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_tipo_novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -27,7 +27,7 @@
     </div>
     <div class="col-md-4">
         <div class="form-group">
-            <label>Categoria</label>
+            <label style="font-weight: bold; color: #979b9b;">Categoria</label>
             {{ Form::select('categoria', ['E' => 'E (Excusa)', 'F' => 'F (Falta)', 'R' => 'R (Retraso)', 'O' => 'O (Observación)'], $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
@@ -35,20 +35,20 @@
     </div>
     <div class="col-md-4">
         <div class="form-group">
-            <label>Ficha Académica</label>
+            <label style="font-weight: bold; color: #979b9b;">Ficha Académica</label>
             <input type="text" class="form-control" id="id_ficha_academica" name="id_ficha_academica"
                 value="" />
         </div>
     </div>
     <div class="col-md-4">
         <div class="form-group">
-            <label>Asistencia para el día</label>
+            <label style="font-weight: bold; color: #979b9b;">Asistencia para el día</label>
             <input type="date" class="form-control" id="fechadia" name="fechadia" value="" />
         </div>
     </div>
     <div class="col-md-12">
         <div class="form-group">
-            <label>Id de usuario y nombre completo</label>
+            <label style="font-weight: bold; color: #979b9b;">Id de usuario y nombre completo</label>
             <select id="id_usuario_select2" class="form-control" name="id_usuario"
                 data-default="{{ $novedade->id_usuario }}" style="width: 100%"></select>
             {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -56,14 +56,14 @@
     </div>
     <div class="col-md-12">
         <div class="form-group">
-            <label>Justificación</label>
+            <label style="font-weight: bold; color: #979b9b;">Justificación</label>
             {{ Form::textarea('justificacion', $novedade->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('justificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-12">
         <div class="form-group">
-            <label>Url Documento</label>
+            <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
             <h6 class="card-title">(Carga acá tú documento)</h6>
             @if ($documento->url)
                 <div class="mt-4">
@@ -87,25 +87,25 @@
 
     <div class="col-md-6">
         <div class="form-group">
-            <label>Creado</label>
+            <label style="font-weight: bold; color: #979b9b;">Creado</label>
             {{ Form::text('created_at', $novedade->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Actualizado</label>
+            <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
             {{ Form::text('updated_at', $novedade->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Modificado</label>
+            <label style="font-weight: bold; color: #979b9b;">Modificado</label>
             {{ Form::text('usermod_at', $novedade->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Estado</label>
+            <label style="font-weight: bold; color: #979b9b;">Estado</label>
             {{ Form::text('status_at', $novedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>

@@ -15,6 +15,7 @@ use App\Models\Motivocitacione;
 use App\Models\Parte;
 use App\Models\Tipodecisione;
 use App\Models\Usuario;
+use Illuminate\Support\Facades\Validator;
 
 /**
  * Class ComiteController
@@ -166,6 +167,25 @@ class ComiteController extends Controller
      */
     public function store(Request $request)
     {
+        $rules = Comite::$rules;
+
+        // Agregar regla de validación personalizada para 'horaI'
+        // $rules['horaI'] = 'regex:/^[0-2]{1}[0-9]{1}:[0-5]{1}[0-9]{1}$/';
+        // $rules['horaS'] = 'nullable|regex:/^[0-2]{1}[0-9]{1}:[0-5]{1}[0-9]{1}$/';
+        //CON ESTE FORMATO PERMITE INGRESAR LA HORA CON 0 AL COMIENZO
+
+        $rules['hora'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
+
+        // Validar el formulario
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            // Redirigir de vuelta al formulario con errores
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
         // Valida los datos del comité
         request()->validate(Comite::$rules);
         // Crea el comité

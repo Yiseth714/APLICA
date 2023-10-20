@@ -30,17 +30,18 @@
 
                         <h4 class="card-title"><b>FORMULARIO DE CATEGORIAS</b></h4>
                         <h6 class="card-subtitle">Categorías de Ambientes</h6>
-
+                        <hr><br>
+                        
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Registro</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Registro</label>
                                     {{ Form::text('id_categoria', $categoria->id_categoria, ['class' => 'form-control' . ($errors->has('id_categoria') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Nombre Categoría</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Nombre Categoría</label>
                                     {{ Form::text('nombre', $categoria->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
@@ -52,25 +53,25 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Creado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Creado</label>
                                     {{ Form::text('created_at', $categoria->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Actualizado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
                                     {{ Form::text('updated_at', $categoria->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Modificado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Modificado</label>
                                     {{ Form::text('usermod_at', $categoria->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Estado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Estado</label>
                                     {{ Form::text('status_at', $categoria->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>

@@ -12,6 +12,8 @@ use App\Http\Debug_Structure as st;
 use App\Models\Fichaacademica;
 use App\Models\Usuario;
 use App\Models\Ambiente;
+use Illuminate\Support\Facades\Validator;
+
 
 /**
  * Class AsistenciaController
@@ -40,7 +42,7 @@ class AsistenciaController extends Controller
         $fichasAcademicasList   = $this->queryFunctions->getFichasAsistencias($class, $table);
         // $fechasList             = $this->queryFunctions->getFechasAsistencias($class, $table);
         $instructoresList       = $this->queryFunctions->getInstructorAsistencias($class, $table);
-        $ambientesList          = $this->queryFunctions->getAmbienteAsistencias($class, $table);
+        $ambienteList           = $this->queryFunctions->getAmbienteAsistencias($class, $table);
         $horaInicioList         = $this->queryFunctions->getHoraInicioAsistencias($class, $table);
         $horaFinList            = $this->queryFunctions->getHoraFinAsistencias($class, $table);
 
@@ -84,7 +86,7 @@ class AsistenciaController extends Controller
             ->select('asistencias.*', 'ambientes.nombre as nombre_ambiente')
             ->paginate();
 
-        return view('asistencia.index', compact('instructoresList', 'asistencias', 'userModAtList', 'fichasAcademicasList', 'horaInicioList', 'horaFinList', 'ambientesList', 'ambientes'))->with('i', (request()->input('page', 1) - 1) * $asistencias->perPage());
+        return view('asistencia.index', compact('instructoresList', 'asistencias', 'userModAtList', 'fichasAcademicasList', 'horaInicioList', 'horaFinList', 'ambienteList', 'ambientes'))->with('i', (request()->input('page', 1) - 1) * $asistencias->perPage());
     }
 
     /**
@@ -239,6 +241,26 @@ class AsistenciaController extends Controller
      */
     public function store(Request $request)
     {
+        $rules = Asistencia::$rules;
+
+        // Agregar regla de validación personalizada para 'horaI'
+        // $rules['horaI'] = 'regex:/^[0-2]{1}[0-9]{1}:[0-5]{1}[0-9]{1}$/';
+        // $rules['horaS'] = 'nullable|regex:/^[0-2]{1}[0-9]{1}:[0-5]{1}[0-9]{1}$/';
+        //CON ESTE FORMATO PERMITE INGRESAR LA HORA CON 0 AL COMIENZO
+
+        $rules['hinicio'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
+        $rules['hfin'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
+
+        // Validar el formulario
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            // Redirigir de vuelta al formulario con errores
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
         request()->validate(Asistencia::$rules);
         $asistencia = Asistencia::create($request->all());
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');

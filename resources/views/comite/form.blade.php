@@ -7,26 +7,26 @@
 
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Información del comité</h6>
-<hr>
+<hr><br>
 
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            <label>Id</label>
+            <label style="font-weight: bold; color: #979b9b;">Id</label>
             {{ Form::text('id_comite', $comite->id_comite, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             {!! $errors->first('id_comite', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Estado Comité</label>
+            <label style="font-weight: bold; color: #979b9b;">Estado Comité</label>
             <input type="text" class="form-control" value="{{ $estadocomites[$comite->id_estado_comite] }}" readonly>
             {{ Form::hidden('id_estado_comite', $comite->id_estado_comite) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Instructor Solicitante</label>
+            <label style="font-weight: bold; color: #979b9b;">Instructor Solicitante</label>
             @if ($isCreating)
                 {{ Form::select('id_motivo_citacion', $motivocitaciones, null, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => 'Seleccione un solicitante']) }}
             @else
@@ -39,7 +39,7 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Aprendiz Vinculado</label>
+            <label style="font-weight: bold; color: #979b9b;">Aprendiz Vinculado</label>
             @if ($comite->motivocitacione)
                 <input type="text" class="form-control"
                     value="{{ $comite->motivocitacione->id_usuario }} - {{ $comite->motivocitacione->usuarios->nombre }} {{ $comite->motivocitacione->usuarios->apellido }}"
@@ -51,28 +51,37 @@
     </div>
     <div class="col-md-3">
         <div class="form-group">
-            <label>Fecha Inicio</label>
+            <label style="font-weight: bold; color: #979b9b;">Fecha Inicio</label>
             {{ Form::date('finicio', $comite->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('finicio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-3">
         <div class="form-group">
-            <label class="control-label">Hora Inicio</label>
-            {{ Form::text('hora', $comite->hora, ['class' => 'form-control' . ($errors->has('hora') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('hora', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            <label style="font-weight: bold; color: #979b9b;" class="control-label" id="horaI">Hora de
+                inicio</label>&nbsp;&nbsp;(ejm - 10:00 &nbsp;/24Hrs)
+            {{ Form::text('hora', $comite->hora, [
+                'class' => 'form-control' . ($errors->has('hora') ? ' is-invalid' : ''),
+                'placeholder' => 'HH:MM',
+                'data-rule' => 'formatoHora',
+            ]) }}
+            @if ($errors->has('hora'))
+                <span id="hora-error"
+                    class="invalid-feedback">{{ $errors->first('hora', 'El campo es requerido y el formato de hora utilizado debe ser HH:MM') }}</span>
+            @endif
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Decisión Comité</label>
+            <label style="font-weight: bold; color: #979b9b;">Decisión Comité</label>
             {{ Form::select('id_tipo_decision', $tipodecisiones, $comite->id_tipo_decision, ['class' => 'form-control' . ($errors->has('id_tipo_decision') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_tipo_decision', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label class="control-label text-left col-md-3">Reglamento</label>
+            <label class="control-label text-left col-md-3"
+                style="font-weight: bold; color: #979b9b;">Reglamento</label>
             <div class="col-md-12">
                 {{ Form::textarea('reglamento', $comite->reglamento, ['class' => 'form-control' . ($errors->has('reglamento') ? ' is-invalid' : ''), 'placeholder' => 'Campo utilizado para ingresar los apartados del reglamento', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('reglamento', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -81,7 +90,7 @@
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label class="control-label text-left col-md-3">Descargos</label>
+            <label class="control-label text-left col-md-3" style="font-weight: bold; color: #979b9b;">Descargos</label>
             <div class="col-md-12">
                 {{ Form::textarea('descargos', $comite->descargos, ['class' => 'form-control' . ($errors->has('descargos') ? ' is-invalid' : ''), 'placeholder' => 'Campo utilizado para ingresar los descargos fijados en el comité', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('descargos', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -90,7 +99,8 @@
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label class="control-label text-left col-md-3">Decisiones a llevar a cabo</label>
+            <label class="control-label text-left col-md-3" style="font-weight: bold; color: #979b9b;">Decisiones a
+                llevar a cabo</label>
             <div class="col-md-12">
                 {{ Form::textarea('decision', $comite->decision, ['class' => 'form-control' . ($errors->has('decision') ? ' is-invalid' : ''), 'placeholder' => 'Campo utilizado para ingresar la decisión que se ha tomado en el comité', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('decision', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -99,7 +109,7 @@
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label class="control-label text-left col-md-3">Apelación</label>
+            <label class="control-label text-left col-md-3" style="font-weight: bold; color: #979b9b;">Apelación</label>
             <div class="col-md-12">
                 {{ Form::textarea('apelacion', $comite->apelacion, ['class' => 'form-control' . ($errors->has('apelacion') ? ' is-invalid' : ''), 'placeholder' => 'Campo utilizado para ingresar una apelación de ser necesario', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('apelacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -108,7 +118,8 @@
     </div>
     <div class="col-md-6">
         <div class="form-group row">
-            <label class="control-label text-left col-md-6">Partes Vinculadas</label>
+            <label class="control-label text-left col-md-6" style="font-weight: bold; color: #979b9b;">Partes
+                Vinculadas</label>
             <div class="col-md-12">
                 <select id="id_partes" class="form-control" name="id_usuario"></select>
             </div>
@@ -166,25 +177,25 @@
 
     <div class="col-md-6">
         <div class="form-group">
-            <label>Creado</label>
+            <label style="font-weight: bold; color: #979b9b;">Creado</label>
             {{ Form::text('created_at', $comite->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Actualizado</label>
+            <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
             {{ Form::text('updated_at', $comite->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Modificado</label>
+            <label style="font-weight: bold; color: #979b9b;">Modificado</label>
             {{ Form::text('usermod_at', $comite->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Estado</label>
+            <label style="font-weight: bold; color: #979b9b;">Estado</label>
             {{ Form::text('status_at', $comite->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
@@ -310,6 +321,27 @@
                 } else if (currentValue === 'B') {
                     inputField.val('A');
                     statusField.text('A');
+                }
+            });
+        });
+    </script>
+    <script>
+        $(document).ready(function() {
+            // Configurar regla de validación personalizada
+            $.validator.addMethod("formatoHora", function(value, element) {
+                var regex = /^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/
+                ';
+                var regex = null = /^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/
+                ';
+                return regex.test(value);
+            }, "El formato de hora es inválido. Debe ser en formato HH:MM (por ejemplo, 12:34).");
+
+            // Configurar validación en el formulario
+            $("#tuFormularioID").validate({
+                rules: {
+                    hora: {
+                        formatoHora: true
+                    }
                 }
             });
         });

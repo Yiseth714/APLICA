@@ -4,20 +4,22 @@
     <a href="{{ route('practicas.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
         title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
+
 <h4 class="card-title"><b>FORMULARIO PARA ASIGNAR UN GESTOR A UNA FICHA</b></h4>
 <h6 class="card-subtitle">Asignación de Gestor y creacion de prácticas por ficha académica</h6>
-<hr>
+<hr><br>
+
 <div class="row">
     <div class="col-md-3">
         <div class="form-group">
-            <label for="id_ficha_academica">Id</label>
+            <label for="id_ficha_academica" style="font-weight: bold; color: #979b9b;">Id</label>
             {{ Form::text('id_practica', $practica->id_practica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     @if (empty($practica->id_ficha_academica))
         <div class="col-md-3">
             <div class="form-group">
-                <label for="id_ficha_academica">Ficha Academica</label>
+                <label for="id_ficha_academica" style="font-weight: bold; color: #979b9b;">Ficha Academica</label>
                 <input type="text" list="fichas-list" name="id_ficha_academica" id="id_ficha_academica"
                     class="form-control">
                 <datalist id="fichas-list">
@@ -36,7 +38,7 @@
     @endif
     <div class="col-md-6">
         <div class="form-group">
-            <label>Gestor</label>
+            <label style="font-weight: bold; color: #979b9b;">Gestor</label>
             {{ Form::select('responsable', $usuarios, $practica->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
@@ -48,7 +50,7 @@
             {!! $errors->first('observacion', '<div class="invalid-feedback">:message</div>') !!}
         </div>
     </div>
-    
+
 
     <div class="card-header bg-success mb-4">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
@@ -56,25 +58,25 @@
 
     <div class="col-md-6">
         <div class="form-group">
-            <label>Creado</label>
+            <label style="font-weight: bold; color: #979b9b;">Creado</label>
             {{ Form::text('created_at', $practica->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Actualización</label>
+            <label style="font-weight: bold; color: #979b9b;">Actualización</label>
             {{ Form::text('updated_at', $practica->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Modificado</label>
+            <label style="font-weight: bold; color: #979b9b;">Modificado</label>
             {{ Form::text('usermod_at', $practica->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Estado</label>
+            <label style="font-weight: bold; color: #979b9b;">Estado</label>
             {{ Form::text('status_at', $practica->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>

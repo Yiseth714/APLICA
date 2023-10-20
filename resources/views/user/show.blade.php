@@ -27,9 +27,9 @@
                                     class="fa fa-edit"></i></a>
                         </div>
 
-
                         <h4 class="card-title"><b>INFORMACIÓN DE TÚ REGISTRO</b></h4>
                         <h6 class="card-subtitle">Gestión de usuarios registrados en el sistema</h6>
+                        <hr><br>
 
                         {{-- Mensaje flotante de actulización de algún registro --}}
                         @if ($message = Session::get('success'))
@@ -48,19 +48,19 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Nombre y Apellidos</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Nombre y Apellidos</label>
                                     {{ Form::text('id_usuario', $user->name, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Documento de identidad</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Documento de identidad</label>
                                     {{ Form::text('id_usuario', $user->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Correo Electrónico</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Correo Electrónico</label>
                                     {{ Form::text('id_usuario', $user->email, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>

@@ -6,18 +6,18 @@
 </div>
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Novedades de Asignacion</h6>
-<hr>
+<hr><br>
 
 <div class="row">
     <div class="col-md-3">
         <div class="form-group">
-            <label>Id</label>
+            <label style="font-weight: bold; color: #979b9b;">Id</label>
             {{ Form::text('id_detalle_asignacion', $detalle_asignaciones->id_detalle_asignacion, ['class' => 'form-control' . ($errors->has('id_detalle_asignacion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-3">
         <div class="form-group">
-            <label class="control-label">Fue verificado?</label>
+            <label class="control-label" style="font-weight: bold; color: #979b9b;">¿Fue verificado?</label>
             <select class="form-control {{ $errors->has('verificacion') ? 'is-invalid' : ''}}" name="verificacion">
                 <option value="no" {{ old('verificacion', $detalle_asignaciones->verificacion) === 'no' ? 'selected' : '' }}>No</option>    
                 <option value="si" {{ old('verificacion', $detalle_asignaciones->verificacion) === 'si' ? 'selected' : '' }}>Sí</option>
@@ -27,14 +27,14 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">Asignación ambiente</label>
+            <label class="control-label" style="font-weight: bold; color: #979b9b;">Asignación ambiente</label>
             {{ Form::select('id_asignacion_ambiente', $asignacion_ambientes, $detalle_asignaciones->id_asignacion_ambiente, ['class' => 'form-control' . ($errors->has('id_asignacion_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Asignacion']) }}
             {!! $errors->first('id_asignacion_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-12">
         <div class="form-group">
-            <label class="control-label">Numero de placa y descripción</label>
+            <label class="control-label" style="font-weight: bold; color: #979b9b;">Número de placa y descripción</label>
             {{ Form::select('id_numero_placa', $inventarios, $detalle_asignaciones->id_numero_placa, ['class' => 'form-control' . ($errors->has('id_numero_placa') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Placa']) }}
             {!! $errors->first('id_numero_placa', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
@@ -42,7 +42,7 @@
     
     <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">Tipo de novedad</label>
+            <label class="control-label" style="font-weight: bold; color: #979b9b;">Tipo de novedad</label>
             {{ Form::select('id_tipo_novedad', $tipo_nov_ambientes, $detalle_asignaciones->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Tipo de novedad']) }}
             {!! $errors->first('id_tipo_novedad	', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
@@ -54,7 +54,7 @@
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label class="control-label text-left col-md-3">Novedad reportada</label>
+            <label class="control-label text-left col-md-3" style="font-weight: bold; color: #979b9b;">Novedad reportada</label>
             <div class="col-md-12">
                 {{ Form::textarea('novedad', $detalle_asignaciones->novedad, ['class' => 'form-control' . ($errors->has('novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('novedad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -63,7 +63,7 @@
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label class="control-label text-left col-md-3">Solución aplicada</label>
+            <label class="control-label text-left col-md-3" style="font-weight: bold; color: #979b9b;">Solución aplicada</label>
             <div class="col-md-12">
                 {{ Form::textarea('solucion', $detalle_asignaciones->solucion, ['class' => 'form-control' . ($errors->has('solucion') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('solucion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -79,25 +79,25 @@
 
     <div class="col-md-6">
         <div class="form-group">
-            <label>Creado</label>
+            <label style="font-weight: bold; color: #979b9b;">Creado</label>
             {{ Form::text('created_at', $detalle_asignaciones->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Actualizado</label>
+            <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
             {{ Form::text('updated_at', $detalle_asignaciones->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Modificado</label>
+            <label style="font-weight: bold; color: #979b9b;">Modificado</label>
             {{ Form::text('usermod_at', $detalle_asignaciones->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Estado</label>
+            <label style="font-weight: bold; color: #979b9b;">Estado</label>
             {{ Form::text('status_at', $detalle_asignaciones->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>

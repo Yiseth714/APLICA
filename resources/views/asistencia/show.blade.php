@@ -31,17 +31,19 @@
                         </div>
                         <h4 class="card-title"><b>FORMULARIO DE ASISTENCIAS</b></h4>
                         <h6 class="card-subtitle">Registro de asistencia a los programas académicos</h6>
+                        <hr><br>
 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="control-label">Registro</label>
+                                    <label class="control-label" style="font-weight: bold; color: #979b9b;">Registro</label>
                                     {{ Form::text('id_asistencia', $asistencia->id_asistencia, ['class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="control-label">Ficha Académica</label>
+                                    <label class="control-label" style="font-weight: bold; color: #979b9b;">Ficha
+                                        Académica</label>
                                     {{ Form::text(
                                         'id_ficha_academica',
                                         $asistencia->id_ficha_academica . ' - ' . $asistencia->fichaAcademicaAsistencia->descripcion,
@@ -55,32 +57,35 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="control-label">Instructor</label>
+                                    <label class="control-label"
+                                        style="font-weight: bold; color: #979b9b;">Instructor</label>
                                     {{ Form::text('instructor', $asistencia->instructor . ' - ' . $asistencia->instructorUsuario->nombre . ' ' . $asistencia->instructorUsuario->apellido, ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="control-label">Fecha de la asistencia</label>
+                                    <label class="control-label" style="font-weight: bold; color: #979b9b;">Fecha de la
+                                        asistencia</label>
                                     {{ Form::date('fecha', $asistencia->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="control-label">Ambiente</label>
-                                    {{ Form::select('id_ambiente', $ambientes, $asistencia->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Ambiente', 'disabled']) }}
-                                    {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                                    <label class="control-label" style="font-weight: bold; color: #979b9b;">Ambiente</label>
+                                    <input type="text" class="form-control"
+                                        value="{{ $ambientes[$asistencia->id_ambiente] }}" disabled>
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label class="control-label">Hora Inicio</label>
+                                    <label class="control-label" style="font-weight: bold; color: #979b9b;">Hora
+                                        Inicio</label>
                                     {{ Form::text('hinicio', $asistencia->hinicio, ['class' => 'form-control' . ($errors->has('hinicio') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label class="control-label">Hora Fin</label>
+                                    <label class="control-label" style="font-weight: bold; color: #979b9b;">Hora Fin</label>
                                     {{ Form::text('hfin', $asistencia->hfin, ['class' => 'form-control' . ($errors->has('hfin') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
@@ -176,25 +181,25 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Creado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Creado</label>
                                     {{ Form::text('created_at', $asistencia->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Actualizado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
                                     {{ Form::text('updated_at', $asistencia->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Modificado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Modificado</label>
                                     {{ Form::text('usermod_at', $asistencia->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Estado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Estado</label>
                                     {{ Form::text('status_at', $asistencia->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>

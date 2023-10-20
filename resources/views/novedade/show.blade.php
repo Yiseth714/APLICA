@@ -29,24 +29,26 @@
 
                         <h4 class="card-title"><b>FORMULARIO DE NOVEDADES</b></h4>
                         <h6 class="card-subtitle">Novedades de los usuarios registrados</h6>
+                        <hr><br>
 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Id</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Id</label>
                                     {{ Form::text('id_novedad', $novedade->id_novedad, ['class' => 'form-control' . ($errors->has('id_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Tipo Novedad</label>
-                                    {{-- <label>Tipo Novedad</label>  DE ESTA MANERA SE GENERA LA CONULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE OTRA TABLA --}}
-                                    {{ Form::select('id_tipo_novedad', $tiponovedade, $novedade->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    <label style="font-weight: bold; color: #979b9b;">Tipo Novedad</label>
+                                    {{-- <label style="font-weight: bold; color: #979b9b;">Tipo Novedad</label>  DE ESTA MANERA SE GENERA LA CONSULTA PARA QUE CARGUE EL NOMBRE QUE PROVIENE DE OTRA TABLA --}}
+                                    <input type="text" class="form-control"
+                                        value="{{ $tiponovedade[$novedade->id_tipo_novedad] }}" disabled>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Categoria</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Categoria</label>
                                     {{ Form::text(
                                         'categoria',
                                         $novedade->categoria === 'E'
@@ -62,25 +64,25 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Ficha Académica</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Ficha Académica</label>
                                     {{ Form::text('id_ficha_academica', $novedade->asistencia->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Asistenciapara el día</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Asistenciapara el día</label>
                                     {{ Form::text('asistencia', '( ' . $novedade->asistencia->id_asistencia . ' ) ' . '  ' . $novedade->asistencia->fecha . '    ' . $novedade->asistencia->hinicio . ' / ' . $novedade->asistencia->hfin, ['class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Usuario</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Usuario</label>
                                     {{ Form::text('id_usuario', $novedade->id_usuario . ' - ' . $novedade->usuarios->nombre . ' ' . $novedade->usuarios->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label>Justificación</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Justificación</label>
                                     {{ Form::textarea('justificacion', $novedade->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
@@ -92,25 +94,25 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Creado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Creado</label>
                                     {{ Form::text('created_at', $novedade->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Actualizado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
                                     {{ Form::text('updated_at', $novedade->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Modificado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Modificado</label>
                                     {{ Form::text('usermod_at', $novedade->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Estado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Estado</label>
                                     {{ Form::text('status_at', $novedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>

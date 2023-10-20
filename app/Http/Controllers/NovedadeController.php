@@ -40,7 +40,7 @@ class NovedadeController extends Controller
         $userModAtList              = $this->queryFunctions->getUsermodAt($class, $table);
         $novedadesList              = $this->queryFunctions->getNovedades();
         $tipoNovedadList            = $this->queryFunctions->getTipoNovedadNovedades($class, $table);
-        $categoriasNovedadesList    = $this->queryFunctions->getCategoriasNovedades($class, $table);
+        $categoriasList             = $this->queryFunctions->getCategoriasNovedades($class, $table);
         $asisteciasNovedadesList    = $this->queryFunctions->getAsistenciasNovedades($class, $table);
         $usuariosList               = $this->queryFunctions->getUsuariosNovedades($class, $table);
         $justificacionesList        = $this->queryFunctions->getJustificacionNovedades($class, $table);
@@ -92,7 +92,7 @@ class NovedadeController extends Controller
             ->where('status_at', 'A')
             ->paginate();
 
-        return view('novedade.index', compact('fichasAcademicasList', 'usuariosList', 'asisteciasNovedadesList', 'categoriasNovedadesList', 'tipoNovedadList', 'novedades', 'novedadesList', 'userModAtList'))->with('i', (request()->input('page', 1) - 1) * $novedades->perPage());
+        return view('novedade.index', compact('fichasAcademicasList', 'usuariosList', 'asisteciasNovedadesList', 'categoriasList', 'tipoNovedadList', 'novedades', 'novedadesList', 'userModAtList'))->with('i', (request()->input('page', 1) - 1) * $novedades->perPage());
     }
 
     public function create()
