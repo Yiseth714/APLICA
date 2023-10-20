@@ -14,8 +14,6 @@ use App\Models\Usuario;
 use App\Models\Inventario;
 use App\Models\AsignacionAmbiente;
 use App\Models\TipoNovAmbiente;
-use Illuminate\Database\Eloquent\Collection;
-
 
 /**
  * Class DetalleAsignacioneController
@@ -98,8 +96,7 @@ class DetalleAsignacioneController extends Controller
     $titulo = '';
     $id_asignacion_ambiente = isset($request->id_asignacion_ambiente) ? $request->id_asignacion_ambiente : '';
     $id_numero_placa = isset($request->id_numero_placa) ? $request->id_numero_placa : '';
-    $data_request = new Collection;
-    // St::rlog($request->id_asignacion_ambiente);
+
     $detalle_asignaciones = new DetalleAsignacione();
     $detalle_asignaciones->id_detalle_asignacion = Sql::getMaxId('detalle_asignaciones', 'id_detalle_asignacion'); 
     $detalle_asignaciones->usermod_at = Auth::user()->id_usuario;
@@ -115,7 +112,7 @@ class DetalleAsignacioneController extends Controller
         ->pluck('elemento', 'id_numero_placa');
     $tipo_nov_ambientes = TipoNovAmbiente::pluck('nombre', 'id_tipo_novedad');
 
-    return view('detalle-asignacione.create', compact('data_request', 'detalle_asignaciones', 'asignacion_ambientes', 'inventarios', 'tipo_nov_ambientes', 'id_asignacion_ambiente'));
+    return view('detalle-asignacione.create', compact('detalle_asignaciones', 'asignacion_ambientes', 'inventarios', 'tipo_nov_ambientes', 'id_asignacion_ambiente'));
 }
 
     /**
