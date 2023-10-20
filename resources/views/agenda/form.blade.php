@@ -38,7 +38,7 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;" class="control-label">Hora</label>
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Hora</label>&nbsp;&nbsp;(ejm - 10:00 &nbsp;/24Hrs)
             {{ Form::text('hora', $agenda->hora, ['class' => 'form-control' . ($errors->has('hora') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('hora', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>

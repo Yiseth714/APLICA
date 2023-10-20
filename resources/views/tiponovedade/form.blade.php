@@ -7,25 +7,25 @@
 </div>
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Campos para la edición y creación de un tipo de novedad</h6>
-<hr>
+<hr><br>
 
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            <label>Id Tipo Novedad</label>
+            <label style="font-weight: bold; color: #979b9b;">Id Tipo Novedad</label>
             {{ Form::text('id_tipo_novedad', $tiponovedade->id_tipo_novedad, ['class' => 'form-control' . ($errors->has('id_tipo_novedad') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Nombre</label>
+            <label style="font-weight: bold; color: #979b9b;">Nombre</label>
             {{ Form::text('nombre', $tiponovedade->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Descripción</label>
+            <label style="font-weight: bold; color: #979b9b;">Descripción</label>
             {{ Form::text('descripcion', $tiponovedade->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
@@ -38,25 +38,25 @@
 
     <div class="col-md-6">
         <div class="form-group">
-            <label>Creado</label>
+            <label style="font-weight: bold; color: #979b9b;">Creado</label>
             {{ Form::text('created_at', $tiponovedade->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Actualizado</label>
+            <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
             {{ Form::text('updated_at', $tiponovedade->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Modificado</label>
+            <label style="font-weight: bold; color: #979b9b;">Modificado</label>
             {{ Form::text('usermod_at', $tiponovedade->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Estado</label>
+            <label style="font-weight: bold; color: #979b9b;">Estado</label>
             {{ Form::text('status_at', $tiponovedade->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>

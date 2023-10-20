@@ -7,18 +7,18 @@
 </div>
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Solicitud de Comité</h6>
-<hr>
+<hr><br>
 
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            <label>Id</label>
+            <label style="font-weight: bold; color: #979b9b;">Id</label>
             {{ Form::text('id_motivo_citacion', $motivocitacione->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">¿Es Falta?</label>
+            <label class="control-label" style="font-weight: bold; color: #979b9b;">¿Es Falta?</label>
             <hr style="border: 0; border-top: 2px solid rgb(229, 235, 239); margin: 0; padding: 0;">
             <div class="form-check text-center">
                 <label class="custom-control custom-radio">
@@ -41,7 +41,7 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Instructor Solicitante</label>
+            <label style="font-weight: bold; color: #979b9b;">Instructor Solicitante</label>
             <select id="id_solicitantes" class="form-control" name="solicitante"
                 data-default="{{ $motivocitacione->solicitante }}" style="width: 100%"></select>
             {!! $errors->first('solicitante', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -49,7 +49,7 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">Prioridad</label>
+            <label class="control-label" style="font-weight: bold; color: #979b9b;">Prioridad</label>
             <hr style="border: 0; border-top: 2px solid rgb(229, 235, 239); margin: 0; padding: 0;">
             <div class="form-check text-center">
                 <label class="custom-control custom-radio">
@@ -72,7 +72,7 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Aprendiz Vinculado</label>
+            <label style="font-weight: bold; color: #979b9b;">Aprendiz Vinculado</label>
             <select id="id_usuario_select2" class="form-control" name="id_usuario"
                 data-default="{{ $motivocitacione->id_usuario }}" style="width: 100%"></select>
             {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -80,7 +80,7 @@
     </div>
     <div class="col-md-6">
         <div class="form-group row">
-            <label class="control-label text-left col-md-12">Partes Vinculadas (Instructores o Funcionarios)</label>
+            <label class="control-label text-left col-md-12" style="font-weight: bold; color: #979b9b;">Partes Vinculadas (Instructores o Funcionarios)</label>
             <div class="col-md-12">
                 <select id="id_partes" class="form-control" name="id_usuario"></select>
                 <button id="add-user-button" type="button" class="btn btn-warning float-right"
@@ -92,7 +92,7 @@
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label class="control-label text-left col-md-3">Justificación</label>
+            <label class="control-label text-left col-md-3" style="font-weight: bold; color: #979b9b;">Justificación</label>
             <div class="col-md-12">
                 {{ Form::textarea('justificacion', $motivocitacione->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => 'Relacione a continuación los motivos o acciones por las cuales solicita el comité', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('justificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -143,25 +143,25 @@
 
     <div class="col-md-6">
         <div class="form-group">
-            <label>Creado</label>
+            <label style="font-weight: bold; color: #979b9b;">Creado</label>
             {{ Form::text('created_at', $motivocitacione->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Actualizado</label>
+            <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
             {{ Form::text('updated_at', $motivocitacione->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Modificado</label>
+            <label style="font-weight: bold; color: #979b9b;">Modificado</label>
             {{ Form::text('usermod_at', $motivocitacione->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Estado</label>
+            <label style="font-weight: bold; color: #979b9b;">Estado</label>
             {{ Form::text('status_at', $motivocitacione->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>

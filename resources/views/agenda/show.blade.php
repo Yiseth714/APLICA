@@ -31,7 +31,8 @@
 
                         <h4 class="card-title"><b>FORMULARIO DE AGENDAS</b></h4>
                         <h6 class="card-subtitle">Agendas para los comités de evaluación y seguimiento</h6>
-
+                        <hr><br>
+                        
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">

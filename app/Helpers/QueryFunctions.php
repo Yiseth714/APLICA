@@ -52,10 +52,13 @@ class QueryFunctions
     {
         return Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
             ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
-            // ->where('motivocitaciones.status_at', 'B')
+            ->where('motivocitaciones.status_at', 'A')
             ->pluck('solicitante_nombre', 'id_motivo_citacion');
     }
-
+    public function getSolicitanteAsignacion($class, $table)
+    {
+        return AsignacionAmbiente::select('solicitante')->distinct()->get();
+    }
 
     public function getValidarDesercionUsuario($idUsuario)
     {
@@ -195,7 +198,7 @@ class QueryFunctions
     // {
     //     return Asistencia::all();  //con esta creo listas que sean de campos intermedios 
     // }
-    
+
     public function getAmbienteAsistencias($class, $table)
     {
         return $class::join('ambientes as a', "$table.id_ambiente", '=', 'a.id_ambiente')
@@ -322,12 +325,12 @@ class QueryFunctions
 
     /*MODULO DE AMBIENTES*/
     /***********************************************************/
-    
+
     public function getInventarios()
     {
         return Inventario::all();
     }
-    
+
     public function getCategoriaInventario($class, $table)
     {
         return $class::join('categorias as c', "$table.id_categoria", '=', 'c.id_categoria')
@@ -339,6 +342,14 @@ class QueryFunctions
     public function getAmbientes()
     {
         return Ambiente::all();
+    }
+
+    public function getAmbientesAsig($class, $table)
+    {
+        return $class::join('ambientes as as', "$table.id_ambiente", '=', 'as.id_ambiente')
+            ->select('as.id_ambiente', 'as.nombre')
+            ->distinct()
+            ->get();
     }
 
     public function getAmbientesLocalizaciones()

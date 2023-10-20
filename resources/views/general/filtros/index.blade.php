@@ -55,6 +55,8 @@
                                 <strong>{{ __('FILTRO DE CATEGORIAS DE AMBIENTE') }}</strong>
                             @elseif($filtro == 'Inventarios')
                                 <strong>{{ __('FILTRO DE INVENTARIOS') }}</strong>
+                            @elseif($filtro == 'Asignacion-ambientes')
+                                <strong>{{ __('FILTRO DE ASIGNACIÓN DE AMBIENTES') }}</strong>
                             @endif
                         </h5>
                         <button type="button" class="fa fa-close float-right mr-2" data-placement="left"
@@ -184,6 +186,16 @@
                             @include('general.filtros.filtro-descripcion_inventario')
                             @include('general.filtros.filtro-categoria_inventario')
                             @include('general.filtros.filtro-ambientes')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Asignacion-ambientes')
+                            @include('general.filtros.filtro-solicitante_ambiente')
+                            @include('general.filtros.filtro-ambiente_asignacion')
+
+                            {{-- @include('general.filtros.filtro-id_numero_placa_inventario')
+                            @include('general.filtros.filtro-descripcion_inventario')
+                            @include('general.filtros.filtro-categoria_inventario')
+                            @include('general.filtros.filtro-ambientes') --}}
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Practicas')
