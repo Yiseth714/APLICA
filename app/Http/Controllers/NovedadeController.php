@@ -99,7 +99,7 @@ class NovedadeController extends Controller
     {
         $titulo = '';
         $novedade = new Novedade();
-        $documento = new Documento(); // Agrega esta línea para crear un objeto de Documento
+        $documento = new Documento();
         $novedade->id_novedad = Sql::getMaxId('novedades', 'id_novedad');
         $novedade->usermod_at = Auth::user()->id_usuario;
         $novedade->updated_at = date('Y-m-d h:i:s'); // Utiliza Carbon para obtener la fecha y hora actual
@@ -116,9 +116,9 @@ class NovedadeController extends Controller
         $asistencia = Asistencia::where('id_ficha_academica', '=', $request->id_ficha_academica)
             ->where('fecha', '=', $request->fechadia)
             ->first();
-
+           
         if ($asistencia !== null) {
-
+            
             $id_asistencia  = $asistencia->id_asistencia;
             $id_documento   = Sql::getMaxId('documentos', 'id_documento');
 
@@ -126,23 +126,7 @@ class NovedadeController extends Controller
 
             if ($request->hasFile('file')) {
                 $urlFile = $request->file('file')->store('uploads/documentos', 'public');
-            }
 
-            $novedade = Novedade::create([
-                'id_novedad' => $request->id_novedad,
-                'id_tipo_novedad' => $request->id_tipo_novedad,
-                'categoria' => $request->categoria,
-                'id_asistencia' => $id_asistencia,
-                'id_usuario' => $request->id_usuario,
-                'justificacion' => $request->justificacion,
-                'created_at' => Auth::user()->id_usuario, // Utiliza Carbon para obtener la fecha y hora actual
-                'usermod_at' => Auth::user()->id_usuario,
-                'status_at' => $request->status_at,
-                'updated_at' => date('Y-m-d h:i:s'), // Utiliza Carbon para obtener la fecha y hora actual
-                // Resto de los campos de Novedad
-            ]);
-
-            if ($urlFile) {
                 Documento::create([
                     'id_documento' => $id_documento,
                     'id_usuario' => $request->id_usuario,
@@ -156,9 +140,24 @@ class NovedadeController extends Controller
                 ]);
             }
 
+            $novedade = Novedade::create([
+                'id_novedad' => $request->id_novedad,
+                'id_tipo_novedad' => $request->id_tipo_novedad,
+                'categoria' => $request->categoria,
+                'id_asistencia' => $id_asistencia,
+                'id_usuario' => $request->id_usuario,
+                'justificacion' => $request->justificacion,
+                'id_documento' => $id_documento,
+                'created_at' => Auth::user()->id_usuario, // Utiliza Carbon para obtener la fecha y hora actual
+                'usermod_at' => Auth::user()->id_usuario,
+                'status_at' => $request->status_at,
+                'updated_at' => date('Y-m-d h:i:s'), // Utiliza Carbon para obtener la fecha y hora actual
+                // Resto de los campos de Novedad
+            ]);
+
             return redirect()->route('novedades.index')->with('success', 'Novedad creada correctamente.');
         } else {
-            return redirect()->route('novedades.create')->with('error', 'FALLO: Novedad requiere asistencia valida.');
+            return redirect()->route('novedades.index')->with('danger', 'FALLO: La novedad a registrar requiere una fehca de asistencia válida.');
         }
     }
 
@@ -189,7 +188,12 @@ class NovedadeController extends Controller
         $titulo = '';
         $novedade = Novedade::where('id_novedad', '=', $id_novedad)->firstOrFail();
         $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
-        $documento = Documento::pluck('url', 'id_documento');
+        $documento = Documento::where('documentos.id_documento', $novedade->id_documento)
+            ->where('documentos.status_at', 'A')
+            ->join('novedades', 'novedades.id_documento', '=', 'documentos.id_documento')
+            ->select('documentos.id_documento', 'documentos.url', 'documentos.nombre')
+            ->get();
+
         return view('novedade.edit', compact('novedade', 'tiponovedade', 'documento'));
     }
 
@@ -208,6 +212,7 @@ class NovedadeController extends Controller
 
         $datosForm = request()->except(['_token', '_method']);
         Novedade::where('id_novedad', '=', $id_novedad)->update($datosForm);
+        
         return redirect()->route('novedades.index')->with('success', 'Novedad actualizada correctamente');
     }
 
