@@ -106,11 +106,10 @@ class DocumentoController extends Controller
         $documento->origen = 'DOC';
         $documento->id_usuario = Auth::user()->id_usuario;
         $documento->usermod_at = Auth::user()->id_usuario;
-        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_usuario');
         $documento->updated_at = date('Y-m-d h:i:s');
         $documento->status_at = 'A';
 
-        return view('documento.create', compact('documento', 'novedadList'));
+        return view('documento.create', compact('documento'));
     }
 
 
@@ -172,12 +171,11 @@ class DocumentoController extends Controller
     public function edit($id_documento)
     {
         $titulo = '';
-        $novedadList = $this->queryFunctions->getNovedades()->pluck('justificacion', 'id_usuario');
         $documento = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
         $usuario_docs   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
-        return view('documento.edit', compact('documento', 'novedadList', 'usuario_docs'));  //con estas dos lineas lo que se está es recuperando la información
+        return view('documento.edit', compact('documento', 'usuario_docs'));  //con estas dos lineas lo que se está es recuperando la información
     }
 
     /**

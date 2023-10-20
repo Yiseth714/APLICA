@@ -65,7 +65,8 @@
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
             <h6 class="card-title">(Carga acá tú documento)</h6>
-            @if ($documento->url)
+            {{ dd($documento->id_documento); }}
+            @if ($documento->id_documento)
                 <div class="mt-4">
                     <strong><span style="font-size: 1.4em;">Archivo actual: </span></strong>
                     <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
@@ -74,7 +75,7 @@
             <div id="fileInputContainer">
                 <input type="file" id="input-file-now" class="dropify file-input" name="file" />
             </div>
-            @if ($documento->url)
+            @if ($documento->id_documento)
                 <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
             @endif
         </div>

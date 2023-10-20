@@ -36,8 +36,8 @@ class Novedade extends Model
 		'id_asistencia' => 'required',
 		'id_usuario' => 'required',
 		'justificacion' => 'required',
-        'file' => 'required',
-		'usermod_at' => 'required',
+        // 'id_documento' => 'required',
+        'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
 
@@ -48,7 +48,7 @@ class Novedade extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_novedad','id_tipo_novedad','categoria','id_asistencia','id_usuario','justificacion','url','usermod_at','status_at'];
+    protected $fillable = ['id_novedad','id_tipo_novedad','categoria','id_asistencia','id_usuario','justificacion','id_documento','usermod_at','status_at'];
 
 
     /**
@@ -62,10 +62,10 @@ class Novedade extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    // public function documentos()
-    // {
-    //     return $this->hasMany('App\Models\Documento', 'id_novedad', 'id_novedad');
-    // }
+    public function documentos()
+    {
+        return $this->hasOne('App\Models\Documento', 'id_documento', 'id_documento');
+    }
     
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
@@ -75,10 +75,6 @@ class Novedade extends Model
         return $this->hasOne('App\Models\Tiponovedade', 'id_tipo_novedad', 'id_tipo_novedad');
     }
     
-    // protected $table = 'novedades';
-    // protected $primaryKey = 'id_novedade';
-
-    //Relación con el modelo Usuario
     public function usuarios()
     {
         return $this->belongsTo(Usuario::class, 'id_usuario', 'id_usuario');

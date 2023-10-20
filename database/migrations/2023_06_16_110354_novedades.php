@@ -22,6 +22,7 @@ return new class extends Migration
             $table->integer('id_asistencia');
             $table->string('id_usuario',20);
             $table->string('justificacion',500);
+            $table->integer('id_documento');
             $table->string('usermod_at',20);
             $table->char('status_at',1);
             $table->timestamps();
