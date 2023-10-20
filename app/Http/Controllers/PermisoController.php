@@ -9,6 +9,7 @@ use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use App\Http\Debug_Structure as st;
 
 /**
  * Class PermisoController
@@ -82,8 +83,8 @@ class PermisoController extends Controller
         $permiso->status_at = 'A';
         $roles = Role::pluck('nombre', 'id_rol');
         $modulos = Sql::getModulos();
-        // $formularios = Sql::getFormularios($id_modulo);
-        return view('permiso.create', compact('permiso', 'roles', 'modulos'));
+        $formularios = Sql::getFormularios();
+        return view('permiso.create', compact('permiso', 'roles', 'modulos', 'formularios'));
     }
 
     /**

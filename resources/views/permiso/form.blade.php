@@ -31,11 +31,38 @@
     <div class="col-md-6">
         <div class="form-group">
             <label>Módulo del Sistema</label>
-            {{ Form::text('id_modulo',$permiso->id_modulo, ['class' => 'form-control' . ($errors->has('id_modulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {{ Form::select('id_modulo', $modulos, $permiso->id_modulo, ['class' => 'form-control' . ($errors->has('id_modulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_modulo', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     
+
+    <div style="overflow-x:auto;">
+        <table style="width:100%;">
+            <tr>
+            <h4 class="card-title"><b>FORMULAROS</b></h4>
+            <h6 class="card-subtitle">Selecione </h6>
+            </tr>
+        </table>
+        <hr>
+    </div>
+
+    <div class="row">
+        @foreach ($formularios as $data)
+            @php
+                $chk = 'md_checkbox_' . $data->id_formulario;
+            @endphp
+            <div class="col-md-3">
+                <div class="form-group">
+                    <input type="checkbox" id="{{ $chk }}" class="chk-col-light-blue" Onclick="" /><label
+                        for="{{ $chk }}">{{ $data->nombre }}</label>
+                </div>
+            </div>
+        @endforeach
+    </div>
+
+
+
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
