@@ -55,7 +55,7 @@ class AsignacionAmbiente extends Model
     {
         return $this->hasOne('App\Models\Ambiente', 'id_ambiente', 'id_ambiente');
     }
-    
+  
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
@@ -75,6 +75,10 @@ class AsignacionAmbiente extends Model
     {
         return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
     }
-    
 
+    public function solicitanteUsuario()
+    {
+        return $this->belongsTo(Usuario::class, 'solicitante', 'id_usuario');
+    }
+    
 }

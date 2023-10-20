@@ -30,41 +30,42 @@
 
                         <h4 class="card-title"><b>FORMULARIO DE SOLICITUD DE COMITÉS</b></h4>
                         <h6 class="card-subtitle">Información de la solicitud del comité</h6>
+                        <hr><br>
 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Id</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Id</label>
                                     {{ Form::text('id_motivo_citacion', $motivocitacione->id_motivo_citacion, ['class' => 'form-control' . ($errors->has('id_motivo_citacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>¿Es Falta?</label>
+                                    <label style="font-weight: bold; color: #979b9b;">¿Es Falta?</label>
                                     {{ Form::text('es_falta', $motivocitacione->es_falta === 'S' ? 'Si lo es' : 'No, es un reconocimeito', ['class' => 'form-control' . ($errors->has('es_falta') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="control-label">Instructor Solicitante</label>
+                                    <label class="control-label" style="font-weight: bold; color: #979b9b;">Instructor Solicitante</label>
                                     {{ Form::text('solicitante', $motivocitacione->solicitante . ' - ' . $motivocitacione->solicitanteUsuario->nombre . ' ' . $motivocitacione->solicitanteUsuario->apellido, ['class' => 'form-control' . ($errors->has('solicitante') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Prioridad</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Prioridad</label>
                                     {{ Form::text('prioridad', $motivocitacione->prioridad === 'A' ? 'Alta' : 'Baja', ['class' => 'form-control' . ($errors->has('prioridad') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Aprendiz Vinculado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Aprendiz Vinculado</label>
                                     {{ Form::text('id_usuario', $motivocitacione->id_usuario . ' - ' . $motivocitacione->usuarios->nombre . ' ' . $motivocitacione->usuarios->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), $errors->has('id_usuario') ? ' is-invalid' : '', 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group row">
-                                    <label class="control-label text-left col-md-3">Justificación</label>
+                                    <label class="control-label text-left col-md-3" style="font-weight: bold; color: #979b9b;">Justificación</label>
                                     <div class="col-md-12">
                                         {{ Form::textarea('justificacion', $motivocitacione->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled', 'style' => 'width:100%; height:100px;']) }}
                                     </div>
@@ -116,25 +117,25 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Creado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Creado</label>
                                     {{ Form::text('created_at', $motivocitacione->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Actualizado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
                                     {{ Form::text('updated_at', $motivocitacione->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Modificado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Modificado</label>
                                     {{ Form::text('usermod_at', $motivocitacione->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Estado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Estado</label>
                                     {{ Form::text('status_at', $motivocitacione->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>

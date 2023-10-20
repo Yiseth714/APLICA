@@ -7,25 +7,25 @@
 
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Registro de documentos adjuntos vinculados a un usuario</h6>
-<hr>
+<hr><br>
 
 <div class="row">
     <div class="col-md-3">
         <div class="form-group">
-            <label>Id Documento</label>
+            <label style="font-weight: bold; color: #979b9b;">Id Documento</label>
             {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_documento') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-3">
         <div class="form-group">
-            <label>Módulo Origen</label>
+            <label style="font-weight: bold; color: #979b9b;">Módulo Origen</label>
             {{ Form::text('origen', $documento->origen, ['class' => 'form-control' . ($errors->has('origen') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
             {!! $errors->first('origen', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Id de usuario y nombre completo</label>
+            <label style="font-weight: bold; color: #979b9b;">Id de usuario y nombre completo</label>
             <select id="id_usuario_select2" class="form-control" name="id_usuario"
                 data-default="{{ $documento->id_usuario }}" style="width: 100%"></select>
             {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -33,14 +33,14 @@
     </div>
     <div class="col-md-12">
         <div class="form-group">
-            <label>Nombre del Documento</label>
+            <label style="font-weight: bold; color: #979b9b;">Nombre del Documento</label>
             {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-12">
         <div class="form-group">
-            <label>Url Documento</label>
+            <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
             <h6 class="card-title">(Carga acá tú documento)</h6>
             @if ($documento->url)
                 <div class="mt-4">
@@ -64,25 +64,25 @@
 
     <div class="col-md-6">
         <div class="form-group">
-            <label>Creado</label>
+            <label style="font-weight: bold; color: #979b9b;">Creado</label>
             {{ Form::text('created_at', $documento->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Actualizado</label>
+            <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
             {{ Form::text('updated_at', $documento->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Modificado</label>
+            <label style="font-weight: bold; color: #979b9b;">Modificado</label>
             {{ Form::text('usermod_at', $documento->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Estado</label>
+            <label style="font-weight: bold; color: #979b9b;">Estado</label>
             {{ Form::text('status_at', $documento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
@@ -102,7 +102,7 @@
         });
     </script>
 
-<script>
+    <script>
         $(document).ready(function() {
             // Initialize Select2
             $('#id_usuario_select2').select2({
