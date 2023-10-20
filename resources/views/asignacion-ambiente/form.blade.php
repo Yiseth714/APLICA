@@ -93,7 +93,7 @@
         </div>
     @endif
 
-    @if (count($inventarios) != 0)
+@if (count($inventarios) != 0)
         <div>
             <h4></h4>
         </div>
@@ -102,14 +102,23 @@
             <h4 class="m-b-0 text-white">INVENTARIO DEL AMBIENTE DETALLADO</h4>
         </div>
         <hr>
-        <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
-            <table id="example2" class="display nowrap table-hover table table-striped table-sm" cellspacing="0"
-                width="95%">
-                <thead>
-                    <tr class="header-row">
-                        <th style="text-align:center;"><b>Número de placa</b></th>
-                        <th><b>Nombre</b></th>
-                        <th style="text-align:center;"><b>Acciones</b></th>
+    <div class="table-responsive" style="max-height: 300px; overflow-y: auto;">
+        <table id="example2" class="display nowrap table-hover table table-striped table-sm" cellspacing="0" width="95%">
+            <thead>
+                <tr class="header-row">
+                    <th style="text-align:center;"><b>Número de placa</b></th>
+                    <th><b>Nombre</b></th>
+                    <th style="text-align:center;"><b>Acciones</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($inventarios as $inventario)
+                    <tr>
+                        <td style="text-align:center;">{{ $inventario->id_numero_placa }}</td>
+                        <td>{{ $inventario->nombre }}</td>
+                        <td>
+                        <a href="{{ route('detalle_asignacion_ambientes.create', ['id_asignacion_ambiente' => $asignacion_ambientes->id_asignacion_ambiente, 'id_numero_placa'=>$inventario->id_numero_placa]) }}" class="btn btn-primary">Novedad</a>
+                        </td>
                     </tr>
                 </thead>
                 <tbody>

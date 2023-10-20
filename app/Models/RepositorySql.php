@@ -16,15 +16,22 @@ class RepositorySql extends Model
 
     static function getModulos()
     {
-        return $respose = DB::table('modulos')->select('id_modulo', 'nombre')->get();
+        $modulos = [];
+        $respose = DB::table('modulos')->select('id_modulo', 'nombre')->get();
+        foreach ($respose as $key => $value) {
+            $modulos[$value->id_modulo] = $value->nombre;
+        }
+        return $modulos;
     }
 
-    static function getFormularios($id_modulo)
+    static function getFormularios()
     {
-        return $respose = DB::table('formularios')
-            ->where('formularios.id_modulo', $id_modulo)
-            ->select('id_formulario', 'nombre')
-            ->get();
+        $formularios = [];
+        $respose = DB::table('formularios')->select('id_formulario', 'nombre')->get();
+        foreach ($respose as $key => $value) {
+            $formularios[$value->id_formulario] = $value->nombre;
+        }
+        return $respose;
     }
     
     static function getNoteIdUser($id_asistencia, $id_usuario)
