@@ -103,7 +103,7 @@ class AsistenciaController extends Controller
         $asistencia->updated_at = date('Y-m-d h:i:s');
         $asistencia->status_at = 'A';
         $data_group = [];
-
+        
         $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
             ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
@@ -153,7 +153,7 @@ class AsistenciaController extends Controller
         $id_asistencia = $data['id_asistencia'];
         $fecha_hora = date('Y-m-d h:i:s');
         $id_usuario = $data['id_cedula'];
-        $id_ambiente = $data['id_ambiente'];
+        $id_ambiente = '1';
         $participo = '0';
         $retardo = '0';
         $excusa = '0';
@@ -308,6 +308,7 @@ class AsistenciaController extends Controller
             ->pluck('nombre_completo', 'id_usuario');
 
         $fichasacademicasList = FichaAcademica::all();
+        
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
 
         return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichasacademicasList', 'ambientes'));
