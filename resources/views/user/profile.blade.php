@@ -42,10 +42,10 @@
                         <h6>{{ Auth::user()->usuario->role->nombre }}</h6>
                         <div class="row text-center justify-content-md-center">
                             <div class="col-4"><a href="javascript:void(0)" class="link"><i class="icon-people"></i>
-                                    <font class="font-medium">254</font>
+                                    <font class="font-medium">0</font>
                                 </a></div>
                             <div class="col-4"><a href="javascript:void(0)" class="link"><i class="icon-picture"></i>
-                                    <font class="font-medium">54</font>
+                                    <font class="font-medium">0</font>
                                 </a></div>
                         </div>
                     </center>
