@@ -82,9 +82,9 @@
                                         </td>
                                         <td>{{ $detallePractica->usuario->nombre }}
                                             {{ $detallePractica->usuario->apellido }}&nbsp;&nbsp;</td>
-                                            <td>
-                                            {{ $detallePractica->id_usuario_instructor }} 
-                                            </td>
+                                        <td>
+                                            {{ $detallePractica->id_usuario_instructor }}
+                                        </td>
                                         <td>{{ $detallePractica->fecha_concertacion }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->fecha_primer_visita }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->fecha_visita_final }}&nbsp;&nbsp;</td>
@@ -115,7 +115,6 @@
                                                 </a>
                                             </div>
                                         </td>
-                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>
@@ -123,7 +122,6 @@
                     </div>
                 </div>
             </div>
-
         </div>
     </div>
 @endsection
