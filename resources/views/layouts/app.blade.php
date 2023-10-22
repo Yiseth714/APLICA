@@ -7,12 +7,12 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <!-- Tell the browser to be responsive to screen width -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="SENNOVA - Aplica Pro">
+    <meta name="description" content="SENNOVA - Aplica">
     <meta name="author" content="Centro de Automatización Industrial">
     <meta name="csrf-token" content="{{ csrf_token() }}" />
-    
-    <title>SENNOVA - Aplica Pro</title>
-    
+
+    <title>SENNOVA - Aplica</title>
+
     <!-- Favicon icon -->
     <link rel="icon" type="image/png" sizes="16x16" href="{{ asset('assets/images/favicon.png') }}">
     <!-- Bootstrap Core CSS -->
@@ -27,7 +27,8 @@
     <link href="{{ asset('assets/plugins/toast-master/css/jquery.toast.css') }}" rel="stylesheet">
     <!-- chartist CSS -->
     <link href="{{ asset('assets/plugins/chartist-js/dist/chartist.min.css') }}" rel="stylesheet">
-    <link href="{{ asset('assets/plugins/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/plugins/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.css') }}"
+        rel="stylesheet">
     <link href="{{ asset('assets/plugins/dropify/dist/css/dropify.min.css') }}" rel="stylesheet">
     <!-- Custom CSS -->
     <link href="{{ asset('resources/css/style.css') }}" rel="stylesheet">
@@ -37,7 +38,7 @@
     <link href="{{ asset('resources/lib/select2/css/select2.css') }}" rel="stylesheet">
     <!-- Dashboard 1 Page CSS -->
     <link href="{{ asset('resources/css/pages/dashboard4.css') }}" rel="stylesheet">
-    
+
     <!-- Scripts -->
     <script src="{{ asset('resources/lib/jQuery/jQuery-2.1.4.min.js') }}"></script>
     <script type="text/javascript">
@@ -57,7 +58,7 @@
     <div class="preloader">
         <div class="loader">
             <div class="loader__figure"></div>
-            <p class="loader__label">Aplica Pro</p>
+            <p class="loader__label">SENNOVA - Aplica</p>
         </div>
     </div>
 
@@ -87,7 +88,8 @@
                         <!--End Logo icon -->
                         <!-- Logo text --><span>
                             <!-- dark Logo text -->
-                            <img src="{{ asset('assets/images/logo-text.png') }}" alt="homepage" class="dark-logo" />
+                            <img src="{{ asset('assets/images/logo-text-home.png') }}" alt="homepage"
+                                class="dark-logo" />
                             <!-- Light Logo text -->
                             <img src="{{ asset('assets/images/logo-light-text.png') }}" class="light-logo"
                                 alt="homepage" />
@@ -160,7 +162,8 @@
                                 <li><a href="{{ route('users.profile') }}">Mi Perfil </a></li>
                                 <li><a href="{{ route('user.show', ['user' => Auth::user()]) }}">Mi Cuenta</a></li>
                                 <li><a href="{{ route('users.status') }}">Mis Estados</a></li>
-                                <li><a href="{{ route('users.viewer', ['user' => Auth::user()]) }}">Observador</a></li>
+                                <li><a href="{{ route('users.viewer', ['user' => Auth::user()]) }}">Observador</a>
+                                </li>
                                 <li><a href="{{ route('deserciones.index') }}">Ruta de Deserción</a></li>
                                 <li><a href="{{ route('logout') }}"
                                         onclick="event.preventDefault(); document.getElementById('logout-form').submit();"></i>Salir</a>
@@ -189,9 +192,6 @@
                                 <li><a class="nav-link"
                                         href="{{ route('permisos.index') }}">{{ __('Permisos') }}</a>
                                 </li>
-                                <li><a class="nav-link"
-                                        href="{{ route('rolpermisos.index') }}">{{ __('Configurar Permiso') }}</a>
-                                </li>
                             </ul>
                         </li>
                         <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
@@ -203,18 +203,19 @@
 
                                 <li><a href="{{ route('programas.index') }}">{{ __('Programas') }}</a></li>
 
-                                <li><a href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a></li>
+                                <li><a href="{{ route('fichaacademicas.index') }}">{{ __('Fichas Academicas') }}</a>
+                                </li>
 
                                 <li><a href="{{ route('grupos.index') }}">{{ __('Grupos') }}</a></li>
 
                                 <li><a href="{{ route('asistencias.index') }}">{{ __('Asistencias') }}</a></li>
 
                                 <li><a href="{{ route('novedades.index') }}">Novedades</a></li>
-                                
+
                                 <li><a href="{{ route('tiponovedades.index') }}">Tipo Novedad</a></li>
-                                
+
                                 <li><a href="{{ route('documentos.index') }}">Documentos</a></li>
-                            
+
                             </ul>
                         </li>
                         <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
@@ -223,51 +224,62 @@
                                 <li><a href="{{ route('motivocitaciones.index') }}">{{ __('Solicitud') }}</a></li>
                                 <li><a href="{{ route('agendas.index') }}">{{ __('Agenda') }}</a></li>
                                 <li><a href="{{ route('comites.index') }}">{{ __('Comite') }}</a></li>
-                                <li><a class="nav-link" href="#">Seguimiento</a></li>
                                 <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>
                             </ul>
                         </li>
                         <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento Prac.</span></a>
+                                    class="mdi mdi-book-open-page-variant"></i><span class="hide-menu">Seguimiento
+                                    Prac.</span></a>
                             <ul aria-expanded="false" class="collapse">
-                                <li><a href="{{ route('practicas.index') }}">{{ __('Practicas') }} y Gestores</a></li>
+                                <li><a href="{{ route('practicas.index') }}">{{ __('Practicas') }} y Gestores</a>
+                                </li>
                                 <li><a href="{{ route('visitas.index') }}">{{ __('Visitas') }}</a></li>
                                 <li><a href="{{ route('documentos.index') }}">{{ __('Documentos') }}</a></li>
+                            </ul>
+                        </li>
+                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
+                                    class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a>
+                            <ul aria-expanded="false" class="collapse">
+                                <li><a href="{{ route('ambientes.index') }}">{{ __('Ambientes') }}</a></li>
+                                <li><a href="{{ route('categorias.index') }}">{{ __('Categorias') }}</a></li>
+                                <li><a href="{{ route('inventarios.index') }}">{{ __('Inventarios') }}</a></li>
+                                <li><a href="{{ route('asignacion_ambientes.index') }}">{{ __('Asignaciones') }}</a>
+                                </li>
+                                <li><a
+                                        href="{{ route('detalle_asignacion_ambientes.index') }}">{{ __('Novedades') }}</a>
+                                </li>
+                                <li><a href="{{ route('tipo_nov_ambientes.index') }}">{{ __('Tipo de Novedad') }}</a>
+                                </li>
                             </ul>
                         </li>
                         <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                     class="mdi mdi-weather-night"></i><span class="hide-menu">Horas
                                     Nocturnas</span></a></li>
                         <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-theater"></i><span class="hide-menu">Ambientes</span></a>
-                            <ul aria-expanded="false" class="collapse">
-                                    <li><a href="{{ route('ambientes.index') }}">{{ __('Ambientes') }}</a></li>
-                                    <li><a href="{{ route('categorias.index') }}">{{ __('Categorias') }}</a></li>
-                                    <li><a href="{{ route('inventarios.index') }}">{{ __('Inventarios') }}</a></li>
-                                    <li><a href="{{ route('asignacion_ambientes.index') }}">{{ __('Asignaciones') }}</a></li>
-                                    <li><a href="{{ route('detalle_asignacion_ambientes.index') }}">{{ __('Novedades') }}</a></li>
-                                    <li><a href="{{ route('tipo_nov_ambientes.index') }}">{{ __('Tipo de Novedad') }}</a></li>
-                            </ul>
-                        </li>
-                        <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                     class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
                         <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                     class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
                             <ul aria-expanded="false" class="collapse">
                                 <li><a class="nav-link" href="#">{{ __('Manual de Usuario') }}</a></li>
-                                
+
                                 <li><a class="nav-link" href="#">{{ __('Manual Técnico') }}</a>
                                     <ul aria-expanded="false" class="collapse">
-                                        <li><a class="nav-link" href="{{ route('documentos.visorpdf', 'SGPS_Definicion.pdf') }}">{{ __('Definiciones UML') }}</a></li>
-                                        <li><a class="nav-link" href="{{ route('documentos.visorpdf', 'SGPS_Analisis.pdf') }}">{{ __('Análisis') }}</a></li>
-                                        <li><a class="nav-link" href="{{ route('documentos.visorpdf', 'SGPS_Disenio.pdf') }}">{{ __('Diseño') }}</a></li>
+                                        <li><a class="nav-link"
+                                                href="{{ route('documentos.visorpdf', 'SGPS_Definicion.pdf') }}">{{ __('Definiciones UML') }}</a>
+                                        </li>
+                                        <li><a class="nav-link"
+                                                href="{{ route('documentos.visorpdf', 'SGPS_Analisis.pdf') }}">{{ __('Análisis') }}</a>
+                                        </li>
+                                        <li><a class="nav-link"
+                                                href="{{ route('documentos.visorpdf', 'SGPS_Disenio.pdf') }}">{{ __('Diseño') }}</a>
+                                        </li>
                                     </ul>
                                 </li>
                                 <li><a class="nav-link" href="#">{{ __('Acerca de') }}</a></li>
-                            <ul>
+                                <ul>
                         </li>
                     </ul>
-                </nav> 
+                </nav>
                 <!-- End Sidebar navigation -->
             </div>
             <!-- End Sidebar scroll-->
@@ -309,8 +321,8 @@
                         <img src="{{ asset('assets/images/logo-footer.png') }}" class="dark-logo" />
                     </div>
                     <strong><br>
-                        <span style="font-size: 15px;">© 2023 Aplica Pro by
-                        Centro de Automatización Industrial Sena Regional Caldas</span></strong>
+                        <span style="font-size: 15px;">© 2023 Aplica by
+                            Centro de Automatización Industrial Sena Regional Caldas</span></strong>
                 </footer>
                 <!-- ============================================================== -->
                 <!-- End footer -->
@@ -349,6 +361,10 @@
         <script src="{{ asset('assets/plugins/toast-master/js/jquery.toast.js') }}"></script>
         <script src="{{ asset('resources/js/toastr.js') }}"></script>
         
+        {{-- LÍNEA PARA VALIDAR LA HORA --}}
+        <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.3/jquery.validate.min.js"></script>
+
+
         <!-- ============================================================== -->
         <!-- This page plugins -->
         <!-- ============================================================== -->
@@ -356,10 +372,11 @@
         <script src="{{ asset('assets/plugins/sparkline/jquery.sparkline.min.js') }}"></script>
         <!--morris JavaScript -->
         <script src="{{ asset('assets/plugins/chartist-js/dist/chartist.min.js') }}"></script>
-        <script src="{{ asset('assets/plugins/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.min.js') }}">
+        </script>
         <!-- Chart JS -->
         <script src="{{ asset('resources/js/dashboard4.js') }}"></script>
-        
+
         <!-- ============================================================== -->
         <!-- Style switcher -->
         <!-- ============================================================== -->
@@ -378,7 +395,7 @@
         <script src="https://cdn.rawgit.com/bpampuch/pdfmake/0.1.18/build/vfs_fonts.js"></script>
         <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.html5.min.js"></script>
         <script src="https://cdn.datatables.net/buttons/1.2.2/js/buttons.print.min.js"></script>
-         <!-- Calendar JavaScript -->
+        <!-- Calendar JavaScript -->
         <script src="{{ asset('assets/plugins/calendar/jquery-ui.min.js') }}"></script>
         <script src="{{ asset('assets/plugins/moment/moment.js') }}"></script>
         <script src="{{ asset('assets/plugins/calendar/dist/fullcalendar.min.js') }}"></script>
@@ -503,7 +520,6 @@
                 }
             });
         </script>
-
 </body>
 
 </html>

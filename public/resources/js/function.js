@@ -15,6 +15,7 @@ $(document).ready(function () {
         updateNote(id_usuario_active);
     });
 });
+
 var absolute_route = "";
 function validarCheck(id_cedula, id_check) {
     var status_chec = $(`#md_checkbox_${id_check}_${id_cedula}`).prop(
@@ -31,6 +32,7 @@ function validarCheck(id_cedula, id_check) {
             $(`#md_checkbox_e_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_n_${id_cedula}`).prop("disabled", enable);
             $(`#md_checkbox_f_${id_cedula}`).prop("disabled", enable);
+            console.log("Cedula" + id_cedula);
             updateAsistence(id_cedula, id_check, enable);
             break;
         case "r":

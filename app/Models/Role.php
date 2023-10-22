@@ -45,9 +45,9 @@ class Role extends Model
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function rolpermisos()
+    public function permisos()
     {
-        return $this->hasMany('App\Models\Rolpermiso', 'id_rol', 'id_rol');
+        return $this->hasMany('App\Models\Permisos', 'id_rol', 'id_rol');
     }
 
     /**
@@ -57,10 +57,4 @@ class Role extends Model
     {
         return $this->hasMany('App\Models\Usuario', 'id_rol', 'id_rol');
     }
-
-    public function permisos()
-    {
-        return $this->belongsToMany(Permiso::class, 'rolpermisos', 'id_rol', 'id_permiso');
-    }
-
 }

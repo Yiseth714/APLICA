@@ -15,7 +15,6 @@ use App\Models\Inventario;
 use App\Models\AsignacionAmbiente;
 use App\Models\TipoNovAmbiente;
 
-
 /**
  * Class DetalleAsignacioneController
  * @package App\Http\Controllers
@@ -48,7 +47,7 @@ class DetalleAsignacioneController extends Controller
         $verificacion         = isset($_GET['verificacion']) ? $_GET['verificacion'] : '';
         $id_tipo_novedad     = isset($_GET['id_tipo_novedad']) ? $_GET['id_tipo_novedad'] : '';
         $novedad      = isset($_GET['novedad']) ? $_GET['novedad'] : '';
-        $solucionado      = isset($_GET['solucionado']) ? $_GET['solucionado'] : '';
+        $solucion      = isset($_GET['solucion']) ? $_GET['solucion'] : '';
         $tipo_nov_ambientes = TipoNovAmbiente::select('nombre')->where('id_tipo_novedad', $id_tipo_novedad)->get();
 
         $detalle_asignaciones = $class::when($usermod_at, function ($query) use ($usermod_at) {
@@ -73,11 +72,11 @@ class DetalleAsignacioneController extends Controller
                 return $query->orWhere('id_tipo_novedad', $id_tipo_novedad);
             })
             ->when($novedad, function ($query) use ($novedad) {
-                return $query->orWhere('novedad', $novedad);
+                return $query->orWhere('novedad', 'LIKE', '%'. $novedad .'%');
             })
 
-            ->when($solucionado, function ($query) use ($solucionado) {
-                return $query->orWhere('solucionado', $solucionado);
+            ->when($solucion, function ($query) use ($solucion) {
+                return $query->orWhere('solucion', 'LIKE', '%'. $solucion . '%');
             })
 
             ->where('status_at', 'A')
@@ -92,21 +91,28 @@ class DetalleAsignacioneController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
 {
     $titulo = '';
+    $id_asignacion_ambiente = isset($request->id_asignacion_ambiente) ? $request->id_asignacion_ambiente : '';
+    $id_numero_placa = isset($request->id_numero_placa) ? $request->id_numero_placa : '';
+
     $detalle_asignaciones = new DetalleAsignacione();
     $detalle_asignaciones->id_detalle_asignacion = Sql::getMaxId('detalle_asignaciones', 'id_detalle_asignacion'); 
     $detalle_asignaciones->usermod_at = Auth::user()->id_usuario;
     $detalle_asignaciones->updated_at = date('Y-m-d h:i:s');
     $detalle_asignaciones->status_at = 'A';
+    
+    $detalle_asignaciones->id_asignacion_ambiente = $id_asignacion_ambiente;
+    $detalle_asignaciones->id_numero_placa = $id_numero_placa;
+
     $asignacion_ambientes = AsignacionAmbiente::selectRaw("CONCAT(id_asignacion_ambiente, ' - ', solicitante) AS id_usuario, id_asignacion_ambiente")
         ->pluck('id_usuario', 'id_asignacion_ambiente');
     $inventarios = Inventario::selectRaw("CONCAT(id_numero_placa, ' - ', nombre) AS elemento, id_numero_placa")
         ->pluck('elemento', 'id_numero_placa');
     $tipo_nov_ambientes = TipoNovAmbiente::pluck('nombre', 'id_tipo_novedad');
 
-    return view('detalle-asignacione.create', compact('detalle_asignaciones', 'asignacion_ambientes', 'inventarios', 'tipo_nov_ambientes'));
+    return view('detalle-asignacione.create', compact('detalle_asignaciones', 'asignacion_ambientes', 'inventarios', 'tipo_nov_ambientes', 'id_asignacion_ambiente'));
 }
 
     /**

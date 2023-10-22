@@ -18,6 +18,9 @@
             {{ $status_at == 'Ambientes' ? 'Estado del ambiente' : '' }}
             {{ $status_at == 'Practicas' ? 'Estado de la practica' : '' }}
             {{ $status_at == 'Solicitudes' ? 'Estado de la solicitud de comité' : '' }}
+            {{ $status_at == 'Categorias' ? 'Estado de las categorías' : '' }}
+            {{ $status_at == 'Inventarios' ? 'Estado del inventario' : '' }}
+            {{ $status_at == 'Asignacion-ambientes' ? 'Estado de la asignación del ambiente' : '' }}
         </strong></label>
     <select class="form-control" id="filtro-status_at" name="status_at">
         <option value="">Seleccione un estado</option>

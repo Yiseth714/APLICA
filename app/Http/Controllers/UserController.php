@@ -50,11 +50,20 @@ class UserController extends Controller
     public function viewer()
     {
         $active_user = Auth::user()->id_usuario;
-        $data_note = Sql::getObservaciones($active_user);
+        $pefil_user = Sql::getPerfil($active_user);
+
+        foreach ($pefil_user as $perfil) {
+            if ($perfil->nombre === 'Coordinador'){
+                $data_note = Sql::getObservacionesAll();
+            }else{
+                $data_note = Sql::getObservaciones($active_user);
+            }
+        }
+        
         $date = new Collection;
         $date->start = Carbon::now();
         $date->end = Carbon::now();
-        // st::rlog($date);
+        //st::rlog($$date->end);
         return view('user.viewer', compact('data_note', 'date'));
     }
 

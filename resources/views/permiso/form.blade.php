@@ -7,31 +7,61 @@
 </div>
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Permisos de acceso y gestión de datos</h6>
-<hr>
+<hr><br>
 
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            <label>Registro</label>
+            <label style="font-weight: bold; color: #979b9b;">Registro</label>
             {{ Form::text('id_permiso', $permiso->id_permiso, ['class' => 'form-control' . ($errors->has('id_permiso') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Nombre</label>
-            {{ Form::text('nombre', $permiso->nombre, ['class' => 'form-control' . ($errors->has('nombre') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('nombre', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            <label></label>
         </div>
     </div>
-    <div class="col-md-12">
-        <div class="form-group row">
-            <label>Descripción</label>
-            <div class="col-md-12">
-                {{ Form::textarea('descripcion', $permiso->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
-                {!! $errors->first('descripcion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Perfil / Rol</label>
+            {{ Form::select('id_rol', $roles ,$permiso->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Módulo del Sistema</label>
+            {{ Form::select('id_modulo', $modulos, $permiso->id_modulo, ['class' => 'form-control' . ($errors->has('id_modulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_modulo', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    
+
+    <div style="overflow-x:auto;">
+        <table style="width:100%;">
+            <tr>
+            <h4 class="card-title"><b>FORMULAROS</b></h4>
+            <h6 class="card-subtitle">Selecione </h6>
+            </tr>
+        </table>
+        <hr>
+    </div>
+
+    <div class="row">
+        @foreach ($formularios as $data)
+            @php
+                $chk = 'md_checkbox_' . $data->id_formulario;
+            @endphp
+            <div class="col-md-3">
+                <div class="form-group">
+                    <input type="checkbox" id="{{ $chk }}" class="chk-col-light-blue" Onclick="" /><label
+                        for="{{ $chk }}">{{ $data->nombre }}</label>
+                </div>
             </div>
-        </div>
+        @endforeach
     </div>
+
+
 
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
@@ -40,25 +70,25 @@
 
     <div class="col-md-6">
         <div class="form-group">
-            <label>Creado</label>
+            <label style="font-weight: bold; color: #979b9b;">Creado</label>
             {{ Form::text('created_at', $permiso->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Actualizado</label>
+            <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
             {{ Form::text('updated_at', $permiso->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Modificado</label>
+            <label style="font-weight: bold; color: #979b9b;">Modificado</label>
             {{ Form::text('usermod_at', $permiso->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Estado</label>
+            <label style="font-weight: bold; color: #979b9b;">Estado</label>
             {{ Form::text('status_at', $permiso->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>

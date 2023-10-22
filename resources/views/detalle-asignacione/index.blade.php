@@ -55,12 +55,12 @@
                             <thead>
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
-                                    <th><b>Id de asignacion</b></th>
-                                    <th><b>Numero de placa</b></th>
-                                    <th><b>verificacion</b></th>
+                                    <th><b>Id de Asignación</b></th>
+                                    <th><b>Numero de Placa</b></th>
+                                    <th><b>Verificación</b></th>
                                     <th><b>Tipo de Novedad</b></th>
                                     <th><b>Novedad</b></th>
-                                    <th><b>Solucionado</b></th>
+                                    <th><b>Solución Aplicada</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
@@ -73,7 +73,7 @@
                                         <td>{{ $detalle_asignacion->verificacion }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $detalle_asignacion->id_tipo_novedad }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $detalle_asignacion->novedad }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $detalle_asignacion->solucionado }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $detalle_asignacion->solucion }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a

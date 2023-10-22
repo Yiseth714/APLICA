@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @php
-    $filtro = 'Asignacion_ambientes';
+    $filtro = 'Asignacion-ambientes';
 @endphp
 
 @php
-    $status_at = 'Asignacion_ambientes';
+    $status_at = 'Asignacion-ambientes';
 @endphp
 
 @section('content')
@@ -54,11 +54,12 @@
                             <thead>
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
+                                    <th><b>Solicitante</b></th>
+                                    <th><b>Ambiente</b></th>
                                     <th><b>Fecha</b></th>
                                     <th><b>Hora de ingreso</b></th>
                                     <th><b>Hora de salida</b></th>
-                                    <th><b>Solicitante</b></th>
-                                    <th><b>Ambiente</b></th>
+                                    <th><b>Inventario Aceptado</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
@@ -66,11 +67,12 @@
                                 @foreach ($asignacion_ambientes as $asignacion_ambiente)
                                     <tr>
                                         <td style="text-align:center;">{{ $asignacion_ambiente->id_asignacion_ambiente }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->solicitante }} - {{ $asignacion_ambiente->solicitanteUsuario->nombre }} {{ $asignacion_ambiente->solicitanteUsuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->ambiente->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->fecha }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->horaI }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asignacion_ambiente->horaS }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asignacion_ambiente->solicitante }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asignacion_ambiente->ambiente->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asignacion_ambiente->aceptado === 'S' ? 'Si, acepto a conformidad' : 'No acepto' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a

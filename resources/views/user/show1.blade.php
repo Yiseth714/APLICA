@@ -28,29 +28,30 @@
 
                         <h4 class="card-title"><b>CUENTA DE ACCESO AL SISTEMA</b></h4>
                         <h6 class="card-subtitle">Datos de tu cuenta de acceso</h6>
+                        <hr><br>
 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Id Cuenta</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Id Cuenta</label>
                                     {{ Form::text('id', $user->id, ['class' => 'form-control' . ($errors->has('id') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Documento de identidad</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Documento de identidad</label>
                                     {{ Form::text('id_usuario', $user->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Usuario</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Usuario</label>
                                     {{ Form::text('name', $user->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), $errors->has('name') ? ' is-invalid' : '', 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Cuenta (correo electrónico)</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Cuenta (correo electrónico)</label>
                                     {{ Form::text('email', $user->email, ['class' => 'form-control' . ($errors->has('email') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
@@ -64,13 +65,13 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Creado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Creado</label>
                                     {{ Form::text('created_at', $user->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Actualizado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
                                     {{ Form::text('updated_at', $user->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
@@ -78,13 +79,13 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Modificado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Modificado</label>
                                     {{ Form::text('usermod_at', $user->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Estado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Estado</label>
                                     {{ Form::text('status_at', $user->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>

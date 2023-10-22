@@ -30,35 +30,36 @@
 
                         <h4 class="card-title"><b>FORMULARIO DE DOCUMENTO</b></h4>
                         <h6 class="card-subtitle">Registro de documentos adjuntos vinculados a un usuario</h6>
+                        <hr><br>
 
                         <div class="row">
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Id Documento</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Id Documento</label>
                                     {{ Form::text('id_documento', $documento->id_documento, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-3">
                                 <div class="form-group">
-                                    <label>Módulo Origen</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Módulo Origen</label>
                                     {{ Form::text('origen', $documento->origen, ['class' => 'form-control' . ($errors->has('origen') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Usuario</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Usuario</label>
                                     {{ Form::text('id_usuario', $documento->usuario->id_usuario . '  ' . $documento->usuario->nombre . ' ' . $documento->usuario->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label>Nombre de documento</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Nombre de documento</label>
                                     {{ Form::text('nombre', $documento->nombre, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label>Documento</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Documento</label>
                                     <div class="d-flex align-items-center">
                                         <a href="{{ asset('storage/' . $documento->url) }}" target="_blank" class="mr-2">
                                             <i class="fa fa-folder-open"></i>
@@ -70,7 +71,7 @@
                                     </div>
                                 </div>
                             </div>
-                        
+
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                             </div>
@@ -78,25 +79,25 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Creado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Creado</label>
                                     {{ Form::text('created_at', $documento->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Actualizado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
                                     {{ Form::text('updated_at', $documento->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Modificado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Modificado</label>
                                     {{ Form::text('usermod_at', $documento->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Estado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Estado</label>
                                     {{ Form::text('status_at', $documento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>

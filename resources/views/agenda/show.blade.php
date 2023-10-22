@@ -31,29 +31,30 @@
 
                         <h4 class="card-title"><b>FORMULARIO DE AGENDAS</b></h4>
                         <h6 class="card-subtitle">Agendas para los comités de evaluación y seguimiento</h6>
-
+                        <hr><br>
+                        
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Registro Agenda</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Registro Agenda</label>
                                     {{ Form::text('id_agenda', $agenda->id_agenda, ['class' => 'form-control' . ($errors->has('id_agenda') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Comité número</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Comité número</label>
                                     <input type="text" class="form-control" value="{{ $comites[$agenda->id_comite] }}" readonly>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="control-label">Fecha</label>
+                                    <label style="font-weight: bold; color: #979b9b;" class="control-label">Fecha</label>
                                     {{ Form::date('fecha', $agenda->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label class="control-label">Hora</label>
+                                    <label style="font-weight: bold; color: #979b9b;" class="control-label">Hora</label>
                                     {{ Form::text('hora', $agenda->hora, ['class' => 'form-control' . ($errors->has('hora') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
@@ -65,25 +66,25 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Creado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Creado</label>
                                     {{ Form::text('created_at', $agenda->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Actualizado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
                                     {{ Form::text('updated_at', $agenda->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Modificado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Modificado</label>
                                     {{ Form::text('usermod_at', $agenda->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Estado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Estado</label>
                                     {{ Form::text('status_at', $agenda->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>

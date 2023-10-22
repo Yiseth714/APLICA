@@ -14,6 +14,26 @@ class RepositorySql extends Model
         return $respose = DB::table($table)->max($id) + 1;
     }
 
+    static function getModulos()
+    {
+        $modulos = [];
+        $respose = DB::table('modulos')->select('id_modulo', 'nombre')->get();
+        foreach ($respose as $key => $value) {
+            $modulos[$value->id_modulo] = $value->nombre;
+        }
+        return $modulos;
+    }
+
+    static function getFormularios()
+    {
+        $formularios = [];
+        $respose = DB::table('formularios')->select('id_formulario', 'nombre')->get();
+        foreach ($respose as $key => $value) {
+            $formularios[$value->id_formulario] = $value->nombre;
+        }
+        return $respose;
+    }
+    
     static function getNoteIdUser($id_asistencia, $id_usuario)
     {
         return $respose = DB::table('asistencias_read')
@@ -47,6 +67,31 @@ class RepositorySql extends Model
                 't.nota',
                 't.fecha_hora'
             )
+            ->get();
+    }
+
+    static function getObservacionesAll()
+    {
+        return $respose = DB::table('asistencias_read as t')
+            ->join('usuarios as u', 'u.id_usuario', '=', 't.id_usuario')
+            ->whereRaw('t.nota <> ""')
+            ->select(
+                't.id_ambiente',
+                'u.id_usuario',
+                'u.nombre as user_name',
+                'u.apellido as user_apel',
+                't.nota',
+                't.fecha_hora'
+            )
+            ->get();
+    }
+
+    static function getPerfil($active_user)
+    {
+        return $respose = DB::table('roles as t')
+            ->join('usuarios as u', 'u.id_rol', '=', 't.id_rol')
+            ->where('u.id_usuario', $active_user)
+            ->select('t.nombre')
             ->get();
     }
 

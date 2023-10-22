@@ -29,7 +29,7 @@ class Documento extends Model
     'id_usuario' => 'required',
     'origen' => 'required',
     'nombre' => 'required',
-    'file' => 'required',
+    'url' => 'required',
     'usermod_at' => 'required',
     'status_at' => 'required',
   ];

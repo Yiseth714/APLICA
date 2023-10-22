@@ -56,8 +56,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
                 <button type="button" class="btn btn-info" id="save_note">Guardar</button>
+                <button type="button" class="btn btn-default" data-dismiss="modal">Cerrar</button>
             </div>
         </div>
     </div>
@@ -65,25 +65,25 @@
 
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Registro de asistencia a los programas académicos</h6>
-<hr>
+<hr><br>
 
 <div class="row">
     <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">Registro</label>
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Registro</label>
             {{ Form::text('id_asistencia', $asistencia->id_asistencia, ['id' => 'id_asistencia', 'class' => 'form-control' . ($errors->has('id_asistencia') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     {{-- <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">Ficha Académica</label>
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Ficha Académica</label>
             {{ Form::select('id_ficha_academica', $fichas_academicas, $asistencia->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div> --}}
     <div class="col-md-6">
         <div class="form-group">
-            <label>Ficha Académica</label>
+            <label style="font-weight: bold; color: #979b9b;">Ficha Académica</label>
             <select id="id_ficha_academica_select2" class="form-control" name="id_ficha_academica" style="width: 100%">
                 @foreach ($fichasacademicasList as $ficha)
                     <option value="{{ $ficha->id_ficha_academica }}"
@@ -97,37 +97,53 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">Instructor</label>
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Instructor</label>
             {{ Form::select('instructor', $instructores, $asistencia->instructor, ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar instructor']) }}
             {!! $errors->first('instructor', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">Fecha de la asistencia</label>
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Fecha de la asistencia</label>
             {{ Form::date('fecha', $asistencia->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
             {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label class="control-label">Ambiente</label>
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Ambiente</label>
             {{ Form::select('id_ambiente', $ambientes, $asistencia->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Ambiente']) }}
             {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-3">
         <div class="form-group">
-            <label class="control-label">Hora Inicio</label>
-            {{ Form::text('hinicio', $asistencia->hinicio, ['class' => 'form-control' . ($errors->has('hinicio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('hinicio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Hora Inicio</label>&nbsp;&nbsp;(ejm
+            - 10:00 &nbsp;/24Hrs)
+            {{ Form::text('hinicio', $asistencia->hinicio, [
+                'class' => 'form-control' . ($errors->has('hinicio') ? ' is-invalid' : ''),
+                'placeholder' => 'HH:MM',
+                'data-rule' => 'formatoHinicio',
+            ]) }}
+            @if ($errors->has('hinicio'))
+                <span id="hinicio-error"
+                    class="invalid-feedback">{{ $errors->first('hinicio', 'El campo es requerido y el formato de hora utilizado debe ser HH:MM') }}</span>
+            @endif
         </div>
     </div>
     <div class="col-md-3">
         <div class="form-group">
-            <label class="control-label">Hora Fin</label>
-            {{ Form::text('hfin', $asistencia->hfin, ['class' => 'form-control' . ($errors->has('hfin') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('hfin', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Hora Fin</label>&nbsp;&nbsp;(ejm -
+            18:35 &nbsp;/24Hrs)
+            {{ Form::text('hfin', $asistencia->hfin, [
+                'class' => 'form-control' . ($errors->has('hfin') ? ' is-invalid' : ''),
+                'placeholder' => 'HH:MM',
+                'data-rule' => 'formatoHfin',
+            ]) }}
+            @if ($errors->has('hfin'))
+                <span id="hfin-error"
+                    class="invalid-feedback">{{ $errors->first('hfin', 'El campo es requerido y el formato de hora utilizado debe ser HH:MM') }}</span>
+            @endif
         </div>
     </div>
 </div>
@@ -234,25 +250,25 @@
 
     <div class="col-md-6">
         <div class="form-group">
-            <label>Creado</label>
+            <label style="font-weight: bold; color: #979b9b;">Creado</label>
             {{ Form::text('created_at', $asistencia->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Actualizado</label>
+            <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
             {{ Form::text('updated_at', $asistencia->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Modificado</label>
+            <label style="font-weight: bold; color: #979b9b;">Modificado</label>
             {{ Form::text('usermod_at', $asistencia->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label>Estado</label>
+            <label style="font-weight: bold; color: #979b9b;">Estado</label>
             {{ Form::text('status_at', $asistencia->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
@@ -324,5 +340,26 @@
                 });
             }
         });
+    </script>
+    <script>
+        $(document).ready(function() {
+                    // Configurar regla de validación personalizada
+                    $.validator.addMethod("formatoHora", function(value, element) {
+                        var regex = /^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/
+                        ';
+                        return regex.test(value);
+                    }, "El formato de hora es inválido. Debe ser en formato HH:MM (por ejemplo, 12:34).");
+
+                    // Configurar validación en el formulario
+                    $("#tuFormularioID").validate({
+                            rules: {
+                                hinicio: {
+                                    hfin: {
+                                        formatoHinicio: true
+                                        formatoHfin: true
+                                    }
+                                }
+                            });
+                    });
     </script>
 </div>

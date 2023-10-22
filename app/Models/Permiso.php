@@ -24,8 +24,10 @@ class Permiso extends Model
     
     static $rules = [
 		'id_permiso' => 'required',
-		'nombre' => 'required',
-		'descripcion' => 'required',
+		'id_rol' => 'required',
+		'id_modelo' => 'required',
+    'id_formulario' => 'required',
+    'lectura' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
@@ -37,16 +39,16 @@ class Permiso extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_permiso','nombre','descripcion','usermod_at','status_at'];
+    protected $fillable = ['id_permiso','id_rol','id_modelo','id_formulario','lectura','usermod_at','status_at'];
 
 
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
-    public function rolpermisos()
+    public function roles()
     {
-        return $this->hasMany('App\Models\Rolpermiso', 'id_permiso', 'id_permiso');
+        return $this->hasOne('App\Models\Role', 'id_rol', 'id_rol');
     }
-    
 
+    
 }

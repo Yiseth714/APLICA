@@ -23,30 +23,30 @@
 
                 <h4 class="card-title"><b>EDITAR TÚ REGISTRO</b></h4>
                 <h6 class="card-subtitle">Acá puedes actualizar algunos datos de tu registro</h6>
-
+                <hr><br>
 
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Correo Electrónico</label>
+                            <label style="font-weight: bold; color: #979b9b;">Correo Electrónico</label>
                             {{ Form::text('email', $user->email, ['class' => 'form-control' . ($errors->has('email') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Documento de identidad</label>
+                            <label style="font-weight: bold; color: #979b9b;">Documento de identidad</label>
                             {{ Form::text('id_usuario', $user->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Nombre y Apellidos</label>
+                            <label style="font-weight: bold; color: #979b9b;">Nombre y Apellidos</label>
                             {{ Form::text('name', $user->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Carga una fotografía (opcional)</label>
+                            <label style="font-weight: bold; color: #979b9b;">Carga una fotografía (opcional)</label>
                             <input type="file" name="foto" id="foto" class="dropify">
 
                             @error('foto')
@@ -80,14 +80,14 @@
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Nueva Contraseña (opcional)</label>
+                            <label style="font-weight: bold; color: #979b9b;">Nueva Contraseña (opcional)</label>
                             <input type="password" name="password" class="form-control">
                         </div>
                     </div>
 
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label>Confirmar Contraseña</label>
+                            <label style="font-weight: bold; color: #979b9b;">Confirmar Contraseña</label>
                             <input type="password" name="password_confirmation" class="form-control">
                         </div>
                     </div>

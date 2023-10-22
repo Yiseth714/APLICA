@@ -31,9 +31,10 @@ class AsignacionAmbiente extends Model
 		'id_asignacion_ambiente' => 'required',
 		'fecha' => 'required',
 		'horaI' => 'required',
-        'horaS' => 'required',
+        // 'horaS' => 'required',
 		'solicitante' => 'required',
 		'id_ambiente' => 'required',
+        // 'aceptado' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
@@ -45,7 +46,7 @@ class AsignacionAmbiente extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_asignacion_ambiente','fecha','horaI','horaS','solicitante','id_ambiente','usermod_at','status_at'];
+    protected $fillable = ['id_asignacion_ambiente','fecha','horaI','horaS','solicitante','id_ambiente','aceptado','usermod_at','status_at'];
 
 
     /**
@@ -55,7 +56,7 @@ class AsignacionAmbiente extends Model
     {
         return $this->hasOne('App\Models\Ambiente', 'id_ambiente', 'id_ambiente');
     }
-    
+  
     /**
      * @return \Illuminate\Database\Eloquent\Relations\HasMany
      */
@@ -75,6 +76,10 @@ class AsignacionAmbiente extends Model
     {
         return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
     }
-    
 
+    public function solicitanteUsuario()
+    {
+        return $this->belongsTo(Usuario::class, 'solicitante', 'id_usuario');
+    }
+    
 }

@@ -37,30 +37,31 @@
 
                         <h4 class="card-title"><b>EDITAR TU CUENTA</b></h4>
                         <h6 class="card-subtitle">Acá puedes actualizar algunos datos de tu cuenta</h6>
-
+                        <hr><br>
 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Documento de identidad</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Documento de identidad</label>
                                     {{ Form::text('id_usuario', $user->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Usuario</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Usuario</label>
                                     {{ Form::text('name', $user->name, ['class' => 'form-control' . ($errors->has('name') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Cuenta (correo electrónico)</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Cuenta (correo electrónico)</label>
                                     {{ Form::text('email', $user->email, ['class' => 'form-control' . ($errors->has('email') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Carga una fotografía (opcional)</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Carga una fotografía
+                                        (opcional)</label>
                                     <input type="file" name="foto" id="foto" class="dropify">
 
                                     @error('foto')

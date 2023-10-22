@@ -12,6 +12,8 @@ use App\Http\Debug_Structure as st;
 use App\Models\Fichaacademica;
 use App\Models\Usuario;
 use App\Models\Ambiente;
+use Illuminate\Support\Facades\Validator;
+
 
 /**
  * Class AsistenciaController
@@ -40,7 +42,7 @@ class AsistenciaController extends Controller
         $fichasAcademicasList   = $this->queryFunctions->getFichasAsistencias($class, $table);
         // $fechasList             = $this->queryFunctions->getFechasAsistencias($class, $table);
         $instructoresList       = $this->queryFunctions->getInstructorAsistencias($class, $table);
-        $ambientesList          = $this->queryFunctions->getAmbienteAsistencias($class, $table);
+        $ambienteList           = $this->queryFunctions->getAmbienteAsistencias($class, $table);
         $horaInicioList         = $this->queryFunctions->getHoraInicioAsistencias($class, $table);
         $horaFinList            = $this->queryFunctions->getHoraFinAsistencias($class, $table);
 
@@ -84,7 +86,7 @@ class AsistenciaController extends Controller
             ->select('asistencias.*', 'ambientes.nombre as nombre_ambiente')
             ->paginate();
 
-        return view('asistencia.index', compact('instructoresList', 'asistencias', 'userModAtList', 'fichasAcademicasList', 'horaInicioList', 'horaFinList', 'ambientesList', 'ambientes'))->with('i', (request()->input('page', 1) - 1) * $asistencias->perPage());
+        return view('asistencia.index', compact('instructoresList', 'asistencias', 'userModAtList', 'fichasAcademicasList', 'horaInicioList', 'horaFinList', 'ambienteList', 'ambientes'))->with('i', (request()->input('page', 1) - 1) * $asistencias->perPage());
     }
 
     /**
@@ -101,7 +103,7 @@ class AsistenciaController extends Controller
         $asistencia->updated_at = date('Y-m-d h:i:s');
         $asistencia->status_at = 'A';
         $data_group = [];
-
+        
         $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
             ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
@@ -151,7 +153,7 @@ class AsistenciaController extends Controller
         $id_asistencia = $data['id_asistencia'];
         $fecha_hora = date('Y-m-d h:i:s');
         $id_usuario = $data['id_cedula'];
-        $id_ambiente = $data['id_ambiente'];
+        $id_ambiente = '1';
         $participo = '0';
         $retardo = '0';
         $excusa = '0';
@@ -239,6 +241,26 @@ class AsistenciaController extends Controller
      */
     public function store(Request $request)
     {
+        $rules = Asistencia::$rules;
+
+        // Agregar regla de validación personalizada para 'horaI'
+        // $rules['horaI'] = 'regex:/^[0-2]{1}[0-9]{1}:[0-5]{1}[0-9]{1}$/';
+        // $rules['horaS'] = 'nullable|regex:/^[0-2]{1}[0-9]{1}:[0-5]{1}[0-9]{1}$/';
+        //CON ESTE FORMATO PERMITE INGRESAR LA HORA CON 0 AL COMIENZO
+
+        $rules['hinicio'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
+        $rules['hfin'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
+
+        // Validar el formulario
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            // Redirigir de vuelta al formulario con errores
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
         request()->validate(Asistencia::$rules);
         $asistencia = Asistencia::create($request->all());
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
@@ -286,6 +308,7 @@ class AsistenciaController extends Controller
             ->pluck('nombre_completo', 'id_usuario');
 
         $fichasacademicasList = FichaAcademica::all();
+        
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
 
         return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichasacademicasList', 'ambientes'));

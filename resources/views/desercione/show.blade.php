@@ -29,17 +29,18 @@
 
                         <h4 class="card-title"><b>FORMULARIO RUTA DE DESERCIÓN DE LOS APRENDICES</b></h4>
                         <h6 class="card-subtitle">Seguimiento aprendices</h6>
+                        <hr><br>
 
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Id</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Id</label>
                                     {{ Form::text('id_desercion', $deserciones->id_desercion, ['class' => 'form-control' . ($errors->has('id_desercion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Aprendiz Vinculado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Aprendiz Vinculado</label>
                                     <input type="text" class="form-control"
                                         value="{{ $deserciones->usuario->id_usuario }} - {{ $deserciones->usuario->nombre }} {{ $deserciones->usuario->apellido }}"
                                         disabled>
@@ -47,7 +48,7 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group row">
-                                    <label class="control-label text-left col-md-12">Situación de riesgo que presenta el
+                                    <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-12">Situación de riesgo que presenta el
                                         aprendiz</label>
                                     <div class="col-md-12">
                                         {{ Form::textarea('situacion_riesgo', $deserciones->situacion_riesgo, ['class' => 'form-control' . ($errors->has('situacion_riesgo') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled', 'style' => 'width:100%; height:100px;']) }}
@@ -56,7 +57,7 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group row">
-                                    <label class="control-label text-left col-md-12">Causa o causas que originan la
+                                    <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-12">Causa o causas que originan la
                                         situación de riesgo</label>
                                     <div class="col-md-12">
                                         {{ Form::textarea('causa_situacion_riesgo', $deserciones->causa_situacion_riesgo, ['class' => 'form-control' . ($errors->has('causa_situacion_riesgo') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled', 'style' => 'width:100%; height:100px;']) }}
@@ -65,20 +66,20 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>¿Escaló el caso según la ruta de atención establecida?</label>
+                                    <label style="font-weight: bold; color: #979b9b;">¿Escaló el caso según la ruta de atención establecida?</label>
                                     {{ Form::text('escala_caso', $deserciones->escala_caso === 'S' ? 'Si' : 'No', ['class' => 'form-control' . ($errors->has('escala_caso') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>¿A quien lo escaló?</label>
+                                    <label style="font-weight: bold; color: #979b9b;">¿A quien lo escaló?</label>
                                     {{ Form::text('persona_recibe_caso', $deserciones->persona_recibe_caso, ['class' => 'form-control' . ($errors->has('persona_recibe_caso') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                     {{-- {!! $errors->first('persona_recibe_caso', '<div class="invalid-feedback">Este campo es requerido</div>') !!} --}}
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group row">
-                                    <label class="control-label text-left col-md-12">En general que acciones de la ruta se
+                                    <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-12">En general que acciones de la ruta se
                                         adelantaron con el
                                         aprendiz</label>
                                     <div class="col-md-12">
@@ -88,7 +89,7 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group row">
-                                    <label class="control-label text-left col-md-12">Estado del aprendiz en la formación al
+                                    <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-12">Estado del aprendiz en la formación al
                                         finalizar el
                                         trimestre</label>
                                     <div class="col-md-12">
@@ -105,25 +106,25 @@
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Creado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Creado</label>
                                     {{ Form::text('created_at', $deserciones->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Actualizado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
                                     {{ Form::text('updated_at', $deserciones->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Modificado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Modificado</label>
                                     {{ Form::text('usermod_at', $deserciones->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Estado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Estado</label>
                                     {{ Form::text('status_at', $deserciones->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>

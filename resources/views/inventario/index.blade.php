@@ -64,11 +64,11 @@
                             <tbody>
                                 @foreach ($inventarios as $inventario)
                                     <tr>
-                                        <td style="text-align:center;">{{ $inventario->id_numero_placa }}</td>
-                                        <td>{{ $inventario->nombre }}</td>
-                                        <td>{{ $inventario->descripcion }}</td>
-                                        <td>{{ $inventario ->categoria->nombre}}</td>
-                                        <td>{{ $inventario->ambiente->nombre }}</td>
+                                        <td style="text-align:center;">{{ $inventario->id_numero_placa }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $inventario->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $inventario->descripcion }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $inventario ->categoria->nombre}}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $inventario->ambiente->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:right;">
                                                 <a href="{{ route('inventarios.show', $inventario->id_numero_placa) }}"><i

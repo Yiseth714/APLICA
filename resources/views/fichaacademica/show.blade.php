@@ -30,35 +30,36 @@
 
                         <h4 class="card-title"><b>FORMULARIO DE FICHAS ACADÉMICAS</b></h4>
                         <h6 class="card-subtitle">Plan de estudio para un programa académico</h6>
+                        <hr><br>
 
-                        <di class="row">
+                        <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Código Ficha Académica</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Código Ficha Académica</label>
                                     {{ Form::text('id_ficha_academica', $fichaacademica->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Programa</label>
-                                    {{ Form::select('id_programa', $programas, $fichaacademica->id_programa, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
-                                </div>
+                                    <label style="font-weight: bold; color: #979b9b;">Programa</label>
+                                    <input type="text" class="form-control" value="{{ $programas[$fichaacademica->id_programa] }}" disabled>                                </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Fecha Inicio</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Fecha Inicio</label>
                                     {{ Form::date('finicio', $fichaacademica->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Fecha Fin</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Fecha Fin</label>
                                     {{ Form::date('ffin', $fichaacademica->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group row">
-                                    <label class="control-label text-left col-md-3">Descripción de la ficha académica</label>
+                                    <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-3">Descripción de la ficha
+                                        académica</label>
                                     <div class="col-md-12">
                                         {{ Form::textarea('descripcion', $fichaacademica->descripcion, ['class' => 'form-control' . ($errors->has('descripcion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled', 'style' => 'width:100%; height:100px;']) }}
                                     </div>
@@ -100,13 +101,13 @@
                             {{-- <div class="row"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Creado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Creado</label>
                                     {{ Form::text('created_at', $fichaacademica->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Actualizado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
                                     {{ Form::text('updated_at', $fichaacademica->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
@@ -115,13 +116,13 @@
                             {{-- <div class="row"> --}}
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Modificado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Modificado</label>
                                     {{ Form::text('usermod_at', $fichaacademica->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label>Estado</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Estado</label>
                                     {{ Form::text('status_at', $fichaacademica->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
