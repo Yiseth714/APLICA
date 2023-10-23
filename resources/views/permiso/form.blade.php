@@ -31,7 +31,7 @@
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Módulo del Sistema</label>
-            {{ Form::select('id_modulo', $modulos, $permiso->id_modulo, ['class' => 'form-control' . ($errors->has('id_modulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {{ Form::select('id_modulo', $modulos, $permiso->id_modulo, ['id'=>'id_modulo','class' => 'form-control' . ($errors->has('id_modulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_modulo', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
@@ -40,25 +40,50 @@
     <div style="overflow-x:auto;">
         <table style="width:100%;">
             <tr>
-            <h4 class="card-title"><b>FORMULAROS</b></h4>
-            <h6 class="card-subtitle">Selecione </h6>
+            <h4 class="card-title"><b>FORMULARIOS ASOCIADOS</b></h4>
+            <h6 class="card-subtitle">Seleccione los formularios que tienen acceso para el rol y módulo indicado </h6>
             </tr>
         </table>
         <hr>
     </div>
 
-    <div class="row">
+    <div class="col-md-12">
+    <table class="table table-light">
+                <thead>
+                    <tr>
+                        <th>Funcionalidad</th>
+                        <th>Lectura</th>
+                    </tr>
+                </thead>
+                <tbody>
         @foreach ($formularios as $data)
             @php
                 $chk = 'md_checkbox_' . $data->id_formulario;
+                $chk_r = 'md_checkbox_read_' . $data->id_formulario;
             @endphp
-            <div class="col-md-3">
+            
+                    <tr>
+                        <td>
+                        <div class="col-md-12">
                 <div class="form-group">
                     <input type="checkbox" id="{{ $chk }}" class="chk-col-light-blue" Onclick="" /><label
                         for="{{ $chk }}">{{ $data->nombre }}</label>
                 </div>
-            </div>
+                </div>
+                        </td>
+                        <td>
+                        <div class="col-md-12">
+                <div class="form-group">
+                    <input type="checkbox" id="{{ $chk_r }}" class="chk-col-light-blue" Onclick="" /><label
+                        for="{{ $chk_r }}"></label>
+                </div>
+                </div>
+                        </td>
+                    </tr>
+                
         @endforeach
+        </tbody>
+            </table>
     </div>
 
 

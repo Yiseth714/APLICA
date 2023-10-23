@@ -73,9 +73,10 @@ class PermisoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create(Request $request)
     {
         $titulo = '';
+        st::rlog($request);
         $permiso = new Permiso();
         $permiso->id_permiso = Sql::getMaxId('permisos', 'id_permiso'); 
         $permiso->usermod_at = Auth::user()->id_usuario;

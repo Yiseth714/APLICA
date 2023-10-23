@@ -14,6 +14,27 @@ $(document).ready(function () {
     $("#save_note").on("click", function () {
         updateNote(id_usuario_active);
     });
+    $("#id_modulo").on("change", function (elem, item) {
+        // window.location.href = absolute_route + "/crearPermiso/"+$("#id_modulo").val();
+        var slug = $("#id_modulo").val();
+
+let url = "{{ route('crearPermiso', ':id_modulo') }}";
+    url = url.replace(':id_modulo', slug);
+    document.location.href=url;
+        
+    });
+    // $('#id_modulo').on('change', function() {
+    //     var data = {
+    //         'id': $(this).val()
+    //     };
+    //     console.log(data);
+    //     $.get('{{ route("crearPermiso") }}', data, function(data, textStatus, xhr) {
+    //         /*optional stuff to do after success */
+    //         console.log(data);
+    //         $('#id_modulo').html(data.id);
+    //         // $('#email').html(data.email);
+    //     });
+    // });
 });
 
 var absolute_route = "";
