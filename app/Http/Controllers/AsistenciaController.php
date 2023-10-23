@@ -317,7 +317,7 @@ class AsistenciaController extends Controller
             return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichasacademicasList', 'ambientes'));
         }
 
-        return redirect()->route('asistencias.index')->with('info', 'La asistencia ya paso, no se puede actualizar');
+        return redirect()->route('asistencias.index')->with('info', 'Solo se pueden actualizar asistencias del día');
     }
 
     /**
