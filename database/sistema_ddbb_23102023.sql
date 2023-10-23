@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 21-10-2023 a las 22:30:45
+-- Tiempo de generación: 24-10-2023 a las 01:29:38
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.1.17
 
@@ -254,21 +254,6 @@ INSERT INTO `comites` (`id_comite`, `finicio`, `hora`, `descargos`, `reglamento`
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `departamentos`
---
-
-CREATE TABLE `departamentos` (
-  `id_departamento` int(11) NOT NULL,
-  `nombre` varchar(100) NOT NULL,
-  `usermod_at` varchar(20) NOT NULL,
-  `status_at` char(1) NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
 -- Estructura de tabla para la tabla `deserciones`
 --
 
@@ -314,7 +299,7 @@ CREATE TABLE `detalle_asignaciones` (
   `verificacion` varchar(1) NOT NULL,
   `id_tipo_novedad` int(11) NOT NULL,
   `novedad` varchar(300) NOT NULL,
-  `solucionado` varchar(1) NOT NULL,
+  `solucion` varchar(300) DEFAULT NULL,
   `usermod_at` varchar(20) NOT NULL,
   `status_at` char(1) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
@@ -467,36 +452,6 @@ INSERT INTO `estadocomites` (`id_estado_comite`, `nombre`, `usermod_at`, `status
 (5, 'Aprobado', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
 (6, 'Publicado', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55'),
 (7, 'En Apelación', 1053773821, 'A', '2023-09-25 19:22:55', '2023-09-25 19:22:55');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `estado_practicas`
---
-
-CREATE TABLE `estado_practicas` (
-  `id_estado_practicante` int(11) NOT NULL,
-  `nombre` varchar(100) NOT NULL,
-  `usermod_at` varchar(20) NOT NULL,
-  `status_at` char(1) NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `etapas`
---
-
-CREATE TABLE `etapas` (
-  `id_etapa` int(11) NOT NULL,
-  `nombre` varchar(100) NOT NULL,
-  `usermod_at` varchar(20) NOT NULL,
-  `status_at` char(1) NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -12518,26 +12473,6 @@ INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
 (3, '2014_10_12_100000_create_password_resets_table', 1),
 (4, '2019_08_19_000000_create_failed_jobs_table', 1),
 (5, '2019_12_14_000001_create_personal_access_tokens_table', 1),
-(6, '2023_06_16_110140_permisos', 1),
-(7, '2023_06_16_110147_roles', 1),
-(8, '2023_06_16_110158_rolPermisos', 1),
-(9, '2023_06_16_110217_usuarios', 1),
-(10, '2023_06_16_110251_areas', 1),
-(11, '2023_06_16_110256_programas', 1),
-(12, '2023_06_16_110312_fichaAcademicas', 1),
-(13, '2023_06_16_110326_grupos', 1),
-(14, '2023_06_16_110334_asistencias', 1),
-(15, '2023_06_16_110346_tipoNovedades', 1),
-(16, '2023_06_16_110354_novedades', 1),
-(17, '2023_06_16_110404_documentos', 1),
-(18, '2023_08_01_170000_create_reglamentos_table', 2),
-(19, '2023_08_01_170010_create_motivo_citaciones_table', 2),
-(20, '2023_08_01_170020create_tipo_decisiones_table', 2),
-(21, '2023_08_01_170030_create_agendas_table', 2),
-(22, '2023_08_01_170040_create_doc_plantillas_table', 2),
-(23, '2023_08_01_170050_create_estado_comites_table', 2),
-(24, '2023_08_01_181814_create_comites_table', 2),
-(25, '2023_08_01_182000_create_partes_table', 2),
 (26, '2023_08_01_203114_create_plan_mejoramientos_table', 2),
 (27, '2023_08_01_215424_create_traza_comites_table', 2),
 (28, '2023_08_01_163454_create_partes_table', 3),
@@ -12616,23 +12551,6 @@ INSERT INTO `motivocitaciones` (`id_motivo_citacion`, `id_usuario`, `es_falta`, 
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `municipios`
---
-
-CREATE TABLE `municipios` (
-  `cod_municipio` int(11) NOT NULL,
-  `id_municipio` int(11) NOT NULL,
-  `id_departamento` int(11) NOT NULL,
-  `nombre` varchar(100) NOT NULL,
-  `usermod_at` varchar(20) NOT NULL,
-  `status_at` char(1) NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
 -- Estructura de tabla para la tabla `novedades`
 --
 
@@ -12706,27 +12624,15 @@ CREATE TABLE `password_reset_tokens` (
 
 CREATE TABLE `permisos` (
   `id_permiso` int(11) NOT NULL,
-  `nombre` varchar(50) NOT NULL,
-  `descripcion` varchar(150) NOT NULL,
+  `id_rol` int(11) NOT NULL,
+  `id_modulo` int(11) NOT NULL,
+  `id_formulario` int(11) NOT NULL,
+  `lectura` char(1) NOT NULL,
   `usermod_at` varchar(20) NOT NULL,
   `status_at` char(1) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Volcado de datos para la tabla `permisos`
---
-
-INSERT INTO `permisos` (`id_permiso`, `nombre`, `descripcion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-(27, 'Acceso al sistema', 'Permiso para acceso al sistema en general', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:36:33'),
-(28, 'Acceso módulo asistencia', 'Permiso para acceso al módulo asistencia', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:41:26'),
-(29, 'Acceso módulo comité', 'Permiso acceso al módulo de Comité Organizador', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:41:09'),
-(30, 'Acceso módulo prácticas', 'Permiso de acceso al módulo de seguimiento a prácticas de aprendices', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:36:49'),
-(31, 'Acceso módulo nocturnas', 'Permiso de acceso módulo horas nocturnas', '75084677', 'A', '2023-06-16 10:00:00', '2023-06-16 10:00:00'),
-(32, 'Acceso módulo ambientes', 'Permiso de acceso al módulo de ambientes (Espacios físicos)', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-04 01:41:34'),
-(33, 'Lectura', 'Gestión de datos en modo lectura', '75084677', 'A', '2023-07-04 01:34:16', '2023-07-04 01:37:46'),
-(34, 'Lecto-Escritura', 'Gestión de datos en modo de lectura y escritura', '75084677', 'A', '2023-07-04 01:41:45', '2023-07-04 01:42:28');
 
 -- --------------------------------------------------------
 
@@ -12950,23 +12856,6 @@ INSERT INTO `programas` (`id_programa`, `id_area`, `nombre`, `descripcion`, `coo
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `reglamentos`
---
-
-CREATE TABLE `reglamentos` (
-  `id_reglamento` int(11) NOT NULL,
-  `capitulo` varchar(5) NOT NULL,
-  `articulo` varchar(7) NOT NULL,
-  `descripcion` varchar(500) NOT NULL,
-  `usermod_at` int(11) NOT NULL,
-  `status_at` char(1) NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
 -- Estructura de tabla para la tabla `roles`
 --
 
@@ -12992,22 +12881,6 @@ INSERT INTO `roles` (`id_rol`, `nombre`, `descripcion`, `usermod_at`, `status_at
 (5, 'Practicante', 'Usuario aprendiz en modalidad de practicante.', '75084677', 'A', '2023-06-16 10:00:00', '2023-06-20 09:14:34'),
 (6, 'Asesor Consultor', 'Usuario que accede al sistema en modo consulta', '75084677', 'A', '2023-06-16 10:00:00', '2023-07-07 09:07:51'),
 (7, 'Analista de Desarrollo', 'Soporte técnico y de implementación del sistema', '75084677', 'A', '2023-08-02 23:13:25', '2023-08-02 23:13:25');
-
--- --------------------------------------------------------
-
---
--- Estructura de tabla para la tabla `rolpermisos`
---
-
-CREATE TABLE `rolpermisos` (
-  `id` int(11) NOT NULL,
-  `id_rol` int(11) NOT NULL,
-  `id_permiso` int(11) NOT NULL,
-  `usermod_at` varchar(20) NOT NULL,
-  `status_at` char(1) NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -13114,24 +12987,6 @@ INSERT INTO `tipo_practicas` (`id_tipo_practica`, `nombre`, `usermod_at`, `statu
 -- --------------------------------------------------------
 
 --
--- Estructura de tabla para la tabla `trazacomites`
---
-
-CREATE TABLE `trazacomites` (
-  `id_traza_comite` int(11) NOT NULL,
-  `id_comite` int(11) NOT NULL,
-  `fecha` date NOT NULL,
-  `id_estado_comite` int(11) NOT NULL,
-  `responsable` int(11) NOT NULL,
-  `usermod_at` int(11) NOT NULL,
-  `status_at` char(1) NOT NULL,
-  `created_at` timestamp NULL DEFAULT NULL,
-  `updated_at` timestamp NULL DEFAULT NULL
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
--- --------------------------------------------------------
-
---
 -- Estructura de tabla para la tabla `users`
 --
 
@@ -13156,7 +13011,7 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `id_usuario`, `foto`, `usermod_at`, `status_at`) VALUES
 (1, 'Héctor Fabio Londoño Arbelaez', 'mgphector@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', 'NsezKC4cuHZDr9SMrDJx8lVZFcwLbUlmxQjqgRktcBcJ652SrcbxV97N5fDa', '2023-06-17 10:11:36', '2023-08-17 00:04:38', '75084677', 'uploads/imagenes/JsVafmmJIWPxAACEb5PwvP5NlozrfMTwEuCKysaH.jpg', '75084677', 'A'),
-(2, 'Jhon Edward Hernandez Orrego', 'jehoazul@hotmail.com', NULL, '$2y$10$pI2Zp3RjhCw5jK3jUCJvN.GRpi/mRlvyvoYKpGhz4M7nwhkcgj.C.', 'jS9jZgHNmh8YesURnFLVgpfFlPZ8QI5rMGHpugIcoVybvpMU2AFxxMXltwN8', '2023-08-04 22:22:08', '2023-09-05 19:13:31', '1053773821', 'uploads/imagenes/p9mb0xtMbpF7XkCh8jJZ984tHWRnWAtJande8wDD.png', '75084677', 'A'),
+(2, 'Jhon Edward Hernandez Orrego', 'jehoazul@hotmail.com', NULL, '$2y$10$pI2Zp3RjhCw5jK3jUCJvN.GRpi/mRlvyvoYKpGhz4M7nwhkcgj.C.', 'uHUjs7VYkoMDnBP3vgLbNr2VPGUmwrG35xhz04y7XS421SNau9N8jl43LVTN', '2023-08-04 22:22:08', '2023-09-05 19:13:31', '1053773821', 'uploads/imagenes/p9mb0xtMbpF7XkCh8jJZ984tHWRnWAtJande8wDD.png', '75084677', 'A'),
 (3, 'Juan Camilo Lopez Velez', 'jc357@misena.edu.co', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', 'bxnewBFXoZPaV5ejVVxAj7J2hqCjm0fe3OyQCpaf5BOaxDMOfwkKB80H4xNZ', '2023-08-16 02:33:25', '2023-08-16 02:33:37', '1004684753', NULL, '75084677', 'A'),
 (4, 'Manuel Alfonso Rodriguez Leon', 'leon231954@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', '9jMPLqmdqmeAeqEWdgaEYSJHDVcxcTnl0vMxKzxtCH5wl5XRnwuPs4B7txTf', '2023-08-16 03:11:04', '2023-09-14 20:50:56', '1004353464', 'uploads/imagenes/RxGUPdz0mTL4TrxmqSSzByT4JI8iK6F800CU4C9X.jpg', '75084677', 'A');
 
@@ -20567,7 +20422,7 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1053773482', 4, 'Lina Marcela', 'Martinez Toro', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053773574', 4, 'Carlos Felipe', 'Raigoza Santa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053773723', 4, 'Paola ', 'Zapata Castañeda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1053773821', 3, 'Jhon Edward', 'Hernandez Orrego', 'jehoazul@hotmail.com', '3214161117', 'calle 10a  Nro.  8-12', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1053773821', 1, 'Jhon Edward', 'Hernandez Orrego', 'jehoazul@hotmail.com', '3214161117', 'calle 10a  Nro.  8-12', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053773833', 4, 'Carolina ', 'Jimenez Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053774672', 4, 'Jhonny Leandro', 'Morales Morales', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053774675', 4, 'Mayra Alejandra', 'Marin Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -36566,12 +36421,6 @@ ALTER TABLE `comites`
   ADD KEY `FK_COMITE_TIPO_DECISION` (`id_tipo_decision`);
 
 --
--- Indices de la tabla `departamentos`
---
-ALTER TABLE `departamentos`
-  ADD PRIMARY KEY (`id_departamento`);
-
---
 -- Indices de la tabla `deserciones`
 --
 ALTER TABLE `deserciones`
@@ -36613,18 +36462,6 @@ ALTER TABLE `documentos`
 --
 ALTER TABLE `estadocomites`
   ADD PRIMARY KEY (`id_estado_comite`);
-
---
--- Indices de la tabla `estado_practicas`
---
-ALTER TABLE `estado_practicas`
-  ADD PRIMARY KEY (`id_estado_practicante`);
-
---
--- Indices de la tabla `etapas`
---
-ALTER TABLE `etapas`
-  ADD PRIMARY KEY (`id_etapa`);
 
 --
 -- Indices de la tabla `failed_jobs`
@@ -36682,13 +36519,6 @@ ALTER TABLE `motivocitaciones`
   ADD KEY `FK_MOTIVOCITACIONES_USUARIO` (`id_usuario`);
 
 --
--- Indices de la tabla `municipios`
---
-ALTER TABLE `municipios`
-  ADD PRIMARY KEY (`cod_municipio`),
-  ADD KEY `FK_MUNICIPIO_DEPARTAMENTO` (`id_departamento`);
-
---
 -- Indices de la tabla `novedades`
 --
 ALTER TABLE `novedades`
@@ -36716,12 +36546,6 @@ ALTER TABLE `password_resets`
 --
 ALTER TABLE `password_reset_tokens`
   ADD PRIMARY KEY (`email`);
-
---
--- Indices de la tabla `permisos`
---
-ALTER TABLE `permisos`
-  ADD PRIMARY KEY (`id_permiso`);
 
 --
 -- Indices de la tabla `personal_access_tokens`
@@ -36754,24 +36578,10 @@ ALTER TABLE `programas`
   ADD KEY `fk_programa_area` (`id_area`);
 
 --
--- Indices de la tabla `reglamentos`
---
-ALTER TABLE `reglamentos`
-  ADD PRIMARY KEY (`id_reglamento`);
-
---
 -- Indices de la tabla `roles`
 --
 ALTER TABLE `roles`
   ADD PRIMARY KEY (`id_rol`);
-
---
--- Indices de la tabla `rolpermisos`
---
-ALTER TABLE `rolpermisos`
-  ADD PRIMARY KEY (`id`),
-  ADD KEY `fk_rol_permiso_permiso` (`id_permiso`),
-  ADD KEY `fk_rol_permiso_rol` (`id_rol`);
 
 --
 -- Indices de la tabla `tipodecisiones`
@@ -36796,13 +36606,6 @@ ALTER TABLE `tipo_nov_ambientes`
 --
 ALTER TABLE `tipo_practicas`
   ADD PRIMARY KEY (`id_tipo_practica`);
-
---
--- Indices de la tabla `trazacomites`
---
-ALTER TABLE `trazacomites`
-  ADD PRIMARY KEY (`id_traza_comite`),
-  ADD KEY `FK_TRAZA_COMITE_COMITE` (`id_comite`);
 
 --
 -- Indices de la tabla `users`
@@ -36945,12 +36748,6 @@ ALTER TABLE `motivocitaciones`
   ADD CONSTRAINT `FK_MOTIVOCITACIONES_USUARIO` FOREIGN KEY (`id_usuario`) REFERENCES `usuarios` (`id_usuario`);
 
 --
--- Filtros para la tabla `municipios`
---
-ALTER TABLE `municipios`
-  ADD CONSTRAINT `FK_MUNICIPIO_DEPARTAMENTO` FOREIGN KEY (`id_departamento`) REFERENCES `departamentos` (`id_departamento`);
-
---
 -- Filtros para la tabla `novedades`
 --
 ALTER TABLE `novedades`
@@ -36983,19 +36780,6 @@ ALTER TABLE `practicas`
 --
 ALTER TABLE `programas`
   ADD CONSTRAINT `fk_programa_area` FOREIGN KEY (`id_area`) REFERENCES `areas` (`id_area`);
-
---
--- Filtros para la tabla `rolpermisos`
---
-ALTER TABLE `rolpermisos`
-  ADD CONSTRAINT `fk_rol_permiso_permiso` FOREIGN KEY (`id_permiso`) REFERENCES `permisos` (`id_permiso`),
-  ADD CONSTRAINT `fk_rol_permiso_rol` FOREIGN KEY (`id_rol`) REFERENCES `roles` (`id_rol`);
-
---
--- Filtros para la tabla `trazacomites`
---
-ALTER TABLE `trazacomites`
-  ADD CONSTRAINT `FK_TRAZA_COMITE_COMITE` FOREIGN KEY (`id_comite`) REFERENCES `comites` (`id_comite`);
 
 --
 -- Filtros para la tabla `usuarios`
