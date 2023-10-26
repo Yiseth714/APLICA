@@ -102,17 +102,26 @@
 
                                         <td>
                                             <div style="text-align:right">
-                                                <a href="{{ route('visitas.index') }}"><i class="fa fa-fw fa-eye"
+                                                <a title="Documentos del Aprendiz"
+                                                    href="{{ route('detallePracticaDocumento', $detallePractica->id_usuario) }}"><i
+                                                        class="fa fa-fw fa-file-archive-o"
+                                                        style="font-size:20px;color:#C14061;"></i>
+                                                </a>
+                                                <a title="Visitas de seguimiento"
+                                                href="{{ route('visitasPorAprendiz', $detallePractica->id_usuario) }}"><i class="fa fa-fw fa-calendar-o"
                                                         style="font-size:20px;color:#145da7;"></i>
                                                 </a>
-                                                <a
+                                                <a title="Editar seguimiento"
                                                     href="{{ route('detalle-practica.edit', $detallePractica->id_detalle_practica) }}"><i
-                                                        class="fa fa-fw fa-edit" style="font-size:20px;color:#df8b08;"></i>
+                                                        class="fa fa-fw fa-edit" style="font-size:20px;color:#df8b08;"
+                                                        ></i>
                                                 </a>
-                                                <a href=""
+                                                <a title="Inactivar Aprendiz"
+                                                href=""
                                                     onClick="updateStatus('updateStatusDetePrac', {{ $detallePractica->id_detalle_practica }})"><i
                                                         class="fa fa-fw fa-trash" style="font-size:20px;color:#C14061;"></i>
                                                 </a>
+
                                             </div>
                                         </td>
                                     </tr>

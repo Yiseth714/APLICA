@@ -65,7 +65,7 @@
                                         <td>{{ $practica->usuario->nombre }}
                                             {{ $practica->usuario->apellido }}&nbsp;&nbsp;</td>
                                         <td>{{ $practica->observacion }}&nbsp;&nbsp;</td>
-                                        <td style="text-align: center"><a href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
+                                        <td style="text-align: center"><a title="Seguimiento por ficha académica" href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
                                             class="fa fa-building-o" style="font-size:12px;color:#106e56;"></i><i
                                             class="fa fa-building-o" style="font-size:18px;color:#145da7;"></i><i
                                             class="fa fa-building-o" style="font-size:12px;color:#106e56;"></i></a>

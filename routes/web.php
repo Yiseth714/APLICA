@@ -170,6 +170,9 @@ Route::resource('detalle-practica', DetallePracticaController::class)->middlewar
 Route::get('crear', [PracticaController::class, 'create'])->name('practica.create');
 Route::get('index', [PracticaController::class, 'index'])->name('practica.index');
 Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::class, 'detallePracticaPorFicha'])->name('detallePracticaPorFicha');
+Route::get('detallePracticaDocumento/{id_usuario}', [DocumentoController::class, 'detallePracticaDocumento'])->name('detallePracticaDocumento');
+Route::get('vistasPorAprendiz/{id_usuario}', [VisitaController::class, 'visitasPorAprendiz'])->name('visitasPorAprendiz');
+
 
 Route::get('/obtenerUsuarioPorMotivo/{id_motivo_citacion}', [ComiteController::class, 'obtenerUsuarioPorMotivo']);
 

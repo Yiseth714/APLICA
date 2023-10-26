@@ -27,9 +27,23 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
+                        @if (!request()->route()->hasParameter('id_usuario'))
+                            <a href="{{ route('detalle-practica.index') }}" class="btn btn-circle btn-success mr-2"
+                                data-placement="left" title="Detalle Practica"><i class="fa fa-fw fa-users"></i>
+                            </a>
+                        @endif
+
                         <a href="{{ route('visitas.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="left" title="Crear nueva visita"><i class="fa fa-fw fa-file"></i></a>
-                        @include('general.filtros.index')
+                        @if (!request()->route()->hasParameter('id_usuario'))
+                            @include('general.filtros.index')
+                        @endif
+
+                        @if (request()->route()->hasParameter('id_usuario'))
+                            <a href="javascript:window.history.back();" class="btn btn-circle btn-success mr-2"
+                                data-placement="left" title="Regresar"><i class="fa fa-arrow-left"></i>
+                            </a>
+                        @endif
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO DE VISITAS SEGUIMIENTO A PRACTICAS </b></h4>
@@ -66,7 +80,8 @@
                                     <tr>
                                         <td style="text-align:center;">{{ $visita->id_visita }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $visita->fecha }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $visita->usuario->id_usuario }} - {{ $visita->usuario->nombre }} {{ $visita->usuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $visita->usuario->id_usuario }} - {{ $visita->usuario->nombre }}
+                                            {{ $visita->usuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $visita->atendido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $visita->observaciones }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
