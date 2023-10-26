@@ -1,8 +1,8 @@
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
             class="fa fa-save"></i></button>
-    <a href="{{ route('detalle-practica.index') }}" class="btn btn-circle btn-success float-right mr-2"
-        data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
+    <a href="javascript:window.history.back();" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
+        title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Gestión de practicas por aprendiz</h6>
@@ -29,7 +29,7 @@
         {{-- usuario aprendiz --}}
         <div class="col-md-6">
             <div class="form-group">
-                <label style="font-weight: bold; color: #979b9b;">Id Usuario</label>
+                <label style="font-weight: bold; color: #979b9b;">Aprendiz</label>
                 @if (empty($detallePractica->id_usuario))
                     {{ Form::select('id_usuario', $idUsuario, $detallePractica->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                     {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -63,21 +63,21 @@
         <div class="col-md-6">
             <div class="form-group">
                 {{ Form::label('Concertación') }}
-                {{ Form::input('date', 'fecha_concertacion', $detallePractica->fecha_concertacion, ['class' => 'form-control' . ($errors->has('fecha_concertacion') ? ' is-invalid' : ''), 'placeholder' => 'Bitacora']) }}
+                {{ Form::input('date', 'fecha_concertacion', $detallePractica->fecha_concertacion, ['class' => 'form-control' . ($errors->has('fecha_concertacion') ? ' is-invalid' : ''), 'placeholder' => 'Fecha de concertación', 'readonly' => true]) }}
                 {!! $errors->first('fecha_concertacion', '<div class="invalid-feedback">:message</div>') !!}
             </div>
         </div>
         <div class="col-md-6">
             <div class="form-group">
                 {{ Form::label('fecha_primer_visita') }}
-                {{ Form::input('date', 'fecha_primer_visita', $detallePractica->fecha_primer_visita, ['class' => 'form-control' . ($errors->has('fecha_primer_visita') ? ' is-invalid' : ''), 'placeholder' => 'Bitacora']) }}
+                {{ Form::input('date', 'fecha_primer_visita', $detallePractica->fecha_primer_visita, ['class' => 'form-control' . ($errors->has('fecha_primer_visita') ? ' is-invalid' : ''), 'placeholder' => 'Fecha primer visita', 'readonly' => true]) }}
                 {!! $errors->first('fecha_primer_visita', '<div class="invalid-feedback">:message</div>') !!}
             </div>
         </div>
         <div class="col-md-6">
             <div class="form-group">
                 {{ Form::label('fecha_visita_final') }}
-                {{ Form::input('date', 'fecha_visita_final', $detallePractica->fecha_visita_final, ['class' => 'form-control' . ($errors->has('fecha_visita_final') ? ' is-invalid' : ''), 'placeholder' => 'Bitacora']) }}
+                {{ Form::input('date', 'fecha_visita_final', $detallePractica->fecha_visita_final, ['class' => 'form-control' . ($errors->has('fecha_visita_final') ? ' is-invalid' : ''), 'placeholder' => 'Fecha visita final', 'readonly' => true]) }}
                 {!! $errors->first('fecha_visita_final', '<div class="invalid-feedback">:message</div>') !!}
             </div>
         </div>
@@ -90,8 +90,8 @@
         </div>
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('nom_empresa') }}
-                {{ Form::text('nom_empresa', $detallePractica->nom_empresa, ['class' => 'form-control' . ($errors->has('nom_empresa') ? ' is-invalid' : ''), 'placeholder' => 'Nom Empresa']) }}
+                {{ Form::label('Nombre_empresa') }}
+                {{ Form::text('nom_empresa', $detallePractica->nom_empresa, ['class' => 'form-control' . ($errors->has('nom_empresa') ? ' is-invalid' : ''), 'placeholder' => 'Nombre Empresa']) }}
                 {!! $errors->first('nom_empresa', '<div class="invalid-feedback">:message</div>') !!}
             </div>
         </div>
@@ -126,7 +126,7 @@
         <div class="col-md-6">
             <div class="form-group">
                 {{ Form::label('bitacora') }}
-                {{ Form::input('date', 'bitacora', $detallePractica->bitacora, ['class' => 'form-control' . ($errors->has('bitacora') ? ' is-invalid' : ''), 'placeholder' => 'Bitacora']) }}
+                {{ Form::input('date', 'bitacora', $detallePractica->bitacora, ['class' => 'form-control' . ($errors->has('bitacora') ? ' is-invalid' : ''), 'placeholder' => 'Bitacora', 'readonly' => true]) }}
                 {!! $errors->first('bitacora', '<div class="invalid-feedback">:message</div>') !!}
             </div>
         </div>

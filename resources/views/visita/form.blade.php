@@ -1,7 +1,7 @@
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
             class="fa fa-save"></i></button>
-    <a href="{{ route('visitas.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
+    <a href="javascript:window.history.back();" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
         title="Regresar"><i class="fa fa-undo"></i></a>
 
 </div>

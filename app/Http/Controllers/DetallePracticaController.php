@@ -171,4 +171,8 @@ class DetallePracticaController extends Controller
         }
         return redirect()->route('detalle-practica.index')->with('success', ' Se inactivo el aprendiz de manera correcta correctamente');
     }
+
+    
+
+
 }
