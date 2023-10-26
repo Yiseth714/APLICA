@@ -173,6 +173,7 @@ Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::
 Route::get('detallePracticaDocumento/{id_usuario}', [DocumentoController::class, 'detallePracticaDocumento'])->name('detallePracticaDocumento');
 Route::get('vistasPorAprendiz/{id_usuario}', [VisitaController::class, 'visitasPorAprendiz'])->name('visitasPorAprendiz');
 
+Route::get('crearPermiso/{id_modulo}', [PermisoController::class, 'create'])->name('crearPermiso');
 
 Route::get('/obtenerUsuarioPorMotivo/{id_motivo_citacion}', [ComiteController::class, 'obtenerUsuarioPorMotivo']);
 

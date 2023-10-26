@@ -300,18 +300,24 @@ class AsistenciaController extends Controller
     {
         $titulo = '';
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
-        $id_ficha = $asistencia->id_ficha_academica;
-        $data_group = Sql::getGroup($id_ficha);
 
-        $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
+        if($asistencia->fecha == date('Y-m-d')){
 
-        $fichasacademicasList = FichaAcademica::all();
-        
-        $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
+            $id_ficha = $asistencia->id_ficha_academica;
+            $data_group = Sql::getGroup($id_ficha);
 
-        return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichasacademicasList', 'ambientes'));
+            $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
+                ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+                ->pluck('nombre_completo', 'id_usuario');
+
+            $fichasacademicasList = FichaAcademica::all();
+            
+            $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
+
+            return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichasacademicasList', 'ambientes'));
+        }
+
+        return redirect()->route('asistencias.index')->with('info', 'Solo se pueden actualizar asistencias del día');
     }
 
     /**
