@@ -1,49 +1,103 @@
-<div class="box box-info padding-1">
-    <div class="box-body">
-        
-        <div class="form-group">
-            {{ Form::label('id_plan_mejoramiento') }}
-            {{ Form::text('id_plan_mejoramiento', $planmejoramiento->id_plan_mejoramiento, ['class' => 'form-control' . ($errors->has('id_plan_mejoramiento') ? ' is-invalid' : ''), 'placeholder' => 'Id Plan Mejoramiento']) }}
-            {!! $errors->first('id_plan_mejoramiento', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('id_comite') }}
-            {{ Form::text('id_comite', $planmejoramiento->id_comite, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => 'Id Comite']) }}
-            {!! $errors->first('id_comite', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('actividad') }}
-            {{ Form::text('actividad', $planmejoramiento->actividad, ['class' => 'form-control' . ($errors->has('actividad') ? ' is-invalid' : ''), 'placeholder' => 'Actividad']) }}
-            {!! $errors->first('actividad', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('fecha_entrega') }}
-            {{ Form::text('fecha_entrega', $planmejoramiento->fecha_entrega, ['class' => 'form-control' . ($errors->has('fecha_entrega') ? ' is-invalid' : ''), 'placeholder' => 'Fecha Entrega']) }}
-            {!! $errors->first('fecha_entrega', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('responsable') }}
-            {{ Form::text('responsable', $planmejoramiento->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => 'Responsable']) }}
-            {!! $errors->first('responsable', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('evidencia') }}
-            {{ Form::text('evidencia', $planmejoramiento->evidencia, ['class' => 'form-control' . ($errors->has('evidencia') ? ' is-invalid' : ''), 'placeholder' => 'Evidencia']) }}
-            {!! $errors->first('evidencia', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('usermod_at') }}
-            {{ Form::text('usermod_at', $planmejoramiento->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => 'Usermod At']) }}
-            {!! $errors->first('usermod_at', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
-        <div class="form-group">
-            {{ Form::label('status_at') }}
-            {{ Form::text('status_at', $planmejoramiento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => 'Status At']) }}
-            {!! $errors->first('status_at', '<div class="invalid-feedback">:message</div>') !!}
-        </div>
+<div class="float-right">
+    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
+            class="fa fa-save"></i></button>
+    <a href="{{ route('planmejoramientos.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
+        title="Regresar"><i class="fa fa-undo"></i></a>
 
+</div>
+<h4 class="card-title"><b>{{ $titulo }}</b></h4>
+<h6 class="card-subtitle">Seguimiento al plan de actividades para el mejoramiento del aprendiz</h6>
+<hr><br>
+
+<div class="row">
+    <div class="col-md-2">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Registro</label>
+            {{ Form::text('id_plan_mejoramiento', $planmejoramiento->id_plan_mejoramiento, ['class' => 'form-control' . ($errors->has('id_plan_mejoramiento') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
     </div>
-    <div class="box-footer mt20">
-        <button type="submit" class="btn btn-primary">{{ __('Submit') }}</button>
+    <div class="col-md-4">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Fecha de entrega</label>
+            {{ Form::date('fecha_entrega', $planmejoramiento->fecha_entrega, ['class' => 'form-control' . ($errors->has('fecha_entrega') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
+            {!! $errors->first('fecha_entrega', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Comité</label>
+            {{ Form::text('id_comite', $planmejoramiento->nombre, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_comite', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group row">
+            <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-3">Actividad a realizar</label>
+            <div class="col-md-12">
+                {{ Form::textarea('actividad', $planmejoramiento->actividad, ['class' => 'form-control' . ($errors->has('actividad') ? ' is-invalid' : ''), 'placeholder' => 'Defina aca detalladamente el compromiso asumido por el aprendiz', 'style' => 'width:100%; height:100px;']) }}
+                {!! $errors->first('actividad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Responsable</label>
+            {{ Form::text('responsable', $planmejoramiento->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label class="control-label" style="font-weight: bold; color: #979b9b;">¿Actividad terminada?</label>
+            <hr style="border: 0; border-top: 2px solid rgb(229, 235, 239); margin: 0; padding: 0;">
+            <div class="form-check text-center">
+                <label class="custom-control custom-radio">
+                    <input id="aprobado" name="aprobado" type="radio" value="S"
+                        {{ old('aprobado') === 'S' || $planmejoramiento->aprobado === 'S' ? 'checked' : '' }}
+                        class="custom-control-input">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">Si, finalizada con éxito</span>
+                </label>
+                <label class="custom-control custom-radio">
+                    <input id="aprobado" name="aprobado" type="radio" value="N"
+                        {{ old('aprobado') === 'N' || $planmejoramiento->aprobado === 'N' ? 'checked' : '' }}
+                        class="custom-control-input">
+                    <span class="custom-control-indicator"></span>
+                    <span class="custom-control-description">No se ha entregado</span>
+                </label>
+                {!! $errors->first('aprobado', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card-header bg-success">
+        <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+    </div>
+    <hr>
+
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Creado</label>
+            {{ Form::text('created_at', $planmejoramiento->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
+            {{ Form::text('updated_at', $planmejoramiento->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Modificado</label>
+            {{ Form::text('usermod_at', $planmejoramiento->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Estado</label>
+            {{ Form::text('status_at', $planmejoramiento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+        </div>
     </div>
 </div>
