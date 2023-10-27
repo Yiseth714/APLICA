@@ -40,6 +40,11 @@ class UserController extends Controller
         return view('user.profile', compact('users'));
     }
 
+    public function about()
+    {
+        $users = User::paginate();
+        return view('user.about', compact('users'));
+    }
 
     public function status()
     {
