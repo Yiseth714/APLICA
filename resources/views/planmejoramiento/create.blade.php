@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ __('Create') }} Planmejoramiento
-@endsection
+@php
+    $titulo = "FORMULARIO PARA GENERAR NUEVO PLAN DE MEJORAMIENTO"
+@endphp
 
 @section('content')
 <!-- ============================================================== -->
@@ -12,32 +12,23 @@
     <div class="col-md-12 align-self-center">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item"><strong>Comité Organizador</strong></li>
-            <li class="breadcrumb-item active">Plan de Mejoramiento</li>
+            <li class="breadcrumb-item"><strong>Commité</strong></li>
+            <li class="breadcrumb-item active"><strong>Plan de Mejoramiento</strong></li>
         </ol>
     </div>
 </div>
 <!-- ============================================================== -->
-    <section class="content container-fluid">
         <div class="row">
             <div class="col-md-12">
-
                 @includeif('partials.errors')
-
                 <div class="card card-default">
-                    <div class="card-header">
-                        <span class="card-title">{{ __('Create') }} Planmejoramiento</span>
-                    </div>
                     <div class="card-body">
                         <form method="POST" action="{{ route('planmejoramientos.store') }}"  role="form" enctype="multipart/form-data">
                             @csrf
-
                             @include('planmejoramiento.form')
-
                         </form>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
 @endsection

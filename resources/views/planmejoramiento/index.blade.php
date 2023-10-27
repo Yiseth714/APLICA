@@ -1,87 +1,96 @@
 @extends('layouts.app')
 
-@section('template_title')
-    Planmejoramiento
-@endsection
+@php
+    $filtro = 'Planmejoramientos';
+@endphp
+
+@php
+    $status_at = 'Planmejoramientos';
+@endphp
 
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item"><strong>Comité Organizador</strong></li>
-            <li class="breadcrumb-item active">Plan de Mejoramiento</li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Comité</strong></li>
+                <li class="breadcrumb-item active"><strong>Plan de Mejoramiento</strong></li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
-    <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="card">
-                    <div class="card-header">
-                        <div style="display: flex; justify-content: space-between; align-items: center;">
-
-                            <span id="card_title">
-                                {{ __('Planmejoramiento') }}
-                            </span>
-
-                             <div class="float-right">
-                                <a href="{{ route('planmejoramientos.create') }}" class="btn btn-primary btn-sm float-right"  data-placement="left">
-                                  {{ __('Create New') }}
-                                </a>
-                              </div>
-                        </div>
+    <!-- ============================================================== -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="float-right">
+                        <a href="{{ route('planmejoramientos.create') }}" class="btn btn-circle btn-success float-right"
+                            data-placement="left" title="Crear nuevo plan de mejoramiento"><i class="fa fa-fw fa-file"></i></a>
+                        @include('general.filtros.index')
                     </div>
+
+                    <h4 class="card-title"><b>FORMULARIO PLAN DE MEJORAMIENTO</b></h4>
+                    <h6 class="card-subtitle">Seguimiento al plan de actividades para el mejoramiento del aprendiz</h6>
+
                     @if ($message = Session::get('success'))
-                        <div class="alert alert-success">
+                        <div class="alert alert-success" id="success-message">
                             <p>{{ $message }}</p>
                         </div>
                     @endif
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 5000);
+                    </script>
 
-                    <div class="card-body">
-                        <div class="table-responsive">
-                            <table class="table table-striped table-hover">
-                                <thead class="thead">
+                    <div class="table-responsive m-t-40 pb-2">
+                        <table id="example23" class="display nowrap table-hover table-striped table-bordered"
+                            cellspacing="0" width="100%">
+                            <thead>
+                                <tr>
+                                    <th style="text-align:center;"><b>Id</b></th>
+                                    <th><b>Comite</b></th>
+                                    <th><b>Actividad</b></th>
+                                    <th><b>Fecha Entrega</b></th>
+                                    <th><b>Responsable</b></th>
+                                    <th><b>Aprobado</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach ($planmejoramientos as $planmejoramiento)
                                     <tr>
-										<th style="text-align:center;">Id</th>
-										<th>Comite</th>
-										<th>Actividad</th>
-										<th>Fecha Entrega</th>
-										<th>Responsable</th>
-										<th>Evidencia</th>
-                                        <th style="text-align:right;">Acciones</th>
+                                        <td style="text-align:center;">{{ $planmejoramiento->id_plan_mejoramiento }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $planmejoramiento->id_comite }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $planmejoramiento->actividad }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $planmejoramiento->fecha_entrega }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $planmejoramiento->responsable }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $planmejoramiento->aprobado }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>
+                                            <div style="text-align:right">
+                                                <a href="{{ route('planmejoramientos.show', $planmejoramiento->id_plan_mejoramiento) }}"><i
+                                                        class="fa fa-fw fa-eye"
+                                                        style="font-size:20px;color:#145da7;"></i></a>
+                                                <a href="{{ route('planmejoramientos.edit', $planmejoramiento->id_plan_mejoramiento) }}"><i
+                                                        class="fa fa-fw fa-edit"
+                                                        style="font-size:20px;color:#df8b08;"></i></a>
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusPlanMejo', {{ $planmejoramiento->id_plan_mejoramiento }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
+                                            </div>
+                                        </td>
                                     </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($planmejoramientos as $planmejoramiento)
-                                        <tr>
-											<td style="text-align:center;">{{ $planmejoramiento->id_plan_mejoramiento }}</td>
-											<td>{{ $planmejoramiento->id_comite }}</td>
-											<td>{{ $planmejoramiento->actividad }}</td>
-											<td>{{ $planmejoramiento->fecha_entrega }}</td>
-											<td>{{ $planmejoramiento->responsable }}</td>
-											<td>{{ $planmejoramiento->evidencia }}</td>
-                                            <td style="text-align:right;">
-                                                <form action="{{ route('planmejoramientos.destroy',$planmejoramiento->id) }}" method="POST">
-                                                    <a class="btn btn-sm btn-primary " href="{{ route('planmejoramientos.show',$planmejoramiento->id) }}"><i class="fa fa-fw fa-eye"></i> {{ __('Show') }}</a>
-                                                    <a class="btn btn-sm btn-success" href="{{ route('planmejoramientos.edit',$planmejoramiento->id) }}"><i class="fa fa-fw fa-edit"></i> {{ __('Edit') }}</a>
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-sm"><i class="fa fa-fw fa-trash"></i> {{ __('Delete') }}</button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
+                                @endforeach
+                            </tbody>
+                        </table>
                     </div>
                 </div>
-                {!! $planmejoramientos->links() !!}
             </div>
         </div>
     </div>
