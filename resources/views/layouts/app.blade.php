@@ -30,8 +30,12 @@
     <link href="{{ asset('assets/plugins/chartist-plugin-tooltip-master/dist/chartist-plugin-tooltip.css') }}"
         rel="stylesheet">
     <link href="{{ asset('assets/plugins/dropify/dist/css/dropify.min.css') }}" rel="stylesheet">
+    <!-- Popup CSS -->
+    <link href="{{ asset('assets/plugins/Magnific-Popup-master/dist/magnific-popup.css') }}" rel="stylesheet">
     <!-- Custom CSS -->
     <link href="{{ asset('resources/css/style.css') }}" rel="stylesheet">
+     <!-- cards CSS -->
+    <link href="{{ asset('resources/css/pages/user-card.css') }}" rel="stylesheet">
     <!-- You can change the theme colors from here -->
     <link href="{{ asset('resources/css/colors/default-dark.css') }}" id="theme" rel="stylesheet">
     <!-- Style for the selects -->
@@ -275,7 +279,7 @@
                                         </li>
                                     </ul>
                                 </li>
-                                <li><a class="nav-link" href="#">{{ __('Acerca de') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('users.about') }}">{{ __('Acerca de') }}</a></li>
                                 <ul>
                         </li>
                     </ul>
@@ -354,6 +358,10 @@
         <!--Custom JavaScript -->
         <script src="{{ asset('resources/js/custom.min.js') }}"></script>
         <script src="{{ asset('assets/plugins/prism/prism.js') }}"></script>
+        <!-- Magnific popup JavaScript -->
+        <!-- Popup CSS -->
+        <script src="{{ asset('assets/plugins/Magnific-Popup-master/dist/jquery.magnific-popup.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/Magnific-Popup-master/dist/jquery.magnific-popup-init.js') }}"></script>
         <!-- Sweet-Alert  -->
         <script src="{{ asset('assets/plugins/sweetalert/sweetalert.min.js') }}"></script>
         <script src="{{ asset('assets/plugins/sweetalert/jquery.sweet-alert.custom.js') }}"></script>

@@ -125,6 +125,7 @@ Route::get('/index1', [UserController::class, 'index1'])->middleware('auth')->na
 Route::get('/profile', [UserController::class, 'profile'])->middleware('auth')->name('users.profile');
 Route::get('/status', [UserController::class, 'status'])->middleware('auth')->name('users.status');
 Route::get('/viewer', [UserController::class, 'viewer'])->middleware('auth')->name('users.viewer');
+Route::get('/about', [UserController::class, 'about'])->middleware('auth')->name('users.about');
 
 Route::get('/lectorqr', [AsistenciaController::class, 'lectorqr'])->middleware('auth')->name('lectorqr');
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
