@@ -4040,7 +4040,7 @@ Table Cell
   font-weight: 500; }
 
 .table-hover tbody tr:hover {
-  background: #e9edf2; }
+  background: #00b4001a; } /*Efecto de mouse DEV*/
 
 .nowrap {
   white-space: nowrap; }
