@@ -228,7 +228,7 @@
                                 <li><a href="{{ route('motivocitaciones.index') }}">{{ __('Solicitud') }}</a></li>
                                 <li><a href="{{ route('agendas.index') }}">{{ __('Agenda') }}</a></li>
                                 <li><a href="{{ route('comites.index') }}">{{ __('Comite') }}</a></li>
-                                <li><a class="nav-link" href="#">Plan de Mejoramiento</a></li>
+                                <li><a class="nav-link" href="{{ route('planmejoramientos.index') }}">Plan de Mejoramiento</a></li>
                             </ul>
                         </li>
                         <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i

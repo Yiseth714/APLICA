@@ -95,7 +95,7 @@ Aprendices y Comités de Seguimiento y Evaluación.</h6>
                                     </div>
                                 </div>
                                 <div class="el-card-content">
-                                    <h3 class="box-title">William Arley Correa Correa</h3> <small>Documenter and tests</small>
+                                    <h3 class="box-title">William Arley Correa Correa</h3> <small>Documenter and Tests</small>
                                     <br/> </div>
                             </div>
                         </div>
