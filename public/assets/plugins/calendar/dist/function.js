@@ -7,7 +7,7 @@ $(document).ready(function() {
     var today = new Date($.now());
     $('#calendar_2').fullCalendar({
         header: {
-            left: 'prev,next',
+            left: 'prev,next today',
             center: 'title',
             right: 'month,agendaWeek,agendaDay'
         },
@@ -24,11 +24,10 @@ $(document).ready(function() {
                 success:function(data){
                     let events = [];
                     if(!!data.result[0]){
-                        $.map(data.result, function(r){
+                          $.map(data.result, function(r){
                             events.push({
                                 title: `${r.id_comite_comite} - ${r.id_usuario_usuario} - ${r.nombre_usuario} ${r.apellido_usuario}`,
-                                start: r.fecha,
-                                // end: r.ffin,
+                                start: `${r.fecha} ${r.hora}`,
                                 className: r.className,
                             });
                         });
