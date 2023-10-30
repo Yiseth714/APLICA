@@ -5,12 +5,14 @@ namespace App\Http\Controllers;
 use App\Models\Visita;
 use App\Models\DetallePractica;
 use App\Models\Usuario;
+use App\Models\Documento;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use League\CommonMark\Node\Block\Document;
 
 
 
@@ -84,12 +86,13 @@ class VisitaController extends Controller
     {
         $titulo = '';
         $visita = new Visita();
+        $documento = new Documento();
         $visita->id_visita = Sql::getMaxId('visitas', 'id_visita');
         $visita->usermod_at = Auth::user()->id_usuario;
         $visita->updated_at = date('Y-m-d h:i:s');
         $visita->status_at = 'A';
 
-        return view('visita.create', compact('visita'));
+        return view('visita.create', compact('visita', 'documento'));
     }
 
     /**
@@ -117,8 +120,26 @@ class VisitaController extends Controller
         } elseif (is_null($aprendiz->bitacora)) {
             $aprendiz->where('id_usuario', $id_usuario)->update(['bitacora' => $fecha]);
         }
-        
 
+        $urlFile = '';
+        if ($request->hasFile('file')) {
+
+            $id_documento   = Sql::getMaxId('documentos', 'id_documento');
+            $urlFile = $request->file('file')->store('uploads/documentos', 'public');
+
+            Documento::create([
+                'id_documento' => $id_documento,
+                'id_usuario' => $id_usuario,
+                'origen' => 'PRA',
+                'nombre' => $id_usuario . '_File_' . date('Y-m-d h:i:s'),
+                'url' => $urlFile,
+                'created_at' => Auth::user()->id_usuario,
+                'usermod_at' => Auth::user()->id_usuario,
+                'status_at' => $request->status_at,
+                'updated_at' => date('Y-m-d h:i:s'),
+            ]);
+        }
+        
         return redirect()->route('visitas.index')->with('success', 'Visita creada correctamente.');
     }
 
