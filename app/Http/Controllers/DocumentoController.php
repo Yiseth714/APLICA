@@ -138,7 +138,6 @@ class DocumentoController extends Controller
     public function store(Request $request)
     {
 
-        dd($request);
         request()->validate(Documento::$rules);
         // $documento = Documento::create($request->all());
 
@@ -147,7 +146,7 @@ class DocumentoController extends Controller
         if ($request->hasFile('file')) {
             $urlFile = $request->file('file')->store('uploads/documentos', 'public');
         }
-
+                
         Documento::create([
             'id_documento' => $request->id_documento,
             'id_usuario' => $request->id_usuario,
