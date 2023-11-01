@@ -31,7 +31,6 @@
                         <div class="row">
                             <div class="col-lg-12">
                                 <div class="card-body b-l calender-sidebar">
-                                    <!-- <div id="calendar"></div> -->
                                     <div id="calendar_2"></div>
                                 </div>
                             </div>

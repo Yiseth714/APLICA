@@ -9,20 +9,20 @@
 @endphp
 
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item"><strong>Asistencia</strong></li>
-            <li class="breadcrumb-item active"><strong>Ausentismo</strong></li>
-            <li class="breadcrumb-item active"><strong>Documentos</strong></li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Asistencia</strong></li>
+                <li class="breadcrumb-item active"><strong>Ausentismo</strong></li>
+                <li class="breadcrumb-item active"><strong>Documentos</strong></li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
+    <!-- ============================================================== -->
     <div class="row">
         <div class="col-12">
             <div class="card">
@@ -30,7 +30,15 @@
                     <div class="float-right">
                         <a href="{{ route('documentos.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="left" title="Crear Documento"><i class="fa fa-fw fa-file"></i></a>
-                        @include('general.filtros.index')
+                        @if (!request()->route()->hasParameter('id_usuario'))
+                            @include('general.filtros.index')
+                        @endif
+
+                        @if (request()->route()->hasParameter('id_usuario'))
+                            <a href="javascript:window.history.back();" class="btn btn-circle btn-success mr-2"
+                                data-placement="left" title="Regresar"><i class="fa fa-arrow-left"></i>
+                            </a>
+                        @endif
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO DE DOCUMENTOS ADJUNTOS</b></h4>
@@ -69,7 +77,7 @@
                                         <td>{{ $documento->origen }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $documento->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
-                                             <div style="text-align:right">
+                                            <div style="text-align:right">
                                                 <a href="{{ route('documentos.show', $documento->id_documento) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

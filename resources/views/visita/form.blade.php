@@ -1,7 +1,7 @@
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
             class="fa fa-save"></i></button>
-    <a href="{{ route('visitas.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
+    <a href="javascript:window.history.back();" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
         title="Regresar"><i class="fa fa-undo"></i></a>
 
 </div>
@@ -47,6 +47,24 @@
                 {{ Form::textarea('observaciones', $visita->observaciones, ['class' => 'form-control' . ($errors->has('observaciones') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('observaciones', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
+        </div>
+    </div>
+    <div class="col-md-12">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
+            <h6 class="card-title">(Carga acá tú documento)</h6>
+            @if ($documento->url)
+                <div class="mt-4">
+                    <strong><span style="font-size: 1.4em;">Archivo actual: </span></strong>
+                    <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
+                </div>
+            @endif
+            <div id="fileInputContainer">
+                <input type="file" id="input-file-now" class="dropify file-input" name="file" />
+            </div>
+            @if ($documento->url)
+                <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
+            @endif
         </div>
     </div>
 

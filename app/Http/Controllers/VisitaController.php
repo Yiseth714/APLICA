@@ -3,13 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\Visita;
+use App\Models\DetallePractica;
 use App\Models\Usuario;
+use App\Models\Documento;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Debug_Structure as st;
+use Illuminate\Support\Facades\DB;
+use League\CommonMark\Node\Block\Document;
+
 
 
 /**
@@ -59,6 +63,21 @@ class VisitaController extends Controller
     }
 
     /**
+     * Display the specified resource.
+     *
+     * @param  int $id_usuario
+     * @return \Illuminate\Http\Response
+     */
+    public function visitasPorAprendiz($id_usuario)
+    {
+        $visitas = Visita::where('id_usuario', $id_usuario)->paginate();
+
+        return view('visita.index', compact('visitas'))
+            ->with('i', (request()->input('page', 1) - 1) * $visitas->perPage());
+    }
+
+
+    /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
@@ -67,11 +86,13 @@ class VisitaController extends Controller
     {
         $titulo = '';
         $visita = new Visita();
+        $documento = new Documento();
         $visita->id_visita = Sql::getMaxId('visitas', 'id_visita');
         $visita->usermod_at = Auth::user()->id_usuario;
         $visita->updated_at = date('Y-m-d h:i:s');
         $visita->status_at = 'A';
-        return view('visita.create', compact('visita'));
+
+        return view('visita.create', compact('visita', 'documento'));
     }
 
     /**
@@ -82,9 +103,43 @@ class VisitaController extends Controller
      */
     public function store(Request $request)
     {
-        //st::rlog($visita);
         request()->validate(Visita::$rules);
         $visita = Visita::create($request->all());
+
+        $id_usuario = $request->input('id_usuario');
+        $fecha = $request->input('fecha');
+
+        $aprendiz = DetallePractica::where('id_usuario', $id_usuario)->first();
+
+        if (is_null($aprendiz->fecha_concertacion)) {
+            $aprendiz->where('id_usuario', $id_usuario)->update(['fecha_concertacion' => $fecha]);
+        } elseif (is_null($aprendiz->fecha_primer_visita)) {
+            $aprendiz->where('id_usuario', $id_usuario)->update(['fecha_primer_visita' => $fecha]);
+        } elseif (is_null($aprendiz->fecha_visita_final)) {
+            $aprendiz->where('id_usuario', $id_usuario)->update(['fecha_visita_final' => $fecha]);
+        } elseif (is_null($aprendiz->bitacora)) {
+            $aprendiz->where('id_usuario', $id_usuario)->update(['bitacora' => $fecha]);
+        }
+
+        $urlFile = '';
+        if ($request->hasFile('file')) {
+
+            $id_documento   = Sql::getMaxId('documentos', 'id_documento');
+            $urlFile = $request->file('file')->store('uploads/documentos', 'public');
+
+            Documento::create([
+                'id_documento' => $id_documento,
+                'id_usuario' => $id_usuario,
+                'origen' => 'PRA',
+                'nombre' => $id_usuario . '_File_' . date('Y-m-d h:i:s'),
+                'url' => $urlFile,
+                'created_at' => Auth::user()->id_usuario,
+                'usermod_at' => Auth::user()->id_usuario,
+                'status_at' => $request->status_at,
+                'updated_at' => date('Y-m-d h:i:s'),
+            ]);
+        }
+        
         return redirect()->route('visitas.index')->with('success', 'Visita creada correctamente.');
     }
 
@@ -98,7 +153,7 @@ class VisitaController extends Controller
     {
         $visita = Visita::where('id_visita', '=', $id_visita)->firstOrFail();
         $usuario_visitas   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-        ->pluck('nombre_completo', 'id_usuario');
+            ->pluck('nombre_completo', 'id_usuario');
 
         return view('visita.show', compact('visita', 'usuario_visitas'));
     }
@@ -114,7 +169,7 @@ class VisitaController extends Controller
         $titulo = '';
         $visita = Visita::where('id_visita', '=', $id_visita)->firstOrFail();
         $usuario_visitas   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-        ->pluck('nombre_completo', 'id_usuario');
+            ->pluck('nombre_completo', 'id_usuario');
 
         return view('visita.edit', compact('visita', 'usuario_visitas'));
     }
@@ -176,7 +231,7 @@ class VisitaController extends Controller
 
         $results = [];
         foreach ($data as $item) {
-            $results[] = ['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
+            $results[] = ['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
         }
 
         return response()->json($results);
@@ -188,10 +243,9 @@ class VisitaController extends Controller
         $item = Usuario::find($id);
 
         if ($item) {
-            return response()->json(['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
         }
 
         return response()->json(null);
-
     }
 }

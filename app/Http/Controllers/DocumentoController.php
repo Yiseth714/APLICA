@@ -79,7 +79,23 @@ class DocumentoController extends Controller
 
         return view('documento.index', compact('nombreDocumentoList', 'urlList', 'documentos', 'userModAtList', 'documentosList', 'usuarioList'))->with('i', (request()->input('page', 1) - 1) * $documentos->perPage());
     }
-    
+
+    /**
+     * Display the specified resource.
+     *
+     * @param  int $id_usuario
+     * @return \Illuminate\Http\Response
+     */
+    public function detallePracticaDocumento($id_usuario)
+    {
+        $documentos = Documento::where('id_usuario', $id_usuario)->paginate();
+        
+        return view('documento.index', compact('documentos'))
+            ->with('i', (request()->input('page', 1) - 1) * $documentos->perPage());
+    }
+
+
+
     /**
      * Show the form for editing the specified resource.
      *
@@ -97,7 +113,7 @@ class DocumentoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    
+
     public function create()
     {
         $titulo = '';
@@ -121,17 +137,16 @@ class DocumentoController extends Controller
      */
     public function store(Request $request)
     {
-       
+
         request()->validate(Documento::$rules);
         // $documento = Documento::create($request->all());
-        // dd($request);
 
         $urlFile = '';
 
         if ($request->hasFile('file')) {
             $urlFile = $request->file('file')->store('uploads/documentos', 'public');
-        } 
-        
+        }
+                
         Documento::create([
             'id_documento' => $request->id_documento,
             'id_usuario' => $request->id_usuario,
@@ -248,7 +263,7 @@ class DocumentoController extends Controller
 
         $results = [];
         foreach ($data as $item) {
-            $results[] = ['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
+            $results[] = ['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
         }
 
         return response()->json($results);
@@ -260,10 +275,9 @@ class DocumentoController extends Controller
         $item = Usuario::find($id);
 
         if ($item) {
-            return response()->json(['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
         }
 
         return response()->json(null);
-
     }
 }

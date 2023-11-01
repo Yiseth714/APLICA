@@ -43,6 +43,7 @@ use App\Http\Controllers\AgendaController;
 use App\Http\Controllers\DesercioneController;
 use App\Http\Controllers\MotivocitacioneController;
 use App\Http\Controllers\ParteController;
+use App\Http\Controllers\PlanmejoramientoController;
 
 /*
 |--------------------------------------------------------------------------
@@ -96,6 +97,7 @@ Route::post('updateStatusInvent', [InventarioController::class, 'updateStatus'])
 Route::post('updateStatusAsigAmbi', [AsignacionAmbienteController::class, 'updateStatus']);
 Route::post('updateStatusDetalleAsig', [DetalleAsignacioneController::class, 'updateStatus']);
 Route::post('updateStatusVisita', [VisitaController::class, 'updateStatus']);
+Route::post('updateStatusPlanMejo', [PlanmejoramientoController::class, 'updateStatus']);
 
 //Rutas de formulario de Asistencias
 Route::resource('areas', AreaController::class)->middleware('auth');
@@ -125,6 +127,7 @@ Route::get('/index1', [UserController::class, 'index1'])->middleware('auth')->na
 Route::get('/profile', [UserController::class, 'profile'])->middleware('auth')->name('users.profile');
 Route::get('/status', [UserController::class, 'status'])->middleware('auth')->name('users.status');
 Route::get('/viewer', [UserController::class, 'viewer'])->middleware('auth')->name('users.viewer');
+Route::get('/about', [UserController::class, 'about'])->middleware('auth')->name('users.about');
 
 Route::get('/lectorqr', [AsistenciaController::class, 'lectorqr'])->middleware('auth')->name('lectorqr');
 Route::patch('/user/{id}/update-password', [UserController::class, 'updatePassword'])->middleware('auth')->name('user.updatePassword');
@@ -138,23 +141,15 @@ Route::get('/get/asistencias/fichas/id', [AsistenciaController::class, 'getFicha
 Route::get('/get/asistencias/instructores', [AsistenciaController::class, 'getInstructoresSelect2']);
 Route::get('/get/asistencias/instructores/id', [AsistenciaController::class, 'getInstructorSelect2']);
 
-Route::get('/get/partes/usuarios', [MotivocitacioneController::class, 'getPartesSelect2']);
-Route::get('/get/partes/usuarios/id', [MotivocitacioneController::class, 'getParteSelect2']);
-
-//Rutas de formulario de ambientes
-Route::resource('ambientes', AmbienteController::class)->middleware('auth');
-Route::resource('categorias', CategoriaController::class)->middleware('auth');
-Route::resource('inventarios', InventarioController::class)->middleware('auth');
-Route::resource('asignacion_ambientes', AsignacionAmbienteController::class)->middleware('auth');
-Route::resource('detalle_asignacion_ambientes', DetalleAsignacioneController::class)->middleware('auth');
-Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middleware('auth');
-
 //Rutas para formularios comité
 Route::resource('motivocitaciones', MotivocitacioneController::class)->middleware('auth');
 Route::resource('agendas', AgendaController::class)->middleware('auth');
 Route::resource('comites', ComiteController::class)->middleware('auth');
 Route::resource('partes', ParteController::class)->middleware('auth');
+Route::resource('planmejoramientos', PlanmejoramientoController::class)->middleware('auth');
 
+Route::get('/get/partes/usuarios', [MotivocitacioneController::class, 'getPartesSelect2']);
+Route::get('/get/partes/usuarios/id', [MotivocitacioneController::class, 'getParteSelect2']);
 Route::get('/calendar', [AgendaController::class, 'calendar'])->middleware('auth')->name('calendar');
 Route::post('returnDataCaledar', [ComiteController::class, 'returnDataCaledar']);
 Route::get('agendaCrear/{date}', [ComiteController::class, 'create']);
@@ -170,13 +165,18 @@ Route::resource('detalle-practica', DetallePracticaController::class)->middlewar
 Route::get('crear', [PracticaController::class, 'create'])->name('practica.create');
 Route::get('index', [PracticaController::class, 'index'])->name('practica.index');
 Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::class, 'detallePracticaPorFicha'])->name('detallePracticaPorFicha');
+Route::get('detallePracticaDocumento/{id_usuario}', [DocumentoController::class, 'detallePracticaDocumento'])->name('detallePracticaDocumento');
+Route::get('vistasPorAprendiz/{id_usuario}', [VisitaController::class, 'visitasPorAprendiz'])->name('visitasPorAprendiz');
 Route::get('crearPermiso/{id_modulo}', [PermisoController::class, 'create'])->name('crearPermiso');
-
 Route::get('/obtenerUsuarioPorMotivo/{id_motivo_citacion}', [ComiteController::class, 'obtenerUsuarioPorMotivo']);
+
+//Rutas de formulario de ambientes
+Route::resource('ambientes', AmbienteController::class)->middleware('auth');
+Route::resource('categorias', CategoriaController::class)->middleware('auth');
+Route::resource('inventarios', InventarioController::class)->middleware('auth');
+Route::resource('asignacion_ambientes', AsignacionAmbienteController::class)->middleware('auth');
+Route::resource('detalle_asignacion_ambientes', DetalleAsignacioneController::class)->middleware('auth');
+Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middleware('auth');
 
 //Rutas para formularios modulo de ayudas
 Route::get('/visorpdf/{pdf}', [DocumentoController::class, 'visorpdf'])->middleware('auth')->name('documentos.visorpdf');
-
-Auth::routes();
-
-Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');

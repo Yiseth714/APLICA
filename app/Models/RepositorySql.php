@@ -164,7 +164,7 @@ class RepositorySql extends Model
         ->join('motivocitaciones', 'motivocitaciones.id_motivo_citacion', '=', 'comites.id_motivo_citacion')
         ->join('usuarios', 'motivocitaciones.id_usuario', '=', 'usuarios.id_usuario') // Hacer un join con la tabla usuarios
         ->where('agendas.status_at', 'A')
-        ->select('agendas.fecha', 'usuarios.id_usuario as id_usuario_usuario', 'comites.id_comite as id_comite_comite', 'usuarios.nombre as nombre_usuario', 'usuarios.apellido as apellido_usuario') // 
+        ->select('agendas.fecha','agendas.hora','usuarios.id_usuario as id_usuario_usuario', 'comites.id_comite as id_comite_comite', 'usuarios.nombre as nombre_usuario', 'usuarios.apellido as apellido_usuario') // 
             ->get();
     }
 }
