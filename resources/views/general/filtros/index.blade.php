@@ -59,8 +59,8 @@
                                 <strong>{{ __('FILTRO DE ASIGNACIÓN DE AMBIENTES') }}</strong>
                             @endif
                         </h5>
-                        <button type="button" class="fa fa-close float-right mr-2" data-placement="left"
-                            data-dismiss="modal" title="Regresar"></a></button>
+                        <button type="button" class="fa fa-close" data-placement="left" data-dismiss="modal"
+                            title="Regresar"></a></button>
                     </div>
 
                     <div class="modal-body">
@@ -164,7 +164,7 @@
                             @include('general.filtros.filtro-hora_comite')
                             @include('general.filtros.filtro-id_estado_comite')
                             @include('general.filtros.filtro-descargos_comite')
-                            @include('general.filtros.filtro-id_motivo_citacion')
+                            @include('general.filtros.filtro-id_motivo_citacion_comite')
                             @include('general.filtros.filtro-id_tipo_decision')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')

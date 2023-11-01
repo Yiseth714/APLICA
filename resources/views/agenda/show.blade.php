@@ -32,7 +32,7 @@
                         <h4 class="card-title"><b>FORMULARIO DE AGENDAS</b></h4>
                         <h6 class="card-subtitle">Agendas para los comités de evaluación y seguimiento</h6>
                         <hr><br>
-                        
+
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
@@ -42,8 +42,10 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label style="font-weight: bold; color: #979b9b;">Comité número</label>
-                                    <input type="text" class="form-control" value="{{ $comites[$agenda->id_comite] }}" readonly>
+                                    <label style="font-weight: bold; color: #979b9b;" for="id_usuario"><strong>Aprendiz vinculado</strong></label>
+                                    <input type="text" class="form-control" id="id_usuario" name="id_usuario"
+                                        value="{{ $id_usuario }} - {{ $usuario->nombre }} {{ $usuario->apellido }}"
+                                        disabled>
                                 </div>
                             </div>
                             <div class="col-md-6">

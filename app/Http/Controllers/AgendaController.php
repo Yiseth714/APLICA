@@ -145,9 +145,11 @@ class AgendaController extends Controller
     {
         // st::rlog($id_agenda);
         $agenda = Agenda::where('id_agenda', '=', $id_agenda)->firstOrFail();
-        $comites = Comite::pluck('id_comite', 'id_comite');
+        // $comites = Comite::pluck('id_comite', 'id_comite');
+        $usuario = $agenda->comite->motivoCitacion->usuarios;
+        $id_usuario = $usuario->id_usuario;
 
-        return view('agenda.show', compact('agenda', 'comites'));
+        return view('agenda.show', compact('agenda', 'id_usuario', 'usuario'));
     }
 
 
@@ -164,8 +166,10 @@ class AgendaController extends Controller
         $comites = Comite::pluck('id_comite', 'id_comite');
         $comitesConAgendas = Agenda::distinct()->pluck('id_comite');
         $comitesDisponibles = Comite::pluck('id_comite', 'id_comite');
+        $usuario = $agenda->comite->motivoCitacion->usuarios;
+        $id_usuario = $usuario->id_usuario;
         // dd($comitesConAgendas);
-        return view('agenda.edit', compact('agenda', 'comites', 'comitesConAgendas', 'comitesDisponibles'));
+        return view('agenda.edit', compact('usuario', 'id_usuario', 'agenda', 'comites', 'comitesConAgendas', 'comitesDisponibles'));
     }
 
     /**

@@ -34,7 +34,7 @@ class MotivocitacioneController extends Controller
         $class                  = Motivocitacione::class;
         $table                  = 'motivocitaciones';
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
-        $idMotivoCitacionList   = $this->queryFunctions->getIdMotivoCitacionComites($class, $table);
+        $idMotivoCitacionList   = $this->queryFunctions->getIdMotivoCitacion($class, $table);
         $motivoCitacionesList   = $this->queryFunctions->getMotivoSolicitud($class, $table);
         $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';

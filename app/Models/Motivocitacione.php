@@ -25,16 +25,16 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Motivocitacione extends Model
 {
-    
+
     static $rules = [
-		'id_motivo_citacion' => 'required',
-		'id_usuario' => 'required',
-		'es_falta' => 'required',
-		'solicitante' => 'required',
-		'justificacion' => 'required',
-		'prioridad' => 'required',
-		'usermod_at' => 'required',
-		'status_at' => 'required',
+        'id_motivo_citacion' => 'required',
+        'id_usuario' => 'required',
+        'es_falta' => 'required',
+        'solicitante' => 'required',
+        'justificacion' => 'required',
+        'prioridad' => 'required',
+        'usermod_at' => 'required',
+        'status_at' => 'required',
     ];
 
     protected $perPage = 20;
@@ -44,7 +44,7 @@ class Motivocitacione extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_motivo_citacion','id_usuario','es_falta','solicitante','justificacion','prioridad','usermod_at','status_at'];
+    protected $fillable = ['id_motivo_citacion', 'id_usuario', 'es_falta', 'solicitante', 'justificacion', 'prioridad', 'usermod_at', 'status_at'];
 
 
     /**
@@ -69,5 +69,9 @@ class Motivocitacione extends Model
     {
         return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
     }
-    
+
+    public function comite()
+    {
+        return $this->belongsTo(Comite::class, 'id_motivo_citacion', 'id_motivo_citacion');
+    }
 }

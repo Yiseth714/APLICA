@@ -79,20 +79,18 @@
         </div>
     </div>
     <div class="col-md-6">
-        <div class="form-group row">
-            <label class="control-label text-left col-md-12" style="font-weight: bold; color: #979b9b;">Partes Vinculadas (Instructores o Funcionarios)</label>
-            <div class="col-md-12">
-                <select id="id_partes" class="form-control" name="id_usuario"></select>
-                <button id="add-user-button" type="button" class="btn btn-warning float-right"
-                    title="Adicionar Partes">
-                    <i class="fa fa-plus"></i> Adicionar Partes
-                </button>
-            </div>
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Partes Vinculadas (Instructores o Funcionarios)</label>
+            <select id="id_partes" class="form-control" name="id_usuario" style="width: 100%"></select>
         </div>
+        <button id="add-user-button" type="button" class="btn btn-warning float-right" title="Adicionar Partes">
+            <i class="fa fa-plus"></i> Adicionar Partes
+        </button>
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label class="control-label text-left col-md-3" style="font-weight: bold; color: #979b9b;">Justificación</label>
+            <label class="control-label text-left col-md-3"
+                style="font-weight: bold; color: #979b9b;">Justificación</label>
             <div class="col-md-12">
                 {{ Form::textarea('justificacion', $motivocitacione->justificacion, ['class' => 'form-control' . ($errors->has('justificacion') ? ' is-invalid' : ''), 'placeholder' => 'Relacione a continuación los motivos o acciones por las cuales solicita el comité', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('justificacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
