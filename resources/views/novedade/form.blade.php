@@ -27,7 +27,7 @@
     </div>
     <div class="col-md-4">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;">Categoria</label>
+            <label style="font-weight: bold; color: #979b9b;">Categoría</label>
             {{ Form::select('categoria', ['E' => 'E (Excusa)', 'F' => 'F (Falta)', 'R' => 'R (Retraso)', 'O' => 'O (Observación)'], $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
@@ -65,8 +65,10 @@
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
             <h6 class="card-title">(Carga acá tú documento)</h6>
-            @if ($documento->url)
-                <div class="mt-4">
+
+            {{-- {{ dd($documento->id_documento); }} --}}
+            @if ($documento->id_documento)
+ <div class="mt-4">
                     <strong><span style="font-size: 1.4em;">Archivo actual: </span></strong>
                     <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
                 </div>

@@ -42,17 +42,17 @@
                             @elseif($filtro == 'Agendas')
                                 <strong>{{ __('FILTRO DE AGENDAS') }}</strong>
                             @elseif($filtro == 'Comites')
-                                <strong>{{ __('FILTRO DE COMITES') }}</strong>
+                                <strong>{{ __('FILTRO DE COMITÉS') }}</strong>
                             @elseif($filtro == 'Ambientes')
                                 <strong>{{ __('FILTRO DE AMBIENTES') }}</strong>
                             @elseif($filtro == 'Practicas')
-                                <strong>{{ __('FILTRO DE PRACTICAS') }}</strong>
+                                <strong>{{ __('FILTRO DE PRÁCTICAS Y GESTORES') }}</strong>
                             @elseif($filtro == 'Detalle-practicas')
-                                <strong>{{ __('FILTRO DETALLE PRACTICAS') }}</strong>
+                                <strong>{{ __('FILTRO DETALLE PRÁCTICAS') }}</strong>
                             @elseif($filtro == 'Solicitudes')
                                 <strong>{{ __('FILTRO DE SOLICITUD DE COMITÉ') }}</strong>
                             @elseif($filtro == 'Categorias')
-                                <strong>{{ __('FILTRO DE CATEGORIAS DE AMBIENTE') }}</strong>
+                                <strong>{{ __('FILTRO DE CATEGORÍAS DE AMBIENTE') }}</strong>
                             @elseif($filtro == 'Inventarios')
                                 <strong>{{ __('FILTRO DE INVENTARIOS') }}</strong>
                             @elseif($filtro == 'Asignacion-ambientes')
@@ -127,13 +127,13 @@
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Novedades')
-                            @include('general.filtros.filtro-novedad')
+                            {{-- @include('general.filtros.filtro-novedad') --}}
                             @include('general.filtros.filtro-id_tipo_novedad')
-                            @include('general.filtros.filtro-categoria')
-                            @include('general.filtros.filtro-ficha_academica')
+                            @include('general.filtros.filtro-categoria_novedad')
+                            @include('general.filtros.filtro-ficha_academica_novedad')
                             @include('general.filtros.filtro-id_asistencia_novedad')
                             @include('general.filtros.filtro-id_usuario_novedad')
-                            @include('general.filtros.filtro-justificacion_novedad')
+                            {{-- @include('general.filtros.filtro-justificacion_novedad') --}}
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Tipo-Novedad')
@@ -199,8 +199,8 @@
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Practicas')
-                            @include('general.filtros.filtro-responsable')
-                            @include('general.filtros.filtro-ficha_academica')
+                            @include('general.filtros.filtro-responsable_ficha')
+                            @include('general.filtros.filtro-ficha_academica_novedad')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Solicitudes')
