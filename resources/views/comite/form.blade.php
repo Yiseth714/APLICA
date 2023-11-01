@@ -121,13 +121,13 @@
             <label class="control-label text-left col-md-6" style="font-weight: bold; color: #979b9b;">Partes
                 Vinculadas</label>
             <div class="col-md-12">
-                <select id="id_partes" class="form-control" name="id_usuario"></select>
+                <select id="id_partes" class="form-control" name="id_usuario" style="width: 100%"></select>
             </div>
         </div>
     </div>
     <div class="form-group row">
         <button id="add-user-button" type="button" class="btn btn-warning float-right" title="Adicionar Partes">
-            <i class="fa fa-plus"></i> Adicionar Partes
+            <i class="fa fa-plus"></i>Adicionar Partes
         </button>
     </div>
 </div>

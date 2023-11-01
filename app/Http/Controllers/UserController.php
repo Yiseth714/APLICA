@@ -58,13 +58,13 @@ class UserController extends Controller
         $pefil_user = Sql::getPerfil($active_user);
 
         foreach ($pefil_user as $perfil) {
-            if ($perfil->nombre === 'Coordinador'){
+            if ($perfil->nombre === 'Coordinador') {
                 $data_note = Sql::getObservacionesAll();
-            }else{
+            } else {
                 $data_note = Sql::getObservaciones($active_user);
             }
         }
-        
+
         $date = new Collection;
         $date->start = Carbon::now();
         $date->end = Carbon::now();
@@ -137,15 +137,30 @@ class UserController extends Controller
      * @param  \Illuminate\Http\Request $request
      * @return \Illuminate\Http\Response
      */
+    // public function store(Request $request)
+    // {
+    //     $users = $request->all();
+    //     request()->validate(User::$rules);
+    //     $users = User::create($users);
+
+    //     return redirect()->route('users.index1')
+    //         ->with('success', 'Usuario creado correctamente.');
+    // }
+
     public function store(Request $request)
     {
+        request()->validate([
+            'id_usuario' => 'required|unique:users,id_usuario', // Verifica si id_usuario es único en la tabla 'users'
+            // Otras reglas de validación para otros campos
+        ]);
+
         $users = $request->all();
-        request()->validate(User::$rules);
         $users = User::create($users);
 
         return redirect()->route('users.index1')
             ->with('success', 'Usuario creado correctamente.');
     }
+
 
     /**
      * Display the specified resource.

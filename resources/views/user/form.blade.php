@@ -16,11 +16,18 @@
             {{ Form::text('id', $users->id, ['class' => 'form-control' . ($errors->has('id') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
-    <div class="col-md-6">
+    {{-- <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Documento de identidad</label>
             {{ Form::text('id_usuario', $users->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div> --}}
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Documento de identidad</label>
+            {{ Form::text('id_usuario', null, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_usuario', '<div class="invalid-feedback">:message</div>') !!}
         </div>
     </div>
     <div class="col-md-6">
@@ -39,7 +46,7 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label  style="font-weight: bold; color: #979b9b;" for="password">{{ __('Contraseña') }}</label>
+            <label style="font-weight: bold; color: #979b9b;" for="password">{{ __('Contraseña') }}</label>
             <input id="password" type="password" class="form-control @error('password') is-invalid @enderror"
                 name="password" required autocomplete="new-password">
 

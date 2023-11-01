@@ -57,7 +57,7 @@
 
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
-                                    <th><b>Comité número</b></th>
+                                    <th><b>Aprendiz vinculado</b></th>
                                     <th><b>Fecha</b></th>
                                     <th><b>Hora</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
@@ -67,7 +67,7 @@
                                 @foreach ($agendas as $agenda)
                                     <tr>
                                         <td style="text-align:center;">{{ $agenda->id_agenda }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $agenda->id_comite }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $agenda->comite->motivoCitacion->id_usuario }} - {{ $agenda->comite->motivoCitacion->usuarios->nombre }} {{ $agenda->comite->motivoCitacion->usuarios->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $agenda->fecha }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $agenda->hora }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>

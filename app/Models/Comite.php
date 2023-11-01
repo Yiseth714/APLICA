@@ -32,9 +32,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Comite extends Model
 {
-    
+
     // protected $primaryKey = 'id_comite';
-    
+
     static $rules = [
         'id_comite' => 'required',
         'finicio' => 'required',
@@ -132,5 +132,10 @@ class Comite extends Model
     public function usuarios()
     {
         return $this->belongsTo(Usuario::class, 'id_usuario', 'id_usuario');
+    }
+
+    public function motivoCitacion()
+    {
+        return $this->hasOne(Motivocitacione::class, 'id_motivo_citacion', 'id_motivo_citacion');
     }
 }

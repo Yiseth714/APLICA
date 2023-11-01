@@ -48,13 +48,22 @@ class QueryFunctions
             ->get();
     }
 
-    public function getIdMotivoCitacionComites($class, $table)
+    public function getIdMotivoCitacion($class, $table)
     {
         return Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
             ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
             ->where('motivocitaciones.status_at', 'A')
             ->pluck('solicitante_nombre', 'id_motivo_citacion');
     }
+
+    public function getIdMotivoCitacionComites($class, $table)
+    {
+        return Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
+            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
+            // ->where('motivocitaciones.status_at', 'A')
+            ->pluck('solicitante_nombre', 'id_motivo_citacion');
+    }
+
     public function getSolicitanteAsignacion($class, $table)
     {
         return AsignacionAmbiente::select('solicitante')->distinct()->get();

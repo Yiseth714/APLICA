@@ -24,7 +24,8 @@
                 {{ Form::select('id_comite', $comitesDisponibles, null, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             @else
                 {{-- Estamos en el formulario de edición, se muestra como campo de solo lectura --}}
-                {{ Form::text('id_comite', $agenda->id_comite, ['class' => 'form-control', 'readonly' => 'readonly']) }}
+                <input type="text" class="form-control" id="id_usuario" name="id_usuario"
+                    value="{{ $id_usuario }} - {{ $usuario->nombre }} {{ $usuario->apellido }}" disabled>
             @endif
             {!! $errors->first('id_comite', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
@@ -38,17 +39,18 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;" class="control-label">Hora</label>&nbsp;&nbsp;(ejm - 10:00 &nbsp;/24Hrs)
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Hora</label>&nbsp;&nbsp;(ejm - 10:00
+            &nbsp;/24Hrs)
             {{ Form::text('hora', $agenda->hora, ['class' => 'form-control' . ($errors->has('hora') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('hora', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-   
+
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
     </div>
     <hr>
-   
+
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Creado</label>
