@@ -48,7 +48,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label style="font-weight: bold; color: #979b9b;">Categoria</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Categoría</label>
                                     {{ Form::text(
                                         'categoria',
                                         $novedade->categoria === 'E'
@@ -76,7 +76,7 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label style="font-weight: bold; color: #979b9b;">Usuario</label>
+                                    <label style="font-weight: bold; color: #979b9b;">Usuario con la novedad</label>
                                     {{ Form::text('id_usuario', $novedade->id_usuario . ' - ' . $novedade->usuarios->nombre . ' ' . $novedade->usuarios->apellido, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>

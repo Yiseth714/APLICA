@@ -61,7 +61,7 @@ class NovedadeController extends Controller
             $query->whereIn('id_asistencia', function ($subquery) use ($ficha_academica) {
                 $subquery->select('id_asistencia')
                     ->from('asistencias')
-                    ->where('id_ficha_academica', $ficha_academica);
+                    ->where('id_ficha_academica', 'LIKE', '%' . $ficha_academica . '%');
             });
         })
 
@@ -116,9 +116,9 @@ class NovedadeController extends Controller
         $asistencia = Asistencia::where('id_ficha_academica', '=', $request->id_ficha_academica)
             ->where('fecha', '=', $request->fechadia)
             ->first();
-           
+
         if ($asistencia !== null) {
-            
+
             $id_asistencia  = $asistencia->id_asistencia;
             $id_documento   = Sql::getMaxId('documentos', 'id_documento');
 
@@ -157,7 +157,7 @@ class NovedadeController extends Controller
 
             return redirect()->route('novedades.index')->with('success', 'Novedad creada correctamente.');
         } else {
-            return redirect()->route('novedades.index')->with('danger', 'FALLO: La novedad a registrar requiere una fehca de asistencia válida.');
+            return redirect()->route('novedades.index')->with('danger', 'FALLO: La novedad a registrar requiere una fecha de asistencia válida.');
         }
     }
 
@@ -206,14 +206,22 @@ class NovedadeController extends Controller
      */
     public function update(Request $request, $id_novedad)
     {
+        $urlFile = '';
         request()->validate(Novedade::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 
-        $datosForm = request()->except(['_token', '_method']);
-        Novedade::where('id_novedad', '=', $id_novedad)->update($datosForm);
-        
-        return redirect()->route('novedades.index')->with('success', 'Novedad actualizada correctamente');
+
+        if ($request->hasFile('file')) {
+            $urlFile = $request->file('file')->store('uploads/documentos', 'public');
+
+            $datosForm = request()->except(['_token', '_method']);
+            Novedade::where('id_novedad', '=', $id_novedad)->update($datosForm);
+
+            return redirect()->route('novedades.index')->with('success', 'Novedad actualizada correctamente');
+        } else {
+            return redirect()->route('novedades.index')->with('danger', 'FALLO: La novedad a registrar requiere una fecha de asistencia válida.');
+        }
     }
 
     /**

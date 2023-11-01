@@ -70,10 +70,10 @@
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Tipo Novedad</b></th>
-                                    <th><b>Categoria</b></th>
+                                    <th><b>Categoría</b></th>
                                     <th><b>Ficha Académica</b></th>
                                     <th><b>Asistencia para el día</b></th>
-                                    <th><b>Usuario</b></th>
+                                    <th><b>Usuario con la novedad</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>

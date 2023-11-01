@@ -10,7 +10,7 @@
 <hr><br>
 
 <div class="row">
-    <div class="col-md-3">
+    <div class="col-md-6">
         <div class="form-group">
             <label for="id_ficha_academica" style="font-weight: bold; color: #979b9b;">Id</label>
             {{ Form::text('id_practica', $practica->id_practica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
@@ -19,7 +19,7 @@
     @if (empty($practica->id_ficha_academica))
         <div class="col-md-3">
             <div class="form-group">
-                <label for="id_ficha_academica" style="font-weight: bold; color: #979b9b;">Ficha Academica</label>
+                <label for="id_ficha_academica" style="font-weight: bold; color: #979b9b;">Ficha Académica</label>
                 <input type="text" list="fichas-list" name="id_ficha_academica" id="id_ficha_academica"
                     class="form-control">
                 <datalist id="fichas-list">
@@ -38,14 +38,14 @@
     @endif
     <div class="col-md-6">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;">Gestor</label>
+            <label style="font-weight: bold; color: #979b9b;">Gestor de la ficha académica</label>
             {{ Form::select('responsable', $usuarios, $practica->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-12">
         <div class="form-group">
-            {{ Form::label('observacion') }}
+            <label style="font-weight: bold; color: #979b9b;">Observaciones generales</label>
             {{ Form::textarea('observacion', $practica->observacion, ['class' => 'form-control' . ($errors->has('observacion') ? ' is-invalid' : ''), 'placeholder' => 'Describa aquí observaciones generales']) }}
             {!! $errors->first('observacion', '<div class="invalid-feedback">:message</div>') !!}
         </div>

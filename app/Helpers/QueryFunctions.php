@@ -243,14 +243,13 @@ class QueryFunctions
 
     public function getUsuariosNovedades($class, $table)
     {
-        return Novedade::select('id_usuario')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+        return Novedade::where('status_at', 'A')->select('id_usuario')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
 
     public function getJustificacionNovedades($class, $table)
     {
         return Novedade::select('justificacion')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
-
 
     public function getUrl()
     {
@@ -394,6 +393,6 @@ class QueryFunctions
     //////////////////////////// modulo de practicas ////////////////////
     public function getUsuariosPracticas()
     {
-        return Practica::select('responsable')->distinct()->get();
+        return Practica::where('status_at', 'A')->select('responsable')->distinct()->get();
     }
 }
