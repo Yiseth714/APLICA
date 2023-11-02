@@ -25,7 +25,7 @@
                     <div class="float-right">
                         <a href="{{ route('practica.create') }}" class="btn btn-circle btn-success float-right"
                             data-placement="right" title="Crear nueva practica"><i class="fa fa-fw fa-file"></i></a>
-                        {{-- @include('general.filtros.index') --}}
+                        @include('general.filtros.index')
                         <a href="{{ route('detalle-practica.index') }}" class="btn btn-circle btn-success float-left mr-2"
                             data-placement="left" title="ver practicas por aprendiz"><i class="fa fa-fw fa-users"></i></a>
                     </div>
@@ -65,10 +65,11 @@
                                         <td>{{ $practica->usuario->nombre }}
                                             {{ $practica->usuario->apellido }}&nbsp;&nbsp;</td>
                                         <td>{{ $practica->observacion }}&nbsp;&nbsp;</td>
-                                        <td style="text-align: center"><a title="Seguimiento por ficha académica" href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
-                                            class="fa fa-building-o" style="font-size:12px;color:#106e56;"></i><i
-                                            class="fa fa-building-o" style="font-size:18px;color:#145da7;"></i><i
-                                            class="fa fa-building-o" style="font-size:12px;color:#106e56;"></i></a>
+                                        <td style="text-align: center"><a title="Seguimiento por ficha académica"
+                                                href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
+                                                    class="fa fa-building-o" style="font-size:12px;color:#106e56;"></i><i
+                                                    class="fa fa-building-o" style="font-size:18px;color:#145da7;"></i><i
+                                                    class="fa fa-building-o" style="font-size:12px;color:#106e56;"></i></a>
                                         </td>
                                         <td>
                                             <div style="text-align:center;">
