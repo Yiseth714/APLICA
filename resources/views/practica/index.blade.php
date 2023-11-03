@@ -52,7 +52,7 @@
 
                                     <th style="text-align: center"><b>Ficha Académica</b></th>
                                     <th><b>Gestor de la Ficha</b></th>
-                                    <th><b>Observación</b></th>
+                                    <th><b>Líder de Seguimiento</b></th>
                                     <th style="text-align: center"><b>Seguimiento a práctica</b></th>
                                     <th style="text-align:center;"><b>Acciones</b></th>
                                 </tr>
@@ -64,7 +64,8 @@
                                         <td style="text-align: center">{{ $practica->id_ficha_academica }}&nbsp;&nbsp;</td>
                                         <td>{{ $practica->usuario->nombre }}
                                             {{ $practica->usuario->apellido }}&nbsp;&nbsp;</td>
-                                        <td>{{ $practica->observacion }}&nbsp;&nbsp;</td>
+                                        <td>{{ $practica->liderSegui->nombre }}
+                                            {{ $practica->liderSegui->apellido }}&nbsp;&nbsp;</td>
                                         <td style="text-align: center"><a title="Seguimiento por ficha académica"
                                                 href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
                                                     class="fa fa-building-o" style="font-size:12px;color:#106e56;"></i><i

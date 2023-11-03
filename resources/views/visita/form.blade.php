@@ -49,6 +49,8 @@
             </div>
         </div>
     </div>
+
+    @if(request()->fecha == NULL)
     <div class="col-md-12">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
@@ -67,6 +69,7 @@
             @endif
         </div>
     </div>
+    @endif 
 
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>

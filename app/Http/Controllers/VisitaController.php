@@ -167,11 +167,12 @@ class VisitaController extends Controller
     public function edit($id_visita)
     {
         $titulo = '';
+        $documento = new Documento();
         $visita = Visita::where('id_visita', '=', $id_visita)->firstOrFail();
         $usuario_visitas   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
-        return view('visita.edit', compact('visita', 'usuario_visitas'));
+        return view('visita.edit', compact('visita', 'usuario_visitas', 'documento'));
     }
 
     /**
