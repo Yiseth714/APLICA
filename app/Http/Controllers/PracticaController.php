@@ -51,7 +51,7 @@ class PracticaController extends Controller
         $status_at       = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $ficha           = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
         $responsable     = isset($_GET['responsable']) ? $_GET['responsable'] : '';
-        // $descripcion  = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
+        $lider           = isset($_GET['lider']) ? $_GET['lider'] : '';
         // $coordinador  = isset($_GET['coordinador']) ? $_GET['coordinador'] : '';
         /*  $status_at   = !empty($status_at) ? $status_at : 'A'; */
 
@@ -94,9 +94,15 @@ class PracticaController extends Controller
                 $apellido = Usuario::where('id_usuario', $id_usuario)->value('apellido');
                 return $id_usuario . ' - ' . $nombre . ' ' . $apellido;
             });
+        $lideres = Usuario::whereIn('id_rol', [3])
+            ->pluck('nombre', 'id_usuario')
+            ->map(function ($nombre, $id_usuario) {
+                $apellido = Usuario::where('id_usuario', $id_usuario)->value('apellido');
+                return $id_usuario . ' - ' . $nombre . ' ' . $apellido;
+            });
         $fichasAcademicas = Fichaacademica::pluck("id_ficha_academica");
 
-        return view('practica.create', compact('usuarios', 'fichasAcademicas', 'practica'));
+        return view('practica.create', compact('usuarios', 'lideres', 'fichasAcademicas', 'practica'));
     }
 
     /**
@@ -128,13 +134,11 @@ class PracticaController extends Controller
                     'id_detalle_practica' => $idDetallePractica,
                     'id_practica' => $request->id_practica,
                     'id_usuario' => $idUsuario,
+                    'lider' => $request->lider,
                     'usermod_at' => $usermod_at,
                     'status_at' => 'A'
                 ]);
             }
-
-
-
             return redirect()->route('practicas.index')->with('success', 'Práctica creada exitosamente.');
         }
     }
@@ -164,10 +168,12 @@ class PracticaController extends Controller
         $titulo = '';
         $usuarios = Usuario::where('id_rol', 3)->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
+        $lideres = Usuario::where('id_rol', 3)->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
         $fichasAcademicas = Fichaacademica::all()->pluck('id_ficha_academica');
         $practica = Practica::where('id_practica', '=', $id_practica)->firstOrFail();
         $practica->updated_at = now()->format('Y-m-d h:i:s');
-        return view('practica.edit', compact('practica', 'fichasAcademicas', 'usuarios'));
+        return view('practica.edit', compact('practica', 'fichasAcademicas', 'usuarios', 'lideres'));
     }
 
     /**
@@ -185,6 +191,7 @@ class PracticaController extends Controller
 
         $datosForm = request()->except(['_token', '_method']);
         Practica::where('id_practica', '=', $id_practica)->update($datosForm);
+        DetallePractica::where('id_practica', $id_practica)->update(['lider' => $request->lider]);
         return redirect()->route('practica.index')->with('success', 'Práctica actualizada correctamente');
     }
 
@@ -209,5 +216,36 @@ class PracticaController extends Controller
         $practica = Practica::where('id_practica', '=', $id_practica)->delete();
         return redirect()->route('practicas.index')
             ->with('success', 'Practica deleted successfully');
+    }
+
+    public function getUsuarioSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Usuario::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
+    }
+
+    public function getPartesSelect2(Request $request)
+    {
+        $search = $request->input('q');
+        $data = Usuario::where('id_rol', 3) // Agregar el filtro por id_rol
+            ->where(function ($query) use ($search) {
+                $query->where('id_usuario', 'LIKE', '%' . $search . '%')
+                    ->orWhere('nombre', 'LIKE', '%' . $search . '%')
+                    ->orWhere('apellido', 'LIKE', '%' . $search . '%');
+            })
+            ->paginate(20);
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_usuario, 'text' => '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido];
+        }
+
+        return response()->json($results);
     }
 }

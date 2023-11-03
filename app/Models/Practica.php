@@ -41,7 +41,7 @@ class Practica extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_practica','id_ficha_academica','responsable','observacion','usermod_at','status_at'];
+    protected $fillable = ['id_practica','id_ficha_academica','responsable', 'lider','observacion','usermod_at','status_at'];
 
 
     /**
@@ -68,5 +68,12 @@ class Practica extends Model
         return $this->hasOne('App\Models\Usuario', 'id_usuario', 'responsable');
     }
     
+      /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasOne
+     */
+    public function liderSegui()
+    {
+        return $this->hasOne('App\Models\Usuario', 'id_usuario', 'lider');
+    }
 
 }

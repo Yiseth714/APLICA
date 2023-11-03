@@ -43,6 +43,14 @@
             {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Lider seguimiento</label>
+            <select id="id_lider" class="form-control" name="lider"
+                data-default="{{ $practica->lider }}" style="width: 100%"></select>
+            {!! $errors->first('lider', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
     <div class="col-md-12">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Observaciones generales</label>
@@ -81,3 +89,49 @@
         </div>
     </div>
 </div>
+
+<script>
+        // INSTRUCTOR SOLICITANTE
+        $(document).ready(function() {
+            // Initialize Select2
+            $('#id_lider').select2({
+                placeholder: 'Buscar un usuario por cédula o nombre',
+                ajax: {
+                    url: '{{ url('get/partes/usuarios') }}',
+                    dataType: 'json',
+                    delay: 250,
+
+                    data: function(params) {
+                        return {
+                            q: params.term, // Send the search query as 'q' parameter to the server
+                            id_rol: 3 // Filtrar por id_rol igual a 3
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
+
+            var defaultValue = $('#id_lider').data('default');
+            if (defaultValue) {
+                // Fetch the text for the default value from the server
+                $.ajax({
+                    url: '{{ url('get/partes/usuarios/id') }}',
+                    dataType: 'json',
+                    data: {
+                        id: defaultValue
+                    },
+                    success: function(data) {
+                        if (data && data.text) {
+                            var option = new Option(data.text, data.id, true, true);
+                            $('#id_lider').append(option).trigger('change');
+                        }
+                    }
+                });
+            }
+        });
+    </script>

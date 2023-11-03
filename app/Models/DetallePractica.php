@@ -59,7 +59,7 @@ class DetallePractica extends Model
         'id_detalle_practica',
         'id_practica',
         'id_usuario',
-        'id_usuario_instructor',
+        'lider',
         'fecha_concertacion',
         'fecha_primer_visita',
         'fecha_visita_final',
@@ -91,6 +91,14 @@ class DetallePractica extends Model
     public function usuario()
     {
         return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
+    }
+
+    /**
+    * @return \Illuminate\Database\Eloquent\Relations\HasOne
+    */
+    public function liderSegui()
+    {
+        return $this->hasOne('App\Models\Usuario', 'id_usuario', 'lider');
     }
 
     /**
