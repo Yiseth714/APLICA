@@ -33,7 +33,7 @@ class RepositorySql extends Model
         }
         return $respose;
     }
-    
+
     static function getNoteIdUser($id_asistencia, $id_usuario)
     {
         return $respose = DB::table('asistencias_read')

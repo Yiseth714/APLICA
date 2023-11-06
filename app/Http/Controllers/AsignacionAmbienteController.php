@@ -97,11 +97,10 @@ class AsignacionAmbienteController extends Controller
         $asignacion_ambientes->usermod_at = Auth::user()->id_usuario;
         $asignacion_ambientes->updated_at = date('Y-m-d h:i:s');
         $asignacion_ambientes->status_at = 'A';
-        $usuarios = Usuario::where('id_rol', 3) // ID del rol de instructor
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
+        
+        $usuarios = $this->queryFunctions->getUsuarioFiltradoRol('3');
+
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
-        // Consulta el inventario donde el ID del ambiente sea igual al ID de ambiente en la asignación
         $inventarios = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)->get();
         $inventariosCant = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)
             ->selectRaw("nombre, COUNT(*) as cantidad")
@@ -157,9 +156,7 @@ class AsignacionAmbienteController extends Controller
         // st::rlog($id_asignacion_ambiente);
         $asignacion_ambiente = AsignacionAmbiente::where('id_asignacion_ambiente', '=', $id_asignacion_ambiente)->firstOrFail();
 
-        $usuarios = Usuario::where('id_rol', 3) // ID del rol de instructor
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
+        $usuarios = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
         // Consulta el inventario donde el ID del ambiente sea igual al ID de ambiente en la asignación
@@ -177,9 +174,9 @@ class AsignacionAmbienteController extends Controller
     {
         $titulo = '';
         $asignacion_ambientes = AsignacionAmbiente::where('id_asignacion_ambiente', '=', $id_asignacion_ambiente)->firstOrFail();
-        $usuarios = Usuario::where('id_rol', 3) // ID del rol de instructor
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
+
+        $usuarios = $this->queryFunctions->getUsuarioFiltradoRol('3');
+        
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
         $inventarios = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)->get();
         $inventariosCant = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)

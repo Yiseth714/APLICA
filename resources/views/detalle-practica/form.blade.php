@@ -38,28 +38,13 @@
                 @endif
             </div>
         </div>
-        {{-- Instructor asignado --}}
-        {{-- <div class="col-md-6">
-            <div class="form-group">
-                <label>Instructor de Seguimiento</label>
-                {{ Form::select('id_usuario_instructor', $idUsuarioInstructor, $detallePractica->id_usuario_instructor, ['class' => 'form-control' . ($errors->has('id_usuario_instructor') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_usuario_instructor', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
-        </div> --}}
         <div class="col-md-6">
-            <div class="form-group">
-                <label style="font-weight: bold; color: #979b9b;">Instructor de Seguimiento</label>
-                <input list="usuariosDatalist" id="id_usuario_instructor" name="id_usuario_instructor"
-                    class="form-control{{ $errors->has('id_usuario_instructor') ? ' is-invalid' : '' }}"
-                    value="{{ $detallePractica->idUsuarioInstructor }}">
-                <datalist id="usuariosDatalist">
-                    @foreach ($idUsuarioInstructor as $usuarioI)
-                        <option value="{{ $usuarioI->nombre }} {{ $usuarioI->apellido }} "></option>
-                    @endforeach
-                </datalist>
-                {!! $errors->first('id_usuario_instructor', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-            </div>
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Instructor de Seguimiento</label>
+            {{ Form::select('lider', $instructores, $detallePractica->lider, ['class' => 'form-control' . ($errors->has('lider') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar instructor']) }}
+            {!! $errors->first('lider', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
+    </div>
         <div class="col-md-6">
             <div class="form-group">
                 {{ Form::label('Concertación') }}

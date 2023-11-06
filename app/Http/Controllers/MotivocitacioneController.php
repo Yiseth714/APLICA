@@ -90,9 +90,8 @@ class MotivocitacioneController extends Controller
         $motivocitacione->updated_at = date('Y-m-d h:i:s');
         $motivocitacione->status_at = 'A';
 
-        $solicitantes = Usuario::where('id_rol', 3) // ID del rol de instructor
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
+        $solicitantes = $this->queryFunctions->getUsuarioFiltradoRol('3');
+
         $usuarios = Sql::getUserSolicitud($motivocitacione->id_motivo_citacion);
 
         return view('motivocitacione.create', compact('partes', 'motivocitacione', 'solicitantes'));
@@ -137,9 +136,8 @@ class MotivocitacioneController extends Controller
     public function show($id_motivo_citacion)
     {
         $motivocitacione = Motivocitacione::where('id_motivo_citacion', '=', $id_motivo_citacion)->firstOrFail();
-        $solicitantes = Usuario::where('id_rol', 3) // ID del rol de instructor
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
+        
+        $solicitantes = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         $partes = Parte::where('partes.id_motivo_citacion', $id_motivo_citacion)
             ->where('partes.status_at', 'A')
@@ -161,9 +159,9 @@ class MotivocitacioneController extends Controller
     {
         $titulo = '';
         $motivocitacione = Motivocitacione::where('id_motivo_citacion', '=', $id_motivo_citacion)->firstOrFail();
-        $solicitantes = Usuario::where('id_rol', 3) // ID del rol de instructor
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
+
+        $solicitantes = $this->queryFunctions->getUsuarioFiltradoRol('3');
+        
         $partes = Parte::where('partes.id_motivo_citacion', $id_motivo_citacion)
             ->where('partes.status_at', 'A')
             ->join('usuarios', 'partes.id_usuario', '=', 'usuarios.id_usuario')

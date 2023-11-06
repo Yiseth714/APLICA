@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @php
-    $titulo = "EDITAR VISITA"
+    $titulo = "EDITAR VISITA";
+    $modo = "Editar";
 @endphp
 
 @section('content')

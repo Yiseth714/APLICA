@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @php
-    $titulo = "FORMULARIO PARA LA CREACIÓN DE UNA NUEVA VISITA"
+    $titulo = "FORMULARIO PARA LA CREACIÓN DE UNA NUEVA VISITA"; 
+    $modo = "Crear";
 @endphp
 
 @section('content')
