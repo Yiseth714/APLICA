@@ -76,11 +76,12 @@ class DetallePracticaController extends Controller
         $detallePractica->updated_at = now();
         $idPractica = Practica::pluck('id_ficha_academica', 'id_practica');
         $idUsuario = Usuario::pluck('nombre', 'id_usuario')->take(100);
-        $idUsuarioInstructor = Usuario::whereIn('id_rol', [3])->get();
+        
+        $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre', 'id_tipo_practica');
 
-        return view('detalle-practica.create', compact('detallePractica', 'idPractica', 'idUsuario', 'idTipoPractica', 'idUsuarioInstructor'));
+        return view('detalle-practica.create', compact('detallePractica', 'idPractica', 'idUsuario', 'idTipoPractica', 'instructores'));
     }
 
     /**
@@ -127,9 +128,11 @@ class DetallePracticaController extends Controller
         $idPractica = Practica::pluck('id_ficha_academica', 'id_practica');
         //Tener en cuenta la lectura de usuairos, ya que se hara segun la ficha y no todos los usuarios del sistema 
         $idUsuario = Usuario::pluck('nombre', 'id_usuario');
-        $idUsuarioInstructor = Usuario::whereIn('id_rol', [3])->get();
+        
+        $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
+
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre', 'id_tipo_practica');
-        return view('detalle-practica.edit', compact('detallePractica', 'idPractica', 'idUsuario', 'idTipoPractica', 'idUsuarioInstructor'));
+        return view('detalle-practica.edit', compact('detallePractica', 'idPractica', 'idUsuario', 'idTipoPractica', 'instructores'));
     }
 
     /**
@@ -143,8 +146,7 @@ class DetallePracticaController extends Controller
     {
         request()->validate(DetallePractica::$rules);
         $detallePracticaActualizar = request()->except(['_token', '_method']);
-        // dd($detallePracticaActualizar);
-
+        
         DetallePractica::where('id_detalle_practica', '=', $id_detalle_practica)->update($detallePracticaActualizar);
         $id_practica = $request->id_practica;
 

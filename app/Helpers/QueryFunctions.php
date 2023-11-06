@@ -40,6 +40,7 @@ class QueryFunctions
         // Puedes inicializar propiedades, configurar variables, etc.
     }
 
+     /*******************************************************************************/
     public function getUsermodAt($class, $table)
     {
         return $class::join('usuarios as u', "$table.usermod_at", '=', 'u.id_usuario')
@@ -64,6 +65,13 @@ class QueryFunctions
             ->pluck('solicitante_nombre', 'id_motivo_citacion');
     }
 
+    public function getUsuarioFiltradoRol($rol)
+    {
+        return Usuario::where('id_rol', $rol) 
+        ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+        ->pluck('nombre_completo', 'id_usuario');
+    }
+
     public function getSolicitanteAsignacion($class, $table)
     {
         return AsignacionAmbiente::select('solicitante')->distinct()->get();
@@ -80,6 +88,183 @@ class QueryFunctions
         return $sql;
     }
 
+    public function getCoordinadoresProgramas($class, $table)
+    {
+        $coordinadores = DB::table('programas')
+            ->select('programas.coordinador', DB::raw('CONCAT(usuarios.nombre, " ", usuarios.apellido) AS nombre_completo'))
+            ->join('usuarios', 'programas.coordinador', '=', 'usuarios.id_usuario')
+            ->distinct()
+            ->get();
+
+        return $coordinadores;
+    }
+    public function getInstructorAsistencias($class, $table)
+    {
+        $instructores = DB::table('asistencias')
+            ->select('asistencias.instructor', DB::raw('CONCAT(usuarios.nombre, " ", usuarios.apellido) AS nombre_completo'))
+            ->join('usuarios', 'asistencias.instructor', '=', 'usuarios.id_usuario')
+            ->distinct()
+            ->get();
+
+        return $instructores;
+    }
+
+    public function getAmbienteAsistencias($class, $table)
+    {
+        return $class::join('ambientes as a', "$table.id_ambiente", '=', 'a.id_ambiente')
+            ->select('a.id_ambiente', 'a.nombre')
+            ->distinct()
+            ->get();
+    }
+    public function getCategoriaInventario($class, $table)
+    {
+        return $class::join('categorias as c', "$table.id_categoria", '=', 'c.id_categoria')
+            ->select('c.id_categoria', 'c.nombre')
+            ->distinct()
+            ->get();
+    }
+
+    public function getAmbientesAsig($class, $table)
+    {
+        return $class::join('ambientes as as', "$table.id_ambiente", '=', 'as.id_ambiente')
+            ->select('as.id_ambiente', 'as.nombre')
+            ->distinct()
+            ->get();
+    }
+
+
+    /*******************************************************************************/
+    public function getFichasNovedades($table1)
+    {
+        return Fichaacademica::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }   
+
+    public function getFichasGrupo($class, $table)
+    {
+        return Grupo::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getUsuariosGrupos($class, $table)
+    {
+        return Grupo::select('id_usuario')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getFichasAsistencias($class, $table)
+    {
+        return Asistencia::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getFechasAsistencias($class, $table)
+    {
+        return Asistencia::select('fecha')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getHoraInicioAsistencias($class, $table)
+    {
+        return Asistencia::select('hinicio')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getHoraFinAsistencias($class, $table)
+    {
+        return Asistencia::select('hfin')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getTipoNovedadNovedades($class, $table)
+    {
+        return Novedade::select('id_tipo_novedad')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getCategoriasNovedades($class, $table)
+    {
+        return Novedade::select('categoria')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getAsistenciasNovedades($class, $table)
+    {
+        return Novedade::select('id_asistencia')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getUsuariosNovedades($class, $table)
+    {
+        return Novedade::where('status_at', 'A')->select('id_usuario')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getJustificacionNovedades($class, $table)
+    {
+        return Novedade::select('justificacion')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+    
+    public function getComitesAgendas($class, $table)
+    {
+        return Agenda::select('id_comite')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getHorasAgendas($class, $table)
+    {
+        return Agenda::select('hora')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getHorasComites($class, $table)
+    {
+        return Comite::select('hora')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getMotivoSolicitud($class, $table)
+    {
+        return Motivocitacione::select('es_falta')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getUsuariosPracticas()
+    {
+        return Practica::where('status_at', 'A')->select('responsable')->distinct()->get();
+    }
+
+    public function getFechasInicio()
+    {
+        return Fichaacademica::select('finicio')->distinct()->get();
+    }
+
+    public function getFechasFin()
+    {
+        return Fichaacademica::select('ffin')->distinct()->get();
+    }
+
+    public function getFechaInicioComites()
+    {
+        return Comite::where('status_at', 'A')->distinct()->pluck('finicio');
+    }
+
+    public function getFechasAgendas($class, $table)
+    {
+        return Agenda::select('fecha')->distinct()->get();
+    }
+
+    public function getAmbientesLocalizaciones()
+    {
+        return Ambiente::select('localizacion')->distinct()->get();
+    }
+
+    public function getDescargosComites()
+    {
+        return Comite::select('descargos');
+    }
+
+    public function getDecisionComites()
+    {
+        return Comite::select('decision');
+    }
+
+    public function getApelacionComites()
+    {
+        return Comite::select('apelacion');
+    }
+
+    
+    /*******************************************************************************/
+    public function getAmbientes()
+    {
+        return Ambiente::all();
+    }
 
     public function getRoles()
     {
@@ -121,99 +306,19 @@ class QueryFunctions
         return Programa::all();
     }
 
-    public function getCoordinadoresProgramas($class, $table)
-    {
-        $coordinadores = DB::table('programas')
-            ->select('programas.coordinador', DB::raw('CONCAT(usuarios.nombre, " ", usuarios.apellido) AS nombre_completo'))
-            ->join('usuarios', 'programas.coordinador', '=', 'usuarios.id_usuario')
-            ->distinct()
-            ->get();
-
-        return $coordinadores;
-    }
-
     public function getFichas()
     {
         return Fichaacademica::all();
     }
-
-    public function getFechasInicio()
-    {
-        return Fichaacademica::select('finicio')->distinct()->get();
-    }
-
-    public function getFechasFin()
-    {
-        return Fichaacademica::select('ffin')->distinct()->get();
-    }
-
-    public function getFichasNovedades($table1)
-    {
-        return Fichaacademica::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }    // ORGANIZAR FILTRO DE FICHAS
-
+    
     public function getGrupos()
     {
         return Grupo::all();
     }
 
-    public function getFichasGrupo($class, $table)
-    {
-        return Grupo::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
     public function getUsuarios()
     {
         return Usuario::all();
-    }
-
-    public function getUsuariosGrupos($class, $table)
-    {
-        return Grupo::select('id_usuario')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getFichasAsistencias($class, $table)
-    {
-        return Asistencia::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getFechasAsistencias($class, $table)
-    {
-        return Asistencia::select('fecha')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getHoraInicioAsistencias($class, $table)
-    {
-        return Asistencia::select('hinicio')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getHoraFinAsistencias($class, $table)
-    {
-        return Asistencia::select('hfin')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getInstructorAsistencias($class, $table)
-    {
-        $instructores = DB::table('asistencias')
-            ->select('asistencias.instructor', DB::raw('CONCAT(usuarios.nombre, " ", usuarios.apellido) AS nombre_completo'))
-            ->join('usuarios', 'asistencias.instructor', '=', 'usuarios.id_usuario')
-            ->distinct()
-            ->get();
-
-        return $instructores;
-    }
-
-    // public function getAmbienteAsistencias($class, $table)
-    // {
-    //     return Asistencia::all();  //con esta creo listas que sean de campos intermedios 
-    // }
-
-    public function getAmbienteAsistencias($class, $table)
-    {
-        return $class::join('ambientes as a', "$table.id_ambiente", '=', 'a.id_ambiente')
-            ->select('a.id_ambiente', 'a.nombre')
-            ->distinct()
-            ->get();
     }
 
     public function getAsistencias()
@@ -224,31 +329,6 @@ class QueryFunctions
     public function getNovedades()
     {
         return Novedade::all();
-    }
-
-    public function getTipoNovedadNovedades($class, $table)
-    {
-        return Novedade::select('id_tipo_novedad')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getCategoriasNovedades($class, $table)
-    {
-        return Novedade::select('categoria')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getAsistenciasNovedades($class, $table)
-    {
-        return Novedade::select('id_asistencia')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getUsuariosNovedades($class, $table)
-    {
-        return Novedade::where('status_at', 'A')->select('id_usuario')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getJustificacionNovedades($class, $table)
-    {
-        return Novedade::select('justificacion')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
 
     public function getUrl()
@@ -266,54 +346,14 @@ class QueryFunctions
         return Agenda::all();
     }
 
-    public function getComitesAgendas($class, $table)
-    {
-        return Agenda::select('id_comite')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getFechasAgendas($class, $table)
-    {
-        return Agenda::select('fecha')->distinct()->get();
-    }
-
-    public function getHorasAgendas($class, $table)
-    {
-        return Agenda::select('hora')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
     public function getComites()
     {
         return Comite::all();
     }
 
-    public function getFechaInicioComites()
-    {
-        return Comite::where('status_at', 'A')->distinct()->pluck('finicio');
-    }
-
-    public function getHorasComites($class, $table)
-    {
-        return Comite::select('hora')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    public function getDescargosComites()
-    {
-        return Comite::select('descargos');
-    }
-
     public function getIdTipoDecisionComites()
     {
         return Tipodecisione::all();
-    }
-
-    public function getDecisionComites()
-    {
-        return Comite::select('decision');
-    }
-
-    public function getApelacionComites()
-    {
-        return Comite::select('apelacion');
     }
 
     public function getIdEstadoComites()
@@ -326,43 +366,9 @@ class QueryFunctions
         return Motivocitacione::all();
     }
 
-    public function getMotivoSolicitud($class, $table)
-    {
-        return Motivocitacione::select('es_falta')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }
-
-    /*MODULO DE AMBIENTES*/
-    /***********************************************************/
-
     public function getInventarios()
     {
         return Inventario::all();
-    }
-
-    public function getCategoriaInventario($class, $table)
-    {
-        return $class::join('categorias as c', "$table.id_categoria", '=', 'c.id_categoria')
-            ->select('c.id_categoria', 'c.nombre')
-            ->distinct()
-            ->get();
-    }
-
-    public function getAmbientes()
-    {
-        return Ambiente::all();
-    }
-
-    public function getAmbientesAsig($class, $table)
-    {
-        return $class::join('ambientes as as', "$table.id_ambiente", '=', 'as.id_ambiente')
-            ->select('as.id_ambiente', 'as.nombre')
-            ->distinct()
-            ->get();
-    }
-
-    public function getAmbientesLocalizaciones()
-    {
-        return Ambiente::select('localizacion')->distinct()->get();
     }
 
     public function getCategoriasAmbientes()
@@ -389,10 +395,5 @@ class QueryFunctions
     {
         return Desercione::all();
     }
-
-    //////////////////////////// modulo de practicas ////////////////////
-    public function getUsuariosPracticas()
-    {
-        return Practica::where('status_at', 'A')->select('responsable')->distinct()->get();
-    }
+   
 }

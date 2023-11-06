@@ -46,11 +46,8 @@ class ProgramaController extends Controller
         $id_area        = isset($_GET['id_area']) ? $_GET['id_area'] : '';
         $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
         $coordinador    = isset($_GET['coordinador']) ? $_GET['coordinador'] : '';
-        /*  $status_at      = !empty($status_at) ? $status_at : 'A'; */
-
-        $coordinadores = Usuario::where('id_rol', 2) // ID del rol de coordinador
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
+        
+        $coordinadores = $this->queryFunctions->getUsuarioFiltradoRol('2');
 
         $programas = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -92,10 +89,9 @@ class ProgramaController extends Controller
         $programa->status_at = 'A';
         $areas = Area::pluck('nombre', 'id_area');
         $usuarios = Usuario::pluck('nombre', 'id_usuario');
-        $coordinadores = Usuario::where('id_rol', 2) // ID del rol de instructor
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
 
+        $coordinadores = $this->queryFunctions->getUsuarioFiltradoRol('2');
+        
         return view('programa.create', compact('programa', 'areas', 'usuarios', 'coordinadores'));
     }
 
@@ -123,9 +119,8 @@ class ProgramaController extends Controller
         $programa = Programa::where('id_programa', '=', $id_programa)->firstOrFail();
         $areas = Area::pluck('nombre', 'id_area');
         $usuarios = Usuario::pluck('nombre', 'id_usuario');
-        $coordinadores = Usuario::where('id_rol', 2) // ID del rol de coordinador
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
+        
+        $coordinadores = $this->queryFunctions->getUsuarioFiltradoRol('2');
 
         return view('programa.show', compact('programa', 'areas', 'usuarios', 'coordinadores'));
     }
@@ -142,10 +137,9 @@ class ProgramaController extends Controller
         $programa = Programa::where('id_programa', '=', $id_programa)->firstOrFail();
         $areas = Area::pluck('nombre', 'id_area');
         $usuarios = Usuario::pluck('nombre', 'id_usuario');
-        $coordinadores = Usuario::where('id_rol', 2) // ID del rol de coordinador
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
-
+        
+        $coordinadores = $this->queryFunctions->getUsuarioFiltradoRol('2');
+        
         return view('programa.edit', compact('programa', 'areas', 'usuarios', 'coordinadores'));
     }
 

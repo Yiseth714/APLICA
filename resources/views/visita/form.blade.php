@@ -50,7 +50,7 @@
         </div>
     </div>
 
-    @if(request()->fecha == NULL)
+    @if($modo == "Crear")
     <div class="col-md-12">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Url Documento</label>

@@ -104,9 +104,7 @@ class AsistenciaController extends Controller
         $asistencia->status_at = 'A';
         $data_group = [];
         
-        $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
+        $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         $fichas_academicas = Fichaacademica::selectRaw("CONCAT(id_ficha_academica, ' - ', descripcion) AS descripcion, id_ficha_academica")
             ->pluck('descripcion', 'id_ficha_academica');
@@ -279,9 +277,7 @@ class AsistenciaController extends Controller
         $id_ficha = $asistencia->id_ficha_academica;
         $data_group = Sql::getGroup($id_ficha);
 
-        $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
-            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-            ->pluck('nombre_completo', 'id_usuario');
+        $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         $fichas_academicas = Fichaacademica::selectRaw("CONCAT(id_ficha_academica, ' - ', descripcion) AS descripcion, id_ficha_academica")
             ->pluck('descripcion', 'id_ficha_academica');
@@ -306,9 +302,7 @@ class AsistenciaController extends Controller
             $id_ficha = $asistencia->id_ficha_academica;
             $data_group = Sql::getGroup($id_ficha);
 
-            $instructores = Usuario::where('id_rol', 3) // ID del rol de instructor
-                ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-                ->pluck('nombre_completo', 'id_usuario');
+            $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
             $fichasacademicasList = FichaAcademica::all();
             
