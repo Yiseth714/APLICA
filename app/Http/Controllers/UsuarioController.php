@@ -44,7 +44,6 @@ class UsuarioController extends Controller
         $id_usuario     = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
         // $status_at      = !empty($status_at) ? $status_at : 'A';
 
-
         $usuarios = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
         })
@@ -66,7 +65,7 @@ class UsuarioController extends Controller
 
             ->where('status_at', 'A')
             ->paginate();
-    
+
 
         return view('usuario.index', compact('usuarios', 'userModAtList', 'rolesList'))->with('i', (request()->input('page', 1) - 1) * $usuarios->perPage());
     }

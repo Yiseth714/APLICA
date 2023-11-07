@@ -27,7 +27,7 @@ class Fichaacademica extends Model
 {
     
     static $rules = [
-		'id_ficha_academica' => 'required',
+		'id_ficha_academica' => 'required|unique:fichaacademicas,id_ficha_academica',
 		'id_programa' => 'required',
 		'finicio' => 'required',
 		'ffin' => 'required',

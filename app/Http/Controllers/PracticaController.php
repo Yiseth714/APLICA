@@ -39,7 +39,6 @@ class PracticaController extends Controller
     public function index()
     {
 
-
         $class                  = Practica::class;
         $table                  = 'practicas';
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);

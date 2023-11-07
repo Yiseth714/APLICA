@@ -25,6 +25,7 @@ use App\Models\AsignacionAmbiente;
 use App\Models\DetalleAsignacione;
 use App\Models\Estadocomite;
 use App\Models\Motivocitacione;
+use App\Models\Parte;
 use App\Models\Practica;
 use App\Models\Tipodecisione;
 use App\Models\TipoNovAmbiente;
@@ -40,7 +41,7 @@ class QueryFunctions
         // Puedes inicializar propiedades, configurar variables, etc.
     }
 
-     /*******************************************************************************/
+    /*******************************************************************************/
     public function getUsermodAt($class, $table)
     {
         return $class::join('usuarios as u', "$table.usermod_at", '=', 'u.id_usuario')
@@ -67,10 +68,72 @@ class QueryFunctions
 
     public function getUsuarioFiltradoRol($rol)
     {
-        return Usuario::where('id_rol', $rol) 
-        ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-        ->pluck('nombre_completo', 'id_usuario');
+        return Usuario::where('id_rol', $rol)
+            ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
     }
+
+    public function getInventariosCantPorAmbiente($id_ambiente)
+    {
+        return Inventario::where('id_ambiente', $id_ambiente)
+            ->selectRaw("nombre, COUNT(*) as cantidad")
+            ->groupBy('nombre')
+            ->orderBy('nombre')
+            ->get();
+    }
+
+    public function getMotivocitacionesComites()
+    {
+        return Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
+            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
+            ->where('motivocitaciones.status_at', 'B')
+            ->pluck('solicitante_nombre', 'id_motivo_citacion');
+    }
+
+    public function getMotivocitacionesUsuarios()
+    {
+        return Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
+            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
+            ->where('motivocitaciones.status_at', 'A')
+            ->pluck('solicitante_nombre', 'id_motivo_citacion');
+    }
+    // $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
+    //     ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
+    //     ->where('motivocitaciones.status_at', 'B')
+    //     ->pluck('solicitante_nombre', 'id_motivo_citacion');
+
+    public function getPartesParaComite($id_comite)
+    {
+        return Parte::where('partes.id_comite', $id_comite)
+            ->where('partes.status_at', 'A')
+            ->join('usuarios', 'partes.id_usuario', '=', 'usuarios.id_usuario')
+            ->select('partes.id_usuario', 'usuarios.nombre', 'usuarios.apellido', 'partes.status_at')
+            ->get();
+    }
+
+    public function getPartesParaMotivaciones($id_motivo_citacion)
+    {
+        return Parte::where('partes.id_motivo_citacion', $id_motivo_citacion)
+            ->where('partes.status_at', 'A')
+            ->join('usuarios', 'partes.id_usuario', '=', 'usuarios.id_usuario')
+            ->select('partes.id_usuario', 'usuarios.nombre', 'usuarios.apellido', 'partes.status_at')
+            ->get();
+    }
+
+    public function getDocumentoPorNovedad($id_novedad)
+    {
+        return Documento::where('documentos.id_documento', $id_novedad)
+            ->where('documentos.status_at', 'A')
+            ->join('novedades', 'novedades.id_documento', '=', 'documentos.id_documento')
+            ->select('documentos.id_documento', 'documentos.url', 'documentos.nombre')
+            ->get();
+    }
+
+    // $documento = Documento::where('documentos.id_documento', $novedade->id_documento)
+    // ->where('documentos.status_at', 'A')
+    // ->join('novedades', 'novedades.id_documento', '=', 'documentos.id_documento')
+    // ->select('documentos.id_documento', 'documentos.url', 'documentos.nombre')
+    // ->get();
 
     public function getSolicitanteAsignacion($class, $table)
     {
@@ -137,7 +200,7 @@ class QueryFunctions
     public function getFichasNovedades($table1)
     {
         return Fichaacademica::select('id_ficha_academica')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
-    }   
+    }
 
     public function getFichasGrupo($class, $table)
     {
@@ -193,7 +256,7 @@ class QueryFunctions
     {
         return Novedade::select('justificacion')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
-    
+
     public function getComitesAgendas($class, $table)
     {
         return Agenda::select('id_comite')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
@@ -259,7 +322,7 @@ class QueryFunctions
         return Comite::select('apelacion');
     }
 
-    
+
     /*******************************************************************************/
     public function getAmbientes()
     {
@@ -310,7 +373,7 @@ class QueryFunctions
     {
         return Fichaacademica::all();
     }
-    
+
     public function getGrupos()
     {
         return Grupo::all();
@@ -395,5 +458,4 @@ class QueryFunctions
     {
         return Desercione::all();
     }
-   
 }

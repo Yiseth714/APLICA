@@ -48,9 +48,6 @@ class FichaacademicaController extends Controller
         $ficha_academica    = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
         $descripcion        = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
 
-        /*  $status_at          = !empty($status_at) ? $status_at : 'A'; */
-
-
         $fichaacademicas = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
         })

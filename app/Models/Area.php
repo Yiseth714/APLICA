@@ -23,7 +23,7 @@ class Area extends Model
 {
     
     static $rules = [
-		'id_area' => 'required',
+		'id_area' => 'required|unique:areas,id_area',
 		'nombre' => 'required',
 		'descripcion' => 'required',
 		'usermod_at' => 'required',

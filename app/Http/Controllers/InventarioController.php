@@ -47,7 +47,6 @@ class InventarioController extends Controller
         $id_ambiente                = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
         // dd($ambiente);
 
-
         $inventarios = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
         })
@@ -104,7 +103,7 @@ class InventarioController extends Controller
      */
     public function store(Request $request)
     {
-        // request()->validate(Inventario::$rules);
+        request()->validate(Inventario::$rules);
         $inventario = Inventario::create($request->all());
         return redirect()->route('inventarios.index')->with('success', 'Inventario creado correctamente.');
     }

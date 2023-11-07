@@ -188,11 +188,7 @@ class NovedadeController extends Controller
         $titulo = '';
         $novedade = Novedade::where('id_novedad', '=', $id_novedad)->firstOrFail();
         $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
-        $documento = Documento::where('documentos.id_documento', $novedade->id_documento)
-            ->where('documentos.status_at', 'A')
-            ->join('novedades', 'novedades.id_documento', '=', 'documentos.id_documento')
-            ->select('documentos.id_documento', 'documentos.url', 'documentos.nombre')
-            ->get();
+        $documento = $this->queryFunctions->getDocumentoPorNovedad($id_novedad);
 
         return view('novedade.edit', compact('novedade', 'tiponovedade', 'documento'));
     }

@@ -14,7 +14,7 @@
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Código Ficha Académica</label>
             {{ Form::text('id_ficha_academica', $fichaacademica->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">:message</div>') !!}
         </div>
     </div>
     <div class="col-md-6">

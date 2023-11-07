@@ -70,7 +70,7 @@ class AreaController extends Controller
     {
         $titulo = '';
         $area = new Area();
-        $area->id_area = Sql::getMaxId('areas', 'id_area');
+        // $area->id_area = Sql::getMaxId('areas', 'id_area');
         $area->usermod_at = Auth::user()->id_usuario;
         $area->updated_at = date('Y-m-d h:i:s');
         $area->status_at = 'A';

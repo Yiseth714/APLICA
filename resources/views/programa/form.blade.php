@@ -14,7 +14,7 @@
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Registro</label>
             {{ Form::text('id_programa', $programa->id_programa, ['class' => 'form-control' . ($errors->has('id_programa') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_programa', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            {!! $errors->first('id_programa', '<div class="invalid-feedback">:message</div>') !!}
         </div>
     </div>
     <div class="col-md-6">

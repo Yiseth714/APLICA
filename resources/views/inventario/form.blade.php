@@ -14,6 +14,7 @@
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Número de placa</label>
             {{ Form::text('id_numero_placa', $inventario->id_numero_placa, ['class' => 'form-control' . ($errors->has('id_numero_placa') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_numero_placa', '<div class="invalid-feedback">:message</div>') !!}
         </div>
     </div>
     <div class="col-md-6">

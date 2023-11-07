@@ -38,13 +38,13 @@ class VisitaController extends Controller
     {
         $class = Visita::class;
         $table = 'visitas';
-        $userModAtList = $this->queryFunctions->getUsermodAt($class, $table);
-        $usuarioList = $this->queryFunctions->getUsuarios();
-
+        $userModAtList  = $this->queryFunctions->getUsermodAt($class, $table);
+        $usuarioList    = $this->queryFunctions->getUsuarios();
         $visitasList    = $this->queryFunctions->getVisitas();
+
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $atendido    = isset($_GET['atendido']) ? $_GET['atendido'] : '';
+        $atendido       = isset($_GET['atendido']) ? $_GET['atendido'] : '';
 
         $visitas = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -139,7 +139,7 @@ class VisitaController extends Controller
                 'updated_at' => date('Y-m-d h:i:s'),
             ]);
         }
-        
+
         return redirect()->route('visitas.index')->with('success', 'Visita creada correctamente.');
     }
 
