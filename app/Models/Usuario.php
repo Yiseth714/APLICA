@@ -30,7 +30,7 @@ class Usuario extends Model
     protected $table = 'usuarios';
     
     static $rules = [
-        'id_usuario' => 'required',
+        'id_usuario' => 'required|unique:usuarios,id_usuario',
         'id_rol' => 'required',
         'nombre' => 'required',
         'apellido' => 'required',
