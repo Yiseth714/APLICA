@@ -1,74 +1,127 @@
 @extends('layouts.app')
 
-@section('template_title')
-    {{ $planmejoramiento->name ?? "{{ __('Show') Planmejoramiento" }}
-@endsection
-
 @section('content')
-<!-- ============================================================== -->
-<!-- Bread crumb and right sidebar toggle -->
-<!-- ============================================================== -->
-<div class="row page-titles">
-    <div class="col-md-12 align-self-center">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item"><strong>Comité Organizador</strong></li>
-            <li class="breadcrumb-item active">Plan de Mejoramiento</li>
-        </ol>
+    <!-- ============================================================== -->
+    <!-- Bread crumb and right sidebar toggle -->
+    <!-- ============================================================== -->
+    <div class="row page-titles">
+        <div class="col-md-12 align-self-center">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><strong>Comité</strong></li>
+                <li class="breadcrumb-item active"><strong>Plan de Mejoramiento</strong></li>
+            </ol>
+        </div>
     </div>
-</div>
-<!-- ============================================================== -->
-    <section class="content container-fluid">
+    <!-- ============================================================== -->
+
+    @includeif('partials.errors')
+    <form method="POST" action="{{ route('planmejoramientos.update', $planmejoramiento->id_plan_mejoramiento) }}" role="form" enctype="multipart/form-data">
         <div class="row">
-            <div class="col-md-12">
+            <div class="col-12">
                 <div class="card">
-                    <div class="card-header">
-                        <div class="float-left">
-                            <span class="card-title">{{ __('Show') }} Planmejoramiento</span>
-                        </div>
-                        <div class="float-right">
-                            <a class="btn btn-primary" href="{{ route('planmejoramientos.index') }}"> {{ __('Back') }}</a>
-                        </div>
-                    </div>
-
                     <div class="card-body">
-                        
-                        <div class="form-group">
-                            <strong>Id Plan Mejoramiento:</strong>
-                            {{ $planmejoramiento->id_plan_mejoramiento }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Id Comite:</strong>
-                            {{ $planmejoramiento->id_comite }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Actividad:</strong>
-                            {{ $planmejoramiento->actividad }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Fecha Entrega:</strong>
-                            {{ $planmejoramiento->fecha_entrega }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Responsable:</strong>
-                            {{ $planmejoramiento->responsable }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Evidencia:</strong>
-                            {{ $planmejoramiento->evidencia }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Usermod At:</strong>
-                            {{ $planmejoramiento->usermod_at }}
-                        </div>
-                        <div class="form-group">
-                            <strong>Status At:</strong>
-                            {{ $planmejoramiento->status_at }}
+
+                        <div class="float-right">
+                            <a href="{{ route('planmejoramientos.index') }}" class="btn btn-circle btn-success float-right mr-2"
+                                data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                         </div>
 
+                        <h4 class="card-title"><b>PLAN DE MEJORAMIENTO</b></h4>
+                        <h6 class="card-subtitle">Seguimiento al plan de actividades para el mejoramiento del aprendiz</h6>
+                        <hr><br>
+
+                        <div class="row">
+                            <div class="col-md-2">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">Registro</label>
+                                    {{ Form::text('id_plan_mejoramiento', $planmejoramiento->id_plan_mejoramiento, ['class' => 'form-control' . ($errors->has('id_plan_mejoramiento') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;" class="control-label">Fecha de entrega</label>
+                                    {{ Form::date('fecha_entrega', $planmejoramiento->fecha_entrega, ['class' => 'form-control' . ($errors->has('fecha_entrega') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">Comité</label>
+                                    {{ Form::text('id_comite', $planmejoramiento->nombre, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-12">
+                                <div class="form-group row">
+                                    <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-3">Actividad a realizar</label>
+                                    <div class="col-md-12">
+                                        {{ Form::textarea('actividad', $planmejoramiento->actividad, ['class' => 'form-control' . ($errors->has('actividad') ? ' is-invalid' : ''), 'placeholder' => '', 'style' => 'width:100%; height:100px;', 'readOnly']) }}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">Responsable</label>
+                                    {{ Form::text('responsable', $planmejoramiento->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label class="control-label" style="font-weight: bold; color: #979b9b;">¿Actividad terminada?</label>
+                                    <hr style="border: 0; border-top: 2px solid rgb(229, 235, 239); margin: 0; padding: 0;">
+                                    <div class="form-check text-center">
+                                        <label class="custom-control custom-radio">
+                                            <input id="aprobado" name="aprobado" type="radio" value="S"
+                                                {{ old('aprobado') === 'S' || $planmejoramiento->aprobado === 'S' ? 'checked' : '' }}
+                                                class="custom-control-input">
+                                            <span class="custom-control-indicator"></span>
+                                            <span class="custom-control-description">Si, finalizada con éxito</span>
+                                        </label>
+                                        <label class="custom-control custom-radio">
+                                            <input id="aprobado" name="aprobado" type="radio" value="N"
+                                                {{ old('aprobado') === 'N' || $planmejoramiento->aprobado === 'N' ? 'checked' : '' }}
+                                                class="custom-control-input">
+                                            <span class="custom-control-indicator"></span>
+                                            <span class="custom-control-description">No se ha entregado</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="card-header bg-success">
+                                <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
+                            </div>
+                            <hr>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">Creado</label>
+                                    {{ Form::text('created_at', $planmejoramiento->created_at, ['class' => 'form-control' . ($errors->has('created_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">Actualizado</label>
+                                    {{ Form::text('updated_at', $planmejoramiento->updated_at, ['class' => 'form-control' . ($errors->has('updated_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">Modificado</label>
+                                    {{ Form::text('usermod_at', $planmejoramiento->usermod_at, ['class' => 'form-control' . ($errors->has('usermod_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">Estado</label>
+                                    {{ Form::text('status_at', $planmejoramiento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
+    </form>
 @endsection
+
