@@ -14,6 +14,7 @@
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Código del Ambiente</label>
             {{ Form::text('id_ambiente', $ambiente->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_ambiente', '<div class="invalid-feedback">:message</div>') !!}
         </div>
     </div>
     <div class="col-md-6">

@@ -38,7 +38,7 @@ class GrupoController extends Controller
         $usuariosList           = $this->queryFunctions->getUsuariosGrupos($class, $table);
 
         $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
-        ->pluck('nombre_completo', 'id_usuario');
+            ->pluck('nombre_completo', 'id_usuario');
 
         $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
@@ -86,7 +86,7 @@ class GrupoController extends Controller
         $usuarios = Usuario::where('id_usuario', $grupo->id_usuario)->first();
         $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
-            
+
         return view('grupo.create', compact('grupo', 'usuario_grupo', 'usuarios'));
     }
 
@@ -112,7 +112,6 @@ class GrupoController extends Controller
     public function show($id_grupo)
     {
         $grupo = Grupo::where('id_grupo', '=', $id_grupo)->firstOrFail();
-
         $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
@@ -125,21 +124,17 @@ class GrupoController extends Controller
      * @param  int $id
      * @return \Illuminate\Http\Response
      */
-   
+
     public function edit($id_grupo)
     {
         $titulo = '';
         $grupo = Grupo::where('id_grupo', '=', $id_grupo)->firstOrFail();
-
         $usuarios = Usuario::where('id_usuario', $grupo->id_usuario)->first();
-
         $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
         return view('grupo.edit', compact('grupo', 'usuarios', 'usuario_grupo'));
     }
-
-
 
     /**
      * Update the specified resource in storage.
@@ -197,7 +192,7 @@ class GrupoController extends Controller
 
         $results = [];
         foreach ($data as $item) {
-            $results[] = ['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
+            $results[] = ['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
         }
 
         return response()->json($results);
@@ -209,10 +204,9 @@ class GrupoController extends Controller
         $item = Usuario::find($id);
 
         if ($item) {
-            return response()->json(['id' => $item->id_usuario, 'text' =>  '( '. $item->id_usuario .' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
         }
 
         return response()->json(null);
-
     }
 }

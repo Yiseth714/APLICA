@@ -34,11 +34,11 @@ class DocumentoController extends Controller
     {
         $class = Documento::class;
         $table = 'documentos';
-        $userModAtList  = $this->queryFunctions->getUsermodAt($class, $table);
-        $documentosList = $this->queryFunctions->getDocumentos();
-        $usuarioList = $this->queryFunctions->getUsuarios();
-        $urlList = $this->queryFunctions->getUrl();
-        $nombreDocumentoList = $this->queryFunctions->getNombreDocumento($class, $table);
+        $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
+        $documentosList         = $this->queryFunctions->getDocumentos();
+        $usuarioList            = $this->queryFunctions->getUsuarios();
+        $urlList                = $this->queryFunctions->getUrl();
+        $nombreDocumentoList    = $this->queryFunctions->getNombreDocumento($class, $table);
 
         $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
@@ -89,7 +89,7 @@ class DocumentoController extends Controller
     public function detallePracticaDocumento($id_usuario)
     {
         $documentos = Documento::where('id_usuario', $id_usuario)->paginate();
-        
+
         return view('documento.index', compact('documentos'))
             ->with('i', (request()->input('page', 1) - 1) * $documentos->perPage());
     }
@@ -146,7 +146,7 @@ class DocumentoController extends Controller
         if ($request->hasFile('file')) {
             $urlFile = $request->file('file')->store('uploads/documentos', 'public');
         }
-                
+
         Documento::create([
             'id_documento' => $request->id_documento,
             'id_usuario' => $request->id_usuario,

@@ -27,7 +27,7 @@ class Ambiente extends Model
 {
     
     static $rules = [
-		'id_ambiente' => 'required',
+		'id_ambiente' => 'required|unique:ambientes,id_ambiente',
 		'nombre' => 'required',
 		'descripcion' => 'required',
 		'localizacion' => 'required',

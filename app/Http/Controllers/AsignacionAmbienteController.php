@@ -102,11 +102,8 @@ class AsignacionAmbienteController extends Controller
 
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
         $inventarios = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)->get();
-        $inventariosCant = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)
-            ->selectRaw("nombre, COUNT(*) as cantidad")
-            ->groupBy('nombre')
-            ->orderBy('nombre')
-            ->get();
+        $inventariosCant = $this->queryFunctions->getInventariosCantPorAmbiente($asignacion_ambientes->id_ambiente);
+
         return view('asignacion-ambiente.create', compact('asignacion_ambientes', 'usuarios', 'ambientes', 'inventarios', 'inventariosCant'));
     }
 
@@ -155,12 +152,12 @@ class AsignacionAmbienteController extends Controller
     {
         // st::rlog($id_asignacion_ambiente);
         $asignacion_ambiente = AsignacionAmbiente::where('id_asignacion_ambiente', '=', $id_asignacion_ambiente)->firstOrFail();
-
         $usuarios = $this->queryFunctions->getUsuarioFiltradoRol('3');
-
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
+
         // Consulta el inventario donde el ID del ambiente sea igual al ID de ambiente en la asignación
         $inventarios = Inventario::where('id_ambiente', $asignacion_ambiente->id_ambiente)->get();
+        
         return view('asignacion-ambiente.show', compact('asignacion_ambiente', 'usuarios', 'ambientes', 'inventarios'));
     }
 
@@ -174,16 +171,10 @@ class AsignacionAmbienteController extends Controller
     {
         $titulo = '';
         $asignacion_ambientes = AsignacionAmbiente::where('id_asignacion_ambiente', '=', $id_asignacion_ambiente)->firstOrFail();
-
         $usuarios = $this->queryFunctions->getUsuarioFiltradoRol('3');
-        
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
         $inventarios = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)->get();
-        $inventariosCant = Inventario::where('id_ambiente', $asignacion_ambientes->id_ambiente)
-            ->selectRaw("nombre, COUNT(*) as cantidad")
-            ->groupBy('nombre')
-            ->orderBy('nombre')
-            ->get();
+        $inventariosCant = $this->queryFunctions->getInventariosCantPorAmbiente($asignacion_ambientes->id_ambiente);
 
         return view('asignacion-ambiente.edit', compact('asignacion_ambientes', 'usuarios', 'ambientes', 'inventarios', 'inventariosCant'));
     }

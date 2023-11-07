@@ -36,30 +36,29 @@ class DesercioneController extends Controller
         $pefil_user = Sql::getPerfil($active_user);
 
         foreach ($pefil_user as $perfil) {
-            if ($perfil->nombre === 'Coordinador'){
+            if ($perfil->nombre === 'Coordinador') {
 
                 $class                  = Desercione::class;
                 $table                  = 'deserciones';
                 $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
                 $desercionesList        = $this->queryFunctions->getDeserciones();
-        
+
                 $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
                 $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        
+
                 $deserciones = $class::when($usermod_at, function ($query) use ($usermod_at) {
                     return $query->orWhere('usermod_at', $usermod_at);
                 })
                     ->when($status_at, function ($query) use ($status_at) {
                         return $query->orWhere('status_at', $status_at);
                     })
-        
+
                     ->where('status_at', 'A')
                     ->paginate();
-        
+
                 return view('desercione.index', compact('deserciones', 'userModAtList', 'desercionesList'))
                     ->with('i', (request()->input('page', 1) - 1) * $deserciones->perPage());
-
-            }else{
+            } else {
                 return view('home');
             }
         }

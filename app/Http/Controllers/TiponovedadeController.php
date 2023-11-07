@@ -56,7 +56,7 @@ class TiponovedadeController extends Controller
             ->when($descripcion_tipo_novedad, function ($query) use ($descripcion_tipo_novedad) {
                 return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion_tipo_novedad . '%');
             })
-            
+
             ->where('status_at', 'A')
             ->paginate();
 
@@ -154,6 +154,5 @@ class TiponovedadeController extends Controller
             Tiponovedade::where('id_tipo_novedad', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('tiponovedades.index')->with('success', 'Tipo de novedad inactiva correctamente');
-
     }
 }

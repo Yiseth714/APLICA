@@ -46,7 +46,7 @@ class ProgramaController extends Controller
         $id_area        = isset($_GET['id_area']) ? $_GET['id_area'] : '';
         $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
         $coordinador    = isset($_GET['coordinador']) ? $_GET['coordinador'] : '';
-        
+
         $coordinadores = $this->queryFunctions->getUsuarioFiltradoRol('2');
 
         $programas = $class::when($usermod_at, function ($query) use ($usermod_at) {
@@ -91,7 +91,7 @@ class ProgramaController extends Controller
         $usuarios = Usuario::pluck('nombre', 'id_usuario');
 
         $coordinadores = $this->queryFunctions->getUsuarioFiltradoRol('2');
-        
+
         return view('programa.create', compact('programa', 'areas', 'usuarios', 'coordinadores'));
     }
 
@@ -119,7 +119,7 @@ class ProgramaController extends Controller
         $programa = Programa::where('id_programa', '=', $id_programa)->firstOrFail();
         $areas = Area::pluck('nombre', 'id_area');
         $usuarios = Usuario::pluck('nombre', 'id_usuario');
-        
+
         $coordinadores = $this->queryFunctions->getUsuarioFiltradoRol('2');
 
         return view('programa.show', compact('programa', 'areas', 'usuarios', 'coordinadores'));
@@ -137,9 +137,9 @@ class ProgramaController extends Controller
         $programa = Programa::where('id_programa', '=', $id_programa)->firstOrFail();
         $areas = Area::pluck('nombre', 'id_area');
         $usuarios = Usuario::pluck('nombre', 'id_usuario');
-        
+
         $coordinadores = $this->queryFunctions->getUsuarioFiltradoRol('2');
-        
+
         return view('programa.edit', compact('programa', 'areas', 'usuarios', 'coordinadores'));
     }
 
@@ -180,5 +180,4 @@ class ProgramaController extends Controller
         }
         return redirect()->route('programas.index')->with('success', 'Programa inactivo correctamente');
     }
-    
 }

@@ -105,12 +105,9 @@ class AsistenciaController extends Controller
         $data_group = [];
         
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
-
         $fichas_academicas = Fichaacademica::selectRaw("CONCAT(id_ficha_academica, ' - ', descripcion) AS descripcion, id_ficha_academica")
             ->pluck('descripcion', 'id_ficha_academica');
-
         $fichasacademicasList = [];
-
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
 
         return view('asistencia.create', compact('asistencia', 'data_group', 'instructores', 'fichas_academicas', 'ambientes', 'fichasacademicasList'));

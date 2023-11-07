@@ -13,7 +13,8 @@
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Registro</label>
-            {{ Form::text('id_area', $area->id_area, ['class' => 'form-control' . ($errors->has('id_area') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            {{ Form::text('id_area', $area->id_area, ['class' => 'form-control' . ($errors->has('id_area') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_area', '<div class="invalid-feedback">:message</div>') !!}
         </div>
     </div>
     <div class="col-md-6">

@@ -25,12 +25,11 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Inventario extends Model
 {
-    
+
     static $rules = [
-		'id_numero_placa' => 'required',
+		'id_numero_placa' => 'required|unique:inventarios,id_numero_placa',
 		'nombre' => 'required',
 		'descripcion' => 'required',
-		
 		'id_ambiente' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',

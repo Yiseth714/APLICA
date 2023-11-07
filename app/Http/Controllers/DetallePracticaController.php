@@ -76,7 +76,7 @@ class DetallePracticaController extends Controller
         $detallePractica->updated_at = now();
         $idPractica = Practica::pluck('id_ficha_academica', 'id_practica');
         $idUsuario = Usuario::pluck('nombre', 'id_usuario')->take(100);
-        
+
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre', 'id_tipo_practica');
@@ -128,7 +128,7 @@ class DetallePracticaController extends Controller
         $idPractica = Practica::pluck('id_ficha_academica', 'id_practica');
         //Tener en cuenta la lectura de usuairos, ya que se hara segun la ficha y no todos los usuarios del sistema 
         $idUsuario = Usuario::pluck('nombre', 'id_usuario');
-        
+
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre', 'id_tipo_practica');
@@ -146,7 +146,7 @@ class DetallePracticaController extends Controller
     {
         request()->validate(DetallePractica::$rules);
         $detallePracticaActualizar = request()->except(['_token', '_method']);
-        
+
         DetallePractica::where('id_detalle_practica', '=', $id_detalle_practica)->update($detallePracticaActualizar);
         $id_practica = $request->id_practica;
 
@@ -173,8 +173,4 @@ class DetallePracticaController extends Controller
         }
         return redirect()->route('detalle-practica.index')->with('success', ' Se inactivo el aprendiz de manera correcta correctamente');
     }
-
-    
-
-
 }

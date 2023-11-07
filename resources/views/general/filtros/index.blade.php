@@ -137,7 +137,7 @@
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Tipo-Novedad')
-                            @include('general.filtros.filtro-id_tipo_novedad')
+                            {{-- @include('general.filtros.filtro-id_tipo_novedad') --}}
                             @include('general.filtros.filtro-tipo_novedad')
                             @include('general.filtros.filtro-descripcion_tipo_novedad')
                             @include('general.filtros.filtro-usermod_at')

@@ -26,7 +26,7 @@ class Programa extends Model
 {
     
     static $rules = [
-		'id_programa' => 'required',
+		'id_programa' => 'required|unique:programas,id_programa',
 		'id_area' => 'required',
 		'nombre' => 'required',
 		'descripcion' => 'required',

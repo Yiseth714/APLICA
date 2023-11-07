@@ -48,6 +48,7 @@ class ComiteController extends Controller
         $idEstadoList           = $this->queryFunctions->getIdEstadoComites($class, $table);
         $idMotivoCitacionList   = $this->queryFunctions->getIdMotivoCitacionComites($class, $table);
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
+        $motivocitaciones       = $this->queryFunctions->getMotivocitacionesComites();
 
         $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
@@ -63,11 +64,6 @@ class ComiteController extends Controller
         $apelacion              = isset($_GET['apelacion']) ? $_GET['apelacion'] : '';
         $id_estado_comite       = isset($_GET['id_estado_comite']) ? $_GET['id_estado_comite'] : '';
         $id_motivo_citacion     = isset($_GET['id_motivo_citacion']) ? $_GET['id_motivo_citacion'] : '';
-
-        $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
-            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
-            ->where('motivocitaciones.status_at', 'B')
-            ->pluck('solicitante_nombre', 'id_motivo_citacion');
 
         $comites = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -150,10 +146,7 @@ class ComiteController extends Controller
         $usuarios = Sql::getUserSolicitud($comite->id_motivo_citacion);
         // $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante) AS solicitante, id_motivo_citacion")
         // ->pluck('solicitante', 'id_motivo_citacion');
-        $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
-            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
-            ->where('motivocitaciones.status_at', 'A')
-            ->pluck('solicitante_nombre', 'id_motivo_citacion');
+        $motivocitaciones = $this->queryFunctions->getMotivocitacionesUsuarios();
         $isCreating = true;
 
         return view('comite.create', compact('partes', 'usuarios', 'comite', 'decisiones', 'tipodecisiones', 'motivocitaciones', 'estadocomites', 'isCreating'));
@@ -255,16 +248,8 @@ class ComiteController extends Controller
         $comite = Comite::where('id_comite', '=', $id_comite)->firstOrFail();
         $tipodecisiones = Tipodecisione::pluck('nombre', 'id_tipo_decision');
         $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
-        $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
-            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
-            ->where('motivocitaciones.status_at', 'A')
-            ->pluck('solicitante_nombre', 'id_motivo_citacion');
-
-        $partes = Parte::where('partes.id_comite', $id_comite)
-            ->where('partes.status_at', 'A')
-            ->join('usuarios', 'partes.id_usuario', '=', 'usuarios.id_usuario')
-            ->select('partes.id_usuario', 'usuarios.nombre', 'usuarios.apellido', 'partes.status_at')
-            ->get();
+        $motivocitaciones = $this->queryFunctions->getMotivocitacionesUsuarios();
+        $partes = $this->queryFunctions->getPartesParaComite($id_comite);
 
         return view('comite.show', compact('partes', 'comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones'));
     }
@@ -284,11 +269,7 @@ class ComiteController extends Controller
         $estadocomites = Estadocomite::pluck('nombre', 'id_estado_comite');
         $motivocitaciones = Motivocitacione::pluck('solicitante', 'id_motivo_citacion');
         $isCreating = false;
-        $partes = Parte::where('partes.id_comite', $id_comite)
-            ->where('partes.status_at', 'A')
-            ->join('usuarios', 'partes.id_usuario', '=', 'usuarios.id_usuario')
-            ->select('partes.id_usuario', 'usuarios.nombre', 'usuarios.apellido', 'partes.status_at')
-            ->get();
+        $partes = $this->queryFunctions->getPartesParaComite($id_comite);
 
         return view('comite.edit', compact('partes', 'comite', 'tipodecisiones', 'estadocomites', 'motivocitaciones', 'isCreating'));
     }

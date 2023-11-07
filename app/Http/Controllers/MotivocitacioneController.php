@@ -36,16 +36,13 @@ class MotivocitacioneController extends Controller
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
         $idMotivoCitacionList   = $this->queryFunctions->getIdMotivoCitacion($class, $table);
         $motivoCitacionesList   = $this->queryFunctions->getMotivoSolicitud($class, $table);
+        $motivocitaciones       = $this->queryFunctions->getMotivocitacionesUsuarios();
         $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $esFalta                = isset($_GET['es_falta']) ? $_GET['es_falta'] : '';
         $prioridad              = isset($_GET['prioridad']) ? $_GET['prioridad'] : '';
         $id_motivo_citacion     = isset($_GET['id_motivo_citacion']) ? $_GET['id_motivo_citacion'] : 'A';
 
-        $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
-            ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
-            ->where('motivocitaciones.status_at', 'A')
-            ->pluck('solicitante_nombre', 'id_motivo_citacion');
 
         $usuario = Usuario::selectRaw("CONCAT(nombre, ' ', apellido) AS nombre_completo")
             ->pluck('nombre_completo');
@@ -138,13 +135,7 @@ class MotivocitacioneController extends Controller
         $motivocitacione = Motivocitacione::where('id_motivo_citacion', '=', $id_motivo_citacion)->firstOrFail();
         
         $solicitantes = $this->queryFunctions->getUsuarioFiltradoRol('3');
-
-        $partes = Parte::where('partes.id_motivo_citacion', $id_motivo_citacion)
-            ->where('partes.status_at', 'A')
-            ->join('usuarios', 'partes.id_usuario', '=', 'usuarios.id_usuario')
-            ->select('partes.id_usuario', 'usuarios.nombre', 'usuarios.apellido', 'partes.status_at')
-            ->get();
-
+        $partes = $this->queryFunctions->getPartesParaMotivaciones($id_motivo_citacion);
 
         return view('motivocitacione.show', compact('motivocitacione', 'solicitantes', 'partes'));
     }
@@ -161,12 +152,8 @@ class MotivocitacioneController extends Controller
         $motivocitacione = Motivocitacione::where('id_motivo_citacion', '=', $id_motivo_citacion)->firstOrFail();
 
         $solicitantes = $this->queryFunctions->getUsuarioFiltradoRol('3');
-        
-        $partes = Parte::where('partes.id_motivo_citacion', $id_motivo_citacion)
-            ->where('partes.status_at', 'A')
-            ->join('usuarios', 'partes.id_usuario', '=', 'usuarios.id_usuario')
-            ->select('partes.id_usuario', 'usuarios.nombre', 'usuarios.apellido', 'partes.status_at')
-            ->get();
+        $partes = $this->queryFunctions->getPartesParaMotivaciones($id_motivo_citacion);
+
 
         return view('motivocitacione.edit', compact('motivocitacione', 'solicitantes', 'partes'));
     }
