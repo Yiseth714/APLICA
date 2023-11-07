@@ -17,7 +17,7 @@ class User extends Authenticatable
     static $rules = [
         'id' => 'required',
         'name' => 'required',
-        'id_usuario' => 'required',
+        'id_usuario' => 'required|unique:users,id_usuario',
         // 'foto' => 'required',
         'email' => 'required',
         'password' => 'required',

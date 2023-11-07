@@ -149,16 +149,16 @@ class UserController extends Controller
 
     public function store(Request $request)
     {
-        request()->validate([
-            'id_usuario' => 'required|unique:users,id_usuario', // Verifica si id_usuario es único en la tabla 'users'
-            // Otras reglas de validación para otros campos
-        ]);
+            request()->validate([
+                'id_usuario' => 'required|unique:users,id_usuario', // Verifica si id_usuario es único en la tabla 'users'
+                // Otras reglas de validación para otros campos
+            ]);
 
-        $users = $request->all();
-        $users = User::create($users);
+            $users = $request->all();
+            $users = User::create($users);
 
-        return redirect()->route('users.index1')
-            ->with('success', 'Usuario creado correctamente.');
+            return redirect()->route('users.index1')
+                ->with('success', 'Usuario creado correctamente.');
     }
 
 
