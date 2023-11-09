@@ -22,7 +22,7 @@
         </div>
     </div>
 
-
+    @includeif('partials.errors')
     <!-- ============================================================== -->
     <!-- Start Page Content -->
     <!-- ============================================================== -->
@@ -82,6 +82,8 @@
                     </li>
                     <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#settings"
                             role="tab">Reconocimientos</a> </li>
+                    <li class="nav-item"> <a class="nav-link" data-toggle="tab" href="#edit"
+                            role="tab">Editar</a> </li>
                 </ul>
                 <!-- Tab panes -->
                 <div class="tab-content">
@@ -154,7 +156,7 @@
                     </div>
                     <div class="tab-pane" id="settings" role="tabpanel">
                         <div class="card-body">
-                            <h4 class="font-medium m-t-30">Conjunto de habilidades</h4>
+                            <h4 class="font-medium m-t-30">Conjunto de Habilidades</h4>
                             <hr>
                             <h5 class="m-t-30">Wordpress <span class="pull-right">80%</span></h5>
                             <div class="progress">
@@ -164,7 +166,7 @@
                             </div>
                             <h5 class="m-t-30">HTML 5 <span class="pull-right">90%</span></h5>
                             <div class="progress">
-                                <div class="progress-bar bg-info" role="progressbar" aria-valuenow="90"
+                                <div class="progress-bar bg-primary" role="progressbar" aria-valuenow="90"
                                     aria-valuemin="0" aria-valuemax="100" style="width:90%; height:6px;"> <span
                                         class="sr-only">50% Complete</span> </div>
                             </div>
@@ -182,6 +184,110 @@
                             </div>
                         </div>
                     </div>
+                    <div class="tab-pane" id="edit" role="tabpanel">
+                        <form method="POST" action="" role="form" enctype="multipart/form-data">
+                            @csrf
+                            {{ method_field('PUT') }}
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="formacion1" placeholder="Nombre de la Formación 1">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="institucion1"  placeholder="Institución">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="fecha1"  placeholder="Fecha Finalización">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group m-b-20">
+                                            <input type="textarea" class="form-control" id="notas1"  placeholder="Nota General">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="formacion2" placeholder="Nombre de la Formación 2">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="institucion2"  placeholder="Institución">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="fecha2"  placeholder="Fecha Finalización">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group m-b-20">
+                                            <input type="textarea" class="form-control" id="notas2"  placeholder="Nota General">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="formacion3" placeholder="Nombre de la Formación 3">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="institucion3"  placeholder="Institución">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="fecha3"  placeholder="Fecha Finalización">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group m-b-20">
+                                            <input type="textarea" class="form-control" id="notas3"  placeholder="Nota General">
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="proyecto" placeholder="Nombre del Proyecto">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="asesor" placeholder="Asesor(a)">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="empresa" placeholder="Nombre Empresa">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <div class="form-group m-b-20">
+                                            <input type="text" class="form-control" id="publicación" placeholder="Fecha de Publicación">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="form-group m-b-20">
+                                            <input type="textarea" class="form-control" id="descripcion" style="width:100%; height:100px;" placeholder="Descripción del Proyecto">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>   
+                        </form> 
+                    </div>  
                 </div>
             </div>
         </div>
