@@ -125,10 +125,24 @@
             </div>
         </div>
     </div>
-    <div class="form-group row">
-        <button id="add-user-button" type="button" class="btn btn-warning float-right" title="Adicionar Partes">
-            <i class="fa fa-plus"></i>Adicionar Partes
-        </button>
+    <div class="col-md-3 d-flex justify-content-center align-items-center">
+        <div class="bg-light p-3 rounded">
+            <div class="form-group">
+                <button id="add-user-button" type="button" class="btn btn-warning float-right btn-lg"
+                    title="Adicionar Partes">
+                    <i class="fa fa-plus"></i>Adicionar Partes
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3 d-flex justify-content-center align-items-center">
+        <div class="bg-light p-3 rounded">
+            <div class="form-group">
+                <a href="{{ route('planmejoramientos.create', ['id_comite' => $comite->id_comite]) }}" type="button"
+                    class="btn btn-danger float-right btn-lg border radio-col-black" title="Generar plan mejoramiento">Plan
+                    Mejorameinto</a>
+            </div>
+        </div>
     </div>
 </div>
 

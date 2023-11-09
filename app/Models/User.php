@@ -19,7 +19,7 @@ class User extends Authenticatable
         'name' => 'required',
         'id_usuario' => 'required|unique:users,id_usuario',
         // 'foto' => 'required',
-        'email' => 'required',
+        'email' => 'required|unique:users,email',
         'password' => 'required',
         'usermod_at' => 'required',
         'status_at' => 'required',
