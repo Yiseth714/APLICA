@@ -75,7 +75,7 @@ class DetallePracticaController extends Controller
         $detallePractica->status_at = 'A';
         $detallePractica->updated_at = now();
         $idPractica = Practica::pluck('id_ficha_academica', 'id_practica');
-        $idUsuario = Usuario::pluck('nombre', 'id_usuario')->take(100);
+        $idUsuario = Usuario::pluck('nombre', 'id_usuario');
 
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
