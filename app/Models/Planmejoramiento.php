@@ -27,7 +27,7 @@ class Planmejoramiento extends Model
     
     static $rules = [
 		'id_plan_mejoramiento' => 'required',
-		'id_comite' => 'required',
+		'id_comite' => 'nullable',
 		'actividad' => 'required',
 		'fecha_entrega' => 'required',
 		'responsable' => 'required',

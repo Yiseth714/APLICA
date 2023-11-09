@@ -9,6 +9,7 @@ use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
+use App\Models\Comite;
 
 /**
  * Class PlanmejoramientoController
@@ -33,7 +34,7 @@ class PlanmejoramientoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create()
+    public function create($id_comite)
     {
         $titulo = '';
         $planmejoramiento = new Planmejoramiento();
@@ -41,8 +42,11 @@ class PlanmejoramientoController extends Controller
         $planmejoramiento->usermod_at = Auth::user()->id_usuario;
         $planmejoramiento->updated_at = date('Y-m-d h:i:s');
         $planmejoramiento->status_at = 'A';
+        $planmejoramiento->id_comite = $id_comite;
+
         return view('planmejoramiento.create', compact('planmejoramiento'));
     }
+
 
     /**
      * Store a newly created resource in storage.

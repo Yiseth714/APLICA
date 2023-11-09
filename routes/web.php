@@ -147,6 +147,7 @@ Route::resource('agendas', AgendaController::class)->middleware('auth');
 Route::resource('comites', ComiteController::class)->middleware('auth');
 Route::resource('partes', ParteController::class)->middleware('auth');
 Route::resource('planmejoramientos', PlanmejoramientoController::class)->middleware('auth');
+Route::get('/planmejoramientos/create/{id_comite}', [PlanmejoramientoController::class, 'create'])->name('planmejoramientos.create');
 
 Route::get('/get/partes/usuarios', [MotivocitacioneController::class, 'getPartesSelect2']);
 Route::get('/get/partes/usuarios/id', [MotivocitacioneController::class, 'getParteSelect2']);

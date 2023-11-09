@@ -1,10 +1,10 @@
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
             class="fa fa-save"></i></button>
-    <a href="{{ route('planmejoramientos.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
-        title="Regresar"><i class="fa fa-undo"></i></a>
-
+    <a href="{{ route('planmejoramientos.index') }}" class="btn btn-circle btn-success float-right mr-2"
+        data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
 </div>
+
 <h4 class="card-title"><b>{{ $titulo }}</b></h4>
 <h6 class="card-subtitle">Seguimiento al plan de actividades para el mejoramiento del aprendiz</h6>
 <hr><br>
@@ -26,13 +26,18 @@
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Comité</label>
-            {{ Form::text('id_comite', $planmejoramiento->nombre, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {{ Form::text('id_comite', $planmejoramiento->id_comite, [
+                'class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''),
+                'placeholder' => '',
+                'readonly' => 'readonly',
+            ]) }}
             {!! $errors->first('id_comite', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-3">Actividad a realizar</label>
+            <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-3">Actividad a
+                realizar</label>
             <div class="col-md-12">
                 {{ Form::textarea('actividad', $planmejoramiento->actividad, ['class' => 'form-control' . ($errors->has('actividad') ? ' is-invalid' : ''), 'placeholder' => 'Defina aca detalladamente el compromiso asumido por el aprendiz', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('actividad', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
@@ -69,7 +74,6 @@
             </div>
         </div>
     </div>
-
 
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>

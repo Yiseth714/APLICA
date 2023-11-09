@@ -151,6 +151,7 @@ class UserController extends Controller
     {
             request()->validate([
                 'id_usuario' => 'required|unique:users,id_usuario', // Verifica si id_usuario es único en la tabla 'users'
+                'email' => 'required|unique:users,email',
                 // Otras reglas de validación para otros campos
             ]);
 
