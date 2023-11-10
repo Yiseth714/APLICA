@@ -116,7 +116,6 @@ class InventarioController extends Controller
      */
     public function show($id_numero_placa)
     {
-        // st::rlog($id_numero_placa);
         $inventario = Inventario::where('id_numero_placa', '=', $id_numero_placa)->firstOrFail();
         $categoria = Categoria::pluck('nombre', 'id_categoria');
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');

@@ -70,7 +70,6 @@ class CategoriaController extends Controller
         $categoria->usermod_at = Auth::user()->id_usuario;
         $categoria->updated_at = date('Y-m-d h:i:s');
         $categoria->status_at = 'A';
-        // st::rlog($maxId);
         return view('categoria.create', compact('categoria'));
     }
 
@@ -95,7 +94,6 @@ class CategoriaController extends Controller
      */
     public function show($id_categoria)
     {
-        // st::rlog($id_categoria);
         $categoria = Categoria::where('id_categoria', '=', $id_categoria)->firstOrFail();
         return view('categoria.show', compact('categoria'));
     }

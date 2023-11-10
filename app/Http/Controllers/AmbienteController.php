@@ -111,7 +111,6 @@ class AmbienteController extends Controller
      */
     public function show($id_ambiente)
     {
-        // st::rlog($id_ambiente);
         $ambiente = Ambiente::where('id_ambiente', '=', $id_ambiente)->firstOrFail();
         return view('ambiente.show', compact('ambiente'));
     }

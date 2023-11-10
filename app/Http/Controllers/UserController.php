@@ -68,7 +68,6 @@ class UserController extends Controller
         $date = new Collection;
         $date->start = Carbon::now();
         $date->end = Carbon::now();
-        //st::rlog($$date->end);
         return view('user.viewer', compact('data_note', 'date'));
     }
 

@@ -150,7 +150,6 @@ class AsignacionAmbienteController extends Controller
      */
     public function show($id_asignacion_ambiente)
     {
-        // st::rlog($id_asignacion_ambiente);
         $asignacion_ambiente = AsignacionAmbiente::where('id_asignacion_ambiente', '=', $id_asignacion_ambiente)->firstOrFail();
         $usuarios = $this->queryFunctions->getUsuarioFiltradoRol('3');
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
