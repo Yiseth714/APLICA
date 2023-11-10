@@ -44,7 +44,7 @@ class Planmejoramiento extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_plan_mejoramiento','id_comite','actividad','fecha_entrega','responsable','evidencia','aprobado','usermod_at','status_at'];
+    protected $fillable = ['id_plan_mejoramiento','id_comite','actividad','fecha_entrega','responsable','evidencia','usermod_at','status_at'];
 
 
     /**

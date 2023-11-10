@@ -27,7 +27,7 @@
             <div class="card">
                 <div class="card-body">
                     <div class="float-right">
-                        <a href="{{ route('planmejoramientos.create', 'id_comite') }}" class="btn btn-circle btn-success float-right"
+                        <a href="{{ route('comites.index', 'id_comite') }}" class="btn btn-circle btn-success float-right"
                             data-placement="left" title="Crear nuevo plan de mejoramiento"><i class="fa fa-fw fa-file"></i></a>
                         @include('general.filtros.index')
                     </div>

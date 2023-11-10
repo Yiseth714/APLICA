@@ -18,7 +18,7 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;">Comité número</label>
+            <label style="font-weight: bold; color: #979b9b;">Aprendiz vinculado</label>
             @if (Route::currentRouteName() === 'agendas.create')
                 {{-- Estamos en el formulario de creación de agenda, el campo se puede editar --}}
                 {{ Form::select('id_comite', $comitesDisponibles, null, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '']) }}
