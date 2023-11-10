@@ -68,13 +68,12 @@ class AreaController extends Controller
      */
     public function create()
     {
+        // st::rlog($id_area);
         $titulo = '';
         $area = new Area();
-        // $area->id_area = Sql::getMaxId('areas', 'id_area');
         $area->usermod_at = Auth::user()->id_usuario;
         $area->updated_at = date('Y-m-d h:i:s');
         $area->status_at = 'A';
-        // st::rlog($maxId);
         return view('area.create', compact('area'));
     }
 
@@ -99,7 +98,6 @@ class AreaController extends Controller
      */
     public function show($id_area)
     {
-        // st::rlog($id_area);
         $area = Area::where('id_area', '=', $id_area)->firstOrFail();
         return view('area.show', compact('area'));
     }

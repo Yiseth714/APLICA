@@ -70,7 +70,6 @@ class TipoNovAmbienteController extends Controller
         $tipo_nov_ambientes->usermod_at = Auth::user()->id_usuario;
         $tipo_nov_ambientes->updated_at = date('Y-m-d h:i:s');
         $tipo_nov_ambientes->status_at = 'A';
-        // st::rlog($maxId);
         return view('tipo-nov-ambiente.create', compact('tipo_nov_ambientes'));
     }
 
@@ -95,7 +94,6 @@ class TipoNovAmbienteController extends Controller
      */
     public function show($id_tipo_novedad)
     {
-        // st::rlog($id_tipo_novedad);
         $tipo_nov_ambientes = TipoNovAmbiente::where('id_tipo_novedad', '=', $id_tipo_novedad)->firstOrFail();
         return view('tipo-nov-ambiente.show', compact('tipo_nov_ambientes'));
     }

@@ -8,7 +8,6 @@ use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Debug_Structure as st;
 use App\Models\Comite;
 use Carbon\Carbon;
 
@@ -143,9 +142,7 @@ class AgendaController extends Controller
      */
     public function show($id_agenda)
     {
-        // st::rlog($id_agenda);
         $agenda = Agenda::where('id_agenda', '=', $id_agenda)->firstOrFail();
-        // $comites = Comite::pluck('id_comite', 'id_comite');
         $usuario = $agenda->comite->motivoCitacion->usuarios;
         $id_usuario = $usuario->id_usuario;
 

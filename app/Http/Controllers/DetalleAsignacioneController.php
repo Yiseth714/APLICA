@@ -136,7 +136,6 @@ class DetalleAsignacioneController extends Controller
      */
     public function show($id_detalle_asignacion)
     {
-        // st::rlog($id_detalle_asignacion);
         $detalle_asignaciones = DetalleAsignacione::where('id_detalle_asignacion', '=', $id_detalle_asignacion)->firstOrFail();
         $asignacion_ambientes = AsignacionAmbiente::selectRaw("CONCAT(id_asignacion_ambiente, ' - ', solicitante) AS id_usuario, id_asignacion_ambiente")
             ->pluck('id_usuario', 'id_asignacion_ambiente');
