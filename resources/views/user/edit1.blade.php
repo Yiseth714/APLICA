@@ -24,15 +24,14 @@
                     <div class="card-body">
 
                         <div class="float-right">
-                            <a href="{{ route('users.index1', $user) }}" class="btn btn-circle btn-success float-right mr-2"
-                                title="Regresar" data-placement="left"><i class="fa fa-undo"></i></a>
-                        </div>
-
-                        <div class="float-right">
                             <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"
                                 data-placement="left">
                                 <i class="fa fa-save"></i>
                             </button>
+                        </div>
+                        <div class="float-right">
+                            <a href="{{ route('users.index1', $user) }}" class="btn btn-circle btn-success float-right mr-2"
+                                title="Regresar" data-placement="left"><i class="fa fa-undo"></i></a>
                         </div>
 
                         <h4 class="card-title"><b>EDITAR TU CUENTA</b></h4>

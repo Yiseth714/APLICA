@@ -98,7 +98,7 @@ class AmbienteController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(Ambiente::$rules);
+        request()->validate(Ambiente::$rules_store);
         $ambiente = Ambiente::create($request->all());
         return redirect()->route('ambientes.index')->with('success', 'Ambiente creado correctamente.');
     }
@@ -138,7 +138,7 @@ class AmbienteController extends Controller
      */
     public function update(Request $request, $id_ambiente)
     {
-        request()->validate(Ambiente::$rules);
+        request()->validate(Ambiente::$rules_edit);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 

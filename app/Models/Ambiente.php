@@ -26,8 +26,19 @@ use Illuminate\Database\Eloquent\Model;
 class Ambiente extends Model
 {
     
-    static $rules = [
+    static $rules_store = [
 		'id_ambiente' => 'required|unique:ambientes,id_ambiente',
+		'nombre' => 'required',
+		'descripcion' => 'required',
+		'localizacion' => 'required',
+		'tipo_ambiente' => 'required',
+		'estado_ambiente' => 'required',
+		'usermod_at' => 'required',
+		'status_at' => 'required',
+    ];
+
+    static $rules_edit = [
+		'id_ambiente' => 'required',
 		'nombre' => 'required',
 		'descripcion' => 'required',
 		'localizacion' => 'required',

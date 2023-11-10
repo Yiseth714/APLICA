@@ -101,7 +101,7 @@ class FichaacademicaController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(Fichaacademica::$rules);
+        request()->validate(Fichaacademica::$rules_store);
         $fichaacademica = Fichaacademica::create($request->all());
         return redirect()->route('fichaacademicas.index')->with('success', 'Ficha academica creada correctamente.');
     }
@@ -156,7 +156,7 @@ class FichaacademicaController extends Controller
      */
     public function update(Request $request, $id_ficha_academica)
     {
-        request()->validate(Fichaacademica::$rules);
+        request()->validate(Fichaacademica::$rules_edit);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 

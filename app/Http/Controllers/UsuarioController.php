@@ -94,7 +94,7 @@ class UsuarioController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(Usuario::$rules);
+        request()->validate(Usuario::$rules_store);
         $usuario = Usuario::create($request->all());
         return redirect()->route('usuarios.index')->with('success', 'Usuario creado satisfactoriamente.');
     }
@@ -135,7 +135,7 @@ class UsuarioController extends Controller
      */
     public function update(Request $request, $id_usuario)
     {
-        request()->validate(Usuario::$rules);
+        request()->validate(Usuario::$rules_edit);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 
