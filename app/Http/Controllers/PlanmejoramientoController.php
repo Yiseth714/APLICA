@@ -58,6 +58,7 @@ class PlanmejoramientoController extends Controller
     {
         request()->validate(Planmejoramiento::$rules);
         $planmejoramiento = Planmejoramiento::create($request->all());
+        $planmejoramiento->id_comite = $request->input('id_comite');
         return redirect()->route('planmejoramientos.index')->with('success', 'Plan de mejoramiento creado correctamente.');
     }
 

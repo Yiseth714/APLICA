@@ -25,13 +25,13 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;">Comité</label>
-            {{ Form::text('id_comite', $planmejoramiento->id_comite, [
-                'class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''),
-                'placeholder' => '',
-                'readonly' => 'readonly',
-            ]) }}
-            {!! $errors->first('id_comite', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            <label style="font-weight: bold; color: #979b9b;">Aprendiz Vinculado</label>
+            @if ($planmejoramiento->comite)
+                {{ Form::text('id_comite', $planmejoramiento->comite->id_comite . ' - ' . $planmejoramiento->comite->motivocitacione->usuarios->id_usuario . ' - ' . $planmejoramiento->comite->motivocitacione->usuarios->nombre . ' ' . $planmejoramiento->comite->motivocitacione->usuarios->apellido, ['class' => 'form-control', 'readonly']) }}
+            @else
+                {{ Form::text('id_comite', $planmejoramiento->comite->id_comite . ' - ' . $planmejoramiento->comite->motivocitacione->usuarios->id_usuario . ' - ' . $planmejoramiento->comite->motivocitacione->usuarios->nombre . ' ' . $planmejoramiento->comite->motivocitacione->usuarios->apellido, ['class' => 'form-control', 'readonly']) }}
+            @endif
+            {{ Form::hidden('id_comite', $planmejoramiento->id_comite) }}
         </div>
     </div>
     <div class="col-md-12">

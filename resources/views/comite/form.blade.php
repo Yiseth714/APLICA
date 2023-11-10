@@ -45,7 +45,9 @@
                     value="{{ $comite->motivocitacione->id_usuario }} - {{ $comite->motivocitacione->usuarios->nombre }} {{ $comite->motivocitacione->usuarios->apellido }}"
                     readonly>
             @else
-                <input type="text" class="form-control" value="" readonly>
+                <input type="text" class="form-control" id="id_usuario" name="id_usuario"
+                    value="{{ old('id_usuario', isset($comite->motivocitacione) ? $comite->motivocitacione->id_usuario : '') }} {{ old('nombre', isset($comite->motivocitacione->usuarios) ? $comite->motivocitacione->usuarios->nombre : '') }} {{ old('apellido', isset($comite->motivocitacione->usuarios) ? $comite->motivocitacione->usuarios->apellido : '') }}"
+                    disabled>
             @endif
         </div>
     </div>
@@ -139,7 +141,8 @@
         <div class="bg-light p-3 rounded">
             <div class="form-group">
                 <a href="{{ route('planmejoramientos.create', ['id_comite' => $comite->id_comite]) }}" type="button"
-                    class="btn btn-danger float-right btn-lg border radio-col-black" title="Generar plan mejoramiento">Plan
+                    class="btn btn-danger float-right btn-lg border radio-col-black"
+                    title="Generar plan mejoramiento">Plan
                     Mejorameinto</a>
             </div>
         </div>
