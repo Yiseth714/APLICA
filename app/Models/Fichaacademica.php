@@ -26,7 +26,7 @@ use Illuminate\Database\Eloquent\Model;
 class Fichaacademica extends Model
 {
     
-    static $rules = [
+    static $rules_store = [
 		'id_ficha_academica' => 'required|unique:fichaacademicas,id_ficha_academica',
 		'id_programa' => 'required',
 		'finicio' => 'required',
@@ -35,6 +35,17 @@ class Fichaacademica extends Model
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
+
+    static $rules_edit = [
+		'id_ficha_academica' => 'required',
+		'id_programa' => 'required',
+		'finicio' => 'required',
+		'ffin' => 'required',
+		'descripcion' => 'required',
+		'usermod_at' => 'required',
+		'status_at' => 'required',
+    ];
+
 
     protected $perPage = 500;
 

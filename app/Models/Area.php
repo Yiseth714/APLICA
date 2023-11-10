@@ -22,13 +22,21 @@ use Illuminate\Database\Eloquent\Model;
 class Area extends Model
 {
     
-    static $rules = [
+    static $rules_store = [
 		'id_area' => 'required|unique:areas,id_area',
 		'nombre' => 'required',
 		'descripcion' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
+
+    static $rules_edit = [
+      'id_area' => 'required',
+      'nombre' => 'required',
+      'descripcion' => 'required',
+      'usermod_at' => 'required',
+      'status_at' => 'required',
+      ];
 
     protected $perPage = 100;
 

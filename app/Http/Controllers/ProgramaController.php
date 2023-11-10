@@ -103,7 +103,7 @@ class ProgramaController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(Programa::$rules);
+        request()->validate(Programa::$rules_store);
         $programa = Programa::create($request->all());
         return redirect()->route('programas.index')->with('success', 'Programa created successfully.');
     }
@@ -152,7 +152,7 @@ class ProgramaController extends Controller
      */
     public function update(Request $request, $id_programa)
     {
-        request()->validate(Programa::$rules);
+        request()->validate(Programa::$rules_edit);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 

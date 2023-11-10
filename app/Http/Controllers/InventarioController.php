@@ -103,7 +103,7 @@ class InventarioController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(Inventario::$rules);
+        request()->validate(Inventario::$rules_store);
         $inventario = Inventario::create($request->all());
         return redirect()->route('inventarios.index')->with('success', 'Inventario creado correctamente.');
     }
@@ -149,7 +149,7 @@ class InventarioController extends Controller
      */
     public function update(Request $request, $id_numero_placa)
     {
-        request()->validate(Inventario::$rules);
+        request()->validate(Inventario::$rules_edit);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 

@@ -14,15 +14,11 @@ class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
 
-    static $rules = [
-        'id' => 'required',
-        'name' => 'required',
-        'id_usuario' => 'required|unique:users,id_usuario',
-        // 'foto' => 'required',
+    
+    static $rules_store = [
+        'id_usuario' => 'required|unique:users,id_usuario', // Verifica si id_usuario es único en la tabla 'users'
         'email' => 'required|unique:users,email',
-        'password' => 'required',
-        'usermod_at' => 'required',
-        'status_at' => 'required',
+        // Otras reglas de validación para otros campos
     ];
 
     static $rulesupdate = [
@@ -45,6 +41,7 @@ class User extends Authenticatable
         'email' => 'required',
 
     ];
+    
     protected $perPage = 500;
     /**
      * The attributes that are mass assignable.

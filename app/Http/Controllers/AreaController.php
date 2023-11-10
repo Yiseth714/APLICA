@@ -86,7 +86,7 @@ class AreaController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(Area::$rules);
+        request()->validate(Area::$rules_store);
         $area = Area::create($request->all());
         return redirect()->route('areas.index')->with('success', 'Area creada correctamente.');
     }
@@ -126,7 +126,7 @@ class AreaController extends Controller
      */
     public function update(Request $request, $id_area)
     {
-        request()->validate(Area::$rules);
+        request()->validate(Area::$rules_edit);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 

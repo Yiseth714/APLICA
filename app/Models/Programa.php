@@ -25,8 +25,18 @@ use Illuminate\Database\Eloquent\Model;
 class Programa extends Model
 {
     
-    static $rules = [
+    static $rules_store = [
 		'id_programa' => 'required|unique:programas,id_programa',
+		'id_area' => 'required',
+		'nombre' => 'required',
+		'descripcion' => 'required',
+		'coordinador' => 'required',
+		'usermod_at' => 'required',
+		'status_at' => 'required',
+    ];
+
+    static $rules_edit = [
+		'id_programa' => 'required',
 		'id_area' => 'required',
 		'nombre' => 'required',
 		'descripcion' => 'required',

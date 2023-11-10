@@ -29,14 +29,26 @@ class Usuario extends Model
 
     protected $table = 'usuarios';
     
-    static $rules = [
+    static $rules_store = [
         'id_usuario' => 'required|unique:usuarios,id_usuario',
         'id_rol' => 'required',
         'nombre' => 'required',
         'apellido' => 'required',
-        'correo' => 'required',
-        'telefono' => 'required',
-        'direccion' => 'required',
+        // 'correo' => 'required',
+        // 'telefono' => 'required',
+        // 'direccion' => 'required',
+        'usermod_at' => 'required',
+        'status_at' => 'required',
+    ];
+    
+    static $rules_edit = [
+        'id_usuario' => 'required',
+        'id_rol' => 'required',
+        'nombre' => 'required',
+        'apellido' => 'required',
+        // 'correo' => 'required',
+        // 'telefono' => 'required',
+        // 'direccion' => 'required',
         'usermod_at' => 'required',
         'status_at' => 'required',
     ];
