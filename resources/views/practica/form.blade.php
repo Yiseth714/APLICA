@@ -46,7 +46,7 @@
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Lider seguimiento</label>
-            <select id="id_lider" class="form-control" name="lider"
+            <select id="id_lider" class="form-control" name="lider" required
                 data-default="{{ $practica->lider }}" style="width: 100%"></select>
             {!! $errors->first('lider', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
