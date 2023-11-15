@@ -46,8 +46,9 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;">Responsable</label>
-            {{ Form::text('responsable', $planmejoramiento->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            <label style="font-weight: bold; color: #979b9b;">Persona responsable</label>
+            <select id="id_solicitantes" class="form-control" name="responsable"
+                data-default="{{ $planmejoramiento->responsable }}" style="width: 100%"></select>
             {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
@@ -105,3 +106,49 @@
         </div>
     </div>
 </div>
+
+<script>
+    // INSTRUCTOR SOLICITANTE
+    $(document).ready(function() {
+        // Initialize Select2
+        $('#id_solicitantes').select2({
+            placeholder: 'Buscar un usuario por cédula o nombre',
+            ajax: {
+                url: '{{ url('get/partes/usuarios') }}',
+                dataType: 'json',
+                delay: 250,
+
+                data: function(params) {
+                    return {
+                        q: params.term, // Send the search query as 'q' parameter to the server
+                        id_rol: 3 // Filtrar por id_rol igual a 3
+                    };
+                },
+                processResults: function(data) {
+                    return {
+                        results: data
+                    };
+                },
+                cache: true
+            }
+        });
+
+        var defaultValue = $('#id_solicitantes').data('default');
+        if (defaultValue) {
+            // Fetch the text for the default value from the server
+            $.ajax({
+                url: '{{ url('get/partes/usuarios/id') }}',
+                dataType: 'json',
+                data: {
+                    id: defaultValue
+                },
+                success: function(data) {
+                    if (data && data.text) {
+                        var option = new Option(data.text, data.id, true, true);
+                        $('#id_solicitantes').append(option).trigger('change');
+                    }
+                }
+            });
+        }
+    });
+</script>
