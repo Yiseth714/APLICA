@@ -54,7 +54,7 @@
                             <thead>
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
-                                    <th><b>Comite</b></th>
+                                    <th><b>Comité y Aprendiz vinculado</b></th>
                                     <th><b>Actividad</b></th>
                                     <th><b>Fecha Entrega</b></th>
                                     <th><b>Responsable</b></th>
@@ -66,11 +66,11 @@
                                 @foreach ($planmejoramientos as $planmejoramiento)
                                     <tr>
                                         <td style="text-align:center;">{{ $planmejoramiento->id_plan_mejoramiento }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $planmejoramiento->id_comite }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>( {{ $planmejoramiento->id_comite }} ) - {{ $planmejoramiento->comite->motivocitacione->usuarios->id_usuario }} - {{ $planmejoramiento->comite->motivocitacione->usuarios->nombre }} {{ $planmejoramiento->comite->motivocitacione->usuarios->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $planmejoramiento->actividad }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $planmejoramiento->fecha_entrega }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $planmejoramiento->responsable }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $planmejoramiento->aprobado }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $planmejoramiento->responsable }} - {{ $planmejoramiento->responsablePlan->nombre }} {{ $planmejoramiento->responsablePlan->apellido }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $planmejoramiento->aprobado === 'S' ? 'Si finalizó (PM)' : 'No se ha entregado (PM)' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:right">
                                                 <a href="{{ route('planmejoramientos.show', $planmejoramiento->id_plan_mejoramiento) }}"><i

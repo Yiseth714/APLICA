@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
 use App\Models\Comite;
+use App\Models\Usuario;
 
 /**
  * Class PlanmejoramientoController
@@ -123,5 +124,41 @@ class PlanmejoramientoController extends Controller
             Planmejoramiento::where('id_plan_mejoramiento', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('planmejoramientos.index')->with('success', 'Plan de mejoramiento inactivado correctamente');
+    }
+
+    public function getUsuariosSelect2(Request $request)
+    {
+        $search = $request->input('q');
+        $data = Usuario::where('id_usuario', 'LIKE', '%' . $search . '%')
+
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('nombre', 'LIKE', '%' . $search . '%');
+            })
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('apellido', 'LIKE', '%' . $search . '%');
+            })
+
+            ->paginate(20);
+
+        // $data = Usuario::where('nombre', 'LIKE', '%' . $search . '%')->get();
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json($results);
+    }
+
+    public function getUsuarioSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Usuario::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
     }
 }
