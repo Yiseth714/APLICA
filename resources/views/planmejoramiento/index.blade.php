@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
 @php
-    $filtro = 'Planmejoramientos';
+    $filtro = 'Plan-mejoramientos';
 @endphp
 
 @php
-    $status_at = 'Planmejoramientos';
+    $status_at = 'Plan-mejoramientos';
 @endphp
 
 @section('content')
