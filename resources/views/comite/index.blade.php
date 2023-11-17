@@ -74,9 +74,8 @@
                                         <td>{{ $comite->nombre_estado }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->motivocitacione->id_usuario }} - {{ $comite->motivocitaciones->usuarios->nombre }} {{ $comite->motivocitaciones->usuarios->apellido }}&nbsp;&nbsp;&nbsp;
                                         </td>
-                                        <td>({{ $comite->id_motivo_citacion }})&nbsp;&nbsp;&nbsp;{{ $comite->motivocitaciones->solicitante }}
-                                            - {{ $comite->motivocitaciones->solicitanteUsuario->nombre }} -
-                                            {{ $comite->motivocitaciones->solicitanteUsuario->apellido }}&nbsp;&nbsp;&nbsp;
+                                        <td>{{ $comite->motivocitaciones->solicitante }}
+                                            - {{ $comite->motivocitaciones->solicitanteUsuario->nombre }} {{ $comite->motivocitaciones->solicitanteUsuario->apellido }}&nbsp;&nbsp;&nbsp;
                                         </td>
                                         <td>{{ $comite->finicio }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $comite->hora }}&nbsp;&nbsp;&nbsp;</td>

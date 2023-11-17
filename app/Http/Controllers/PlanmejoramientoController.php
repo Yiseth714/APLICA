@@ -18,6 +18,13 @@ use App\Models\Usuario;
  */
 class PlanmejoramientoController extends Controller
 {
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -25,9 +32,43 @@ class PlanmejoramientoController extends Controller
      */
     public function index()
     {
-        $planmejoramientos = Planmejoramiento::paginate();
+        $class = Planmejoramiento::class;
+        $table = 'planmejoramientos';
+        $userModAtList      = $this->queryFunctions->getUsermodAt($class, $table);
+        $comitesList        = $this->queryFunctions->getAprendizPlan($class, $table);
+        $responsablesList   = $this->queryFunctions->getResponsablePlan($class, $table);
+        $fechasList         = $this->queryFunctions->getFechasPlanMejoramiento($class, $table);
 
-        return view('planmejoramiento.index', compact('planmejoramientos'))->with('i', (request()->input('page', 1) - 1) * $planmejoramientos->perPage());
+        $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $comite             = isset($_GET['id_comite']) ? $_GET['id_comite'] : 'A';
+        $responsable        = isset($_GET['responsable']) ? $_GET['responsable'] : '';
+        $fechaPlan          = isset($_GET['fecha_entrega']) ? $_GET['fecha_entrega'] : '';
+        $Aprobado           = isset($_GET['aprobado']) ? $_GET['aprobado'] : '';
+
+        $planmejoramientos = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($comite, function ($query) use ($comite) {
+                return $query->orWhere('id_comite', $comite);
+            })
+            ->when($responsable, function ($query) use ($responsable) {
+                return $query->orWhere('responsable', $responsable);
+            })
+            ->when($fechaPlan, function ($query) use ($fechaPlan) {
+                return $query->orWhere('fecha_entrega', $fechaPlan);
+            })
+            ->when($Aprobado, function ($query) use ($Aprobado) {
+                return $query->orWhere('aprobado', $Aprobado);
+            })
+
+            ->where('status_at', 'A')
+            ->paginate();
+
+        return view('planmejoramiento.index', compact('planmejoramientos', 'userModAtList', 'comitesList', 'responsablesList', 'fechasList'))->with('i', (request()->input('page', 1) - 1) * $planmejoramientos->perPage());
     }
 
     /**

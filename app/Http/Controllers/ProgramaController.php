@@ -47,7 +47,7 @@ class ProgramaController extends Controller
         $descripcion    = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
         $coordinador    = isset($_GET['coordinador']) ? $_GET['coordinador'] : '';
 
-        $coordinadores = $this->queryFunctions->getUsuarioFiltradoRol('2');
+        $coordinadores  = $this->queryFunctions->getUsuarioFiltradoRol('2');
 
         $programas = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
