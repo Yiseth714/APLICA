@@ -56,7 +56,7 @@
                             <thead class="thead">
                                 <tr>
                                     <th style="text-align:center;"><b>Ficha academica</b></th>
-                                    <th><b>Aprendiz</b></th>
+                                    <th><b>Aprendiz y Documento</b></th>
                                     <th><b>Lider Seguimiento EP</b></th>
                                     <th><b>Concertación</b></th>
                                     <th><b>Primer visita</b></th>
@@ -81,7 +81,7 @@
                                         <td style="text-align:center;">{{ $detallePractica->practica->id_ficha_academica }}
                                         </td>
                                         <td>{{ $detallePractica->usuario->nombre }}
-                                            {{ $detallePractica->usuario->apellido }}&nbsp;&nbsp;</td>
+                                            {{ $detallePractica->usuario->apellido }} - {{ $detallePractica->id_usuario }} &nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->liderSegui->nombre }}
                                             {{ $detallePractica->liderSegui->apellido }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->fecha_concertacion }}&nbsp;&nbsp;</td>

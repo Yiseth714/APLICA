@@ -11,7 +11,7 @@
     <div class="row page-titles">
         <div class="col-md-12 align-self-center">
             <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
+                <li class="breadcrumb-item"><a href="javascript:window.history.back();""><strong>Home</strong></a></li>
                 <li class="breadcrumb-item"><strong>Asistencia</strong></li>
                 <li class="breadcrumb-item active"><strong>Documentos</strong></li>
             </ol>

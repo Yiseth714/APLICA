@@ -23,14 +23,24 @@
             {!! $errors->first('origen', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;">Id de usuario y nombre completo</label>
-            <select id="id_usuario_select2" class="form-control" name="id_usuario"
-                data-default="{{ $documento->id_usuario }}" style="width: 100%"></select>
-            {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+    @if (empty($documento->id_usuario))
+        <div class="col-md-6">
+            <div class="form-group">
+                <label style="font-weight: bold; color: #979b9b;">Id de usuario y nombre completo</label>
+                <select id="id_usuario_select2" class="form-control" name="id_usuario"
+                    data-default="{{ $documento->id_usuario }}" style="width: 100%"></select>
+                {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
         </div>
-    </div>
+    @else
+        <div class="col-md-6">
+            <div class="form-group">
+                <label style="font-weight: bold; color: #979b9b;">Id de usuario </label>
+                {{ Form::text('id_usuario',$documento->id_usuario, ['class' => 'form-control', 'readonly' => true]) }}
+            </div>
+        </div>
+    @endif
+
     <div class="col-md-12">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Nombre del Documento</label>
