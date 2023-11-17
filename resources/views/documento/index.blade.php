@@ -73,7 +73,7 @@
                                 @foreach ($documentos as $documento)
                                     <tr>
                                         <td style="text-align:center;">{{ $documento->id_documento }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $documento->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $documento->usuario->nombre }} {{ $documento->usuario->apellido }} - {{ $documento->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $documento->origen }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $documento->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
