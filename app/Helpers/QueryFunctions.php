@@ -26,6 +26,7 @@ use App\Models\DetalleAsignacione;
 use App\Models\Estadocomite;
 use App\Models\Motivocitacione;
 use App\Models\Parte;
+use App\Models\Planmejoramiento;
 use App\Models\Practica;
 use App\Models\Tipodecisione;
 use App\Models\TipoNovAmbiente;
@@ -62,7 +63,6 @@ class QueryFunctions
     {
         return Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
             ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
-            // ->where('motivocitaciones.status_at', 'A')
             ->pluck('solicitante_nombre', 'id_motivo_citacion');
     }
 
@@ -457,5 +457,33 @@ class QueryFunctions
     public function getDeserciones()
     {
         return Desercione::all();
+    }
+
+    public function getPlanMejoramientoComites()
+    {
+        return Planmejoramiento::all();  //con esta creo listas que sean de campos intermedios 
+    }
+
+    public function getAprendizPlan($class, $table)
+    {
+        return Motivocitacione::selectRaw("CONCAT(motivocitaciones.id_motivo_citacion, ' - ', ' ', motivocitaciones.id_usuario, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS id_usuario_nombre, motivocitaciones.id_motivo_citacion")
+            ->join('comites', 'comites.id_motivo_citacion', '=', 'motivocitaciones.id_motivo_citacion')
+            ->join('usuarios', 'motivocitaciones.id_usuario', '=', 'usuarios.id_usuario')
+            ->join('planmejoramientos', 'planmejoramientos.id_comite', '=', 'comites.id_comite')
+            ->where('planmejoramientos.status_at', 'A')
+            ->pluck('id_usuario_nombre', 'motivocitaciones.id_motivo_citacion');
+    }
+
+    public function getResponsablePlan($class, $table)
+    {
+        return Planmejoramiento::selectRaw("CONCAT(planmejoramientos.responsable, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS responsable_nombre, planmejoramientos.responsable")
+            ->join('usuarios', 'planmejoramientos.responsable', '=', 'usuarios.id_usuario')
+            ->where('planmejoramientos.status_at', 'A')
+            ->pluck('responsable_nombre', 'planmejoramientos.responsable');
+    }
+
+    public function getFechasPlanMejoramiento($class, $table)
+    {
+        return Planmejoramiento::select('fecha_entrega')->where('planmejoramientos.status_at', 'A')->distinct()->get();
     }
 }

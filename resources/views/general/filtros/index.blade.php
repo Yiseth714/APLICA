@@ -51,6 +51,8 @@
                                 <strong>{{ __('FILTRO DETALLE PRÁCTICAS') }}</strong>
                             @elseif($filtro == 'Solicitudes')
                                 <strong>{{ __('FILTRO DE SOLICITUD DE COMITÉ') }}</strong>
+                            @elseif($filtro == 'Plan-mejoramientos')
+                                <strong>{{ __('FILTRO DE PLAN DE MEJORAMIENTO') }}</strong>
                             @elseif($filtro == 'Categorias')
                                 <strong>{{ __('FILTRO DE CATEGORÍAS DE AMBIENTE') }}</strong>
                             @elseif($filtro == 'Inventarios')
@@ -207,6 +209,13 @@
                             @include('general.filtros.filtro-id_motivo_citacion')
                             @include('general.filtros.filtro-falta_comite')
                             @include('general.filtros.filtro-prioridad_comite')
+                            @include('general.filtros.filtro-usermod_at')
+                            @include('general.filtros.filtro-status_at')
+                        @elseif($filtro == 'Plan-mejoramientos')
+                            @include('general.filtros.filtro-id_comite_plan_mejoramiento')
+                            @include('general.filtros.filtro-responsable_plan_mejoramiento')
+                            @include('general.filtros.filtro-fecha_plan_mejoramiento')
+                            @include('general.filtros.filtro-aprobado_plan_mejoramiento')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Detalle-practicas')

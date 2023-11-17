@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
 use App\Models\Comite;
+use App\Models\Usuario;
 
 /**
  * Class PlanmejoramientoController
@@ -17,6 +18,13 @@ use App\Models\Comite;
  */
 class PlanmejoramientoController extends Controller
 {
+    public $queryFunctions;
+
+    public function __construct()
+    {
+        $this->queryFunctions = new QueryFunctions();
+    }
+
     /**
      * Display a listing of the resource.
      *
@@ -24,9 +32,43 @@ class PlanmejoramientoController extends Controller
      */
     public function index()
     {
-        $planmejoramientos = Planmejoramiento::paginate();
+        $class = Planmejoramiento::class;
+        $table = 'planmejoramientos';
+        $userModAtList      = $this->queryFunctions->getUsermodAt($class, $table);
+        $comitesList        = $this->queryFunctions->getAprendizPlan($class, $table);
+        $responsablesList   = $this->queryFunctions->getResponsablePlan($class, $table);
+        $fechasList         = $this->queryFunctions->getFechasPlanMejoramiento($class, $table);
 
-        return view('planmejoramiento.index', compact('planmejoramientos'))->with('i', (request()->input('page', 1) - 1) * $planmejoramientos->perPage());
+        $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
+        $comite             = isset($_GET['id_comite']) ? $_GET['id_comite'] : 'A';
+        $responsable        = isset($_GET['responsable']) ? $_GET['responsable'] : '';
+        $fechaPlan          = isset($_GET['fecha_entrega']) ? $_GET['fecha_entrega'] : '';
+        $Aprobado           = isset($_GET['aprobado']) ? $_GET['aprobado'] : '';
+
+        $planmejoramientos = $class::when($usermod_at, function ($query) use ($usermod_at) {
+            return $query->orWhere('usermod_at', $usermod_at);
+        })
+            ->when($status_at, function ($query) use ($status_at) {
+                return $query->orWhere('status_at', $status_at);
+            })
+            ->when($comite, function ($query) use ($comite) {
+                return $query->orWhere('id_comite', $comite);
+            })
+            ->when($responsable, function ($query) use ($responsable) {
+                return $query->orWhere('responsable', $responsable);
+            })
+            ->when($fechaPlan, function ($query) use ($fechaPlan) {
+                return $query->orWhere('fecha_entrega', $fechaPlan);
+            })
+            ->when($Aprobado, function ($query) use ($Aprobado) {
+                return $query->orWhere('aprobado', $Aprobado);
+            })
+
+            ->where('status_at', 'A')
+            ->paginate();
+
+        return view('planmejoramiento.index', compact('planmejoramientos', 'userModAtList', 'comitesList', 'responsablesList', 'fechasList'))->with('i', (request()->input('page', 1) - 1) * $planmejoramientos->perPage());
     }
 
     /**
@@ -123,5 +165,41 @@ class PlanmejoramientoController extends Controller
             Planmejoramiento::where('id_plan_mejoramiento', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('planmejoramientos.index')->with('success', 'Plan de mejoramiento inactivado correctamente');
+    }
+
+    public function getUsuariosSelect2(Request $request)
+    {
+        $search = $request->input('q');
+        $data = Usuario::where('id_usuario', 'LIKE', '%' . $search . '%')
+
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('nombre', 'LIKE', '%' . $search . '%');
+            })
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('apellido', 'LIKE', '%' . $search . '%');
+            })
+
+            ->paginate(20);
+
+        // $data = Usuario::where('nombre', 'LIKE', '%' . $search . '%')->get();
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]; // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json($results);
+    }
+
+    public function getUsuarioSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Usuario::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
     }
 }

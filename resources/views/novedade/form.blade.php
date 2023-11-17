@@ -68,7 +68,7 @@
 
             {{-- {{ dd($documento->id_documento); }} --}}
             @if ($documento->id_documento)
- <div class="mt-4">
+                <div class="mt-4">
                     <strong><span style="font-size: 1.4em;">Archivo actual: </span></strong>
                     <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
                 </div>

@@ -46,8 +46,8 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label style="font-weight: bold; color: #979b9b;">Comité</label>
-                                    {{ Form::text('id_comite', $planmejoramiento->nombre, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    <label style="font-weight: bold; color: #979b9b;">Comité y Aprendiz vinculado</label>
+                                    {{ Form::text('id_comite', $planmejoramiento->id_comite . ' - ' . $planmejoramiento->comite->motivocitacione->usuarios->id_usuario . ' - ' . $planmejoramiento->comite->motivocitacione->usuarios->nombre . ' ' . $planmejoramiento->comite->motivocitacione->usuarios->apellido, ['class' => 'form-control' . ($errors->has('id_comite') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -60,8 +60,8 @@
                             </div>
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label style="font-weight: bold; color: #979b9b;">Responsable</label>
-                                    {{ Form::text('responsable', $planmejoramiento->responsable, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+                                    <label style="font-weight: bold; color: #979b9b;">Persona responsable</label>
+                                    {{ Form::text('responsable', $planmejoramiento->responsable . ' - ' . $planmejoramiento->responsablePlan->nombre . ' ' . $planmejoramiento->responsablePlan->apellido, ['class' => 'form-control' . ($errors->has('responsable') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
