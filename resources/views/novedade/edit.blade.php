@@ -2,6 +2,7 @@
 
 @php
     $titulo = 'EDITAR LA NOVEDAD';
+    $modo = 'Editar';
 @endphp
 
 @section('content')

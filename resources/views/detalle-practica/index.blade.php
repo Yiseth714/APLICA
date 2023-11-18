@@ -5,7 +5,7 @@
 @endphp
 
 @php
-    $status_at = 'DetallePracticas';
+    $status_at = 'Detalle-practicas';
 @endphp
 
 @section('content')
@@ -80,10 +80,9 @@
                                     <tr>
                                         <td style="text-align:center;">{{ $detallePractica->practica->id_ficha_academica }}
                                         </td>
-                                        <td>{{ $detallePractica->usuario->nombre }}
-                                            {{ $detallePractica->usuario->apellido }} - {{ $detallePractica->id_usuario }} &nbsp;&nbsp;</td>
-                                        <td>{{ $detallePractica->liderSegui->nombre }}
-                                            {{ $detallePractica->liderSegui->apellido }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->id_usuario }} - {{ $detallePractica->usuario->nombre }}
+                                            {{ $detallePractica->usuario->apellido }}&nbsp;&nbsp;</td>
+                                        <td>{{ $detallePractica->lider }} - {{ $detallePractica->liderSegui->nombre }} {{ $detallePractica->liderSegui->apellido }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->fecha_concertacion }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->fecha_primer_visita }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->fecha_visita_final }}&nbsp;&nbsp;</td>

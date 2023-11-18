@@ -219,8 +219,11 @@
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @elseif($filtro == 'Detalle-practicas')
+                            @include('general.filtros.filtro-id_usuario_grupo')
+                            @include('general.filtros.filtro-lider_detalle_practica')
+                            @include('general.filtros.filtro-id_tipo_practica')
+                            @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
-                            @include('general.filtros.filtro-id_usuario')
                         @endif
                     </div>
                     <div class="modal-footer">

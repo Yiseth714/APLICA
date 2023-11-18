@@ -47,7 +47,7 @@
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Persona responsable</label>
-            <select id="id_solicitantes" class="form-control" name="responsable"
+            <select id="id_usuario_select2" class="form-control" name="responsable"
                 data-default="{{ $planmejoramiento->responsable }}" style="width: 100%"></select>
             {!! $errors->first('responsable', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
@@ -75,6 +75,28 @@
             </div>
         </div>
     </div>
+
+    @if($modo == "Crear")
+    <div class="col-md-12">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
+            <h6 class="card-title">(Carga acá tú documento)</h6>
+            @if ($documento->url)
+                <div class="mt-4">
+                    <strong><span style="font-size: 1.4em;">Archivo actual: </span></strong>
+                    <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
+                </div>
+            @endif
+            <div id="fileInputContainer">
+                <input type="file" id="input-file-now" class="dropify file-input" name="file" />
+            </div>
+            @if ($documento->url)
+                <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
+            @endif
+        </div>
+    </div>
+    @endif 
+
 
     <div class="card-header bg-success">
         <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
@@ -104,51 +126,50 @@
             <label style="font-weight: bold; color: #979b9b;">Estado</label>
             {{ Form::text('status_at', $planmejoramiento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
-    </div>
-</div>
+    </div>}
 
-<script>
-    // INSTRUCTOR SOLICITANTE
-    $(document).ready(function() {
-        // Initialize Select2
-        $('#id_solicitantes').select2({
-            placeholder: 'Buscar un usuario por cédula o nombre',
-            ajax: {
-                url: '{{ url('get/partes/usuarios') }}',
-                dataType: 'json',
-                delay: 250,
+    <script>
+        $(document).ready(function() {
+            // Initialize Select2
+            $('#id_usuario_select2').select2({
+                placeholder: 'Buscar un usuario por cédula o nombre',
+                ajax: {
+                    url: '{{ url('get/grupos/usuarios') }}',
+                    dataType: 'json',
+                    delay: 250,
 
-                data: function(params) {
-                    return {
-                        q: params.term, // Send the search query as 'q' parameter to the server
-                        id_rol: 3 // Filtrar por id_rol igual a 3
-                    };
-                },
-                processResults: function(data) {
-                    return {
-                        results: data
-                    };
-                },
-                cache: true
+                    data: function(params) {
+                        return {
+                            q: params.term // Send the search query as 'q' parameter to the server
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+
+            });
+
+            var defaultValue = $('#id_usuario_select2').data('default');
+            if (defaultValue) {
+                // Fetch the text for the default value from the server
+                $.ajax({
+                    url: '{{ url('get/grupos/usuarios/id') }}',
+                    dataType: 'json',
+                    data: {
+                        id: defaultValue
+                    },
+                    success: function(data) {
+                        if (data && data.text) {
+                            var option = new Option(data.text, data.id, true, true);
+                            $('#id_usuario_select2').append(option).trigger('change');
+                        }
+                    }
+                });
             }
         });
-
-        var defaultValue = $('#id_solicitantes').data('default');
-        if (defaultValue) {
-            // Fetch the text for the default value from the server
-            $.ajax({
-                url: '{{ url('get/partes/usuarios/id') }}',
-                dataType: 'json',
-                data: {
-                    id: defaultValue
-                },
-                success: function(data) {
-                    if (data && data.text) {
-                        var option = new Option(data.text, data.id, true, true);
-                        $('#id_solicitantes').append(option).trigger('change');
-                    }
-                }
-            });
-        }
-    });
-</script>
+    </script>
+</div>

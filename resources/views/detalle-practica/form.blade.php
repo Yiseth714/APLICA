@@ -135,9 +135,9 @@
         </div>
         <div class="col-md-6">
             <div class="form-group">
-                {{ Form::label('observacion') }}
+                <label style="font-weight: bold; color: #979b9b;">Observación</label>
                 {{ Form::text('observacion', $detallePractica->observacion, ['class' => 'form-control' . ($errors->has('observacion') ? ' is-invalid' : ''), 'placeholder' => 'Observacion']) }}
-                {!! $errors->first('observacion', '<div class="invalid-feedback">:message</div>') !!}
+                {!! $errors->first('observacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
 

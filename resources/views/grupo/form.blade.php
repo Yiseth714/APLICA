@@ -32,8 +32,11 @@
                     data-default="{{ $grupo->id_usuario }}" style="width: 100%"></select>
                 {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             @else
-                <label style="font-weight: bold; color: #979b9b;">Id de usuario</label>
-                {{ Form::text('id_usuario', $grupo->id_usuario, ['class' => 'form-control', 'readonly' => true]) }}
+                <label style="font-weight: bold; color: #979b9b;">Id de usuario y nombre completo</label>
+                <input type="text" class="form-control"
+                    value="{{ $grupo->id_usuario }} - {{ $grupo->usuario->nombre }} {{ $grupo->usuario->apellido }}"
+                    readonly>
+                {{ Form::hidden('id_usuario', $grupo->id_usuario) }}
             @endif
         </div>
     </div>
