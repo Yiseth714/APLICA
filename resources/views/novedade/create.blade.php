@@ -2,6 +2,7 @@
 
 @php
     $titulo = 'FORMULARIO PARA LA CREACIÓN DE UNA NUEVA NOVEDAD';
+    $modo = 'Crear';
 @endphp
 
 @section('content')

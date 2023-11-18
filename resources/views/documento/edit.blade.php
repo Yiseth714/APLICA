@@ -2,6 +2,7 @@
 
 @php
     $titulo = 'EDITAR CARGUE DE DOCUMENTO';
+    $modo = 'Editar';
 @endphp
 
 @section('content')

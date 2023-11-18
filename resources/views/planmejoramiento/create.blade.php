@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
 @php
-    $titulo = "FORMULARIO PARA GENERAR NUEVO PLAN DE MEJORAMIENTO"
+    $titulo = "FORMULARIO PARA GENERAR NUEVO PLAN DE MEJORAMIENTO";
+    $modo = "Crear";
 @endphp
 
 @section('content')

@@ -31,21 +31,36 @@
             {{ Form::select('categoria', ['E' => 'E (Excusa)', 'F' => 'F (Falta)', 'R' => 'R (Retraso)', 'O' => 'O (Observación)'], $novedade->categoria, ['class' => 'form-control' . ($errors->has('categoria') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('categoria', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
-
     </div>
+    @if ($modo == 'Crear')
+        <div class="col-md-4">
+            <div class="form-group">
+                <label style="font-weight: bold; color: #979b9b;">Ficha Académica</label>
+                <input type="text" class="form-control" id="id_ficha_academica" name="id_ficha_academica"
+                    value="{{ $novedade->id_ficha_academica }}" />
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label style="font-weight: bold; color: #979b9b;">Asistencia para el día</label>
+                <input type="date" class="form-control" id="fechadia" name="fechadia" value="" />
+            </div>
+        </div>
+    @elseif($modo == "Editar")
     <div class="col-md-4">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Ficha Académica</label>
             <input type="text" class="form-control" id="id_ficha_academica" name="id_ficha_academica"
-                value="" />
+                value="" readonly />
         </div>
     </div>
     <div class="col-md-4">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Asistencia para el día</label>
-            <input type="date" class="form-control" id="fechadia" name="fechadia" value="" />
+            <input type="date" class="form-control" id="fechadia" name="fechadia" value="" readonly/>
         </div>
     </div>
+    @endif
     <div class="col-md-12">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Id de usuario y nombre completo</label>
@@ -63,21 +78,21 @@
     </div>
     <div class="col-md-12">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
-            <h6 class="card-title">(Carga acá tú documento)</h6>
-
-            {{-- {{ dd($documento->id_documento); }} --}}
-            @if ($documento->id_documento)
-                <div class="mt-4">
-                    <strong><span style="font-size: 1.4em;">Archivo actual: </span></strong>
-                    <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
+            @if ($modo == 'Crear')
+                <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
+                <h6 class="card-title">(Carga acá tú documento)</h6>
+                @if ($documento->id_documento)
+                    <div class="mt-4">
+                        <strong><span style="font-size: 1.4em;">Archivo actual: </span></strong>
+                        <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
+                    </div>
+                @endif
+                <div id="fileInputContainer">
+                    <input type="file" id="input-file-now" class="dropify file-input" name="file" />
                 </div>
-            @endif
-            <div id="fileInputContainer">
-                <input type="file" id="input-file-now" class="dropify file-input" name="file" />
-            </div>
-            @if ($documento->url)
-                <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
+                @if ($documento->url)
+                    <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
+                @endif
             @endif
         </div>
     </div>

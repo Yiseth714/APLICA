@@ -23,6 +23,7 @@ use App\Models\Categoria;
 use App\Models\Inventario;
 use App\Models\AsignacionAmbiente;
 use App\Models\DetalleAsignacione;
+use App\Models\DetallePractica;
 use App\Models\Estadocomite;
 use App\Models\Motivocitacione;
 use App\Models\Parte;
@@ -485,5 +486,10 @@ class QueryFunctions
     public function getFechasPlanMejoramiento($class, $table)
     {
         return Planmejoramiento::select('fecha_entrega')->where('planmejoramientos.status_at', 'A')->distinct()->get();
+    }
+
+    public function getAlternativas($class, $table)
+    {
+        return DetallePractica::select('id_tipo_practica')->where('detalle_practicas.status_at', 'A')->distinct()->get();
     }
 }

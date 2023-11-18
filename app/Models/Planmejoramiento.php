@@ -12,7 +12,6 @@ use Illuminate\Database\Eloquent\Model;
  * @property $actividad
  * @property $fecha_entrega
  * @property $responsable
- * @property $evidencia
  * @property $usermod_at
  * @property $status_at
  * @property $created_at
@@ -31,7 +30,6 @@ class Planmejoramiento extends Model
     'actividad' => 'required',
     'fecha_entrega' => 'required',
     'responsable' => 'required',
-    // 'evidencia' => 'required',
     // 'aprobado' => 'required',
     'usermod_at' => 'required',
     'status_at' => 'required',
@@ -44,7 +42,7 @@ class Planmejoramiento extends Model
    *
    * @var array
    */
-  protected $fillable = ['id_plan_mejoramiento', 'id_comite', 'actividad', 'fecha_entrega', 'responsable', 'evidencia', 'aprobado', 'usermod_at', 'status_at'];
+  protected $fillable = ['id_plan_mejoramiento', 'id_comite', 'actividad', 'fecha_entrega', 'responsable', 'aprobado', 'usermod_at', 'status_at'];
 
 
   /**

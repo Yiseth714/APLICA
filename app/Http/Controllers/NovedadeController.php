@@ -203,7 +203,6 @@ class NovedadeController extends Controller
     public function update(Request $request, $id_novedad)
     {
         $urlFile = '';
-        request()->validate(Novedade::$rules);
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 
