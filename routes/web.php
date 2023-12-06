@@ -70,6 +70,7 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::post('getAreas', [AreaController::class, 'getAreas']);
 Route::post('getNoteId', [AsistenciaController::class, 'getNoteIdUser']);
 Route::post('updateAsistence', [AsistenciaController::class, 'createAsistence']);
+Route::post('updateAssign', [PermisoController::class, 'assignFunction']);
 Route::post('updateNote', [AsistenciaController::class, 'createNote']);
 Route::post('updateStatusArea', [AreaController::class, 'updateStatus']);
 Route::post('updateStatusAsis', [AsistenciaController::class, 'updateStatus']);
@@ -168,7 +169,7 @@ Route::get('index', [PracticaController::class, 'index'])->name('practica.index'
 Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::class, 'detallePracticaPorFicha'])->name('detallePracticaPorFicha');
 Route::get('detallePracticaDocumento/{id_usuario}', [DocumentoController::class, 'detallePracticaDocumento'])->name('detallePracticaDocumento');
 Route::get('vistasPorAprendiz/{id_usuario}', [VisitaController::class, 'visitasPorAprendiz'])->name('visitasPorAprendiz');
-Route::get('crearPermiso/{id_modulo}', [PermisoController::class, 'create'])->name('crearPermiso');
+Route::get('crearPermiso/{id_modulo}/{id_roll}', [PermisoController::class, 'create'])->name('crearPermiso');
 Route::get('/obtenerUsuarioPorMotivo/{id_motivo_citacion}', [ComiteController::class, 'obtenerUsuarioPorMotivo']);
 
 //Rutas de formulario de ambientes

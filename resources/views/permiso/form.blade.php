@@ -24,7 +24,7 @@
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Perfil / Rol</label>
-            {{ Form::select('id_rol', $roles ,$permiso->id_rol, ['class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {{ Form::select('id_rol', $roles ,$permiso->id_rol, [ 'id'=>'id_roll', 'class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
@@ -58,23 +58,36 @@
                 <tbody>
         @foreach ($formularios as $data)
             @php
-                $chk = 'md_checkbox_' . $data->id_formulario;
-                $chk_r = 'md_checkbox_read_' . $data->id_formulario;
+                $chk_f = 'md_checkbox_f_' . $data->id_formulario;
+                $chk_r = 'md_checkbox_r_' . $data->id_formulario;
+
+                $cheched_r = ' disabled ';
+                $cheched_f = ' disabled ';
+                if ($data->lectura == '1') {
+                    $cheched_r = ' checked ';
+                }
+                if ($data->funcion == '1') {
+                    $cheched_f = ' checked ';
+                }
+
+                if (empty($data->lectura) && empty($data->funcion)){
+                    $cheched_f = '';
+                } 
+                            
             @endphp
-            
                     <tr>
                         <td>
                         <div class="col-md-12">
                 <div class="form-group">
-                    <input type="checkbox" id="{{ $chk }}" class="chk-col-light-blue" Onclick="" /><label
-                        for="{{ $chk }}">{{ $data->nombre }}</label>
+                    <input type="checkbox" id="{{ $chk_f }}" onclick="validarCheckAssign({{ $data->id_formulario }}, 'f');" class="chk-col-light-blue" {{ $cheched_f }} /><label
+                        for="{{ $chk_f }}" >{{ $data->nombre }}</label>
                 </div>
                 </div>
                         </td>
                         <td>
                         <div class="col-md-12">
                 <div class="form-group">
-                    <input type="checkbox" id="{{ $chk_r }}" class="chk-col-light-blue" Onclick="" /><label
+                    <input type="checkbox" id="{{ $chk_r }}" onclick="validarCheckAssign({{ $data->id_formulario }}, 'r');" class="chk-col-light-blue" {{ $cheched_r }} /><label
                         for="{{ $chk_r }}"></label>
                 </div>
                 </div>

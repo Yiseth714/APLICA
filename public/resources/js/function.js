@@ -17,10 +17,11 @@ $(document).ready(function () {
     $("#id_modulo").on("change", function (elem, item) {
         // window.location.href = absolute_route + "/crearPermiso/"+$("#id_modulo").val();
         var slug = $("#id_modulo").val();
-
-let url = "{{ route('crearPermiso', ':id_modulo') }}";
+    
+    let url = "{{ route('crearPermiso', ':id_modulo') }}";
     url = url.replace(':id_modulo', slug);
-    document.location.href=url;
+    // debugger;
+    document.location.href= absolute_route + "/crearPermiso/"+$("#id_modulo").val()+"/"+$("#id_roll").val();
         
     });
     // $('#id_modulo').on('change', function() {
@@ -153,6 +154,75 @@ function updateNote(id_cedula = "") {
                 stack: 6
               });
               */
+        },
+        error: function () {
+            console.log();
+        },
+    });
+}
+
+
+function validarCheckAssign(id_form, id_check) {
+    var status_chec = $(`#md_checkbox_${id_check}_${id_form}`).prop(
+        "checked"
+    );
+
+    switch (id_check) {
+        case "r":
+            var enable = true;
+            if (!status_chec) {
+                enable = false;
+            }
+            updateAssign(id_form, id_check, enable);
+            break;
+        case "f":
+            var enable = false;
+            if (!status_chec) {
+                enable = true;
+                $(`#md_checkbox_r_${id_form}`).prop("checked", false);
+            }
+            $(`#md_checkbox_r_${id_form}`).prop("disabled", enable);
+            insertAssign(id_form, id_check, enable);
+            break;
+
+        default:
+            break;
+    }
+}
+
+function insertAssign(id_cedula, id_check, check_status) {
+    $.ajax({
+        url: absolute_route + "/updateAssign",
+        type: "POST",
+        data: {
+            id_modulo: $("#id_modulo").val(),
+            id_cedula: id_cedula,
+            id_check: id_check,
+            check_status: check_status,
+            flag_check: true,
+        },
+        complete: function () {
+            // alert('termina');
+        },
+        error: function () {
+            console.log();
+        },
+    });
+}
+
+function updateAssign(id_cedula, id_check, check_status) {
+    $.ajax({
+        url: absolute_route + "/updateAssign",
+        type: "POST",
+        data: {
+            id_modulo: $("#id_modulo").val(),
+            id_cedula: id_cedula,
+            id_check: id_check,
+            check_status: check_status,
+            flag_check: true,
+        },
+        complete: function () {
+            // alert('termina');
         },
         error: function () {
             console.log();

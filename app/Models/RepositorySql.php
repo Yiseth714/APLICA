@@ -24,10 +24,18 @@ class RepositorySql extends Model
         return $modulos;
     }
 
-    static function getFormularios()
+    static function getFormularios($id_modulo, $id_rol)
     {
         $formularios = [];
-        $respose = DB::table('formularios')->select('id_formulario', 'nombre')->get();
+        $respose = DB::table('formularios as a')
+        ->select('a.id_formulario', 'a.nombre', 
+            DB::raw('IFNULL(b.id_formulario, 0) as funcion'), 
+            DB::raw('IFNULL(b.lectura, 0) as lectura'))
+        ->leftJoin('permisos as b', 'a.id_modulo','=','b.id_modulo')
+        ->leftJoin('roles as c', 'b.id_rol','=','c.id_rol')
+        ->where('a.id_modulo', $id_modulo)
+        // ->where('b.id_rol', $id_rol)
+        ->get();
         foreach ($respose as $key => $value) {
             $formularios[$value->id_formulario] = $value->nombre;
         }

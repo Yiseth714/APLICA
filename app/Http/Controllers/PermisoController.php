@@ -8,6 +8,7 @@ use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
 
@@ -73,7 +74,7 @@ class PermisoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create(Request $request)
+    public function create($id_modulo = '', $id_roll = '')
     {
         $titulo = '';
         $permiso = new Permiso();
@@ -81,10 +82,91 @@ class PermisoController extends Controller
         $permiso->usermod_at = Auth::user()->id_usuario;
         $permiso->updated_at = date('Y-m-d h:i:s');
         $permiso->status_at = 'A';
+        $permiso->id_rol = $id_roll;
+        $permiso->id_modulo = $id_modulo;
         $roles = Role::pluck('nombre', 'id_rol');
         $modulos = Sql::getModulos();
-        $formularios = Sql::getFormularios();
+        $formularios = Sql::getFormularios($id_modulo, $id_roll);
         return view('permiso.create', compact('permiso', 'roles', 'modulos', 'formularios'));
+    }
+    
+        /**
+     * 
+     * @return \Illuminate\Http\Response
+     */
+    public function assignFunction()
+    {
+        $data = $_POST;
+        $data_query = '';
+        $id_asistencia = $data['id_asistencia'];
+        $fecha_hora = date('Y-m-d h:i:s');
+        $id_usuario = $data['id_cedula'];
+        $id_ambiente = '1';
+        $participo = '0';
+        $retardo = '0';
+        $excusa = '0';
+        $fuga = '0';
+        $falto = '0';
+        $nota = '';
+        if (isset($data['flag_check'])) {
+
+            switch ($data['id_check']) {
+                case 'p':
+                    $participo = '1';
+                    break;
+                case 'r':
+                    $retardo = '1';
+                    break;
+                case 'e':
+                    $excusa = '1';
+                    $falto = '1';
+                    break;
+                case 'n':
+                    $fuga = '1';
+                    $falto = '1';
+                    break;
+                case 'f':
+                    $falto = '1';
+                    break;
+                default:
+                    # code...
+                    break;
+            }
+
+            $data_query = [
+                'id_asistencia' => $id_asistencia,
+                'fecha_hora' => $fecha_hora,
+                'id_usuario' => $id_usuario,
+                'id_ambiente' => $id_ambiente,
+                'participo' => $participo,
+                'retardo' => $retardo,
+                'excusa' => $excusa,
+                'fuga' => $fuga,
+                'falto' => $falto,
+                'nota' => $nota
+            ];
+
+            if ($data['check_status'] == 'true') {
+                Sql::createAsistence($data_query);
+            } else {
+                Sql::deleteAsistence($data_query);
+            }
+        } elseif (isset($data['flag_qr'])) {
+            $data_query = [
+                'id_asistencia' => $id_asistencia,
+                'fecha_hora' => $fecha_hora,
+                'id_usuario' => $id_usuario,
+                'id_ambiente' => $id_ambiente,
+                'participo' => '1',
+                'retardo' => $retardo,
+                'excusa' => $excusa,
+                'fuga' => $fuga,
+                'falto' => $falto,
+                'nota' => $nota
+            ];
+            Sql::createAsistence($data_query);
+        }
+        echo json_encode($data_query);
     }
 
     /**
