@@ -35,7 +35,7 @@ Aprendices y Comités de Seguimiento y Evaluación.</h6>
                     <div class="col-lg-3 col-md-6">
                         <div class="card">
                             <div class="el-card-item">
-                                <div class="el-card-avatar el-overlay-1"> <img src="{{ asset('assets/images/users/1.jpg') }}" alt="user" />
+                                <div class="el-card-avatar el-overlay-1"> <img src="{{ asset('assets/images/users/img_h.jpg') }}" alt="user" />
                                     <div class="el-overlay scrl-up">
                                         <ul class="el-info">
                                             <li><a class="btn default btn-outline image-popup-vertical-fit" href="{{ asset('ssets/images/users/1.jpg') }}"><i class="icon-magnifier"></i></a></li>
@@ -52,7 +52,7 @@ Aprendices y Comités de Seguimiento y Evaluación.</h6>
                     <div class="col-lg-3 col-md-6">
                         <div class="card">
                             <div class="el-card-item">
-                                <div class="el-card-avatar el-overlay-1"> <img src="{{ asset('assets/images/users/2.jpg') }}" alt="user" />
+                                <div class="el-card-avatar el-overlay-1"> <img src="{{ asset('assets/images/users/img_j.jpg') }}" alt="user" />
                                     <div class="el-overlay scrl-up">
                                         <ul class="el-info">
                                             <li><a class="btn default btn-outline image-popup-vertical-fit" href="{{ asset('ssets/images/users/2.jpg') }}"><i class="icon-magnifier"></i></a></li>
@@ -69,7 +69,7 @@ Aprendices y Comités de Seguimiento y Evaluación.</h6>
                     <div class="col-lg-3 col-md-6">
                         <div class="card">
                             <div class="el-card-item">
-                                <div class="el-card-avatar el-overlay-1"> <img src="{{ asset('assets/images/users/3.jpg') }}" alt="user" />
+                                <div class="el-card-avatar el-overlay-1"> <img src="{{ asset('assets/images/users/img_c.jpg') }}" alt="user" />
                                     <div class="el-overlay scrl-up">
                                         <ul class="el-info">
                                             <li><a class="btn default btn-outline image-popup-vertical-fit" href="{{ asset('ssets/images/users/3.jpg') }}"><i class="icon-magnifier"></i></a></li>
@@ -86,7 +86,7 @@ Aprendices y Comités de Seguimiento y Evaluación.</h6>
                     <div class="col-lg-3 col-md-6">
                         <div class="card">
                             <div class="el-card-item">
-                                <div class="el-card-avatar el-overlay-1"> <img src="{{ asset('assets/images/users/4.jpg') }}" alt="user" />
+                                <div class="el-card-avatar el-overlay-1"> <img src="{{ asset('assets/images/users/img_w.jpg') }}" alt="user" />
                                     <div class="el-overlay scrl-up">
                                         <ul class="el-info">
                                             <li><a class="btn default btn-outline image-popup-vertical-fit" href="{{ asset('ssets/images/users/4.jpg') }}"><i class="icon-magnifier"></i></a></li>
