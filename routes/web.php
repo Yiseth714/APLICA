@@ -70,7 +70,8 @@ Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name
 Route::post('getAreas', [AreaController::class, 'getAreas']);
 Route::post('getNoteId', [AsistenciaController::class, 'getNoteIdUser']);
 Route::post('updateAsistence', [AsistenciaController::class, 'createAsistence']);
-Route::post('updateAssign', [PermisoController::class, 'assignFunction']);
+Route::post('insertAssign', [PermisoController::class, 'assignFunction']);
+Route::post('updateAssign', [PermisoController::class, 'updateFunction']);
 Route::post('updateNote', [AsistenciaController::class, 'createNote']);
 Route::post('updateStatusArea', [AreaController::class, 'updateStatus']);
 Route::post('updateStatusAsis', [AsistenciaController::class, 'updateStatus']);

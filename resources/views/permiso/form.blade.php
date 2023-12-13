@@ -24,7 +24,7 @@
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Perfil / Rol</label>
-            {{ Form::select('id_rol', $roles ,$permiso->id_rol, [ 'id'=>'id_roll', 'class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {{ Form::select('id_rol', $roles ,$permiso->id_rol, [ 'id'=>'id_rol', 'class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
