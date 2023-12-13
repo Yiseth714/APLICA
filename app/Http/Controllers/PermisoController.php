@@ -97,36 +97,17 @@ class PermisoController extends Controller
     public function assignFunction()
     {
         $data = $_POST;
-        $data_query = '';
-        $id_asistencia = $data['id_asistencia'];
+        $data_query = $data;
+        $id_rol = $data['id_rol'];
+        $id_modulo = $data['id_modulo'];
         $fecha_hora = date('Y-m-d h:i:s');
-        $id_usuario = $data['id_cedula'];
-        $id_ambiente = '1';
-        $participo = '0';
-        $retardo = '0';
-        $excusa = '0';
-        $fuga = '0';
-        $falto = '0';
-        $nota = '';
+        $id_formulario = $data['id_formulario'];
+        $usermod_at = Auth::user()->id_usuario;
         if (isset($data['flag_check'])) {
 
             switch ($data['id_check']) {
-                case 'p':
-                    $participo = '1';
-                    break;
-                case 'r':
-                    $retardo = '1';
-                    break;
-                case 'e':
-                    $excusa = '1';
-                    $falto = '1';
-                    break;
-                case 'n':
-                    $fuga = '1';
-                    $falto = '1';
-                    break;
                 case 'f':
-                    $falto = '1';
+                    $lectura = '0';
                     break;
                 default:
                     # code...
@@ -134,41 +115,64 @@ class PermisoController extends Controller
             }
 
             $data_query = [
-                'id_asistencia' => $id_asistencia,
-                'fecha_hora' => $fecha_hora,
-                'id_usuario' => $id_usuario,
-                'id_ambiente' => $id_ambiente,
-                'participo' => $participo,
-                'retardo' => $retardo,
-                'excusa' => $excusa,
-                'fuga' => $fuga,
-                'falto' => $falto,
-                'nota' => $nota
+                'id_rol'=>$id_rol,
+                'id_modulo'=>$id_modulo,
+                'id_formulario'=>$id_formulario	,	
+                'lectura'=>$lectura,
+                'usermod_at'=>$usermod_at,
+                'status_at'=>'A',
+                'created_at'=>$fecha_hora,
+                'updated_at'=>$fecha_hora,
             ];
 
             if ($data['check_status'] == 'true') {
-                Sql::createAsistence($data_query);
+                Sql::createPermiso($data_query);
             } else {
-                Sql::deleteAsistence($data_query);
+                Sql::deletePermiso($data_query);
             }
-        } elseif (isset($data['flag_qr'])) {
-            $data_query = [
-                'id_asistencia' => $id_asistencia,
-                'fecha_hora' => $fecha_hora,
-                'id_usuario' => $id_usuario,
-                'id_ambiente' => $id_ambiente,
-                'participo' => '1',
-                'retardo' => $retardo,
-                'excusa' => $excusa,
-                'fuga' => $fuga,
-                'falto' => $falto,
-                'nota' => $nota
-            ];
-            Sql::createAsistence($data_query);
         }
         echo json_encode($data_query);
     }
 
+    public function updateFunction()
+    {
+        $data = $_POST;
+        $data_query = $data;
+        $id_rol = $data['id_rol'];
+        $id_modulo = $data['id_modulo'];
+        $fecha_hora = date('Y-m-d h:i:s');
+        $id_formulario = $data['id_formulario'];
+        $usermod_at = Auth::user()->id_usuario;
+        $lectura = '0';
+        if (isset($data['flag_check'])) {
+
+            switch ($data['id_check']) {
+                case 'f':
+                    $lectura = '0';
+                    break;
+                default:
+                    # code...
+                    break;
+            }
+            if ($data['check_status'] == 'true') {
+                $lectura = '1';
+            } 
+
+            $data_query = [
+                'id_rol'=>$id_rol,
+                'id_modulo'=>$id_modulo,
+                'id_formulario'=>$id_formulario	,	
+                'lectura'=>$lectura,
+                'usermod_at'=>$usermod_at,
+                'status_at'=>'A',
+                'created_at'=>$fecha_hora,
+                'updated_at'=>$fecha_hora,
+            ];
+            Sql::updatePermiso($data_query);
+        }
+        echo json_encode($data_query);
+    }
+    
     /**
      * Store a newly created resource in storage.
      *

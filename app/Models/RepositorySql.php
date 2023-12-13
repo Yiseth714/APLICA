@@ -29,12 +29,11 @@ class RepositorySql extends Model
         $formularios = [];
         $respose = DB::table('formularios as a')
         ->select('a.id_formulario', 'a.nombre', 
-            DB::raw('IFNULL(b.id_formulario, 0) as funcion'), 
-            DB::raw('IFNULL(b.lectura, 0) as lectura'))
-        ->leftJoin('permisos as b', 'a.id_modulo','=','b.id_modulo')
-        ->leftJoin('roles as c', 'b.id_rol','=','c.id_rol')
+            DB::raw('CASE WHEN 
+                        (SELECT t1.id_formulario FROM permisos as t1 WHERE t1.id_rol = "'.$id_rol.'" AND t1.id_modulo = a.id_modulo AND t1.id_formulario = a.id_formulario) <> "" THEN
+                      "1" ELSE "0" END as funcion'), 
+            DB::raw('(SELECT t1.lectura FROM permisos as t1 WHERE t1.id_rol = "'.$id_rol.'" AND t1.id_modulo = a.id_modulo AND t1.id_formulario = a.id_formulario) as lectura'))
         ->where('a.id_modulo', $id_modulo)
-        // ->where('b.id_rol', $id_rol)
         ->get();
         foreach ($respose as $key => $value) {
             $formularios[$value->id_formulario] = $value->nombre;
@@ -143,6 +142,30 @@ class RepositorySql extends Model
             )
             ->get();
     }
+
+    static function createPermiso(array $param)
+    {
+        return DB::table('permisos')->insert($param);
+    }
+
+    static function deletePermiso(array $param)
+    {
+        return DB::table('permisos')
+            ->where('id_rol', $param['id_rol'])
+            ->where('id_modulo', $param['id_modulo'])
+            ->where('id_formulario', $param['id_formulario'])
+            ->delete();
+    }
+
+    static function updatePermiso(array $param)
+    {
+        return DB::table('permisos')
+            ->where('id_rol', $param['id_rol'])
+            ->where('id_modulo', $param['id_modulo'])
+            ->where('id_formulario', $param['id_formulario'])
+            ->update(['lectura' => $param['lectura']]);
+    }
+
 
     static function createAsistence(array $param)
     {

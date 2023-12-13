@@ -177,11 +177,14 @@ function validarCheckAssign(id_form, id_check) {
             break;
         case "f":
             var enable = false;
-            if (!status_chec) {
+            if (status_chec) {
                 enable = true;
                 $(`#md_checkbox_r_${id_form}`).prop("checked", false);
+                $(`#md_checkbox_r_${id_form}`).prop("disabled", false);
+            }else{
+                $(`#md_checkbox_r_${id_form}`).prop("checked", false);
+                $(`#md_checkbox_r_${id_form}`).prop("disabled", true);
             }
-            $(`#md_checkbox_r_${id_form}`).prop("disabled", enable);
             insertAssign(id_form, id_check, enable);
             break;
 
@@ -190,17 +193,19 @@ function validarCheckAssign(id_form, id_check) {
     }
 }
 
-function insertAssign(id_cedula, id_check, check_status) {
+function insertAssign(id_formulario, id_check, check_status) {
+    var data_collected = {
+        id_rol: $("#id_rol").val(),
+        id_modulo: $("#id_modulo").val(),
+        id_formulario: id_formulario,
+        id_check: id_check,
+        check_status: check_status,
+        flag_check: true,
+    };
     $.ajax({
-        url: absolute_route + "/updateAssign",
+        url: absolute_route + "/insertAssign",
         type: "POST",
-        data: {
-            id_modulo: $("#id_modulo").val(),
-            id_cedula: id_cedula,
-            id_check: id_check,
-            check_status: check_status,
-            flag_check: true,
-        },
+        data: data_collected,
         complete: function () {
             // alert('termina');
         },
@@ -210,13 +215,14 @@ function insertAssign(id_cedula, id_check, check_status) {
     });
 }
 
-function updateAssign(id_cedula, id_check, check_status) {
+function updateAssign(id_formulario, id_check, check_status) {
     $.ajax({
         url: absolute_route + "/updateAssign",
         type: "POST",
         data: {
+            id_rol: $("#id_rol").val(),
             id_modulo: $("#id_modulo").val(),
-            id_cedula: id_cedula,
+            id_formulario: id_formulario,
             id_check: id_check,
             check_status: check_status,
             flag_check: true,
