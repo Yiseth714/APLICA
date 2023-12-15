@@ -195,7 +195,22 @@ class QueryFunctions
             ->distinct()
             ->get();
     }
+    
+    public function getModulos($class, $table)
+    {
+        return $class::join('modulos as a', "$table.id_modulo", '=', 'a.id_modulo')
+            ->select('a.id_modulo', 'a.nombre')
+            ->distinct()
+            ->get();
+    }
 
+    public function getFormularios($class, $table)
+    {
+        return $class::join('formularios as a', "$table.id_formulario", '=', 'a.id_formulario')
+            ->select('a.id_formulario', 'a.nombre')
+            ->distinct()
+            ->get();
+    }
 
     /*******************************************************************************/
     public function getFichasNovedades($table1)

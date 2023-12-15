@@ -36,6 +36,8 @@ class PermisoController extends Controller
         $table          = 'permisos';
         $userModAtList  = $this->queryFunctions->getUsermodAt($class, $table);
         $permisosList   = $this->queryFunctions->getPermisos();
+        $modulosList    = $this->queryFunctions->getModulos();
+        $formulariosList = $this->queryFunctions->getFormularios();
 
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
@@ -65,7 +67,7 @@ class PermisoController extends Controller
             ->where('status_at', 'A')
             ->paginate();
 
-        return view('permiso.index', compact('permisos', 'userModAtList', 'permisosList'))->with('i', (request()->input('page', 1) - 1) * $permisos->perPage());
+        return view('permiso.index', compact('permisos', 'userModAtList', 'permisosList', 'modulosList', 'formulariosList'))->with('i', (request()->input('page', 1) - 1) * $permisos->perPage());
     }
 
 
@@ -225,18 +227,5 @@ class PermisoController extends Controller
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
-    public function destroy($id_permiso)
-    {
-        $permiso = Permiso::where('id_permiso', $id_permiso)->delete();
-        return redirect()->route('permisos.index')->with('success', 'Permiso deleted successfully');
-    }
-
-    public function updateStatus(){
-        $id = isset($_POST['id']) ? $_POST['id'] : '';
-        if (!empty($id)) {
-            Permiso::where('id_permiso', '=', $id)->update(array('status_at' => 'B'));
-        }
-        return redirect()->route('permisos.index')->with('success', 'El permiso se inactivó');
-
-    }
+   
 }
