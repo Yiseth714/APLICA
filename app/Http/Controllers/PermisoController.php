@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Permiso;
 use App\Models\Role;
+use App\Models\Modulo;
+use App\Models\Formulario;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
@@ -36,8 +38,6 @@ class PermisoController extends Controller
         $table          = 'permisos';
         $userModAtList  = $this->queryFunctions->getUsermodAt($class, $table);
         $permisosList   = $this->queryFunctions->getPermisos();
-        $modulosList    = $this->queryFunctions->getModulos();
-        $formulariosList = $this->queryFunctions->getFormularios();
 
         $usermod_at     = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at      = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
@@ -67,7 +67,7 @@ class PermisoController extends Controller
             ->where('status_at', 'A')
             ->paginate();
 
-        return view('permiso.index', compact('permisos', 'userModAtList', 'permisosList', 'modulosList', 'formulariosList'))->with('i', (request()->input('page', 1) - 1) * $permisos->perPage());
+        return view('permiso.index', compact('permisos', 'userModAtList', 'permisosList'))->with('i', (request()->input('page', 1) - 1) * $permisos->perPage());
     }
 
 

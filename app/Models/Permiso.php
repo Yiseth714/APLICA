@@ -49,5 +49,22 @@ class Permiso extends Model
     {
         return $this->hasOne('App\Models\Role', 'id_rol', 'id_rol');
     }
+
+    
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function modulos()
+    {
+        return $this->hasOne('App\Models\Modulo', 'id_modulo', 'id_modulo');
+    }
+
+       /**
+     * @return \Illuminate\Database\Eloquent\Relations\HasMany
+     */
+    public function formularios()
+    {
+        return $this->hasOne('App\Models\Formulario', 'id_formulario', 'id_formulario');
+    }
    
 }

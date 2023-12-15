@@ -196,21 +196,20 @@ class QueryFunctions
             ->get();
     }
     
-    public function getModulos($class, $table)
+    public function getValidarAccesoModulo($id_rol, $id_modulo)
     {
-        return $class::join('modulos as a', "$table.id_modulo", '=', 'a.id_modulo')
-            ->select('a.id_modulo', 'a.nombre')
-            ->distinct()
-            ->get();
-    }
+        $acceso = DB::table('permisos')
+        ->select('id_modulo')
+        ->where('id_rol', $id_rol)
+        ->where('id_modulo', $id_modulo)
+        ->distinct()
+        ->get();
 
-    public function getFormularios($class, $table)
-    {
-        return $class::join('formularios as a', "$table.id_formulario", '=', 'a.id_formulario')
-            ->select('a.id_formulario', 'a.nombre')
-            ->distinct()
-            ->get();
+        $acceso1 = $acceso[0] ?? 0;  
+
+        return $acceso1;
     }
+    
 
     /*******************************************************************************/
     public function getFichasNovedades($table1)
