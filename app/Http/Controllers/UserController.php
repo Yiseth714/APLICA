@@ -84,6 +84,13 @@ class UserController extends Controller
      */
     public function index1()
     {
+        
+        $id_rol = '1'; 
+        
+        $accesoModulo = $this->queryFunctions->getValidarAccesoModulo($id_rol, '1000');
+        if ($accesoModulo === 0) echo ("<script>parent.document.location.href='http://localhost/aplica/public/';</script>");
+
+
         $class = User::class;
         $table = 'users';
         $usersList              = $this->queryFunctions->getUsers();

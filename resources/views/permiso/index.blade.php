@@ -60,8 +60,8 @@
                                     <tr>
                                         <td style="text-align:center;">{{ $permiso->id_permiso }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $permiso->roles->nombre }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $modulosList[$permiso->id_modulo] }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $permiso->id_formulario }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $permiso->modulos->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $permiso->formularios->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $permiso->lectura=== '1' ? 'Solo lectura' : 'Lecto-escritura' }}&nbsp;&nbsp;&nbsp;</td>
                                     </tr>
                                 @endforeach

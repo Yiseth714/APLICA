@@ -196,6 +196,7 @@
                                 <li><a class="nav-link"
                                         href="{{ route('permisos.index') }}">{{ __('Permisos') }}</a>
                                 </li>
+                           
                             </ul>
                         </li>
                         <li><a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
