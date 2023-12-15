@@ -1,10 +1,6 @@
 @extends('layouts.app')
 
 @php
-    $filtro = 'Permisos';
-@endphp
-
-@php
     $status_at = 'Permisos';
 @endphp
 
@@ -28,8 +24,7 @@
                 <div class="card-body">
                     <div class="float-right">
                         <a href="{{ route('permisos.create') }}" class="btn btn-circle btn-success float-right"
-                            data-placement="left" title="Crear nuevo permiso"><i class="fa fa-fw fa-file"></i></a>
-                        @include('general.filtros.index')
+                            data-placement="left" title="Configurar permiso"><i class="fa fa-fw fa-cog"></i></a>
                     </div>
 
                     <h4 class="card-title"><b>FORMULARIO PERMISOS DEL SISTEMA</b></h4>
@@ -57,29 +52,17 @@
                                     <th><b>Perfil / Rol</b></th>
                                     <th><b>Módulo</b></th>
                                     <th><b>Formulario</b></th>
-                                    <th><b>Solo Lectura</b></th>
-                                    <th style="text-align:right;"><b>Acciones</b></th>
+                                    <th><b>Tipo de acceso</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($permisos as $permiso)
                                     <tr>
                                         <td style="text-align:center;">{{ $permiso->id_permiso }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $permiso->id_rol }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $permiso->id_modulo }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $permiso->roles->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $modulosList[$permiso->id_modulo] }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $permiso->id_formulario }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $permiso->lectura }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>
-                                             <div style="text-align:right;">
-                                                <a href="{{ route('permisos.edit', $permiso->id_permiso) }}"><i
-                                                        class="fa fa-fw fa-edit"
-                                                        style="font-size:20px;color:#df8b08;"></i></a>
-                                                <a href=""
-                                                    onClick="updateStatus('updateStatusPerm', {{ $permiso->id_permiso }})"><i
-                                                        class="fa fa-fw fa-trash"
-                                                        style="font-size:20px;color:#C14061;"></i></a>
-                                            </div>
-                                        </td>
+                                        <td>{{ $permiso->lectura=== '1' ? 'Solo lectura' : 'Lecto-escritura' }}&nbsp;&nbsp;&nbsp;</td>
                                     </tr>
                                 @endforeach
                             </tbody>

@@ -1,6 +1,4 @@
 <div class="float-right">
-    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
-            class="fa fa-save"></i></button>
     <a href="{{ route('permisos.index') }}" class="btn btn-circle btn-success float-right mr-2" data-placement="left"
         title="Regresar"><i class="fa fa-undo"></i></a>
 
@@ -23,19 +21,18 @@
     </div>
     <div class="col-md-6">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;">Perfil / Rol</label>
-            {{ Form::select('id_rol', $roles ,$permiso->id_rol, [ 'id'=>'id_rol', 'class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
-            {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Módulo del Sistema</label>
             {{ Form::select('id_modulo', $modulos, $permiso->id_modulo, ['id'=>'id_modulo','class' => 'form-control' . ($errors->has('id_modulo') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('id_modulo', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Perfil / Rol</label>
+            {{ Form::select('id_rol', $roles ,$permiso->id_rol, [ 'id'=>'id_rol', 'class' => 'form-control' . ($errors->has('id_rol') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            {!! $errors->first('id_rol', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>    
 
     <div style="overflow-x:auto;">
         <table style="width:100%;">

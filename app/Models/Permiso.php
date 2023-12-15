@@ -49,6 +49,5 @@ class Permiso extends Model
     {
         return $this->hasOne('App\Models\Role', 'id_rol', 'id_rol');
     }
-
-    
+   
 }
