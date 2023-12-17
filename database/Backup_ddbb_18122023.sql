@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 17-12-2023 a las 19:58:14
+-- Tiempo de generación: 17-12-2023 a las 21:09:16
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.2.4
 
@@ -12730,7 +12730,7 @@ CREATE TABLE `permisos` (
 --
 
 INSERT INTO `permisos` (`id_permiso`, `id_rol`, `id_modulo`, `id_formulario`, `lectura`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-(1, 1, 1000, 1100, '0', '75084677', 'A', '2023-12-15 13:18:00', '2023-12-15 13:18:00'),
+(1, 1, 1000, 1100, '0', '75084677', 'A', '2023-12-15 13:18:00', '2023-12-18 01:05:53'),
 (2, 1, 1000, 1200, '0', '75084677', 'A', '2023-12-15 13:18:02', '2023-12-15 13:18:02'),
 (3, 1, 1000, 1300, '0', '75084677', 'A', '2023-12-15 13:18:03', '2023-12-15 13:18:03'),
 (4, 1, 1000, 1400, '0', '75084677', 'A', '2023-12-17 17:44:53', '2023-12-17 17:44:53'),
@@ -13145,13 +13145,9 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `id_usuario`, `foto`, `usermod_at`, `status_at`) VALUES
-(1, 'Héctor Fabio Londoño Arbelaez', 'mgphector@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', 'xQJF4tyBPtDUyK68sibhI9eU0erRi5mo0aUd1ye22mxm4Grf8ozvCSzbBuu9', '2023-06-17 10:11:36', '2023-11-07 19:17:31', '75084677', 'uploads/imagenes/JsVafmmJIWPxAACEb5PwvP5NlozrfMTwEuCKysaH.jpg', '75084677', 'B'),
-(2, 'Jhon Edward Hernandez Orrego', 'jehoazul@hotmail.com', NULL, '$2y$10$pI2Zp3RjhCw5jK3jUCJvN.GRpi/mRlvyvoYKpGhz4M7nwhkcgj.C.', 'uHUjs7VYkoMDnBP3vgLbNr2VPGUmwrG35xhz04y7XS421SNau9N8jl43LVTN', '2023-08-04 22:22:08', '2023-11-10 20:57:47', '1053773821', 'uploads/imagenes/p9mb0xtMbpF7XkCh8jJZ984tHWRnWAtJande8wDD.png', '75084677', 'A'),
-(3, 'Juan Camilo Lopez Velez', 'jc357@misena.edu.co', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', 'bxnewBFXoZPaV5ejVVxAj7J2hqCjm0fe3OyQCpaf5BOaxDMOfwkKB80H4xNZ', '2023-08-16 02:33:25', '2023-08-16 02:33:37', '1004684753', NULL, '75084677', 'A'),
-(4, 'Manuel Alfonso Rodriguez Leon', 'leon231954@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', '9jMPLqmdqmeAeqEWdgaEYSJHDVcxcTnl0vMxKzxtCH5wl5XRnwuPs4B7txTf', '2023-08-16 03:11:04', '2023-09-14 20:50:56', '1004353464', 'uploads/imagenes/RxGUPdz0mTL4TrxmqSSzByT4JI8iK6F800CU4C9X.jpg', '75084677', 'A'),
-(5, 'asdasd', 'asdasd', NULL, '$2y$10$T//MtSCcnAjHaRsLnti7jel24C0MBrHhfwxxwcwOlZte3lwouG316', NULL, '2023-11-10 20:38:56', '2023-11-10 20:39:04', '10537738', NULL, '75084677', 'B'),
-(6, 'asdasd', 'asdasd@gmail.com', NULL, '$2y$10$im3.PgoNXYFn8lTg5blCnO6pQXph9SQloa5ZnKD0I9lSTA45qpj3C', NULL, '2023-11-10 20:58:26', '2023-11-10 20:58:26', '125634', NULL, '75084677', 'A'),
-(7, 'asdasd', 'mgphector1@gmail.com', NULL, '$2y$10$4LC56WyJHRZZWw19RmPIW.Lsf7s462wqq2m2JNBbk/FaPNAuWYagC', NULL, '2023-11-10 21:00:52', '2023-11-10 21:00:52', '7894561', NULL, '75084677', 'A');
+(1, 'Admin', 'admin@sena.edu.co', NULL, '$2y$10$ZP7tDvVdq87oCjQiIlyLeuZF0TCdTSSR8tMC08cZ7hFfHIv3wYCO2', NULL, '2023-12-01 05:00:00', '2023-12-18 00:43:04', '1010101010', NULL, '1010101010', 'A'),
+(3, 'Jhon Edward Hernandez Orrego', 'jehoazul@hotmail.com', NULL, '$2y$10$pI2Zp3RjhCw5jK3jUCJvN.GRpi/mRlvyvoYKpGhz4M7nwhkcgj.C.', 'uHUjs7VYkoMDnBP3vgLbNr2VPGUmwrG35xhz04y7XS421SNau9N8jl43LVTN', '2023-08-04 22:22:08', '2023-11-10 20:57:47', '1053773821', 'uploads/imagenes/p9mb0xtMbpF7XkCh8jJZ984tHWRnWAtJande8wDD.png', '75084677', 'A'),
+(4, 'Juan Camilo Lopez Velez', 'jc357@misena.edu.co', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', 'bxnewBFXoZPaV5ejVVxAj7J2hqCjm0fe3OyQCpaf5BOaxDMOfwkKB80H4xNZ', '2023-08-16 02:33:25', '2023-08-16 02:33:37', '1004684753', NULL, '75084677', 'A');
 
 -- --------------------------------------------------------
 
@@ -13202,7 +13198,7 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1000085978', 4, 'Mariana ', 'Arboleda Salazar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000086339', 4, 'Isabel Cristina', 'Taborda Rios', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000086874', 2, 'Juan Jose', 'Torres Correa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1000099229', 1, 'Jose David', 'Gomez Bedoya3', 'mgphector3@gmail.com', '3103863493', 'Calle 48 36 - 33', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1000099229', 1, 'Jose David', 'Gomez Bedoya', 'mgphector3@gmail.com', '3103863493', 'Calle 48 36 - 33', '75084677', 'B', '2023-08-03 03:00:23', '2023-12-18 00:10:24'),
 ('1000105088', 4, 'Sandra Marcela', 'Usuga Carvajal', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000105916', 4, 'Jari Johana', 'Rivera Hernandez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1000115241', 4, 'Juan Camilo', 'Jaramillo Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -16086,6 +16082,7 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1010099634', 4, 'Alfonso Mario', 'Henriquez Coronado', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1010100096', 4, 'Paula Nayibe', 'Martinez ', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1010100982', 4, 'Laura Julieth', 'Tobar Otalora', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1010101010', 1, 'Administrador', 'General', 'admin@sena.edu.co', '3101010101', 'Kilómetro 10 vía al Magdalena, Manizales', '1010101010', 'A', '2023-12-18 00:19:29', '2023-12-18 00:19:29'),
 ('1010104116', 4, 'Daniela Yineth', 'Avenda?o Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1010106789', 4, 'Daniel Andres', 'Diaz Vargas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1010107175', 4, 'Hernando Antonio', 'Colorado Tobar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -16340,10 +16337,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1012351889', 4, 'Nicolas ', 'Barbosa Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1012353652', 4, 'Erika Viviana', 'Gonzalez Guillen', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1012354398', 4, 'Arnol Arnulfo', 'Velasquez Velasquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1012354867', 4, 'Herikcson Dubanth', 'Lamprea Leon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1012355245', 4, 'Heimy Daniela', 'Tiusaba Beltran', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1012355676', 4, 'Ruben Dario', 'Ramirez Motta', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1012354867', 4, 'Herikcson Dubanth', 'Lamprea Leon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1012355245', 4, 'Heimy Daniela', 'Tiusaba Beltran', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1012355676', 4, 'Ruben Dario', 'Ramirez Motta', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1012357288', 4, 'Fabian Eduardo', 'Jamaica Vargas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1012357482', 4, 'Camilo Alexander', 'Reyes Capera', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1012358937', 4, 'Miguel Angel', 'Garzon Arevalo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -16735,10 +16732,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1014260727', 4, 'Cristian David', 'Garcia Pineda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1014260891', 4, 'Diego Antonio', 'Arias Arias', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1014261509', 4, 'Maria Fernanda', 'Diaz Chacon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1014261603', 4, 'Daniela Andrea', 'Capador Sastre', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1014262462', 4, 'Yerson Fabian', 'Caballeros Acevedo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1014262522', 4, 'Joan Sebastian', 'Pescellin Ortegon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1014261603', 4, 'Daniela Andrea', 'Capador Sastre', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1014262462', 4, 'Yerson Fabian', 'Caballeros Acevedo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1014262522', 4, 'Joan Sebastian', 'Pescellin Ortegon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1014262868', 4, 'Angye Tatiana', 'Castro Pulido', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1014265044', 4, 'Yeidy Acenet', 'Murcia Forero', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1014265788', 4, 'Viviana Carolina', 'Gomez Fandi?o', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -17131,10 +17128,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1017231507', 4, 'Jhaneth Milena', 'Marin Marin', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1017231544', 4, 'Kelly Johana', 'Doria Perez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1017238409', 4, 'Bibiana ', 'Henao Taborda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1017239459', 4, 'Yennifer Paola', 'Macias Zapata', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1017239566', 4, 'Yineth Sirley', 'Hernandez Barrientos', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1017239859', 4, 'Dayanna Ines', 'Rivera Cuadros', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1017239459', 4, 'Yennifer Paola', 'Macias Zapata', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1017239566', 4, 'Yineth Sirley', 'Hernandez Barrientos', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1017239859', 4, 'Dayanna Ines', 'Rivera Cuadros', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1017240059', 4, 'Ashly Michell', 'Pino Olaya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1017241792', 4, 'Yaqueline ', 'Bedoya Galeano', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1017241946', 4, 'Yenifer Yuliet', 'Rios Espinosa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -17529,10 +17526,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1020770900', 4, 'Flor Marina', 'Muñoz Robayo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1020774847', 4, 'Paola Andrea', 'Gonzalez Achury', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1020775794', 4, 'Sebastian ', 'Gomez Bustamante', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1020776954', 4, 'Yessika Katherinne', 'Vargas Barrera', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1020779366', 4, 'Nicolas ', 'Suarez Moreno', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1020784125', 4, 'Natalia ', 'Ruiz Bellon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1020776954', 4, 'Yessika Katherinne', 'Vargas Barrera', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1020779366', 4, 'Nicolas ', 'Suarez Moreno', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1020784125', 4, 'Natalia ', 'Ruiz Bellon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1020786119', 4, 'Vanessa Stephan', 'Hernandez Segura', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1020787762', 4, 'Caroll Mishel', 'Huertas Rojas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1020788440', 4, 'Alejandra Juliette', 'Martinez Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -17925,10 +17922,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1023626551', 4, 'Maria Jose', 'Londoño Ospina', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1023626723', 4, 'Kevin Manuel', 'Durango Isaza', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1023628629', 4, 'Samuel Azul', 'Carmona Vargas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1023629203', 4, 'Heidy Nicol', 'Ortiz Henao', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1023629482', 4, 'Maria Jose', 'Garavito Petro', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1023630001', 4, 'Mariana ', 'Jimenez Buitrago', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1023629203', 4, 'Heidy Nicol', 'Ortiz Henao', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1023629482', 4, 'Maria Jose', 'Garavito Petro', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1023630001', 4, 'Mariana ', 'Jimenez Buitrago', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1023630530', 4, 'Rafael Andres', 'Ospina Chavarria', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1023630960', 4, 'Samuel ', 'Velez Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1023631540', 4, 'Ana Sofia', 'Gomez Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -18321,10 +18318,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1026304225', 4, 'Karem Dayana', 'Tellez Camacho', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1026304525', 4, 'Stuart ', 'Garzon Contreras', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1026304843', 4, 'Nelson Ramon', 'Guerra Peña', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1026307400', 4, 'Daniel Andres', 'Pineda Suarez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1026307604', 4, 'Maria Fernanda', 'Sanchez Tique', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('10263650', 4, 'Francisco Jose', 'Ramirez Arango', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1026307400', 4, 'Daniel Andres', 'Pineda Suarez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1026307604', 4, 'Maria Fernanda', 'Sanchez Tique', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('10263650', 4, 'Francisco Jose', 'Ramirez Arango', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('10263973', 4, 'Jose Jesus', 'Muñoz Betancur', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('10264540', 4, 'Edgar De', 'Gomez Vallejo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('10264624', 4, 'Jorge Fernando', 'Cespedes Rugeles', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -18718,10 +18715,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1030652294', 4, 'Karol Stacy', 'Vargas Valencia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1030653368', 4, 'Leslie Jennisse', 'Florez Diaz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1030656060', 4, 'Hugo Santiago', 'Gil Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1030656414', 4, 'Nini Andrea', 'Lozada Sanchez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1030658169', 4, 'Mayra Alejandra', 'Caicedo Mateus', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1030658441', 4, 'Jose Darleys', 'Medina Segura', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1030656414', 4, 'Nini Andrea', 'Lozada Sanchez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1030658169', 4, 'Mayra Alejandra', 'Caicedo Mateus', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1030658441', 4, 'Jose Darleys', 'Medina Segura', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1030660277', 4, 'David Antonio', 'Alarcon Piragua', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1030662525', 4, 'Erika Lorena', 'Mahecha Gonzalez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1030663156', 4, 'Deyna Lizbeth', 'Sierra Virguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -19112,10 +19109,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1033695821', 4, 'Santiago ', 'Giraldo Hurtado', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1033696222', 4, 'Evelyn ', 'Castillo Castiblanco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1033696599', 4, 'Carmen Natali', 'Pineda Gutierrez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1033696730', 4, 'Paula Andrea', 'Lemus Pinzon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1033696896', 4, 'Cesar Augusto', 'Bachiller Cruz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1033697210', 4, 'Ivan Andres', 'Borda Garc?a', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1033696730', 4, 'Paula Andrea', 'Lemus Pinzon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1033696896', 4, 'Cesar Augusto', 'Bachiller Cruz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1033697210', 4, 'Ivan Andres', 'Borda Garc?a', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1033697353', 4, 'Evelin Sofia', 'Agudelo Riveros', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1033700720', 4, 'Jheisonn Camilo', 'Ram?rez Arias', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1033700887', 4, 'Juan Camilo', 'Carrillo Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -19509,10 +19506,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1037668039', 4, 'Karen Estefania', 'Vasco Gutierrez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1037672875', 4, 'Heder Isaac', 'Gonzalez Gomez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1037673001', 4, 'Athina Alejandra', 'Cappelletti Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1037776428', 4, 'Luis Esteban', 'Sanchez Ocampo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1037777627', 4, 'Julian Alejandro', 'Calle Marin', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1037856143', 4, 'Juan Felipe', 'Gomez Velez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1037776428', 4, 'Luis Esteban', 'Sanchez Ocampo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1037777627', 4, 'Julian Alejandro', 'Calle Marin', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1037856143', 4, 'Juan Felipe', 'Gomez Velez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1037856534', 4, 'Ximena ', 'Rendon Escobar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1037972839', 4, 'Isaac ', 'Garcia Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1037975962', 4, 'Diana Marcela', 'Martinez Duque', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -19906,10 +19903,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1044914504', 4, 'Everlin ', 'Romero Renteria', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1044917885', 4, 'Yuliet Del', 'Triana Peralta', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1044925009', 4, 'Aura Isabel', 'Sanchez Bechara', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1044928827', 4, 'Carmen Cecilia', 'Guerrero Escalante', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1044930676', 4, 'Geraldin Vaneza', 'Tinoco Guardo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1044932312', 4, 'Edwan Bet', 'Castilla Torres', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1044928827', 4, 'Carmen Cecilia', 'Guerrero Escalante', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1044930676', 4, 'Geraldin Vaneza', 'Tinoco Guardo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1044932312', 4, 'Edwan Bet', 'Castilla Torres', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1044934011', 4, 'Yan Carlos', 'Banquet Tarra', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1044934134', 4, 'Luis Miguel', 'Villa Suarez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1044935966', 4, 'Jesus David', 'Martinez Silva', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -20302,10 +20299,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1050955158', 4, 'Sergio Manuel', 'Montalvo Banquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1050955568', 4, 'Yesica Saret', 'Romero Mejia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1050955884', 4, 'Ivan Dario', 'Llerena Suarez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1050958529', 4, 'Franchesco ', 'Buendia Martinez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1050962031', 4, 'Greisy ', 'Romero Prens', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1050965677', 4, 'Laura Vanessa', 'Arellano Boyano', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1050958529', 4, 'Franchesco ', 'Buendia Martinez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1050962031', 4, 'Greisy ', 'Romero Prens', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1050965677', 4, 'Laura Vanessa', 'Arellano Boyano', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1050965703', 4, 'Maria Margarita', 'Marmolejo Mendez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1050965800', 4, 'Edilma Marina', 'Vasquez Tapia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1050967162', 4, 'Ronald Andres', 'Cabarcas Cruz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -20698,10 +20695,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1053792569', 4, 'Ana Milena', 'Castillo Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053792577', 4, 'Maria Fernanda', 'Moreno Taborda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053792578', 4, 'Jose Nicolas', 'Duque Bedoya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1053792614', 4, 'Juan Camilo', 'Marin Casas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1053792641', 4, 'Daniela ', 'Menjura Menjura', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1053793071', 4, 'Andres Camilo', 'Villada Ceballos', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1053792614', 4, 'Juan Camilo', 'Marin Casas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1053792641', 4, 'Daniela ', 'Menjura Menjura', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1053793071', 4, 'Andres Camilo', 'Villada Ceballos', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053793086', 4, 'Carlos Uriel', 'Carrillo Cifuentes', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053793141', 4, 'Eilin Patricia', 'Ba?ol Ladino', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053793266', 4, 'Sandra Marieyi', 'Lopez Grajales', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -21097,10 +21094,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1053840720', 4, 'Miguel Eduardo', 'Loaiza Roman', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053840803', 4, 'Daniel ', 'Marin Cortes', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053840974', 4, 'Luis Felipe', 'Rodriguez Carmona', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1053841211', 4, 'Valentin ', 'Arango Duque', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1053841843', 4, 'Kelly Daniela', 'Rodriguez Carmona', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1053841859', 4, 'Laura Cristina', 'Montoya Diaz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1053841211', 4, 'Valentin ', 'Arango Duque', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1053841843', 4, 'Kelly Daniela', 'Rodriguez Carmona', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1053841859', 4, 'Laura Cristina', 'Montoya Diaz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053842121', 4, 'Juan Camilo', 'Trujillo Hernandez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053842267', 4, 'Nixon Andrey', 'Ocampo Barragan', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1053842793', 4, 'Erik Julian', 'Garcia Diaz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -21497,10 +21494,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1054400373', 4, 'Salome ', 'Velasquez Echeverri', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054400665', 4, 'Sara ', 'Tamayo Velasquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('10544757', 4, 'Jose Ivan', 'Martinez Chamorro', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054478024', 4, 'Isabela ', 'Arboleda Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054478119', 4, 'Nicolas ', 'Salazar Suarez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054478127', 4, 'Carolay Camila', 'Vergara Arbelaez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1054478024', 4, 'Isabela ', 'Arboleda Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1054478119', 4, 'Nicolas ', 'Salazar Suarez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1054478127', 4, 'Carolay Camila', 'Vergara Arbelaez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054478135', 4, 'Juliana ', 'Duque Restrepo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054478186', 4, 'Natalia ', 'Orozco Castañeda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054478210', 4, 'Karen Jhoana', 'Duque Muñoz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -21899,10 +21896,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1054859490', 4, 'Maria Jose', 'Hurtado Gonzalez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054859513', 4, 'Yoanny Andres', 'Arroyave Florez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054859548', 4, 'Maria Fernanda', 'Giraldo Betancur', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054859586', 4, 'Santiago ', 'Gomez Carvajal', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054859602', 4, 'Laura Sofia', 'Aguirre Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054859610', 4, 'Daniela ', 'Calderon Torres', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1054859586', 4, 'Santiago ', 'Gomez Carvajal', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1054859602', 4, 'Laura Sofia', 'Aguirre Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1054859610', 4, 'Daniela ', 'Calderon Torres', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054859616', 4, 'Juan Diego', 'Quintero Perez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054859681', 4, 'Catalina ', 'Osorio Agudelo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054859954', 4, 'Laura Sofia', 'Isaza Valencia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -22301,10 +22298,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1054866466', 4, 'Astrid Leandra', 'Guapacha Franco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054866488', 4, 'Yennifer Camila', 'Parra Cuatis', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054866509', 4, 'Santiago ', 'Londoño Londoño', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054866512', 4, 'Simon ', 'Cardona Hoyos', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054866536', 4, 'Santiago ', 'Salazar Jimenez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054866542', 4, 'Salome ', 'Garcia Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1054866512', 4, 'Simon ', 'Cardona Hoyos', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1054866536', 4, 'Santiago ', 'Salazar Jimenez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1054866542', 4, 'Salome ', 'Garcia Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054866543', 4, 'Maria Antonia', 'Hernandez Ballesteros', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054866553', 4, 'Juliana ', 'Gomez Tobon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054866578', 4, 'Sara Nicol', 'Rivera Escalante', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -22704,10 +22701,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1054870530', 4, 'Jhoan Sebastian', 'Ladino Gallego', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054870534', 4, 'Juan Pablo', 'Grajales Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054870541', 4, 'Camilo ', 'Trujillo Ospina', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054870552', 4, 'Emmanuel ', 'Gonzalez Gutierrez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054870554', 4, 'Mariana ', 'Aguirre Arias', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054870564', 4, 'Samuel ', 'Giraldo Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1054870552', 4, 'Emmanuel ', 'Gonzalez Gutierrez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1054870554', 4, 'Mariana ', 'Aguirre Arias', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1054870564', 4, 'Samuel ', 'Giraldo Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054870568', 4, 'Salome ', 'Toro Marin', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054870579', 4, 'Samuel ', 'Agredo Vallejo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054870587', 4, 'Michelle ', 'Martinez Ospina', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -23109,10 +23106,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1054874767', 4, 'Eyleen Sofia', 'Orozco Hernandez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054874774', 4, 'Isabella ', 'Garcia Isaza', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054874775', 4, 'Paloma ', 'Duque Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054874788', 4, 'Salome ', 'Torres Joya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054874793', 4, 'Mariana ', 'Cortes Tobon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054874797', 4, 'Angie Natalia', 'Garcia Arias', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1054874788', 4, 'Salome ', 'Torres Joya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1054874793', 4, 'Mariana ', 'Cortes Tobon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1054874797', 4, 'Angie Natalia', 'Garcia Arias', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054874798', 4, 'Samantha ', 'Clavijo Marin', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054874822', 4, 'Sara ', 'Pinilla Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054874831', 4, 'Evelyn Dahiana', 'Holguin Gil', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -23510,10 +23507,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1054999639', 4, 'Juan Camilo', 'Rios Meza', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054999869', 4, 'Brayan De', 'Valencia Vargas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1054999882', 4, 'Veronica ', 'Patiño Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054999923', 4, 'Cristian David', 'Valencia Cifuentes', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1054999970', 4, 'Isabella ', 'Tabares Restrepo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1055000130', 4, 'Daniel Alejandro', 'Suarez Arcila', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1054999923', 4, 'Cristian David', 'Valencia Cifuentes', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1054999970', 4, 'Isabella ', 'Tabares Restrepo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1055000130', 4, 'Daniel Alejandro', 'Suarez Arcila', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055000364', 4, 'Juanita ', 'Lopez Osorio', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055046124', 4, 'Hary Dahiana', 'Molina Gomez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055046683', 4, 'Juan Andrey', 'Castaño Bermudez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -23912,10 +23909,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1055753574', 4, 'Juan Carlos', 'Garcia Bedoya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055753588', 4, 'Elizabella ', 'Giraldo Gonzalez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055753589', 4, 'Jhimi ', 'Beltran Vasquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1055753592', 4, 'Uberney ', 'Gomez Castañeda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1055753606', 4, 'Santiago ', 'Cardona Saenz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1055753612', 4, 'Sebastian ', 'Sepulveda Perez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1055753592', 4, 'Uberney ', 'Gomez Castañeda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1055753606', 4, 'Santiago ', 'Cardona Saenz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1055753612', 4, 'Sebastian ', 'Sepulveda Perez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055753614', 4, 'Estefania ', 'Guarnizo Pinilla', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055753622', 4, 'Samuel ', 'Florez Duque', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055753623', 4, 'Juan Esteban', 'Castaño Castañeda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -24315,10 +24312,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1055758580', 4, 'Maria Paz', 'Martinez Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055758589', 4, 'Emmanuel ', 'Castro Galvis', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055758597', 4, 'Santiago ', 'Gil Bedoya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1055758612', 4, 'Maria Jose', 'Gonzalez Orozco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1055758698', 4, 'Esteban ', 'Valencia Castañeda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1055758724', 4, 'Maria Jose', 'Muñoz Fernandez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1055758612', 4, 'Maria Jose', 'Gonzalez Orozco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1055758698', 4, 'Esteban ', 'Valencia Castañeda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1055758724', 4, 'Maria Jose', 'Muñoz Fernandez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055758756', 4, 'Juan Andres', 'Colorado Rios', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055758766', 4, 'Salome ', 'Ospina Ruiz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1055758873', 4, 'Mateo ', 'Gutierrez Velasquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -24716,10 +24713,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1056125624', 4, 'Emmanuel ', 'Castaño Arango', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1056125637', 4, 'Salome ', 'Bedoya Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1056125638', 4, 'Jacobo ', 'Lopez Castrillon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1056125641', 4, 'Juan Fernando', 'Tangarife Mejia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1056125648', 4, 'Luciana ', 'Marin Cardenas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1056125656', 4, 'Manuela ', 'Ortiz Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1056125641', 4, 'Juan Fernando', 'Tangarife Mejia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1056125648', 4, 'Luciana ', 'Marin Cardenas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1056125656', 4, 'Manuela ', 'Ortiz Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1056125682', 4, 'Jeronimo ', 'Gil Vargas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1056125686', 4, 'Johan Steven', 'Agudelo Arboleda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1056125700', 4, 'Karen Maia', 'Lopez Martinez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -25117,10 +25114,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1057331251', 4, 'Laura Sofia', 'Gonzalez Morales', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1057331271', 4, 'Sebastian ', 'Quintero Henao', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1057331275', 4, 'Maria Silvana', 'Cardenas Diaz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1057331280', 4, 'Natalia ', 'Aguirre Gonzalez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1057331282', 4, 'Alexandra Vileny', 'Vargas Arias', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1057331298', 4, 'Luis Miguel', 'Murillo Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1057331280', 4, 'Natalia ', 'Aguirre Gonzalez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1057331282', 4, 'Alexandra Vileny', 'Vargas Arias', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1057331298', 4, 'Luis Miguel', 'Murillo Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1057331303', 4, 'Gustavo ', 'Orozco Henao', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1057331304', 4, 'Geronimo ', 'Perez Tapasco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1057331305', 4, 'Daniela ', 'Jaramillo Rivera', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -25516,10 +25513,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1058139821', 4, 'Ximena ', 'Yepes Montoya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1058139825', 4, 'Lissette ', 'Llanos Castellanos', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1058139830', 4, 'Juan Camilo', 'Muñoz Castañeda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1058139836', 4, 'Maria Jose', 'Hernandez Quintero', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1058139840', 4, 'Maria Isabel', 'Lora Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1058139842', 4, 'Sebastian ', 'Llano Cordoba', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1058139836', 4, 'Maria Jose', 'Hernandez Quintero', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1058139840', 4, 'Maria Isabel', 'Lora Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1058139842', 4, 'Sebastian ', 'Llano Cordoba', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1058139846', 4, 'Sara Elizabeth', 'Duque Delgado', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1058139862', 4, 'Nicol Lizeth', 'Loaiza Patiño', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1058139871', 4, 'Jhoan Esteban', 'Jaramillo Agudelo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -25916,10 +25913,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1059695522', 4, 'Julian Mauricio', 'Betancurt Bueno', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1059695524', 4, 'Eider Alejandro', 'Bueno Bueno', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1059695532', 4, 'Freider Herney', 'Bueno Ga?an', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1059695573', 4, 'Dagnober De', 'Largo Morales', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1059695624', 4, 'Valeria ', 'Guevara Aguirre', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1059695724', 4, 'Ana Karina', 'Alcalde Hernandez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1059695573', 4, 'Dagnober De', 'Largo Morales', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1059695624', 4, 'Valeria ', 'Guevara Aguirre', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1059695724', 4, 'Ana Karina', 'Alcalde Hernandez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1059695772', 4, 'Angie Tatiana', 'Bueno Largo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1059696118', 4, 'Jhon Jaberth', 'Arias Henao', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1059696314', 4, 'Angie Manuela', 'Jaramillo Monz?n', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -26315,10 +26312,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1060010451', 4, 'Katherin Yulieth', 'Bermudez Ortiz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1060010462', 4, 'Vanessa ', 'Carvajal Franco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1060010468', 4, 'Michel Dayana', 'Ba?ol Perez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1060010481', 4, 'Soraya Carmenza', 'Diaz Valencia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1060010486', 4, 'Daniel Stiven', 'Gonzalez Villada', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1060010490', 4, 'Stefania ', 'Marin Quiceno', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1060010481', 4, 'Soraya Carmenza', 'Diaz Valencia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1060010486', 4, 'Daniel Stiven', 'Gonzalez Villada', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1060010490', 4, 'Stefania ', 'Marin Quiceno', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1060010496', 4, 'Tomas ', 'Giraldo Posada', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1060010497', 4, 'Natalia ', 'Ortiz Largo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1060010502', 4, 'Jhohan Camilo', 'Betancourth Velasco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -26713,10 +26710,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1061278604', 4, 'Mariana ', 'Correa Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1061278606', 4, 'Juan Felipe', 'Franco Loaiza', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1061278607', 4, 'Carmela ', 'Lopez Castro', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1061278610', 4, 'Maria Jose', 'Gil Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1061278615', 4, 'Juan Jose', 'Marin Valencia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1061278630', 4, 'Anderson ', 'Granada Vanegas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1061278610', 4, 'Maria Jose', 'Gil Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1061278615', 4, 'Juan Jose', 'Marin Valencia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1061278630', 4, 'Anderson ', 'Granada Vanegas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1061278636', 4, 'Frank Exneider', 'Cardona Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1061278645', 4, 'Daniela ', 'Vasquez Tabares', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1061278658', 4, 'Kelly Vanesa', 'Castrill?n Alzate', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -27110,10 +27107,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1065668975', 4, 'Anthony De', 'Martinez Cuadro', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1065810681', 4, 'Marlon Brando', 'Santos Amaya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1065824959', 4, 'Marlly Yuley', 'Ba?o Serrano', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1065825789', 4, 'Omar Alonso', 'Ojeda Anaya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1065826155', 4, 'Luis Alfredo', 'Villamizar Mendoza', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1065826244', 4, 'Cristian David', 'Ospino Benitez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1065825789', 4, 'Omar Alonso', 'Ojeda Anaya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1065826155', 4, 'Luis Alfredo', 'Villamizar Mendoza', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1065826244', 4, 'Cristian David', 'Ospino Benitez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1065830777', 4, 'Maria Jose', 'Lopez Jimenez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1065831658', 4, 'Edgar Ivan', 'Montero Crespo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1065836622', 4, 'Enzo Rafael', 'Yepes Madariaga', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -27506,10 +27503,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1071631451', 4, 'Miguel Dario', 'Velasquez Velasquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1071788549', 4, 'Yeimmar Alexander', 'Aya Ibarra', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1071789500', 4, 'Kilian Sthaner', 'Mora Ruiz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1071914670', 4, 'Luz Mary', 'Castro Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1071940474', 4, 'Blanca Yaneth', 'Molina Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1071986223', 4, 'Miguel Angel', 'Reyes Echeverry', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1071914670', 4, 'Luz Mary', 'Castro Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1071940474', 4, 'Blanca Yaneth', 'Molina Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1071986223', 4, 'Miguel Angel', 'Reyes Echeverry', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1072026821', 4, 'Maria Alejandra', 'Tellez Castiblanco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1072072462', 4, 'Fredy Alexander', 'Beltr?n Choachi', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1072099227', 4, 'Arlinton Ferney', 'Corredor Murcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -27900,10 +27897,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1075678083', 4, 'Mayra Alexandra', 'Duran Pachon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1075678802', 4, 'Yuri Fernanda', 'Neira Diaz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1075680175', 4, 'Luz Adriana', 'Calvo Peña', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1075680812', 4, 'Andres Felipe', 'Barbosa Latorre', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1075681586', 4, 'Deyber Alexander', 'Rodriguez Arevalo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1075686330', 4, 'Eidy Marinela', 'Alonso Moreno', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1075680812', 4, 'Andres Felipe', 'Barbosa Latorre', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1075681586', 4, 'Deyber Alexander', 'Rodriguez Arevalo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1075686330', 4, 'Eidy Marinela', 'Alonso Moreno', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1075687526', 4, 'Daniel Estevenn', 'Cinturia Yepes', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1075688305', 4, 'Maria Angelica', 'Gaona Villadiego', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1075690101', 4, 'Sara Alejandra', 'Rubiano Pinzon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -28295,10 +28292,10 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1083045858', 4, 'Moises Antonio', 'Romero Puello', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1083047155', 4, 'Florangely ', 'Marin Salgado', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1083048865', 4, 'Jorge Andres', 'Duque Orozco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1083054314', 4, 'Jhon Jairo', 'Correa Beltran', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1083436220', 4, 'Nicolle Daniela', 'Escalante Mejia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1083456910', 4, 'Elizabeth ', 'Rios Tellez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+('1083054314', 4, 'Jhon Jairo', 'Correa Beltran', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
 INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1083436220', 4, 'Nicolle Daniela', 'Escalante Mejia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1083456910', 4, 'Elizabeth ', 'Rios Tellez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1083460930', 4, 'David De', 'Duran De', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1083464529', 4, 'Vanessa Michell', 'Garizabalo Cabas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1083466431', 4, 'Farid Yesid', 'Rodriguez Montero', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -28691,11 +28688,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1088824768', 4, 'Juan David', 'Lengua Lengua', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1088825031', 4, 'Juan Pablo', 'Tapias Arango', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1088825995', 4, 'Juan David', 'Garcia Sepulveda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1088826645', 4, 'Ana Sofia', 'Arias Escobar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1088826645', 4, 'Ana Sofia', 'Arias Escobar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('1088827052', 4, 'Miguel Angel', 'Buenaventura Ferreira', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1088828035', 4, 'Angie Daniela', 'Torres Caro', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1088828097', 4, 'Daniel Esteban', 'Vega Castaño', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1088828097', 4, 'Daniel Esteban', 'Vega Castaño', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1088829269', 4, 'Jhorman Jose', 'Tapasco Ga?an', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1088829287', 4, 'Juan Camilo', 'Arango Galvis', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1088829501', 4, 'Natalia ', 'Cifuentes Martinez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -29087,11 +29084,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1093217685', 4, 'Angie ', 'Acevedo Rivera', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1093218586', 4, 'Valentina ', 'Ga?an Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1093218812', 4, 'Oscar Julian', 'Ga?an Sanchez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1093219540', 4, 'Isabela ', 'Hernandez Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1093219540', 4, 'Isabela ', 'Hernandez Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('1093219731', 4, 'Sebastian ', 'Quintero Villada', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1093220191', 4, 'Sandra Lorena', 'Lopez Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1093222107', 4, 'Alejandra ', 'Zambrano Velasquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1093222107', 4, 'Alejandra ', 'Zambrano Velasquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1093222281', 4, 'Yessica ', 'Galvis Ossa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1093224127', 4, 'Tomas ', 'Calvo Agudelo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('10932803', 4, 'Luis Eduardo', 'Ruiz Barazarte', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -29482,11 +29479,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1097403530', 4, 'Luisa Fernanda', 'Cespedes Martinez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1097404155', 4, 'Geraldin ', 'Hernandez Suarez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1097406654', 4, 'Oscar Ivan', 'Jaramillo Amariles', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1097407502', 4, 'Joan Sebastian', 'Doncel Idarraga', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1097407502', 4, 'Joan Sebastian', 'Doncel Idarraga', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('1097488044', 4, 'Johan Sebastian', 'Grimaldos Gamboa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1097488519', 4, 'Stephanie ', 'Carre?o Baron', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1097489083', 4, 'Melany ', 'Caama?o Vasquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1097489083', 4, 'Melany ', 'Caama?o Vasquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1097491139', 4, 'Juan Jose', 'Garcia Almeida', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1097491717', 4, 'Laura Marcela', 'Arevalo Castilla', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1097491929', 4, 'Angelica Maria', 'Mayorga Mayorga', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -29877,11 +29874,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1104013871', 4, 'Gustavo Andres', 'Campo Paternina', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1104013925', 4, 'Jesus David', 'Arroyo Avila', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1104069676', 4, 'Claudia Constanza', 'Espitia ', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1104126149', 4, 'Eduar Alexander', 'Guzman Sanchez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1104126149', 4, 'Eduar Alexander', 'Guzman Sanchez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('1104134491', 4, 'Juan Sebastian', 'Gonzalez Vasquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1104135049', 4, 'Edita Rosa', 'Sereno Brujes', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1104136806', 4, 'William Eli', 'Mattos Avila', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1104136806', 4, 'William Eli', 'Mattos Avila', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1104136996', 4, 'Selvin Junior', 'Moreno Alconcer', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1104254214', 4, 'Jesus David', 'Mercado Simanca', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1104257874', 4, 'Danny Marcela', 'Gonzalez Contreras', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -30273,11 +30270,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1110290075', 4, 'Juan Camilo', 'Cortes Araujo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1110290709', 4, 'Jose Miguel', 'Gaspar Duran', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1110291029', 4, 'Angie Milena', 'Muelas Taylor', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1110292621', 4, 'Juan Steban', 'Sepulveda Figueroa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1110292621', 4, 'Juan Steban', 'Sepulveda Figueroa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('1110293330', 4, 'Sofia ', 'Valencia Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1110293714', 4, 'Juan Jose', 'Vargas Henao', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1110294909', 4, 'Luna ', 'Caicedo Muñoz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1110294909', 4, 'Luna ', 'Caicedo Muñoz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1110295896', 4, 'Brayan Santiago', 'Perez Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1110295897', 4, 'Julian Santiago', 'Villada Osorio', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1110296389', 4, 'Valery ', 'Bahamon Velasquez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -30670,11 +30667,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1114399450', 4, 'Carolina ', 'Londoño Moreno', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1114399814', 4, 'Beatriz Adriana', 'Velasquez Tangarife', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1114401027', 4, 'Elizabeth ', 'Muñoz Orozco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1114451110', 4, 'Maria Jose', 'Salguero Salazar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1114451110', 4, 'Maria Jose', 'Salguero Salazar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('1114453417', 4, 'Paula Andrea', 'Quintero Ramos', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1114455238', 4, 'Luis Eduardo', 'Zapata Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1114455665', 4, 'Yessica ', 'Sanchez Rojas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1114455665', 4, 'Yessica ', 'Sanchez Rojas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1114456005', 4, 'Esteban ', 'Holguin Tusarma', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1114540283', 4, 'Tatiana ', 'Merino Cruz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1114542161', 4, 'Samuel Alexis', 'Alvarado Guerrero', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -31066,11 +31063,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1121148318', 4, 'Rodrigo ', 'Torres Perdomo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1121196343', 4, 'Khalat ', 'Quintero Uriarte', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1121196978', 4, 'John Freddy', 'Araujo Bernal', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1121302470', 4, 'Albeiro ', 'Brito Pedroza', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1121302470', 4, 'Albeiro ', 'Brito Pedroza', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('1121305719', 4, 'Yiliceth ', 'Cardona Suarez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1121306018', 4, 'Luz ', 'Vertel Cruz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1121328385', 4, 'Hernando Camilo', 'Lopez Pareja', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1121328385', 4, 'Hernando Camilo', 'Lopez Pareja', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1121329092', 4, 'Lauren Johana', 'Vega Maestre', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1121330004', 4, 'Julio Enrrique', 'Botello Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1121331203', 4, 'Maria Alejandra', 'Campo Guerra', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -31462,11 +31459,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1127959499', 4, 'Valery Yesuara', 'Celis Carabali', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1127959800', 4, 'Alfredo ', 'Nuñez Torres', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1127961938', 4, 'Leyshy Cristhi', 'Cabrera Malpica', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1128046414', 4, 'Nini Yojana', 'Alfaro Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1128046414', 4, 'Nini Yojana', 'Alfaro Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('1128047567', 4, 'Nair Andres', 'Zabala Perez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1128047788', 4, 'Liliana Patricia', 'Velasquez Marrugo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1128048065', 4, 'Jose Javier', 'Garcia Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1128048065', 4, 'Jose Javier', 'Garcia Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1128049078', 4, 'Gabriel De', 'Carrillo Rodriguez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1128049300', 4, 'Maria Angel', 'Ramos Guzman', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1128053637', 4, 'Martin ', 'Hernandez Montalvo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -31859,11 +31856,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1143331388', 4, 'Leidy Paola', 'Tabares Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1143331409', 4, 'Christinne Alexandra', 'Jervis Pinzon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1143332141', 4, 'Juan Esteban', 'Rodriguez Alvarez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1143333907', 4, 'Tatiana Paola', 'Perez Pautt', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1143333907', 4, 'Tatiana Paola', 'Perez Pautt', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('1143337676', 4, 'Francisco ', 'Miranda Cota', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1143343828', 4, 'Rosaura ', 'Almeida Gomez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1143346387', 4, 'Osnayder ', 'Arellano Orozco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1143346387', 4, 'Osnayder ', 'Arellano Orozco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1143346935', 4, 'Jossie Esteban', 'Zu?iga Alfaro', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1143351878', 4, 'Margelis Isabel', 'Santiago Vega', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1143352620', 4, 'Ever Rafael', 'Carrillo Baleta', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -32255,11 +32252,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1152683124', 4, 'Santiago ', 'Patiño Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1152689184', 4, 'Edwinson Alexander', 'Ruiz Romero', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1152690918', 4, 'Carlos Andres', 'Giraldo Gomez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1152696571', 4, 'Miguel Jose', 'Espitia Usta', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1152696571', 4, 'Miguel Jose', 'Espitia Usta', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('1152697461', 4, 'Kelly Johana', 'Escobar Munera', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1152698026', 4, 'Santiago ', 'Suarez Osorno', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1152700032', 4, 'Karla Cristina', 'Sanchez Restrepo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1152700032', 4, 'Karla Cristina', 'Sanchez Restrepo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1152702226', 4, 'Jessika ', 'Aguirre Londoño', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1152702666', 4, 'Mayra Daniela', 'Chaverra Castro', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1152704072', 4, 'Johan Esteban', 'Rueda Montoya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -32651,11 +32648,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('1216714481', 4, 'Jaime Andres', 'Valencia Amaya', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1216717533', 4, 'Leidy Marcela', 'Salazar Moreno', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1216717572', 4, 'Daniel ', 'Acevedo Raigoza', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1216719635', 4, 'Valentina ', 'Sandoval Buitrago', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('1216719635', 4, 'Valentina ', 'Sandoval Buitrago', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('1216724208', 4, 'Jhonatan Andres', 'Mosquera Palacios', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1216725165', 4, 'Paola Andrea', 'Herrera Alvarez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('1216726702', 4, 'Yesid ', 'Murillo Altamirano', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('1216726702', 4, 'Yesid ', 'Murillo Altamirano', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1216728637', 4, 'Geraldine ', 'Suarez Perez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1216730009', 4, 'Maria Del', 'Parra Arias', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1216964827', 4, 'Sandra Milena', 'Diaz Ruidiaz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -33052,11 +33049,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('16927988', 4, 'Jhoel Andres', 'Bejarano Colonia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('16931001', 4, 'Jose Alirio', 'Hernandez Renza', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('16938937', 4, 'Emerson Enrique', 'Qui?ones Cortes', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('16940602', 4, 'Duberley ', 'Cuenu Usquiano', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('16940602', 4, 'Duberley ', 'Cuenu Usquiano', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('16943953', 4, 'Alejandro ', 'Rivas Trivi?o', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1707708317', 4, 'Fernando Delfin', 'Vallejo Choez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('17103271', 4, 'Evelio De', 'Calvo Corrales', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('17103271', 4, 'Evelio De', 'Calvo Corrales', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('17154522', 4, 'Carlos Alberto', 'Padilla Marcano', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1720199973', 4, 'Evelin Marisol', 'Zu?iga Ullaguari', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('1724544422', 4, 'Milton ', 'Vera Tello', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -33460,11 +33457,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('24784694', 4, 'Adiela ', 'Galvis Tobar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('24805464', 4, 'Lisbenia ', 'Serna De', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('24822918', 4, 'Maria Del', 'Jaramillo Arango', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('24824439', 4, 'Beatriz Elena', 'Giraldo Clavijo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('24824439', 4, 'Beatriz Elena', 'Giraldo Clavijo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('24825143', 4, 'Gloria Patricia', 'Giraldo Botero', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('24825613', 4, 'Beatriz Eugenia', 'Gonzalez Galvez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('24827544', 4, 'Marleny ', 'Delgado Aguirre', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('24827544', 4, 'Marleny ', 'Delgado Aguirre', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('24828171', 4, 'Diana Marcela', 'Garcia Aristizabal', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('24828838', 4, 'Sandra Milena', 'Gonzales Londoño', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('24829366', 4, 'Ana Delia', 'Gomez Chaverra', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -33865,11 +33862,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('30394025', 4, 'Claudia Milena', 'Alvarez Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('30394393', 4, 'Olga Liliana', 'Arias Duque', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('30394895', 4, 'Maria Clemencia', 'Tangarife Lopez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('30395202', 4, 'Elisa Maria', 'Londoño Trujillo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('30395202', 4, 'Elisa Maria', 'Londoño Trujillo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('30395307', 4, 'Maria Elena', 'Molina Gallego', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('30396194', 4, 'Gloria Esperanza', 'Ospina Ossa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('30396356', 4, 'Maria Esperanza', 'Meza Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('30396356', 4, 'Maria Esperanza', 'Meza Garcia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('30396518', 4, 'Gloria Clemencia', 'Amaya Castaño', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('30396804', 4, 'Alejandra ', 'Galeano Colonia', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('30398305', 4, 'Jhaneth Cristina', 'Jimenez Gonzalez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -34270,11 +34267,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('42019908', 4, 'Maria Elena', 'Pareja Pareja', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('42069846', 4, 'Liliana ', 'Gutierrez Gonzalez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('4207458', 4, 'Milton Humberto', 'Amaya Olivos', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('42101866', 4, 'Maria Celina', 'Rios Rua', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('42101866', 4, 'Maria Celina', 'Rios Rua', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('42113558', 4, 'Adriana ', 'Alzate Angel', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('42115898', 4, 'Claudia Bibiana', 'Cardona Sicacha', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('42116802', 4, 'Cecilia ', 'Buitrago Gonzalez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('42116802', 4, 'Cecilia ', 'Buitrago Gonzalez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('42132859', 4, 'Luz Yanedi', 'Osorio Naranjo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('42140475', 4, 'Diana Patricia', 'Torres Ocampo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('42143367', 4, 'Luz Andrea', 'Salazar ', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -34671,11 +34668,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('52306236', 4, 'Angela Maria', 'Herrera Chilito', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('52306970', 4, 'Nohora Patricia', 'Babativa Babativa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('52307277', 4, 'Claudia Marcela', 'Diaz ', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('52308144', 4, 'Yolima Yaneth', 'Cruz Aguirre', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('52308144', 4, 'Yolima Yaneth', 'Cruz Aguirre', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('52308783', 4, 'Hindira Alejandra', 'Suarez Salinas', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('52309850', 4, 'Iris Yamile', 'Caballero Hernandez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('52313235', 4, 'Yudy Elingeth', 'Lozano Narvaez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('52313235', 4, 'Yudy Elingeth', 'Lozano Narvaez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('52317869', 4, 'Maria Elvira', 'Melo Gomez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('52323352', 4, 'Luz Emerit', 'Pulido ', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('52323469', 4, 'Martha Andrea', 'Bernal Pi?eros', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -35075,11 +35072,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('63451471', 4, 'Marybel ', 'Barrera Cuadros', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('63459951', 4, 'Yajaira ', 'Jaimes Castillo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('63481168', 4, 'Luz Yaneth', 'Pimiento Martinez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('63481748', 4, 'Maria Nancy', 'Acevedo Diaz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('63481748', 4, 'Maria Nancy', 'Acevedo Diaz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('63486472', 4, 'Yasmin Meredith', 'Rincon Molina', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('63491195', 4, 'Monica Patricia', 'Montoya Plata', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('63505167', 4, 'Johanny Judith', 'Calderon Salom', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('63505167', 4, 'Johanny Judith', 'Calderon Salom', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('63507599', 4, 'Adriana ', 'Jaimes Sanabria', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('63516733', 4, 'Erika Milena', 'Coronado Maldonado', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('63518774', 4, 'Fanny Janeth', 'Serrano Ortiz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -35480,11 +35477,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('75063369', 4, 'Jorge Arturo', 'Serna Muñoz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('75063414', 4, 'Luis Alberto', 'Ospina Gaucha', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('75063786', 4, 'Carlos Arturo', 'Sanchez Giraldo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('75063957', 4, 'Juan Carlos', 'Arango Cortes', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('75063957', 4, 'Juan Carlos', 'Arango Cortes', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('75063994', 4, 'Jhon Fredy', 'Galeano Muñoz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('75064088', 4, 'Carlos Duber', 'Villa Gonzalez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('75064542', 4, 'Jorge Eliecer', 'Isaza Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('75064542', 4, 'Jorge Eliecer', 'Isaza Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('75064791', 4, 'Anderson ', 'Klinger Quijano', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('75065315', 4, 'Jhon Jairo', 'Herrera Sanchez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('75065565', 4, 'Alcibar ', 'Londoño Salazar', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -35882,11 +35879,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('79992370', 4, 'Juan Gabriel', 'Rodriguez Diaz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('79995288', 4, 'Guillermo Andres', 'Gomez Pabon', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('79996886', 4, 'Juan Carlos', 'Sanchez Galeano', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('79998436', 4, 'Norberto ', 'Ortiz Urue?a', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('79998436', 4, 'Norberto ', 'Ortiz Urue?a', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('79998827', 4, 'Andres Mauricio', 'Velandia Mora', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('80002385', 4, 'Arturo ', 'Castelblanco Bautista', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('80002397', 4, 'Didier Leonardo', 'Sanchez Zuluaga', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('80002397', 4, 'Didier Leonardo', 'Sanchez Zuluaga', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('80004574', 4, 'Mauricio ', 'Osorio Ayub', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('80005391', 4, 'Jhon Fredy', 'Angel Ramirez', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('80006566', 4, 'Alejandro Andres', 'Barrios Sosa', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -36285,11 +36282,11 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('91495989', 4, 'Juan Guillermo', 'Acevedo Plata', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('91500084', 4, 'Reynaldo ', 'Valero Mateus', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('91510203', 4, 'Freddy ', 'Fonseca Diaz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('91511560', 4, 'Cristhiam Leonardo', 'Higuera Rueda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
+('91511560', 4, 'Cristhiam Leonardo', 'Higuera Rueda', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
+INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 ('91515501', 4, 'Roberto Edinson', 'Mantilla Orduz', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('91517735', 4, 'Luis Emilio', 'Contreras Albarran', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('91517820', 4, 'Jorge Ilich', 'De Arco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23');
-INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, `telefono`, `direccion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
+('91517820', 4, 'Jorge Ilich', 'De Arco', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('91520360', 4, 'Mauricio ', 'Rueda Toloza', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('91520739', 4, 'Edinson ', 'Millan Pino', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('91521731', 4, 'Javier Oswaldo', 'Lizcano Prada', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
