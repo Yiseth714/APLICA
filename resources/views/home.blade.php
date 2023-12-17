@@ -9,6 +9,21 @@
     @endif
     @foreach(explode(' ',Auth::user()->name) as $row[])
     @endforeach
+    
+    @if ($message = Session::get('info'))
+        <div class="alert alert-info" id="info-message">
+            <p>{{ $message }}</p>
+        </div>
+    @endif
+    <script>
+        setTimeout(function() {
+            document.querySelectorAll('.alert.alert-info').forEach(function(element) {
+                element.style.display = 'none';
+            });
+        }, 5000);
+    </script>
+
+
     <h4 class="card-title"><b>Bienvenido(a)</b></h4>
     <h5 class="card-subtitle ">{{ __('Hola '.$row[0].' has iniciado sesión') }}</h5>
     <br>

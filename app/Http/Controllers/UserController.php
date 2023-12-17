@@ -84,12 +84,19 @@ class UserController extends Controller
      */
     public function index1()
     {
+        //Codigo de validación de acceso al modulo y formulario
+        /*********************************************************************************/
+        $active_user = Auth::user()->id_usuario;
+        $id_rol = $this->queryFunctions->getPerfil_id($active_user);
         
-        $id_rol = '1'; 
+        $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '1000');
+        if ($acceso === 0) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene permisos de accceso para este módulo.');
         
-        $accesoModulo = $this->queryFunctions->getValidarAccesoModulo($id_rol, '1000');
-        if ($accesoModulo === 0) echo ("<script>parent.document.location.href='http://localhost/aplica/public/';</script>");
-
+        else{
+            $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '1100');
+            if ($acceso === 0) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene acceso para este recurso.');
+        }
+        /*********************************************************************************/
 
         $class = User::class;
         $table = 'users';

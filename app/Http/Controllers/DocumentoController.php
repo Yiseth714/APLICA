@@ -32,6 +32,24 @@ class DocumentoController extends Controller
      */
     public function index()
     {
+        //Codigo de validación de acceso al modulo y formulario
+        /*********************************************************************************/
+        $active_user = Auth::user()->id_usuario;
+        $id_rol = $this->queryFunctions->getPerfil_id($active_user);
+        
+        $acceso1 = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '2000');
+        $acceso2 = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '4000');
+        
+        if ( ($acceso1 === 0) && ($acceso2 === 0) ) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene permisos de accceso para este módulo.');
+        
+        else{
+            $acceso1 = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '2800');
+            $acceso2 = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '4300');
+
+            if ( ($acceso1 === 0) && ($acceso2 === 0) ) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene acceso para este recurso.');
+        }
+        /*********************************************************************************/
+        
         $class = Documento::class;
         $table = 'documentos';
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
@@ -104,6 +122,20 @@ class DocumentoController extends Controller
      */
     public function visorpdf($pdf)
     {
+        //Codigo de validación de acceso al modulo y formulario
+        /*********************************************************************************/
+        $active_user = Auth::user()->id_usuario;
+        $id_rol = $this->queryFunctions->getPerfil_id($active_user);
+        
+        $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '9000');
+        if ($acceso === 0) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene permisos de accceso para este módulo.');
+        
+        else{
+            $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '9100');
+            if ($acceso === 0) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene acceso para este recurso.');
+        }
+        /*********************************************************************************/
+        
         $ruta = '../../docs/' . $pdf;
         return view('documento.visorpdf', compact('ruta'));
     }

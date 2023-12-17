@@ -202,6 +202,22 @@ class QueryFunctions
         ->select('id_modulo')
         ->where('id_rol', $id_rol)
         ->where('id_modulo', $id_modulo)
+        ->where('status_at', '=', 'A')
+        ->distinct()
+        ->get();
+
+        $acceso1 = $acceso[0] ?? 0;  
+
+        return $acceso1;
+    }
+
+    public function getValidarAccesoFormulario($id_rol, $id_formulario)
+    {
+        $acceso = DB::table('permisos')
+        ->select('id_formulario')
+        ->where('id_rol', $id_rol)
+        ->where('id_formulario', $id_formulario)
+        ->where('status_at', '=', 'A')
         ->distinct()
         ->get();
 
@@ -210,6 +226,19 @@ class QueryFunctions
         return $acceso1;
     }
     
+    static function getPerfil_id($active_user)
+    {
+        $respose = DB::table('roles as t')
+        ->join('usuarios as u', 'u.id_rol', '=', 't.id_rol')
+        ->where('u.id_usuario', $active_user)
+        ->where('t.status_at', '=', 'A')
+        ->select('t.id_rol')
+        ->get();
+
+        $id_rol = $respose[0] ?? 0;  
+
+        return $id_rol;
+    }
 
     /*******************************************************************************/
     public function getFichasNovedades($table1)
