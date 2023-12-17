@@ -265,7 +265,7 @@
                         <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                     class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
                             <ul aria-expanded="false" class="collapse">
-                                <li><a class="nav-link" href="#">{{ __('Manual de Usuario') }}</a></li>
+                                <li><a class="nav-link" href="{{ route('documentos.visorpdf', 'SGPS_Usuario.pdf') }}">{{ __('Manual de Usuario') }}</a></li>
 
                                 <li><a class="nav-link" href="#">{{ __('Manual Técnico') }}</a>
                                     <ul aria-expanded="false" class="collapse">

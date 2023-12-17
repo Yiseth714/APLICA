@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 13-12-2023 a las 03:45:57
+-- Tiempo de generación: 17-12-2023 a las 19:58:14
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.2.4
 
@@ -143,7 +143,8 @@ INSERT INTO `asignacion_ambientes` (`id_asignacion_ambiente`, `fecha`, `horaI`, 
 (1, '2023-10-19', '07:30', '10:00', '1000001046', 9, NULL, '1053773821', 'A', '2023-10-20 00:32:56', '2023-10-20 00:32:56'),
 (2, '2023-10-19', '7:30', '9:25', '1000000852', 14, NULL, '1053773821', 'A', '2023-10-20 00:42:00', '2023-10-20 00:42:00'),
 (3, '2023-10-20', '10:00', '21:00', '1000001046', 5, NULL, '1053773821', 'A', '2023-10-20 00:45:54', '2023-10-20 00:45:54'),
-(4, '2023-10-19', '6:38', '10:00', '1000000852', 15, 'S', '1053773821', 'A', '2023-10-20 05:14:43', '2023-10-20 05:14:43');
+(4, '2023-10-19', '6:38', '10:00', '1000000852', 15, 'S', '1053773821', 'A', '2023-10-20 05:14:43', '2023-10-20 05:14:43'),
+(5, '2023-12-15', '8:00', NULL, '1000000852', 7, NULL, '75084677', 'A', '2023-12-16 04:08:26', '2023-12-16 04:08:26');
 
 -- --------------------------------------------------------
 
@@ -418,9 +419,9 @@ INSERT INTO `detalle_practicas` (`id_detalle_practica`, `id_practica`, `id_usuar
 (48, 1, '1000047816', '75084677', '2023-10-13', '2023-10-13', NULL, '23456789099', 'Nada', 'Nada', NULL, '2023-10-13', '2024-01-13', NULL, 'jehoazul@hotmail.com', '334', 'P4', '2023-10-13 22:32:12', '2023-10-13 22:32:12', '75084677', 'A'),
 (49, 1, '1000084719', '75084677', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'P3', '2023-10-13 22:35:04', '2023-10-13 22:35:04', '75084677', 'A'),
 (50, 2, '1056668019', '1000001046', '2023-10-31', '2023-11-15', NULL, NULL, 'Licorera', 'Inflar botellas', 2, '2023-11-01', '2023-12-31', NULL, 'mgphector@gmail.com', '3103562569', 'asdasd', '2023-10-31 02:24:31', '2023-11-06 22:58:37', '75084677', 'A'),
-(51, 2, '1055046124', '1000001046', '2023-11-06', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'asdasd', '2023-10-31 02:24:31', '2023-11-06 23:00:35', '75084677', 'A'),
+(51, 2, '1055046124', '1000001046', '2023-11-06', '2023-12-15', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'asdasd', '2023-10-31 02:24:31', '2023-12-16 03:38:30', '75084677', 'A'),
 (52, 2, '1193131761', '1000001046', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, 'asasd', '2023-10-31 02:24:31', '2023-11-06 22:58:37', '75084677', 'A'),
-(53, 2, '1193433744', '1000001046', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-31 02:24:31', '2023-11-06 22:58:37', '75084677', 'A'),
+(53, 2, '1193433744', '1000001046', '2023-12-15', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-31 02:24:31', '2023-12-16 03:49:22', '75084677', 'A'),
 (54, 2, '1114149283', '1000001046', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-31 02:24:31', '2023-11-06 22:58:37', '75084677', 'A'),
 (55, 2, '1058821237', '1000001046', NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, NULL, '2023-10-31 02:24:31', '2023-11-06 22:58:37', '75084677', 'A'),
 (56, 2, '1056121147', '1000001046', NULL, NULL, NULL, '898989898', 'Licorera', 'Inflar botellas', 1, '2023-11-06', '2024-12-24', NULL, 'mgphector@gmail.com', '3103562569', 'asdasd', '2023-10-31 02:24:31', '2023-11-06 22:58:37', '75084677', 'A'),
@@ -515,7 +516,9 @@ INSERT INTO `documentos` (`id_documento`, `id_usuario`, `origen`, `nombre`, `url
 (4, '1001934668', 'PRA', '1001934668_File_2023-10-30 09:16:32', 'uploads/documentos/bDwF6ALGsdFhX5VX71zh6zqDtlZ5gq6hGmJx8Fk5.png', '75084677', 'A', '2023-10-31 02:16:32', '2023-10-31 02:16:32'),
 (5, '1056668019', 'PRA', '1056668019_File_2023-10-30 09:34:02', 'uploads/documentos/mGnLLvJdr6sTrth99Y3J3z5HI130in8ReiVdp4xA.jpg', '75084677', 'A', '2023-10-31 02:34:02', '2023-10-31 02:34:02'),
 (6, '1105896327', 'PRA', '1105896327_File_2023-11-03 09:42:48', 'uploads/documentos/y3aASsTGpDJpCrseIfeXNO7KKNtrZtyfERck9KkS.pdf', '75084677', 'A', '2023-11-04 02:42:48', '2023-11-04 02:42:48'),
-(7, '1055046124', 'PRA', '1055046124_File_2023-11-06 06:00:36', 'uploads/documentos/34NBYCcLqajYDaQDsRytoESzVwDC5GybAnnyB3QJ.pdf', '75084677', 'A', '2023-11-06 23:00:36', '2023-11-06 23:00:36');
+(7, '1055046124', 'PRA', '1055046124_File_2023-11-06 06:00:36', 'uploads/documentos/34NBYCcLqajYDaQDsRytoESzVwDC5GybAnnyB3QJ.pdf', '75084677', 'A', '2023-11-06 23:00:36', '2023-11-06 23:00:36'),
+(8, '1055046124', 'PRA', '1055046124_File_2023-12-15 10:38:30', 'uploads/documentos/SQw9YPw2MmQGJc7J7E5OfUutr7NUM1SoCel82o1R.pdf', '75084677', 'A', '2023-12-16 03:38:30', '2023-12-16 03:38:30'),
+(9, '1193433744', 'PRA', '1193433744_File_2023-12-15 10:49:22', 'uploads/documentos/BLiwoVtSrGOIZO68luT1ACFp3jqVbV59ClCMTvxj.pdf', '75084677', 'A', '2023-12-16 03:49:22', '2023-12-16 03:49:22');
 
 -- --------------------------------------------------------
 
@@ -947,20 +950,6 @@ CREATE TABLE `ficha_import` (
   `CONVENIO` varchar(300) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_bin;
 
---
--- Volcado de datos para la tabla `ficha_import`
---
-
-INSERT INTO `ficha_import` (`CODIGO_SEDE`, `SEDE`, `CODIGO_REGIONAL`, `REGIONAL`, `FICHA`, `ESTADO_FICHA`, `CODIGO_PROGRAMA`, `VERSION_PROGRANA`, `PROGRAMA`, `NIVEL_DE_FORMACION`, `TIPO_DOCUMENTO`, `NUMERO_DOCUMENTO`, `NOMBRE`, `PRIMER_APELLIDO`, `SEGUNDO_APELLIDO`, `ESTADO_APRENDIZ`, `IDENTIFICADOR_CONVENIO`, `AMPLIACION_COVERTURA`, `CONVENIO`) VALUES
-('70001', 'centro aplica', '17', 'regional caldas', '230816', 'creada', '230816', '1', 'tecnico aplica', 'curso especial', 'cc', '75084677', 'hector fabio ', 'londoño', 'arbelaez', 'formacion', '8722', 'NO', 'CONVENIO INTERADMINISTRATIVO 001-2022\nCELEBRADO ENTRE EL SERVICIO NACIONAL DE APRENDIZAJE -\nSENA Y EL INSTITUTO NACIONAL PENITENCIARIO Y CARCELARIO -\nINPEC'),
-('70001', 'centro aplica', '17', 'regional caldas', '230816', 'creada', '230816', '1', 'tecnico aplica', 'curso especial', 'cc', '1004684753', 'juan camilo', 'lopez', 'velez', 'formacion ', '8722', 'NO', 'CONVENIO INTERADMINISTRATIVO 001-2022\nCELEBRADO ENTRE EL SERVICIO NACIONAL DE APRENDIZAJE -\nSENA Y EL INSTITUTO NACIONAL PENITENCIARIO Y CARCELARIO -\nINPEC'),
-('70001', 'centro aplica', '17', 'regional caldas', '230816', 'creada', '230816', '1', 'tecnico aplica', 'curso especial', 'cc', '1004353454', 'manuel alfonso', 'rodriguez', 'leon', 'formacion ', '8722', 'NO', 'CONVENIO INTERADMINISTRATIVO 001-2022\nCELEBRADO ENTRE EL SERVICIO NACIONAL DE APRENDIZAJE -\nSENA Y EL INSTITUTO NACIONAL PENITENCIARIO Y CARCELARIO -\nINPEC'),
-('70001', 'centro aplica', '17', 'regional caldas', '230816', 'creada', '230816', '1', 'tecnico aplica', 'curso especial', 'cc', '1053773821', 'jhon edward ', 'hernandez', 'orrego', 'formacion ', '8722', 'NO', 'CONVENIO INTERADMINISTRATIVO 001-2022\nCELEBRADO ENTRE EL SERVICIO NACIONAL DE APRENDIZAJE -\nSENA Y EL INSTITUTO NACIONAL PENITENCIARIO Y CARCELARIO -\nINPEC'),
-('70001', 'centro aplica', '17', 'regional caldas', '230816', 'creada', '230816', '1', 'tecnico aplica', 'curso especial', 'cc', '75076001', 'jesus david', 'agudelo', 'vallejo', 'formacion ', '8722', 'NO', 'CONVENIO INTERADMINISTRATIVO 001-2022\nCELEBRADO ENTRE EL SERVICIO NACIONAL DE APRENDIZAJE -\nSENA Y EL INSTITUTO NACIONAL PENITENCIARIO Y CARCELARIO -\nINPEC'),
-('70001', 'centro aplica', '17', 'regional caldas', '230816', 'creada', '230816', '1', 'tecnico aplica', 'curso especial', 'cc', '1059701432', 'maria camila ', 'ospina', 'ardila', 'formacion ', '8722', 'NO', 'CONVENIO INTERADMINISTRATIVO 001-2022\nCELEBRADO ENTRE EL SERVICIO NACIONAL DE APRENDIZAJE -\nSENA Y EL INSTITUTO NACIONAL PENITENCIARIO Y CARCELARIO -\nINPEC'),
-('70001', 'centro aplica', '17', 'regional caldas', '230816', 'creada', '230816', '1', 'tecnico aplica', 'curso especial', 'cc', '10897654', 'marco antonio', 'lara', 'martinez', 'formacion ', '8722', 'NO', 'CONVENIO INTERADMINISTRATIVO 001-2022\nCELEBRADO ENTRE EL SERVICIO NACIONAL DE APRENDIZAJE -\nSENA Y EL INSTITUTO NACIONAL PENITENCIARIO Y CARCELARIO -\nINPEC'),
-('70001', 'centro aplica', '17', 'regional caldas', '230816', 'creada', '230816', '1', 'tecnico aplica', 'curso especial', 'cc', '24567890', 'paula juliana', 'orozco', 'marin', 'formacion ', '8722', 'NO', 'CONVENIO INTERADMINISTRATIVO 001-2022\nCELEBRADO ENTRE EL SERVICIO NACIONAL DE APRENDIZAJE -\nSENA Y EL INSTITUTO NACIONAL PENITENCIARIO Y CARCELARIO -\nINPEC');
-
 -- --------------------------------------------------------
 
 --
@@ -1007,8 +996,7 @@ INSERT INTO `formularios` (`id_formulario`, `id_modulo`, `nombre`, `usermod_at`,
 (6400, 6000, 'Asignaciones', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
 (6500, 6000, 'Novedades', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
 (6600, 6000, 'Tipo Novedad', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
-(9100, 9000, 'Manual del Usuario', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02'),
-(9200, 9000, 'Manual Técnico', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02');
+(9100, 9000, 'Manuales técnicos y de Ayuda', '75084677', 'A', '2023-09-25 16:47:02', '2023-09-25 16:47:02');
 
 -- --------------------------------------------------------
 
@@ -12638,7 +12626,8 @@ CREATE TABLE `motivocitaciones` (
 
 INSERT INTO `motivocitaciones` (`id_motivo_citacion`, `id_usuario`, `es_falta`, `solicitante`, `justificacion`, `prioridad`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 (1, '1000004998', 'S', 1000001046, 'Prueba 1', 'A', 1053773821, 'B', '2023-10-20 03:01:50', '2023-10-27 06:27:21'),
-(2, '1000019930', 'S', 1000000852, 'Prueba 2', 'B', 1053773821, 'B', '2023-10-20 03:20:37', '2023-10-27 08:32:15');
+(2, '1000019930', 'S', 1000000852, 'Prueba 2', 'B', 1053773821, 'B', '2023-10-20 03:20:37', '2023-10-27 08:32:15'),
+(3, '1000001046', 'S', 1000000852, 'aksdalsd', 'A', 75084677, 'A', '2023-12-13 19:59:32', '2023-12-13 19:59:32');
 
 -- --------------------------------------------------------
 
@@ -12691,7 +12680,8 @@ CREATE TABLE `partes` (
 INSERT INTO `partes` (`id_parte`, `id_comite`, `id_usuario`, `id_motivo_citacion`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
 (1, 1, '1000017881', NULL, '1053773821', 'A', '2023-10-20 03:25:46', '2023-10-20 03:25:46'),
 (2, 4, '1000001046', NULL, '75084677', 'B', '2023-10-27 08:34:14', '2023-10-27 08:35:14'),
-(3, 4, '1000017881', NULL, '75084677', 'B', '2023-10-27 08:34:14', '2023-10-27 08:35:14');
+(3, 4, '1000017881', NULL, '75084677', 'B', '2023-10-27 08:34:14', '2023-10-27 08:35:14'),
+(4, NULL, '1000001046', 3, '75084677', 'A', '2023-12-13 19:59:32', '2023-12-13 19:59:32');
 
 -- --------------------------------------------------------
 
@@ -12740,9 +12730,32 @@ CREATE TABLE `permisos` (
 --
 
 INSERT INTO `permisos` (`id_permiso`, `id_rol`, `id_modulo`, `id_formulario`, `lectura`, `usermod_at`, `status_at`, `created_at`, `updated_at`) VALUES
-(10, 1, 6000, 6100, '1', '75084677', 'A', '2023-12-13 07:05:41', '2023-12-13 07:05:41'),
-(12, 1, 6000, 6400, '0', '75084677', 'A', '2023-12-13 07:08:34', '2023-12-13 07:08:34'),
-(13, 1, 6000, 6500, '1', '75084677', 'A', '2023-12-13 07:41:48', '2023-12-13 07:41:48');
+(1, 1, 1000, 1100, '0', '75084677', 'A', '2023-12-15 13:18:00', '2023-12-15 13:18:00'),
+(2, 1, 1000, 1200, '0', '75084677', 'A', '2023-12-15 13:18:02', '2023-12-15 13:18:02'),
+(3, 1, 1000, 1300, '0', '75084677', 'A', '2023-12-15 13:18:03', '2023-12-15 13:18:03'),
+(4, 1, 1000, 1400, '0', '75084677', 'A', '2023-12-17 17:44:53', '2023-12-17 17:44:53'),
+(7, 1, 2000, 2100, '0', '75084677', 'A', '2023-12-17 10:51:37', '2023-12-17 10:51:37'),
+(8, 1, 2000, 2200, '0', '75084677', 'A', '2023-12-17 10:51:39', '2023-12-17 10:51:39'),
+(9, 1, 2000, 2300, '0', '75084677', 'A', '2023-12-17 10:51:39', '2023-12-17 10:51:39'),
+(10, 1, 2000, 2400, '0', '75084677', 'A', '2023-12-17 10:51:40', '2023-12-17 10:51:40'),
+(11, 1, 2000, 2500, '0', '75084677', 'A', '2023-12-17 10:51:41', '2023-12-17 10:51:41'),
+(12, 1, 2000, 2600, '0', '75084677', 'A', '2023-12-17 10:51:44', '2023-12-17 10:51:44'),
+(13, 1, 2000, 2700, '0', '75084677', 'A', '2023-12-17 10:51:45', '2023-12-17 10:51:45'),
+(14, 1, 2000, 2800, '0', '75084677', 'A', '2023-12-17 10:51:45', '2023-12-17 10:51:45'),
+(15, 1, 3000, 3100, '0', '75084677', 'A', '2023-12-17 10:56:50', '2023-12-17 10:56:50'),
+(16, 1, 3000, 3200, '0', '75084677', 'A', '2023-12-17 10:56:50', '2023-12-17 10:56:50'),
+(17, 1, 3000, 3300, '0', '75084677', 'A', '2023-12-17 10:56:51', '2023-12-17 10:56:51'),
+(18, 1, 3000, 3400, '0', '75084677', 'A', '2023-12-17 10:56:54', '2023-12-17 10:56:54'),
+(19, 1, 4000, 4100, '0', '75084677', 'A', '2023-12-17 10:59:37', '2023-12-17 10:59:37'),
+(20, 1, 4000, 4200, '0', '75084677', 'A', '2023-12-17 10:59:38', '2023-12-17 10:59:38'),
+(21, 1, 4000, 4300, '0', '75084677', 'A', '2023-12-17 10:59:39', '2023-12-17 10:59:39'),
+(22, 1, 6000, 6100, '0', '75084677', 'A', '2023-12-17 11:11:42', '2023-12-17 11:11:42'),
+(23, 1, 6000, 6200, '0', '75084677', 'A', '2023-12-17 11:11:43', '2023-12-17 11:11:43'),
+(24, 1, 6000, 6300, '0', '75084677', 'A', '2023-12-17 11:11:44', '2023-12-17 11:11:44'),
+(25, 1, 6000, 6400, '0', '75084677', 'A', '2023-12-17 11:11:45', '2023-12-17 11:11:45'),
+(26, 1, 6000, 6500, '0', '75084677', 'A', '2023-12-17 11:11:46', '2023-12-17 11:11:46'),
+(27, 1, 6000, 6600, '0', '75084677', 'A', '2023-12-17 11:11:46', '2023-12-17 11:11:46'),
+(28, 1, 9000, 9100, '0', '75084677', 'A', '2023-12-17 11:19:26', '2023-12-17 11:19:26');
 
 -- --------------------------------------------------------
 
@@ -13132,7 +13145,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `name`, `email`, `email_verified_at`, `password`, `remember_token`, `created_at`, `updated_at`, `id_usuario`, `foto`, `usermod_at`, `status_at`) VALUES
-(1, 'Héctor Fabio Londoño Arbelaez', 'mgphector@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', 'feqNo43lJVS7Jkg3KYAf8gYytZxdNYMbnlRPJPdLjYgH1vqEDdXCkivXZTtv', '2023-06-17 10:11:36', '2023-11-07 19:17:31', '75084677', 'uploads/imagenes/JsVafmmJIWPxAACEb5PwvP5NlozrfMTwEuCKysaH.jpg', '75084677', 'B'),
+(1, 'Héctor Fabio Londoño Arbelaez', 'mgphector@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', 'xQJF4tyBPtDUyK68sibhI9eU0erRi5mo0aUd1ye22mxm4Grf8ozvCSzbBuu9', '2023-06-17 10:11:36', '2023-11-07 19:17:31', '75084677', 'uploads/imagenes/JsVafmmJIWPxAACEb5PwvP5NlozrfMTwEuCKysaH.jpg', '75084677', 'B'),
 (2, 'Jhon Edward Hernandez Orrego', 'jehoazul@hotmail.com', NULL, '$2y$10$pI2Zp3RjhCw5jK3jUCJvN.GRpi/mRlvyvoYKpGhz4M7nwhkcgj.C.', 'uHUjs7VYkoMDnBP3vgLbNr2VPGUmwrG35xhz04y7XS421SNau9N8jl43LVTN', '2023-08-04 22:22:08', '2023-11-10 20:57:47', '1053773821', 'uploads/imagenes/p9mb0xtMbpF7XkCh8jJZ984tHWRnWAtJande8wDD.png', '75084677', 'A'),
 (3, 'Juan Camilo Lopez Velez', 'jc357@misena.edu.co', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', 'bxnewBFXoZPaV5ejVVxAj7J2hqCjm0fe3OyQCpaf5BOaxDMOfwkKB80H4xNZ', '2023-08-16 02:33:25', '2023-08-16 02:33:37', '1004684753', NULL, '75084677', 'A'),
 (4, 'Manuel Alfonso Rodriguez Leon', 'leon231954@gmail.com', NULL, '$2y$10$hDtcvX2O32saSgc3KcmK6OuCZOhgdM4Hf.P8AfzyZbEVjonwj6kLa', '9jMPLqmdqmeAeqEWdgaEYSJHDVcxcTnl0vMxKzxtCH5wl5XRnwuPs4B7txTf', '2023-08-16 03:11:04', '2023-09-14 20:50:56', '1004353464', 'uploads/imagenes/RxGUPdz0mTL4TrxmqSSzByT4JI8iK6F800CU4C9X.jpg', '75084677', 'A'),
@@ -35512,7 +35525,7 @@ INSERT INTO `usuarios` (`id_usuario`, `id_rol`, `nombre`, `apellido`, `correo`, 
 ('75080839', 4, 'Juan Carlos', 'Lopez Arango', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('75081580', 4, 'Elkin Dario', 'Cano Romero', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('75082459', 4, 'Jaime Eduardo', 'Castaño Morales', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
-('75084677', 2, 'Hector Fabio', 'Londoño Arbelaez', 'mgphector@gmail.com', '3103863497', 'CALLE 48 NRO 36 - 36 APTO 302 EDF BARICHARA', '75084677', 'A', '2023-08-03 04:25:06', '2023-08-03 04:25:06'),
+('75084677', 1, 'Hector Fabio', 'Londoño Arbelaez', 'mgphector@gmail.com', '3103863497', 'CALLE 48 NRO 36 - 36 APTO 302 EDF BARICHARA', '75084677', 'A', '2023-08-03 04:25:06', '2023-08-03 04:25:06'),
 ('75084678', 2, 'Héctor', 'Arbelaez', 'mgphector@gmail.com', '3103562569', 'asasdasd', '75084677', 'B', '2023-11-07 19:21:59', '2023-11-07 19:23:14'),
 ('75085373', 4, 'Carlos Eduardo', 'Morales Agudelo', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
 ('75085816', 4, 'Andres ', 'Mejia Henao', '', '', '', '75084677', 'A', '2023-08-03 03:00:23', '2023-08-03 03:00:23'),
@@ -36494,7 +36507,9 @@ INSERT INTO `visitas` (`id_visita`, `id_usuario`, `fecha`, `atendido`, `observac
 (2, '1056668019', '2023-10-31', 'casa 1', 'casa 2', '75084677', 'A', '2023-10-31 02:34:02', '2023-10-31 02:34:02'),
 (3, '1056668019', '2023-11-15', 'asdasdasd', 'asdasdasd', '75084677', 'A', '2023-10-31 02:35:52', '2023-10-31 02:35:52'),
 (4, '1105896327', '2023-11-03', 'Juan Perez', 'Muy bin', '75084677', 'B', '2023-11-04 02:42:48', '2023-11-04 02:47:48'),
-(5, '1055046124', '2023-11-06', 'Casa', 'asdasd', '75084677', 'A', '2023-11-06 23:00:35', '2023-11-06 23:00:35');
+(5, '1055046124', '2023-11-06', 'Casa', 'asdasd', '75084677', 'A', '2023-11-06 23:00:35', '2023-11-06 23:00:35'),
+(6, '1055046124', '2023-12-15', 'Primer visita después de concertación', 'Todo está bien', '75084677', 'A', '2023-12-16 03:38:30', '2023-12-16 03:38:30'),
+(7, '1193433744', '2023-12-15', 'ju', 'ju', '75084677', 'A', '2023-12-16 03:49:22', '2023-12-16 03:49:22');
 
 --
 -- Índices para tablas volcadas
@@ -36803,7 +36818,7 @@ ALTER TABLE `migrations`
 -- AUTO_INCREMENT de la tabla `permisos`
 --
 ALTER TABLE `permisos`
-  MODIFY `id_permiso` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=14;
+  MODIFY `id_permiso` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
 
 --
 -- AUTO_INCREMENT de la tabla `personal_access_tokens`

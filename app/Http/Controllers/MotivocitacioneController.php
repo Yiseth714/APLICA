@@ -31,6 +31,20 @@ class MotivocitacioneController extends Controller
      */
     public function index()
     {
+        //Codigo de validación de acceso al modulo y formulario
+        /*********************************************************************************/
+        $active_user = Auth::user()->id_usuario;
+        $id_rol = $this->queryFunctions->getPerfil_id($active_user);
+        
+        $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '3000');
+        if ($acceso === 0) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene permisos de accceso para este módulo.');
+        
+        else{
+            $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '3100');
+            if ($acceso === 0) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene acceso para este recurso.');
+        }
+        /*********************************************************************************/
+
         $class                  = Motivocitacione::class;
         $table                  = 'motivocitaciones';
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
