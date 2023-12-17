@@ -53,6 +53,7 @@
                                     <th><b>Módulo</b></th>
                                     <th><b>Formulario</b></th>
                                     <th><b>Tipo de acceso</b></th>
+                                    <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -63,6 +64,14 @@
                                         <td>{{ $permiso->modulos->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $permiso->formularios->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $permiso->lectura=== '1' ? 'Solo lectura' : 'Lecto-escritura' }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>
+                                            <div style="text-align:right">
+                                                <a href=""
+                                                    onClick="updateStatus('updateStatusPerm', {{ $permiso->id_permiso }})"><i
+                                                        class="fa fa-fw fa-trash"
+                                                        style="font-size:20px;color:#C14061;"></i></a>
+                                            </div>
+                                        </td>
                                     </tr>
                                 @endforeach
                             </tbody>

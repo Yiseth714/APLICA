@@ -36,11 +36,11 @@ class RoleController extends Controller
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
         
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '1000');
-        if ($acceso === 0) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene permisos de accceso para este módulo.');
+        if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
         
         else{
             $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '1300');
-            if ($acceso === 0) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene acceso para este recurso.');
+            if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene acceso para este recurso.');
         }
         /*********************************************************************************/
 
