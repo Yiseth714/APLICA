@@ -155,9 +155,14 @@
                                     <img src="{{ asset('assets/images/users/download.png') }}" alt="user" />
                                 @endif
                                 <span class="hide-menu">
+                                @if (Auth::user()->name != 'Admin')
+
                                     @foreach (explode(' ', Auth::user()->name) as $row[])
                                     @endforeach
                                     {{ __($row[0] . ' ' . $row[1]) }}
+                                @else
+                                    {{ 'Administrador' }}
+                                @endif
                                 </span>
                             </a>
 

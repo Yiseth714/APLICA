@@ -40,11 +40,11 @@ class PermisoController extends Controller
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
         
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '1000');
-        if ($acceso === 0) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene permisos de accceso para este módulo.');
+        if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
         
         else{
             $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '1400');
-            if ($acceso === 0) return redirect()->route('home')->with('info', 'Acceso Denegado: Su perfil no tiene acceso para este recurso.');
+            if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene acceso para este recurso.');
         }
         /*********************************************************************************/
 
@@ -237,9 +237,24 @@ class PermisoController extends Controller
     }
 
     /**
-     * @param int $id
+     * @param int $id_permiso
      * @return \Illuminate\Http\RedirectResponse
      * @throws \Exception
      */
+    public function destroy($id_permiso)
+    {
+        //$permiso = permiso::where('id_permiso', $id_permiso)->delete();
+        permiso::where('id_permiso', '=', $id_permiso)->update(array('status_at' => 'B'));
+        return redirect()->route('permisos.index')->with('success', 'permiso deleted successfully');
+    }
+
+    public function updateStatus()
+    {
+        $id = isset($_POST['id']) ? $_POST['id'] : '';
+        if (!empty($id)) {
+            permiso::where('id_permiso', '=', $id)->update(array('status_at' => 'B'));
+        }
+        return redirect()->route('permisos.index')->with('success', 'permiso inactivo correctamente');
+    }
    
 }
