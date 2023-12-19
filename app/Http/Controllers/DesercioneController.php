@@ -36,7 +36,7 @@ class DesercioneController extends Controller
         $pefil_user = Sql::getPerfil($active_user);
 
         foreach ($pefil_user as $perfil) {
-            if ($perfil->nombre === 'Coordinador') {
+            if (($perfil->nombre === 'Administrador') || ($perfil->nombre === 'Coordinador') ) {
 
                 $class                  = Desercione::class;
                 $table                  = 'deserciones';
