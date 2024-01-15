@@ -86,7 +86,15 @@
             </div>
         </div>
     </div>
-
+    <div class="col-md-12">
+        <div class="form-group row">
+            <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-3">Observaciones generales de la asignación</label>
+            <div class="col-md-12">
+                {{ Form::textarea('observacion', $asignacion_ambientes->observacion, ['class' => 'form-control' . ($errors->has('observacion') ? ' is-invalid' : ''), 'placeholder' => 'Registre aqui novedades generales en la asingación del ambiente', 'style' => 'width:100%; height:100px;']) }}
+                {!! $errors->first('observacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
+    </div>
     
     @if (count($inventariosCant) != 0)
         <hr>

@@ -85,7 +85,14 @@
                                     {{ Form::text('aceptado', $asignacion_ambiente->aceptado === 'S' ? 'Si, acepto a conformidad' : 'No acepto', ['class' => 'form-control' . ($errors->has('aceptado') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-
+                            <div class="col-md-12">
+                                <div class="form-group row">
+                                    <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-3">Observaciones generales de la asignación</label>
+                                    <div class="col-md-12">
+                                        {{ Form::textarea('observacion', $asignacion_ambiente->observacion, ['class' => 'form-control' . ($errors->has('observacion') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled', 'style' => 'width:100%; height:100px;']) }}
+                                    </div>
+                                </div>
+                            </div>
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                             </div>
