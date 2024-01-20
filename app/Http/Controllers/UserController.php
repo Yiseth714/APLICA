@@ -52,6 +52,12 @@ class UserController extends Controller
         return view('user.status', compact('users'));
     }
 
+    public function analytical()
+    {
+        $users = User::paginate();
+        return view('user.analytical', compact('users'));
+    }
+
     public function viewer()
     {
         $active_user = Auth::user()->id_usuario;

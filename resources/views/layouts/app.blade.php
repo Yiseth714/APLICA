@@ -264,9 +264,14 @@
                         </li>
                         <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                     class="mdi mdi-weather-night"></i><span class="hide-menu">Horas
-                                    Nocturnas</span></a></li>
+                                    Nocturnas</span></a>
+                        </li>
                         <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
-                                    class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a></li>
+                                    class="mdi mdi-chart-bar"></i><span class="hide-menu">Analitica</span></a>
+                            <ul aria-expanded="false" class="collapse">
+                                <li><a class="nav-link" href="{{ route('users.analytical') }}">{{ __('Consultas') }}</a></li>
+                            </ul>
+                        </li>
                         <li> <a class="has-arrow waves-effect waves-dark" href="#" aria-expanded="false"><i
                                     class="mdi mdi-help-circle"></i><span class="hide-menu">Ayudas</span></a>
                             <ul aria-expanded="false" class="collapse">
@@ -286,7 +291,7 @@
                                     </ul>
                                 </li>
                                 <li><a class="nav-link" href="{{ route('users.about') }}">{{ __('Acerca de') }}</a></li>
-                                <ul>
+                            <ul>
                         </li>
                     </ul>
                 </nav>
