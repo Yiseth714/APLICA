@@ -77,6 +77,18 @@ class RepositorySql extends Model
             ->get();
     }
 
+    static function getConsultaAsistenciaFicha($ficha)
+    {
+        return $respose = DB::table('asistencias as a')
+        ->select('a.id_asistencia', 'a.fecha', 'a.hinicio', 'a.hfin', DB::raw('CONCAT(a.instructor, " - ", c.nombre, " ", c.apellido) as instructor'), 'a.id_ambiente', 'b.fecha_hora as registro', DB::raw('CONCAT(b.id_usuario, " - ", d.nombre, " ", d.apellido) as aprendiz'), 'b.participo', 'b.retardo', 'b.excusa', 'b.fuga', 'b.falto', 'b.nota')
+        ->join('asistencias_read as b', 'b.id_asistencia', '=', 'a.id_asistencia')
+        ->join('usuarios as c', 'c.id_usuario', '=', 'a.instructor')
+        ->join('usuarios as d', 'd.id_usuario', '=', 'b.id_usuario')
+        ->where('a.status_at', '=', 'A')
+        ->where('a.id_ficha_academica', $ficha)
+        ->get();
+    }
+
     static function getObservacionesAll()
     {
         return $respose = DB::table('asistencias_read as t')

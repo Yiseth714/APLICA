@@ -42,6 +42,7 @@
     <link href="{{ asset('resources/lib/select2/css/select2.css') }}" rel="stylesheet">
     <!-- Dashboard 1 Page CSS -->
     <link href="{{ asset('resources/css/pages/dashboard4.css') }}" rel="stylesheet">
+    <link href="{{ asset('resources/css/pages/dashboard1.css') }}" rel="stylesheet">
 
     <!-- Scripts -->
     <script src="{{ asset('resources/lib/jQuery/jQuery-2.1.4.min.js') }}"></script>
@@ -353,6 +354,7 @@
         <!-- ============================================================== -->
         <!-- All Jquery -->
         <!-- ============================================================== -->
+
         <script src="{{ asset('assets/plugins/jquery/jquery.min.js') }}"></script>
         <!-- Bootstrap tether Core JavaScript -->
         <script src="{{ asset('assets/plugins/bootstrap/js/popper.min.js') }}"></script>
@@ -376,6 +378,9 @@
         <!-- Sweet-Alert  -->
         <script src="{{ asset('assets/plugins/sweetalert/sweetalert.min.js') }}"></script>
         <script src="{{ asset('assets/plugins/sweetalert/jquery.sweet-alert.custom.js') }}"></script>
+        <!--c3 JavaScript -->
+        <script src="{{ asset('assets/plugins/d3/d3.min.js') }}"></script>
+        <script src="{{ asset('assets/plugins/c3-master/c3.min.js') }}"></script>
         <!-- Toast-Alert  -->
         <script src="{{ asset('assets/plugins/toast-master/js/jquery.toast.js') }}"></script>
         <script src="{{ asset('resources/js/toastr.js') }}"></script>
@@ -395,7 +400,6 @@
         </script>
         <!-- Chart JS -->
         <script src="{{ asset('resources/js/dashboard4.js') }}"></script>
-
         <!-- ============================================================== -->
         <!-- Style switcher -->
         <!-- ============================================================== -->

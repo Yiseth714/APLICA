@@ -54,8 +54,12 @@ class UserController extends Controller
 
     public function analytical()
     {
-        $users = User::paginate();
-        return view('user.analytical', compact('users'));
+        $dataFicha = Sql::getConsultaAsistenciaFicha('230816');
+        
+        $date = new Collection;
+        $date->start = Carbon::now();
+        $date->end = Carbon::now();
+        return view('user.analytical', compact('dataFicha', 'date'));
     }
 
     public function viewer()
@@ -64,7 +68,7 @@ class UserController extends Controller
         $pefil_user = Sql::getPerfil($active_user);
 
         foreach ($pefil_user as $perfil) {
-            if ($perfil->nombre === 'Coordinador') {
+            if ( ($perfil->nombre === 'Administrador') || ($perfil->nombre === 'Coordinador') ) {
                 $data_note = Sql::getObservacionesAll();
             } else {
                 $data_note = Sql::getObservaciones($active_user);
@@ -77,12 +81,7 @@ class UserController extends Controller
         return view('user.viewer', compact('data_note', 'date'));
     }
 
-    /**
-     * Display a listing of the resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-
+   
     /**
      * Display a listing of the resource.
      *
