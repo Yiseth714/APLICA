@@ -53,10 +53,11 @@ $(function () {
         bindto: '#visitor',
         data: {
             columns: [
-                ['Other', 30],
-                ['Desktop', 10],
-                ['Tablet', 40],
-                ['Mobile', 50],
+                ['Fallas', 10],
+                ['Fugas', 2],
+                ['Excusas', 8],
+                ['Retardos', 10],
+                ['Participación', 70],
             ],
             
             type : 'donut',
@@ -68,7 +69,7 @@ $(function () {
             label: {
                 show: false
               },
-            title:"Visits",
+            title:"Asistencia",
             width:20,
             
         },

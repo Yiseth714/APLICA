@@ -8,151 +8,282 @@
     <div class="col-md-12 align-self-center">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('home') }}"><strong>Home</strong></a></li>
-            <li class="breadcrumb-item"><strong>Gestión de Usuarios</strong></li>
-            <li class="breadcrumb-item active"><strong>Mis Estados</strong></li>
+            <li class="breadcrumb-item"><strong>Analítica</strong></li>
+            <li class="breadcrumb-item active"><strong>Consultas</strong></li>
         </ol>
     </div>
 </div>
 <!-- ============================================================== -->
-<!-- Stats box -->
+<!-- visit charts-->
 <!-- ============================================================== -->
 <div class="row">
-    <div class="col-lg-3">
+    <div class="float-right">
+        <a href="{{ route('users.analytical') }}" class="btn btn-circle btn-success float-right"
+            data-placement="left" title="Consultar"><i class="fa fa-fw fa-search"></i></a>
+    </div>
+    <!-- Row -->
+    <div class="col-md-6">
+        <div class="form-group">
+          
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="form-group">
+            <label class="control-label">Fecha Inicio</label>
+            {{ Form::date('fecha', $date->start, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
+            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="form-group">
+            <label class="control-label">Fecha Fin</label>
+            {{ Form::date('fecha',$date->end, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
+            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-4">
         <div class="card">
             <div class="card-body">
-                <div class="d-flex">
-                    <div class="m-r-20 align-self-center"><img src="{{ asset('assets/images/icon/retardo.png') }}" alt="Income" /></div>
-                    <div class="align-self-center">
-                        <h6 class="text-muted m-t-10 m-b-0"><b>Total Retardos</b></h6>
-                        <h2 class="m-t-0">0</h2></div>
-                </div>
+                <h4 class="card-title"><span class="lstick"></span>Consolidado</h4>
+                <div id="visitor" style="height:290px; width:100%;"></div>
+                <table class="table vm font-14">
+                    <tr>
+                        <td class="b-0 text-success">Participación</td>
+                        <td class="text-right font-medium b-0">70.0%</td>
+                    </tr>
+                    <tr>
+                        <td class="b-0 text-primary">Retrasos</td>
+                        <td class="text-right font-medium">10.0%</td>
+                    </tr>
+                    <tr>
+                        <td class="b-0 text-secondary">Excusas</td>
+                        <td class="text-right font-medium">8.0%</td>
+                    </tr>
+                    <tr>
+                        <td class="b-0 text-warning">Fugas</td>
+                        <td class="text-right font-medium">2.0%</td>
+                    </tr>
+                    <tr>
+                        <td class="b-0 text-danger">Fallas</td>
+                        <td class="text-right font-medium">10.0%</td>
+                    </tr>
+                </table>
             </div>
         </div>
     </div>
-    <div class="col-lg-3">
+    <div class="col-lg-8">
         <div class="card">
             <div class="card-body">
                 <div class="d-flex">
-                    <div class="m-r-20 align-self-center"><img src="{{ asset('assets/images/icon/excusa.png') }}" alt="Income" /></div>
-                    <div class="align-self-center">
-                        <h6 class="text-muted m-t-10 m-b-0"><b>Total Excusas</b></h6>
-                        <h2 class="m-t-0">3</h2></div>
+                    <h4 class="card-title"><span class="lstick"></span>Indicador de Comportamiento</h4>
+                    <ul class="list-inline m-b-0 ml-auto">
+                        <li>
+                            <h6 class="text-muted text-success"><i class="fa fa-circle font-10 m-r-10 "></i>Presencia</h6> </li>
+                        <li>
+                            <h6 class="text-muted text-warning"><i class="fa fa-circle font-10 m-r-10"></i>Ausentismo</h6> </li>
+                    </ul>
                 </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-3">
-        <div class="card">
-            <div class="card-body">
-                <div class="d-flex">
-                    <div class="m-r-20 align-self-center"><img src="{{ asset('assets/images/icon/fuga.png') }}" alt="Income" /></div>
-                    <div class="align-self-center">
-                        <h6 class="text-muted m-t-10 m-b-0"><b>Total Fugas</b></h6>
-                        <h2 class="m-t-0">0</h2></div>
+                <div class="text-center m-t-30">
+                    <div class="btn-group " role="group" aria-label="Basic example">
+                        <button type="button" class="btn btn-sm btn-secondary">REFRESH</button>
+                        <button type="button" class="btn btn-sm btn-secondary">CLOSE</button>
+                    </div>
                 </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-3">
-        <div class="card">
-            <div class="card-body">
-                <div class="d-flex">
-                    <div class="m-r-20 align-self-center"><img src="{{ asset('assets/images/icon/falla.png') }}" alt="Income" /></div>
-                    <div class="align-self-center">
-                        <h6 class="text-muted m-t-10 m-b-0"><b>Total Faltas</b></h6>
-                        <h2 class="m-t-0">0</h2></div>
-                </div>
+                <div class="website-visitor p-relative m-t-30" style="height:400px; width:100%;"></div>
             </div>
         </div>
     </div>
 </div>
-<!-- ============================================================== -->
-<!-- Sales overview chart -->
-<!-- ============================================================== -->
 <div class="row">
-    <div class="col-lg-6 col-md-12">
-        <div class="card">
-            <div class="card-body">
-                <div class="d-flex">
-                    <div>
-                        <h3 class="card-title m-b-5"><span class="lstick"></span>Novedades </h3>
-                    </div>
-                    <div class="ml-auto">
-                        <select class="custom-select b-0">
-                            <option selected="">Junio 2023</option>
-                            <option value="1">Julio 2023</option>
-                            <option value="2">Agosto 2023</option>
-                            <option value="3">Septiembre 2023</option>
-                        </select>
-                    </div>
-                </div>
-                <div id="sales-overview2" class="p-relative" style="height:360px;"></div>
-                <div class="stats-bar">
-                    <div class="row text-center">
-                        <div class="col-lg-4 col-md-4">
-                            <div class="p-20">
-                                <h6 class="m-b-0">Sin Justificar</h6>
-                                <h3 class="m-b-0">0</h3>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="p-20">
-                                <h6 class="m-b-0">Mes en Curso</h6>
-                                <h3 class="m-b-0">1</h3>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="p-20">
-                                <h6 class="m-b-0">Acumuladas</h6>
-                                <h3 class="m-b-0">3</h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <div class="col-lg-6 col-md-12">
-        <div class="card">
-            <div class="card-body">
-                <div class="d-flex">
-                    <div>
-                        <h3 class="card-title m-b-5"><span class="lstick"></span>Asistencia</h3>
-                    </div>
-                    <div class="ml-auto">
-                        <select class="custom-select b-0">
-                            <option selected="">Junio 2023</option>
-                            <option value="1">Julio 2023</option>
-                            <option value="2">Agosto 2023</option>
-                            <option value="3">Septiembre 2023</option>
-                        </select>
-                    </div>
-                </div>
-                <div id="ct-sales3-chart" class="p-relative" style="height:360px;"></div>
-                <div class="stats-bar">
-                    <div class="row text-center">
-                        <div class="col-lg-4 col-md-4">
-                            <div class="p-20">
-                                <h6 class="m-b-0">Participación</h6>
-                                <h3 class="m-b-0">95%</h3>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="p-20">
-                                <h6 class="m-b-0">Ausentismo</h6>
-                                <h3 class="m-b-0">5%</h3>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4">
-                            <div class="p-20">
-                                <h6 class="m-b-0">Sin Justificar</h6>
-                                <h3 class="m-b-0">0%</h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="table-responsive m-t-40 pb-2">
+        <table id="example23" class="display nowrap table-hover table-striped table-bordered" cellspacing="0" width="100%">
+            <thead class="thead">
+                <tr>
+                    <th><b>Id Asistencia</b></th>
+                    <th><b>Fecha</b></th>
+                    <th><b>Hora</b></th>
+                    <th><b>Instructor</b></th>
+                    <th><b>Ambiente</b></th>
+                    <th><b>Registro</b></th>
+                    <th><b>Aprendiz</b></th>
+                    <th><b>Participó</b></th>
+                    <th><b>Retraso</b></th>
+                    <th><b>Excusa</b></th>
+                    <th><b>Fuga</b></th>
+                    <th><b>Faltó</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                @php
+                $i= 0;
+                @endphp
+                @foreach ($dataFicha as $data)
+                    <tr>
+                        <td>{{ $data->id_asistencia  }}</td>
+                        <td>{{ $data->fecha }}</td>
+                        <td>{{ $data->hinicio . '/' . $data->hfin }}</td>
+                        <td>{{ $data->instructor }}</td>
+                        <td>{{ $data->id_ambiente }}</td>
+                        <td>{{ $data->registro }}</td>
+                        <td>{{ $data->aprendiz }}</td>
+                        <td>{{ $data->participo }}</td>
+                        <td>{{ $data->retardo }}</td>
+                        <td>{{ $data->excusa }}</td>
+                        <td>{{ $data->fuga }}</td>
+                        <td>{{ $data->falto }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
     </div>
 </div>
+
+
+<script>
+   /*
+Template Name: Admin Pro Admin
+Author: Wrappixel
+Email: niravjoshi87@gmail.com
+File: js
+*/
+$(function () {
+    "use strict";
+    // ============================================================== 
+    // Sales overview
+    // ============================================================== 
+     new Chartist.Line('#sales-overview2', {
+        labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+        , series: [
+          {meta:"Earning ($)", data: [0, 150, 110, 240, 200, 200, 300, 200, 380, 300, 400, 380]}
+      ]
+    }, {
+        low: 0
+        , high:400
+        , showArea: true
+        , divisor: 10
+        , lineSmooth:false
+        , fullWidth: true
+        , showLine: true
+        , chartPadding: 30
+        , axisX: {
+            showLabel: true
+            , showGrid: false
+            , offset: 50
+        }
+        , plugins: [
+        	Chartist.plugins.tooltip()
+      	], 
+      	// As this is axis specific we need to tell Chartist to use whole numbers only on the concerned axis
+        axisY: {
+        	onlyInteger: true
+            , showLabel: true
+            , scaleMinSpace: 50 
+            , showGrid: true
+            , offset: 10,
+            labelInterpolationFnc: function(value) {
+		      return (value / 100) + 'k'
+		    },
+
+        }
+        
+    });
+     // ============================================================== 
+    // Visitor
+    // ============================================================== 
+    
+    var chart = c3.generate({
+        bindto: '#visitor',
+        data: {
+            columns: [
+                ['Fallas', 10],
+                ['Fugas', 2],
+                ['Excusas', 8],
+                ['Retrasos', 10],
+                ['Participación', 70],
+            ],
+            
+            type : 'donut',
+            onclick: function (d, i) { console.log("onclick", d, i); },
+            onmouseover: function (d, i) { console.log("onmouseover", d, i); },
+            onmouseout: function (d, i) { console.log("onmouseout", d, i); }
+        },
+        donut: {
+            label: {
+                show: false
+              },
+            title:"Asistencia",
+            width:20,
+            
+        },
+        
+        legend: {
+          hide: true
+          //or hide: 'data1'
+          //or hide: ['data1', 'data2']
+        },
+        color: {
+            // pattern: ['F', 'U', 'E', 'R','P']
+                pattern: ['#C70039', '#F4D03F', '#99A3A4', '#1e88e5','#00b400']
+        }
+    });
+  	
+  	  
+    // ============================================================== 
+    // Website Visitor
+    // ============================================================== 
+
+    var chart = new Chartist.Line('.website-visitor', {
+          labels: [1, 2, 3, 4, 5, 6, 7, 8],
+          series: [
+            [0, 5, 6, 8, 25, 9, 8, 24]
+            , [0, 3, 1, 2, 8, 1, 5, 1]
+          ]}, {
+          low: 0,
+          high: 28,
+          showArea: true,
+          fullWidth: true,
+          plugins: [
+            Chartist.plugins.tooltip()
+          ],
+            axisY: {
+            onlyInteger: true
+            , scaleMinSpace: 40    
+            , offset: 20
+            , labelInterpolationFnc: function (value) {
+                return (value / 1) + 'k';
+            }
+        },
+        });
+    	// Offset x1 a tiny amount so that the straight stroke gets a bounding box
+        // Straight lines don't get a bounding box 
+        // Last remark on -> http://www.w3.org/TR/SVG11/coords.html#ObjectBoundingBox
+        chart.on('draw', function(ctx) {  
+          if(ctx.type === 'area') {    
+            ctx.element.attr({
+              x1: ctx.x1 + 0.001
+            });
+          }
+        });
+
+        // Create the gradient definition on created event (always after chart re-render)
+        chart.on('created', function(ctx) {
+          var defs = ctx.svg.elem('defs');
+          defs.elem('linearGradient', {
+            id: 'gradient',
+            x1: 0,
+            y1: 1,
+            x2: 0,
+            y2: 0
+          }).elem('stop', {
+            offset: 0,
+            'stop-color': 'rgba(255, 255, 255, 1)'
+          }).parent().elem('stop', {
+            offset: 1,
+            'stop-color': 'rgba(38, 198, 218, 1)'
+          });
+        });
+});
+</script>
 @endsection
