@@ -55,7 +55,7 @@ class UserController extends Controller
         $users = new User();
         
         /*230816*/
-        $criterio = '75084677'; //$request->input('criterio');
+        $criterio = '2374479'; //$request->input('criterio');
         $finicio = '2023-01-01'; //$request->input('finicio');
         $ffin = '2024-12-31';//$request->input('ffin');
 
@@ -63,12 +63,15 @@ class UserController extends Controller
 
         if (isset($esAprendiz[0]->id_usuario)){
             $dataAsistencia = Sql::getConsultaAsistenciaUsuario($criterio, $finicio, $ffin); 
+            $EstaAsistencia = Sql::getEstadisticaAsistenciaUsuario($criterio, $finicio, $ffin);
+            
         }
         else{
             $dataAsistencia = Sql::getConsultaAsistenciaFicha($criterio, $finicio, $ffin);
+            $EstaAsistencia = Sql::getEstadisticaAsistenciaFicha($criterio, $finicio, $ffin);
         }
-         
-        return view('user.analytical', compact('dataAsistencia', 'users'));
+        
+        return view('user.analytical', compact('dataAsistencia', 'EstaAsistencia', 'users'));
     }
 
     public function viewer(Request $request)
