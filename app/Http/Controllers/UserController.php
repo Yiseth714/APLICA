@@ -52,14 +52,19 @@ class UserController extends Controller
         return view('user.status', compact('users'));
     }
 
-    public function analytical()
+    public function analytical(Request $request)
     {
-        $dataFicha = Sql::getConsultaAsistenciaFicha('230816');
-        
+        $users = new User();
         $date = new Collection;
         $date->start = Carbon::now();
         $date->end = Carbon::now();
-        return view('user.analytical', compact('dataFicha', 'date'));
+        
+// dd($request->id_usuario);
+
+        $dataFicha = Sql::getConsultaAsistenciaFicha($request->input('id_usuario')); 
+        /*230816*/
+        
+        return view('user.analytical', compact('dataFicha', 'date', 'users'));
     }
 
     public function viewer()
