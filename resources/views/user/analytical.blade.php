@@ -17,31 +17,43 @@
 <!-- visit charts-->
 <!-- ============================================================== -->
 <div class="row">
-    <div class="float-right">
-        <a href="{{ route('users.analytical') }}" class="btn btn-circle btn-success float-right"
-            data-placement="left" title="Consultar"><i class="fa fa-fw fa-search"></i></a>
-    </div>
-    <!-- Row -->
-    <div class="col-md-6">
-        <div class="form-group">
-          
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="form-group">
-            <label class="control-label">Fecha Inicio</label>
-            {{ Form::date('fecha', $date->start, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
-            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-        </div>
-    </div>
-    <div class="col-md-3">
-        <div class="form-group">
-            <label class="control-label">Fecha Fin</label>
-            {{ Form::date('fecha',$date->end, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
-            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+    <div class="col-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="float-right">
+                    <a href="{{ route('users.analytical') }}" class="btn btn-circle btn-success float-right"
+                        data-placement="left" title="Crear nueva cuenta"><i class="fa fa-fw fa-search"></i></a>
+                </div>
+                <h4 class="card-title"><b>REPORTES Y CONSULTAS ANALITICAS</b></h4>
+                <h6 class="card-subtitle">Generador de consultas e indicadores de comportamiento</h6>
+                <div class="row">
+                    <!-- Row -->
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label class="control-label">Criterio de Búsqueda</label>
+                            {{ Form::text('id_usuario', $users->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Fecha Inicio</label>
+                            {{ Form::date('fecha', $date->start, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
+                            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label class="control-label">Fecha Fin</label>
+                            {{ Form::date('fecha',$date->end, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
+                            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
+
 <div class="row">
     <div class="col-lg-4">
         <div class="card">
