@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
-
 class RepositorySql extends Model
 {
 
@@ -60,9 +59,26 @@ class RepositorySql extends Model
             ->get();
     }
 
-    static function getObservaciones($active_user)
+    static function getObservaciones($active_user, $finicio, $ffin)
     {
-        return $respose = DB::table('asistencias_read as t')
+        if( isset($finicio) && isset($ffin) ){
+            $respose = DB::table('asistencias_read as t')
+            ->join('usuarios as u', 'u.id_usuario', '=', 't.id_usuario')
+            ->where('t.id_usuario', $active_user)
+            ->whereBetween('t.fecha_hora', [$finicio, $ffin])
+            ->whereRaw('t.nota <> ""')
+            ->select(
+                't.id_ambiente',
+                'u.id_usuario',
+                'u.nombre as user_name',
+                'u.apellido as user_apel',
+                't.nota',
+                't.fecha_hora'
+            )
+            ->get();
+        }
+        else{
+            $respose = DB::table('asistencias_read as t')
             ->join('usuarios as u', 'u.id_usuario', '=', 't.id_usuario')
             ->where('t.id_usuario', $active_user)
             ->whereRaw('t.nota <> ""')
@@ -75,23 +91,29 @@ class RepositorySql extends Model
                 't.fecha_hora'
             )
             ->get();
+        }
+        return $respose;
     }
 
-    static function getConsultaAsistenciaFicha($ficha)
+    static function getObservacionesAll($finicio, $ffin)
     {
-        return $respose = DB::table('asistencias as a')
-        ->select('a.id_asistencia', 'a.fecha', 'a.hinicio', 'a.hfin', DB::raw('CONCAT(a.instructor, " - ", c.nombre, " ", c.apellido) as instructor'), 'a.id_ambiente', 'b.fecha_hora as registro', DB::raw('CONCAT(b.id_usuario, " - ", d.nombre, " ", d.apellido) as aprendiz'), 'b.participo', 'b.retardo', 'b.excusa', 'b.fuga', 'b.falto', 'b.nota')
-        ->join('asistencias_read as b', 'b.id_asistencia', '=', 'a.id_asistencia')
-        ->join('usuarios as c', 'c.id_usuario', '=', 'a.instructor')
-        ->join('usuarios as d', 'd.id_usuario', '=', 'b.id_usuario')
-        ->where('a.status_at', '=', 'A')
-        ->where('a.id_ficha_academica', $ficha)
-        ->get();
-    }
-
-    static function getObservacionesAll()
-    {
-        return $respose = DB::table('asistencias_read as t')
+        if( isset($finicio) && isset($ffin) ){
+            $respose = DB::table('asistencias_read as t')
+            ->join('usuarios as u', 'u.id_usuario', '=', 't.id_usuario')
+            ->whereBetween('t.fecha_hora', [$finicio, $ffin])
+            ->whereRaw('t.nota <> ""')
+            ->select(
+                't.id_ambiente',
+                'u.id_usuario',
+                'u.nombre as user_name',
+                'u.apellido as user_apel',
+                't.nota',
+                't.fecha_hora'
+            )
+            ->get();
+        }
+        else{
+            $respose = DB::table('asistencias_read as t')
             ->join('usuarios as u', 'u.id_usuario', '=', 't.id_usuario')
             ->whereRaw('t.nota <> ""')
             ->select(
@@ -103,6 +125,40 @@ class RepositorySql extends Model
                 't.fecha_hora'
             )
             ->get();
+        }
+
+        return $respose;
+    }
+
+    static function getEsAprendiz($id)
+    {
+        return $respose = DB::table('usuarios')->select('id_usuario')->where('id_usuario', $id)->get();
+    }
+
+    static function getConsultaAsistenciaFicha($criterio, $finicio, $ffin)
+    {
+        return $respose = DB::table('asistencias as a')
+        ->select('a.id_asistencia', 'a.fecha', 'a.hinicio', 'a.hfin', DB::raw('CONCAT(a.instructor, " - ", c.nombre, " ", c.apellido) as instructor'), 'a.id_ambiente', 'b.fecha_hora as registro', DB::raw('CONCAT(b.id_usuario, " - ", d.nombre, " ", d.apellido) as aprendiz'), 'b.participo', 'b.retardo', 'b.excusa', 'b.fuga', 'b.falto', 'b.nota')
+        ->join('asistencias_read as b', 'b.id_asistencia', '=', 'a.id_asistencia')
+        ->join('usuarios as c', 'c.id_usuario', '=', 'a.instructor')
+        ->join('usuarios as d', 'd.id_usuario', '=', 'b.id_usuario')
+        ->where('a.status_at', '=', 'A')
+        ->where('a.id_ficha_academica', $criterio)
+        ->whereBetween('a.fecha', [$finicio, $ffin])
+        ->get();
+    }
+
+    static function getConsultaAsistenciaUsuario($criterio, $finicio, $ffin)
+    {
+        return $respose = DB::table('asistencias as a')
+        ->select('a.id_asistencia', 'a.id_ficha_academica', 'a.fecha', 'a.hinicio', 'a.hfin', DB::raw('CONCAT(a.instructor, " - ", c.nombre, " ", c.apellido) as instructor'), 'a.id_ambiente', 'b.fecha_hora as registro', DB::raw('CONCAT(b.id_usuario, " - ", d.nombre, " ", d.apellido) as aprendiz'), 'b.participo', 'b.retardo', 'b.excusa', 'b.fuga', 'b.falto', 'b.nota')
+        ->join('asistencias_read as b', 'b.id_asistencia', '=', 'a.id_asistencia')
+        ->join('usuarios as c', 'c.id_usuario', '=', 'a.instructor')
+        ->join('usuarios as d', 'd.id_usuario', '=', 'b.id_usuario')
+        ->where('a.status_at', '=', 'A')
+        ->where('b.id_usuario', $criterio)
+        ->whereBetween('a.fecha', [$finicio, $ffin])
+        ->get();
     }
 
     static function getPerfil($active_user)
