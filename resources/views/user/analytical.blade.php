@@ -60,28 +60,30 @@
             <div class="card-body">
                 <h4 class="card-title"><span class="lstick"></span>Consolidado</h4>
                 <div id="visitor" style="height:290px; width:100%;"></div>
+                @foreach ($EstaAsistencia as $est)
                 <table class="table vm font-14">
                     <tr>
                         <td class="b-0 text-success">Participación</td>
-                        <td class="text-right font-medium b-0">70.0%</td>
+                        <td class="text-right font-medium b-0">{{ number_format($est->p, 1) }}%</td>
                     </tr>
                     <tr>
                         <td class="b-0 text-primary">Retrasos</td>
-                        <td class="text-right font-medium">10.0%</td>
+                        <td class="text-right font-medium">{{ number_format($est->r, 1) }}%</td>
                     </tr>
                     <tr>
                         <td class="b-0 text-secondary">Excusas</td>
-                        <td class="text-right font-medium">8.0%</td>
+                        <td class="text-right font-medium">{{ number_format($est->e, 1) }}%</td>
                     </tr>
                     <tr>
                         <td class="b-0 text-warning">Fugas</td>
-                        <td class="text-right font-medium">2.0%</td>
+                        <td class="text-right font-medium">{{ number_format($est->u, 1) }}%</td>
                     </tr>
                     <tr>
                         <td class="b-0 text-danger">Fallas</td>
-                        <td class="text-right font-medium">10.0%</td>
+                        <td class="text-right font-medium">{{ number_format($est->f, 1) }}%</td>
                     </tr>
                 </table>
+                @endforeach
             </div>
         </div>
     </div>
@@ -209,11 +211,11 @@ $(function () {
         bindto: '#visitor',
         data: {
             columns: [
-                ['Fallas', 10],
-                ['Fugas', 2],
-                ['Excusas', 8],
-                ['Retrasos', 10],
-                ['Participación', 70],
+                ['Fallas', {!! json_encode($est->f, JSON_HEX_TAG) !!} ],
+                ['Fugas', {!! json_encode($est->u, JSON_HEX_TAG) !!} ],
+                ['Excusas', {!! json_encode($est->e, JSON_HEX_TAG) !!} ],
+                ['Retrasos', {!! json_encode($est->r, JSON_HEX_TAG) !!} ],
+                ['Participación', {!! json_encode($est->p, JSON_HEX_TAG) !!} ],
             ],
             
             type : 'donut',
