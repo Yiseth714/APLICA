@@ -35,15 +35,15 @@
                     <div class="col-md-3">
                         <div class="form-group">
                             <label class="control-label">Fecha Inicio</label>
-                            {{ Form::date('fecha', $date->start, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
-                            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                            {{ Form::date('finicio', $users->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
+                            {!! $errors->first('finicio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
                             <label class="control-label">Fecha Fin</label>
-                            {{ Form::date('fecha',$date->end, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
-                            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                            {{ Form::date('ffin',$users->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
+                            {!! $errors->first('ffin', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                         </div>
                     </div>
                 </div>

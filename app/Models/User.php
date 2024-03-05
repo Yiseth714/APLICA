@@ -55,6 +55,9 @@ class User extends Authenticatable
         'foto',
         'email',
         'password',
+        'criterio',
+        'finicio',
+        'ffin',
         'usermod_at',
         'status_at'
     ];

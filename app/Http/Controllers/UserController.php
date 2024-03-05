@@ -12,8 +12,6 @@ use Illuminate\Support\Facades\Auth;
 use PhpParser\Node\Expr\Print_;
 use Termwind\Components\Dd;
 use App\Http\Debug_Structure as st;
-use Carbon\Carbon;
-
 use Illuminate\Support\Facades\Hash;
 
 /**
@@ -55,35 +53,47 @@ class UserController extends Controller
     public function analytical(Request $request)
     {
         $users = new User();
-        $date = new Collection;
-        $date->start = Carbon::now();
-        $date->end = Carbon::now();
         
-// dd($request->id_usuario);
-
-        $dataFicha = Sql::getConsultaAsistenciaFicha($request->input('id_usuario')); 
         /*230816*/
-        
-        return view('user.analytical', compact('dataFicha', 'date', 'users'));
+        $criterio = '75084677'; //$request->input('criterio');
+        $finicio = '2023-01-01'; //$request->input('finicio');
+        $ffin = '2024-12-31';//$request->input('ffin');
+
+        $esAprendiz = Sql::getEsAprendiz($criterio);
+
+        if (isset($esAprendiz[0]->id_usuario)){
+            $dataAsistencia = Sql::getConsultaAsistenciaUsuario($criterio, $finicio, $ffin); 
+        }
+        else{
+            $dataAsistencia = Sql::getConsultaAsistenciaFicha($criterio, $finicio, $ffin);
+        }
+         
+        return view('user.analytical', compact('dataAsistencia', 'users'));
     }
 
-    public function viewer()
+    public function viewer(Request $request)
     {
+        $users = new User();
         $active_user = Auth::user()->id_usuario;
         $pefil_user = Sql::getPerfil($active_user);
+        
+        //validar captura de fecha desde el form
+        //********************************************************* */
+        $finicio = $request->input('finicio');
+        $ffin = $request->input('ffin');
+
+        // st::rlog($finicio);
+        //********************************************************* */
 
         foreach ($pefil_user as $perfil) {
             if ( ($perfil->nombre === 'Administrador') || ($perfil->nombre === 'Coordinador') ) {
-                $data_note = Sql::getObservacionesAll();
+                $data_note = Sql::getObservacionesAll($finicio, $ffin);
             } else {
-                $data_note = Sql::getObservaciones($active_user);
+                $data_note = Sql::getObservaciones($active_user, $finicio, $ffin);
             }
         }
 
-        $date = new Collection;
-        $date->start = Carbon::now();
-        $date->end = Carbon::now();
-        return view('user.viewer', compact('data_note', 'date'));
+        return view('user.viewer', compact('users','data_note'));
     }
 
    
@@ -228,10 +238,8 @@ class UserController extends Controller
             $datosuser['foto'] = $request->file('foto')->store('uploads/imagenes', 'public');
         }
 
-        // $user->update($request->all());
         $user->update($datosuser);
-        // dd($request->all());
-
+        
         return redirect()->route('user.show', ['user' => Auth::user()])
             ->with('success', 'Usuario actulizado y guardado con éxito');
     }
@@ -240,7 +248,7 @@ class UserController extends Controller
     {
         $request->validate(User::$rulesUpdateCuenta);
         $datos = request()->except('_token');
-        // dd($datos);
+        
         if ($request->hasFile('foto')) {
             $datos['foto'] = $request->file('foto')->store('uploads/imagenes', 'public');
         }
@@ -253,9 +261,6 @@ class UserController extends Controller
     public function updatePassword(Request $request, User $user)
     {
         $request->validate(User::$rulesUpdatePassword);
-
-        // $user->password = bcrypt($request->input('password'));
-        // $user->update();
 
         User::whereId(auth()->user()->id)->update([
             'password' => Hash::make($request->input('password'))

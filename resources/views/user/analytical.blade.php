@@ -31,21 +31,21 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             <label class="control-label">Criterio de Búsqueda</label>
-                            {{ Form::text('id_usuario', $users->id_usuario, ['class' => 'form-control' . ($errors->has('id_usuario') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                            {{ Form::text('criterio', $users->criterio, ['class' => 'form-control' . ($errors->has('criterio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
                             <label class="control-label">Fecha Inicio</label>
-                            {{ Form::date('fecha', $date->start, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
-                            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                            {{ Form::date('finicio', $users->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
+                            {!! $errors->first('finicio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
                             <label class="control-label">Fecha Fin</label>
-                            {{ Form::date('fecha',$date->end, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
-                            {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                            {{ Form::date('ffin',$users->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
+                            {!! $errors->first('ffin', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                         </div>
                     </div>
                 </div>
@@ -131,7 +131,7 @@
                 @php
                 $i= 0;
                 @endphp
-                @foreach ($dataFicha as $data)
+                @foreach ($dataAsistencia as $data)
                     <tr>
                         <td>{{ $data->id_asistencia  }}</td>
                         <td>{{ $data->fecha }}</td>
