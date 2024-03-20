@@ -26,29 +26,32 @@
                 </div>
                 <h4 class="card-title"><b>REPORTES Y CONSULTAS ANALITICAS</b></h4>
                 <h6 class="card-subtitle">Generador de consultas e indicadores de comportamiento</h6>
+
+                <form name="analytical" id="analytical" method="POST" action="{{ route('users.analytical') }}" role="form">
+                @csrf
                 <div class="row">
                     <!-- Row -->
                     <div class="col-md-6">
                         <div class="form-group">
                             <label class="control-label">Criterio de Búsqueda</label>
-                            {{ Form::text('criterio', $users->criterio, ['class' => 'form-control' . ($errors->has('criterio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                            {{ Form::text('criterio', $criterio, ['class' => 'form-control' . ($errors->has('criterio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
                             <label class="control-label">Fecha Inicio</label>
-                            {{ Form::date('finicio', $users->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
-                            {!! $errors->first('finicio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                            {{ Form::date('finicio', $finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
                             <label class="control-label">Fecha Fin</label>
-                            {{ Form::date('ffin',$users->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
-                            {!! $errors->first('ffin', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                            {{ Form::date('ffin',$ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
                         </div>
                     </div>
                 </div>
+                </form>
+                
             </div>
         </div>
     </div>

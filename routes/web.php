@@ -6,9 +6,10 @@ use Illuminate\Support\Facades\Auth;
 /*Gestión de usuarios*/
 use App\Http\Controllers\RoleController;
 use App\Http\Controllers\RolpermisoController;
-use App\Http\Controllers\UserController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\PermisoController;
+use App\Http\Controllers\UserController;
+use App\Models\User;
 
 /*Asitencia*/
 use App\Http\Controllers\AreaController;
