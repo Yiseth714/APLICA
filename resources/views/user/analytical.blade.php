@@ -20,37 +20,42 @@
     <div class="col-12">
         <div class="card">
             <div class="card-body">
+
+            <form name="analytical" id="analytical" method="POST" action="{{ route('users.analytical1') }}" role="form">
+
                 <div class="float-right">
-                    <a href="{{ route('users.analytical') }}" class="btn btn-circle btn-success float-right"
-                        data-placement="left" title="Crear nueva cuenta"><i class="fa fa-fw fa-search"></i></a>
+                    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
+                        class="fa fa-search"></i></button>
+                    <a href="{{ route('users.analytical1') }}" class="btn btn-circle btn-success float-right mr-2"
+                        data-placement="left" title="Crear nueva cuenta"><i class="fa fa-fw fa-undo"></i></a>
                 </div>
                 <h4 class="card-title"><b>REPORTES Y CONSULTAS ANALITICAS</b></h4>
                 <h6 class="card-subtitle">Generador de consultas e indicadores de comportamiento</h6>
 
-                <form name="analytical" id="analytical" method="POST" action="{{ route('users.analytical') }}" role="form">
                 @csrf
                 <div class="row">
                     <!-- Row -->
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label class="control-label">Criterio de Búsqueda</label>
-                            {{ Form::text('criterio', $criterio, ['class' => 'form-control' . ($errors->has('criterio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                            <label class="control-label">Critério de Búsqueda (Id Ficha / Id Aprendíz)</label>
+                            {{ Form::text('criterio', $criterio, ['class' => 'form-control' . ($errors->has('criterio') ? ' is-invalid' : ''), 'placeholder' => '', 'id' => 'criterio']) }}
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
                             <label class="control-label">Fecha Inicio</label>
-                            {{ Form::date('finicio', $finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
+                            {{ Form::date('finicio', $finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy', 'id' => 'finicio']) }}
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
                             <label class="control-label">Fecha Fin</label>
-                            {{ Form::date('ffin',$ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
+                            {{ Form::date('ffin',$ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy', 'id' => 'ffin']) }}
                         </div>
                     </div>
                 </div>
-                </form>
+            
+            </form>
                 
             </div>
         </div>

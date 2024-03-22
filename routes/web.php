@@ -130,6 +130,8 @@ Route::get('/index1', [UserController::class, 'index1'])->middleware('auth')->na
 Route::get('/profile', [UserController::class, 'profile'])->middleware('auth')->name('users.profile');
 Route::get('/status', [UserController::class, 'status'])->middleware('auth')->name('users.status');
 Route::get('/analytical', [UserController::class, 'analytical'])->middleware('auth')->name('users.analytical');
+Route::post('analytical', [UserController::class, 'analytical'])->middleware('auth')->name('users.analytical1');
+
 Route::get('/viewer', [UserController::class, 'viewer'])->middleware('auth')->name('users.viewer');
 Route::get('/about', [UserController::class, 'about'])->middleware('auth')->name('users.about');
 
