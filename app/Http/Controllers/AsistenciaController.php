@@ -317,15 +317,13 @@ class AsistenciaController extends Controller
         
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
 
-        return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichasacademicasList', 'ambientes'));
-
-       /* if($asistencia->fecha == date('Y-m-d')){
-
-           
+        if($asistencia->fecha == date('Y-m-d')){
+            return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichasacademicasList', 'ambientes'));
         }
-        */
-
-        return redirect()->route('asistencias.index')->with('info', 'Solo se pueden actualizar asistencias del día');
+        else{
+            return redirect()->route('asistencias.index')->with('info', 'Solo se pueden actualizar asistencias del día');   
+        }
+       
     }
 
     /**
