@@ -35,7 +35,7 @@
                         {{-- <div class="row p-t-20"> --}}
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label> Documento DF-14</label>
+                                <label> Documento DF-14 Matriculados Detallado</label>
                                 <h6 class="card-title">(Carga acá tú documento)</h6>
                                 <input type="file" id="input-file-now" class="dropify" name="file" required />
                             </div>
