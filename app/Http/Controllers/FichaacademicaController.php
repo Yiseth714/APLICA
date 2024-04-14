@@ -272,11 +272,13 @@ class FichaacademicaController extends Controller
 
             /////////// Insertar area ///////////////////////////////////////////////////////////////////////////
             $id_area = DB::table('areas')->distinct()->pluck('id_area');
-            $id_sede = DB::table('ficha_import')->where('ESTADO_FICHA', 'creada')->distinct()->pluck('CODIGO_SEDE');
+            $id_sede = DB::table('ficha_import')->where('ESTADO_FICHA', 'en ejecucion')->distinct()->pluck('CODIGO_SEDE');
+
             // Guardo las sedes que no existen en la base de datos segun el id del area
             $sedes_no_exsistente = $id_sede->diff($id_area);
             // Guarda los elementos que existen en una variable  
             $sedes_existentes = $id_sede->intersect($id_area);
+            
             if (!empty($sedes_no_exsistente)) {
                 foreach ($sedes_no_exsistente as $nueva_sede) {
                     DB::statement("INSERT INTO areas(id_area, nombre, descripcion, usermod_at, status_at, created_at, updated_at) 
@@ -362,6 +364,44 @@ class FichaacademicaController extends Controller
                     }
                 }
             }
+
+            //////////////////////// Formato al contenido para datos cargados ///////////////////////////////////////////////
+            /* Area */
+            DB::statement("UPDATE areas SET nombre = CONCAT(UCASE(LEFT(nombre, 1)), LCASE(SUBSTRING(nombre, 2)))");
+            DB::statement("UPDATE areas SET descripcion = CONCAT(UCASE(LEFT(descripcion, 1)), LCASE(SUBSTRING(descripcion, 2)))");
+
+            /* Programas */
+            DB::statement("UPDATE programas SET nombre = CONCAT(UCASE(LEFT(nombre, 1)), LCASE(SUBSTRING(nombre, 2)))");
+            DB::statement("UPDATE programas SET descripcion = CONCAT(UCASE(LEFT(descripcion, 1)), LCASE(SUBSTRING(descripcion, 2)))");
+
+            /* Nombre de usuario */
+            DB::statement("UPDATE usuarios a set a.nombre = (
+                SELECT
+                    CONCAT(
+                        UCASE(LEFT(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(b.nombre, ' ', 1), ' ', -1)),' ', 1), 1)),
+                        LCASE(SUBSTRING(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(b.nombre, ' ', 1), ' ', -1)),' ', 1), 2)), ' ',
+                        UCASE(LEFT(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(TRIM( SUBSTR( (b.nombre) , LOCATE(' ', (b.nombre) )) ), ' ', 1), ' ', -1)),' ', 1), 1)),
+                        LCASE(SUBSTRING(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(TRIM( SUBSTR( (b.nombre) , LOCATE(' ', (b.nombre) )) ), ' ', 1), ' ', -1)),' ', 1), 2))
+                    ) Nombre
+                FROM usuarios b
+                WHERE
+                    b.id_usuario = a.id_usuario
+                )");
+            
+            /* Apellidos de usuario */
+            DB::statement("UPDATE usuarios a set a.apellido = (
+                SELECT
+                    CONCAT(
+                        UCASE(LEFT(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(b.apellido, ' ', 1), ' ', -1)),' ', 1), 1)),
+                        LCASE(SUBSTRING(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(b.apellido, ' ', 1), ' ', -1)),' ', 1), 2)), ' ',
+                        UCASE(LEFT(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(TRIM( SUBSTR( (b.apellido) , LOCATE(' ', (b.apellido) )) ), ' ', 1), ' ', -1)),' ', 1), 1)),
+                        LCASE(SUBSTRING(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(TRIM( SUBSTR( (b.apellido) , LOCATE(' ', (b.apellido) )) ), ' ', 1), ' ', -1)),' ', 1), 2))
+                    ) Apellido
+                FROM usuarios b
+                WHERE
+                    b.id_usuario = a.id_usuario
+                )");
+
             return redirect()->route('fichaacademicas.index')->with('success', 'Actualización de formato DF-14 exitos');
         } catch (\Throwable $th) {
             dd($th);
