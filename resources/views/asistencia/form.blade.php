@@ -148,7 +148,7 @@
     </div>
 </div>
 
-<h4 class="card-title"><br><b>PERSONAL ASISTENTE</b></h4>
+<h4 class="card-title"><br><b>PERSONAL ASISTENTE - En lista {{ count($data_group); }} aprendíces</b></h4>
 <div class="row">
     <div class="table-responsive">
         <div class="demo-checkbox">
