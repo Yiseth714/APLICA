@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 14-04-2024 a las 18:41:31
+-- Tiempo de generación: 14-04-2024 a las 18:51:56
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.2.4
 
@@ -89,7 +89,7 @@ INSERT INTO `ambientes` (`id_ambiente`, `nombre`, `descripcion`, `localizacion`,
 
 CREATE TABLE `areas` (
   `id_area` int(11) NOT NULL,
-  `nombre` varchar(100) NOT NULL,
+  `nombre` varchar(255) NOT NULL,
   `descripcion` varchar(255) NOT NULL,
   `usermod_at` varchar(20) NOT NULL,
   `status_at` char(1) NOT NULL,
@@ -3168,8 +3168,8 @@ CREATE TABLE `practicas` (
 CREATE TABLE `programas` (
   `id_programa` int(11) NOT NULL,
   `id_area` int(11) NOT NULL,
-  `nombre` varchar(100) NOT NULL,
-  `descripcion` varchar(100) NOT NULL,
+  `nombre` varchar(255) NOT NULL,
+  `descripcion` varchar(255) NOT NULL,
   `coordinador` varchar(20) NOT NULL,
   `usermod_at` varchar(20) NOT NULL,
   `status_at` char(1) NOT NULL,
