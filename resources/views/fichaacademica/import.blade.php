@@ -24,7 +24,7 @@
                 <div class="card-body">
                     <form action="{{ route('df14') }}" method="POST" enctype="multipart/form-data">
                         <div class="card-header bg-success">
-                            <h4 class="m-b-0 text-white">Crear Ficha Académica a través del DF-14</h4>
+                            <h4 class="m-b-0 text-white">Crear o actualizar ficha académicas y aprendíces a través del DF-14</h4>
                         </div>
                         <br>
                         @csrf
@@ -35,11 +35,25 @@
                         {{-- <div class="row p-t-20"> --}}
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label> Documento DF-14</label>
+                               
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label> Documento a cargar - <b>(DF-14 Matriculados Detallado)</b></label>
+                                <h6 class="card-title">Este documento debe incluir el siguiente encabezado.</h6>
+                                <img src="{{ asset('assets/images/df-14.png') }}" class="img-thumbnail" alt="Encabezado del Formato DF-14" width="100%">
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label> <b>IMPORTANTE</b></label>
+                                <h6 class="card-title">Antes de cargar el documento se debe depurar su contenido: Para la columna ESTADO_FICHA (En ejecucion) y para ESTADO_APRENDIZ (Formacion).</h6>
                                 <h6 class="card-title">(Carga acá tú documento)</h6>
                                 <input type="file" id="input-file-now" class="dropify" name="file" required />
                             </div>
                         </div>
+                        
                     </form>
                 </div>
             </div>
