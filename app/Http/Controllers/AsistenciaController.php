@@ -252,11 +252,6 @@ class AsistenciaController extends Controller
     {
         $rules = Asistencia::$rules;
 
-        // Agregar regla de validación personalizada para 'horaI'
-        // $rules['horaI'] = 'regex:/^[0-2]{1}[0-9]{1}:[0-5]{1}[0-9]{1}$/';
-        // $rules['horaS'] = 'nullable|regex:/^[0-2]{1}[0-9]{1}:[0-5]{1}[0-9]{1}$/';
-        //CON ESTE FORMATO PERMITE INGRESAR LA HORA CON 0 AL COMIENZO
-
         $rules['hinicio'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
         $rules['hfin'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
 
@@ -271,9 +266,22 @@ class AsistenciaController extends Controller
         }
 
         request()->validate(Asistencia::$rules);
-        $asistencia = Asistencia::create($request->all());
-        $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
-        return redirect()->route('asistencias.index')->with('success', 'Asistencia creada correctamente.');
+        
+        // $existe = Asistencia::pluck($request->all());
+        $id_ficha   = $request->input('id_ficha_academica');
+        $fecha      = $request->input('fecha');
+        $instructor = $request->input('instructor');
+
+        $existe = $this->queryFunctions->getvalidarDobleAsistencia($id_ficha, $fecha, $instructor);
+        
+        if ($existe[0]->cant > 0 ){
+            return redirect()->route('asistencias.index')->with('danger', 'Asistencia ya existente, por favor validar.');
+        }
+        else{
+            $asistencia = Asistencia::create($request->all());
+            $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
+            return redirect()->route('asistencias.index')->with('success', 'Asistencia creada correctamente.');
+        }
     }
 
     /**
