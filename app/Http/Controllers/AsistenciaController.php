@@ -285,8 +285,11 @@ class AsistenciaController extends Controller
     public function show($id_asistencia)
     {
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
-        $id_ficha = $asistencia->id_ficha_academica;
-        $data_group = Sql::getGroup($id_ficha);
+        $id_ficha   = $asistencia->id_ficha_academica;
+        $fecha      = $asistencia->fecha;
+        $instructor = $asistencia->instructor;
+
+        $data_group = Sql::getGroup($id_ficha, $fecha, $instructor);
 
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
@@ -308,8 +311,11 @@ class AsistenciaController extends Controller
         $titulo = '';
         $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
 
-        $id_ficha = $asistencia->id_ficha_academica;
-        $data_group = Sql::getGroup($id_ficha);
+        $id_ficha   = $asistencia->id_ficha_academica;
+        $fecha      = $asistencia->fecha;
+        $instructor = $asistencia->instructor;
+
+        $data_group = Sql::getGroup($id_ficha, $fecha, $instructor);
 
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 

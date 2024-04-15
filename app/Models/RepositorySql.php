@@ -196,7 +196,7 @@ class RepositorySql extends Model
             ->get();
     }
 
-    static function getGroup($id_ficha)
+    static function getGroup($id_ficha, $fecha, $instructor)
     {
         return $respose = DB::table('grupos')
             ->join('usuarios as u', 'u.id_usuario', '=', 'grupos.id_usuario')
@@ -206,7 +206,9 @@ class RepositorySql extends Model
                 $join->on('t.id_asistencia', '=', 'r.id_asistencia');
                 $join->on('t.id_usuario', '=', 'u.id_usuario');
             })
-            ->where('grupos.id_ficha_academica', $id_ficha)
+            ->where('r.id_ficha_academica', $id_ficha)
+            ->where('r.fecha', $fecha)
+            ->where('r.instructor', $instructor)
             ->select(
                 'f.nombre as rol_name',
                 'u.id_usuario',
