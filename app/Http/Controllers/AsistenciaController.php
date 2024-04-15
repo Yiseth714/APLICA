@@ -323,6 +323,7 @@ class AsistenciaController extends Controller
         
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
 
+        date_default_timezone_set('America/Bogota');
         if($asistencia->fecha == date('Y-m-d')){
             return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichasacademicasList', 'ambientes'));
         }
