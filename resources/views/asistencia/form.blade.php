@@ -11,6 +11,19 @@
     }, 5000);
 </script>
 
+@if ($message = Session::get('danger'))
+    <div class="alert alert-danger" id="danger-message">
+        <p>{{ $message }}</p>
+    </div>
+@endif
+<script>
+    setTimeout(function() {
+        document.querySelectorAll('.alert.alert-danger').forEach(function(element) {
+            element.style.display = 'none';
+        });
+    }, 5000);
+</script>
+
 <div class="float-right">
     <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
             class="fa fa-save"></i></button>

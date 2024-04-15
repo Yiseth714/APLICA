@@ -98,11 +98,7 @@ class QueryFunctions
             ->where('motivocitaciones.status_at', 'A')
             ->pluck('solicitante_nombre', 'id_motivo_citacion');
     }
-    // $motivocitaciones = Motivocitacione::selectRaw("CONCAT(id_motivo_citacion, ' - ', ' ', solicitante, ' - ', usuarios.nombre, ' ', usuarios.apellido) AS solicitante_nombre, id_motivo_citacion")
-    //     ->join('usuarios', 'motivocitaciones.solicitante', '=', 'usuarios.id_usuario')
-    //     ->where('motivocitaciones.status_at', 'B')
-    //     ->pluck('solicitante_nombre', 'id_motivo_citacion');
-
+    
     public function getPartesParaComite($id_comite)
     {
         return Parte::where('partes.id_comite', $id_comite)
@@ -130,11 +126,14 @@ class QueryFunctions
             ->get();
     }
 
-    // $documento = Documento::where('documentos.id_documento', $novedade->id_documento)
-    // ->where('documentos.status_at', 'A')
-    // ->join('novedades', 'novedades.id_documento', '=', 'documentos.id_documento')
-    // ->select('documentos.id_documento', 'documentos.url', 'documentos.nombre')
-    // ->get();
+    public function getvalidarDobleAsistencia($id_ficha, $fecha, $instructor)
+    {
+        return Asistencia::selectRaw("COUNT(*) AS cant")
+            ->where('id_ficha_academica', $id_ficha)
+            ->where('fecha', $fecha)
+            ->where('instructor', $instructor)
+            ->get();
+    }
 
     public function getSolicitanteAsignacion($class, $table)
     {
