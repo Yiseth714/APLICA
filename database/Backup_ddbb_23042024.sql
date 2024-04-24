@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 14-04-2024 a las 18:51:56
+-- Tiempo de generación: 23-04-2024 a las 19:32:37
 -- Versión del servidor: 10.4.28-MariaDB
 -- Versión de PHP: 8.2.4
 
@@ -3347,9 +3347,9 @@ CREATE TABLE `usuarios` (
   `id_rol` int(11) NOT NULL,
   `nombre` varchar(100) NOT NULL,
   `apellido` varchar(100) NOT NULL,
-  `correo` varchar(150) NOT NULL,
-  `telefono` varchar(25) NOT NULL,
-  `direccion` varchar(255) NOT NULL,
+  `correo` varchar(150) DEFAULT NULL,
+  `telefono` varchar(25) DEFAULT NULL,
+  `direccion` varchar(255) DEFAULT NULL,
   `usermod_at` varchar(20) NOT NULL,
   `status_at` char(1) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
