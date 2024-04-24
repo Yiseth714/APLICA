@@ -51,30 +51,36 @@ class AsistenciaController extends Controller
         
         $class = Asistencia::class;
         $table = 'asistencias';
-        // $asistenciasList        = $this->queryFunctions->getAsistencias();
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
         $fichasAcademicasList   = $this->queryFunctions->getFichasAsistencias($class, $table);
-        // $fechasList             = $this->queryFunctions->getFechasAsistencias($class, $table);
         $instructoresList       = $this->queryFunctions->getInstructorAsistencias($class, $table);
         $ambienteList           = $this->queryFunctions->getAmbienteAsistencias($class, $table);
         $horaInicioList         = $this->queryFunctions->getHoraInicioAsistencias($class, $table);
         $horaFinList            = $this->queryFunctions->getHoraFinAsistencias($class, $table);
 
-        $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $active_user            = Auth::user()->id_usuario;
+        $pefil_user             = Sql::getPerfil($active_user);
+
+        foreach ($pefil_user as $perfil) {
+            if ( ($perfil->nombre === 'Administrador') || ($perfil->nombre === 'Coordinador') ) {
+                $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+                $instructor_asistencia  = isset($_GET['instructor']) ? $_GET['instructor'] : '';
+            } else {
+                $usermod_at             = $active_user;
+                $instructor_asistencia  = $active_user;
+            }
+        }
+
         $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $fecha_asistencia       = isset($_GET['fecha']) ? $_GET['fecha'] : '';
         $hora_ini_asistencia    = isset($_GET['hinicio']) ? $_GET['hinicio'] : '';
         $hora_fin_asistencia    = isset($_GET['hfin']) ? $_GET['hfin'] : '';
-        $instructor_asistencia  = isset($_GET['instructor']) ? $_GET['instructor'] : '';
         $ambientes              = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
         $ficha_academica        = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
-        /* $status_at              = !empty($status_at) ? $status_at : 'A'; */
+       
         $asistencias = $class::when($usermod_at, function ($query) use ($usermod_at) {
-            return $query->orWhere('usermod_at', $usermod_at);
+            return $query->orWhere('asistencias.usermod_at', $usermod_at);
         })
-            ->when($status_at, function ($query) use ($status_at) {
-                return $query->orWhere('asistencias.status_at', $status_at);
-            })
             ->when($ficha_academica, function ($query) use ($ficha_academica) {
                 return $query->orWhere('id_ficha_academica', $ficha_academica);
             })
@@ -93,7 +99,6 @@ class AsistenciaController extends Controller
             ->when($ambientes, function ($query) use ($ambientes) {
                 return $query->orWhere('asistencias.id_ambiente', $ambientes);
             })
-
             ->where('asistencias.status_at', 'A')
             ->join('ambientes', 'asistencias.id_ambiente', '=', 'ambientes.id_ambiente')
 
