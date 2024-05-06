@@ -224,6 +224,21 @@ class RepositorySql extends Model
             ->get();
     }
 
+
+    static function getGroupObs($id_ficha)
+    {
+        return $respose = DB::table('asistencias_read as a')
+        ->join('asistencias as u', 'u.id_asistencia', '=', 'a.id_asistencia')
+        ->join('grupos as g', 'g.id_ficha_academica', '=', 'u.id_ficha_academica')
+        ->where('u.id_ficha_academica', $id_ficha)
+        ->where('g.id_usuario', '=',  'a.id_usuario')
+        ->where('u.status_at', '=', 'A')
+        ->whereNotNull('a.nota')
+        ->select('a.id_usuario')
+        ->get();
+
+    }
+
     static function getGroupFicha($id_ficha)
     {
         return $respose = DB::table('grupos')

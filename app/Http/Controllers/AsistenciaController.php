@@ -328,17 +328,15 @@ class AsistenciaController extends Controller
         $fecha      = $asistencia->fecha;
         $instructor = $asistencia->instructor;
 
-        $data_group = Sql::getGroup($id_ficha, $fecha, $instructor);
-
-        $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
-
-        $fichasacademicasList = FichaAcademica::all();
+        $instructores           = $this->queryFunctions->getUsuarioFiltradoRol('3');
+        $fichasacademicasList   = FichaAcademica::all();
+        $ambientes              = Ambiente::pluck('nombre', 'id_ambiente');
+        $data_group             = Sql::getGroup($id_ficha, $fecha, $instructor);
+        $data_groupObs          = Sql::getGroupObs($id_ficha);
         
-        $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
-
         date_default_timezone_set('America/Bogota');
         if($asistencia->fecha == date('Y-m-d')){
-            return view('asistencia.edit', compact('asistencia', 'data_group', 'instructores', 'fichasacademicasList', 'ambientes'));
+            return view('asistencia.edit', compact('asistencia', 'data_group', 'data_groupObs', 'instructores', 'fichasacademicasList', 'ambientes'));
         }
         else{
             return redirect()->route('asistencias.index')->with('info', 'Solo se pueden actualizar asistencias del día');   
