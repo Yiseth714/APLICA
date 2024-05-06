@@ -161,7 +161,7 @@
     </div>
 </div>
 
-<h4 class="card-title"><br><b>PERSONAL ASISTENTE - En lista {{ count($data_group); }} aprendíces</b></h4>
+<h4 class="card-title"><br><b>PERSONAL ASISTENTE - En lista {{ count($data_groupObs); }} aprendíces</b></h4>
 <div class="row">
     <div class="table-responsive">
         <div class="demo-checkbox">
@@ -192,7 +192,13 @@
 
                         @foreach ($data_groupObs as $dataObs)
                             @php
-                                if($dataObs->id_usuario === $data->id_usuario) $obs = 1;
+                                if( $data->id_usuario === $dataObs->id_usuario) $obs = 1;
+                            @endphp
+                        @endforeach
+
+                        @foreach ($data_groupDes as $dataDes)
+                            @php
+                                if( $data->id_usuario === $dataDes->id_usuario) $des = 1;
                             @endphp
                         @endforeach
                         
