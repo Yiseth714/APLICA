@@ -227,15 +227,33 @@ class RepositorySql extends Model
 
     static function getGroupObs($id_ficha)
     {
-        return $respose = DB::table('asistencias_read as a')
-        ->join('asistencias as u', 'u.id_asistencia', '=', 'a.id_asistencia')
-        ->join('grupos as g', 'g.id_ficha_academica', '=', 'u.id_ficha_academica')
-        ->where('u.id_ficha_academica', $id_ficha)
-        ->where('g.id_usuario', '=',  'a.id_usuario')
-        ->where('u.status_at', '=', 'A')
-        ->whereNotNull('a.nota')
-        ->select('a.id_usuario')
-        ->get();
+        return $respose = DB::table('grupos')
+            ->join('usuarios as u', 'u.id_usuario', '=', 'grupos.id_usuario')
+            ->join('asistencias as r', 'r.id_ficha_academica', '=', 'grupos.id_ficha_academica')
+            ->leftJoin('asistencias_read as t', function ($join) {
+                $join->on('t.id_asistencia', '=', 'r.id_asistencia');
+                $join->on('t.id_usuario', '=', 'u.id_usuario');
+            })
+            ->where('r.id_ficha_academica', $id_ficha)
+            ->where('r.status_at', '=', 'A')
+            ->whereNotNull('t.nota')
+            ->select(
+                'u.id_usuario'
+            )
+            ->distinct()
+            ->get();
+
+    }
+
+    static function getGroupDes()
+    {
+        return $respose = DB::table('deserciones as a')
+            ->where('a.status_at', '=', 'A')
+            ->select(
+                'a.id_usuario'
+            )
+            ->distinct()
+            ->get();
 
     }
 
