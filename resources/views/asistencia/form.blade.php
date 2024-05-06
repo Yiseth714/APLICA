@@ -184,6 +184,18 @@
                 </thead>
                 <tbody>
                     @foreach ($data_group as $data)
+
+                        @php    
+                            $obs = 0;
+                            $des = 0;
+                        @endphp
+
+                        @foreach ($data_groupObs as $dataObs)
+                            @php
+                                if($dataObs->id_usuario === $data->id_usuario) $obs = 1;
+                            @endphp
+                        @endforeach
+                        
                         @php
                             $chk_p = 'md_checkbox_p_' . $data->id_usuario;
                             $chk_r = 'md_checkbox_r_' . $data->id_usuario;
@@ -221,7 +233,31 @@
                             }
                         @endphp
                         <tr>
-                            <td>{{ $data->rol_name }}</td>
+                            <td style="text-align:center;">{{ $data->rol_name }}<br>
+                            @php
+                                if( ($obs === 1 ) && ($des === 1 ) ){
+                            @endphp
+                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_verde.png') }}">
+                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_rojo.png') }}"></td>
+                            @php
+                                }elseif( ($obs === 1 ) && ($des === 0  ) ){
+                            @endphp
+                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_verde.png') }}">
+                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_gris.png') }}"></td>
+                            @php
+                                }elseif( ($obs === 0 ) && ($des === 1  ) ){
+                            @endphp
+                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_gris.png') }}">
+                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_rojo.png') }}"></td>
+                            @php
+                                }else{
+                            @endphp
+                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_gris.png') }}">
+                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_gris.png') }}"></td>
+                            @php
+                                }
+                            @endphp
+                            </td>
                             <td>{{ $data->id_usuario }}</td>
                             <td>{{ $data->user_name }} {{ $data->user_apel }} </td>
                             <td style="text-align:center;"><input type="checkbox" id="{{ $chk_p }}"
