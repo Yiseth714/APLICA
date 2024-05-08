@@ -111,6 +111,7 @@ CREATE TABLE `asignacion_ambientes` (
   `solicitante` varchar(20) NOT NULL,
   `id_ambiente` int(11) NOT NULL,
   `aceptado` char(1) DEFAULT NULL,
+  `observacion` varchar(255) NULL,
   `usermod_at` varchar(20) NOT NULL,
   `status_at` char(1) NOT NULL,
   `created_at` timestamp NULL DEFAULT NULL,
