@@ -184,21 +184,9 @@
                 </thead>
                 <tbody>
                     @foreach ($data_group as $data)
-                        @foreach ($data_groupObs as $dataObs)
-                            @php
-                                $obs = 0;
-                                if( $data->id_usuario === $dataObs->id_usuario) $obs = 1;
-                            @endphp
-                        @endforeach
-
-                        @foreach ($data_groupDes as $dataDes)
-                            @php
-                                $des = 0;
-                                if( $data->id_usuario === $dataDes->id_usuario) $des = 1;
-                            @endphp
-                        @endforeach
-                        
                         @php
+                            $obs = 0;
+                            $des = 0;
                             $chk_p = 'md_checkbox_p_' . $data->id_usuario;
                             $chk_r = 'md_checkbox_r_' . $data->id_usuario;
                             $chk_e = 'md_checkbox_e_' . $data->id_usuario;
@@ -233,6 +221,20 @@
                                 $cheched_n = '';
                                 $cheched_f = '';
                             }
+
+                            @foreach ($data_groupObs as $dataObs)
+                                @php
+                                    $obs = 0;
+                                    if( $data->id_usuario === $dataObs->id_usuario) $obs = 1;
+                                @endphp
+                            @endforeach
+
+                            @foreach ($data_groupDes as $dataDes)
+                                @php
+                                    $des = 0;
+                                    if( $data->id_usuario === $dataDes->id_usuario) $des = 1;
+                                @endphp
+                            @endforeach
                         @endphp
                         <tr>
                             <td style="text-align:center;">{{ $data->rol_name }}<br>
