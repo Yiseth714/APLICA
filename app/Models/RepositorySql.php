@@ -209,6 +209,7 @@ class RepositorySql extends Model
             ->where('r.id_ficha_academica', $id_ficha)
             ->where('r.fecha', $fecha)
             ->where('r.instructor', $instructor)
+            ->where('r.status_at', '=', 'A')
             ->select(
                 'f.nombre as rol_name',
                 'u.id_usuario',
