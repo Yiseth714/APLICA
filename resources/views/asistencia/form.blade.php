@@ -221,21 +221,20 @@
                                 $cheched_n = '';
                                 $cheched_f = '';
                             }
-
-                            @foreach ($data_groupObs as $dataObs)
-                                @php
-                                    $obs = 0;
-                                    if( $data->id_usuario === $dataObs->id_usuario) $obs = 1;
-                                @endphp
-                            @endforeach
-
-                            @foreach ($data_groupDes as $dataDes)
-                                @php
-                                    $des = 0;
-                                    if( $data->id_usuario === $dataDes->id_usuario) $des = 1;
-                                @endphp
-                            @endforeach
                         @endphp
+
+                        @foreach ($data_groupObs as $dataObs)
+                            @php
+                                $obs = 0;
+                                if( $data->id_usuario === $dataObs->id_usuario) $obs = 1;
+                            @endphp
+                        @endforeach
+                        @foreach ($data_groupDes as $dataDes)
+                            @php
+                                $des = 0;
+                                if( $data->id_usuario === $dataDes->id_usuario) $des = 1;
+                            @endphp
+                        @endforeach
                         <tr>
                             <td style="text-align:center;">{{ $data->rol_name }}<br>
                             @php
