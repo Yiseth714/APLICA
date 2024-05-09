@@ -132,6 +132,7 @@ class QueryFunctions
             ->where('id_ficha_academica', $id_ficha)
             ->where('fecha', $fecha)
             ->where('instructor', $instructor)
+            ->where('status_at', '=', 'A')
             ->get();
     }
 
