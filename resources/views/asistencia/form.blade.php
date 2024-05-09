@@ -184,20 +184,16 @@
                 </thead>
                 <tbody>
                     @foreach ($data_group as $data)
-
-                        @php    
-                            $obs = 0;
-                            $des = 0;
-                        @endphp
-
                         @foreach ($data_groupObs as $dataObs)
                             @php
+                                $obs = 0;
                                 if( $data->id_usuario === $dataObs->id_usuario) $obs = 1;
                             @endphp
                         @endforeach
 
                         @foreach ($data_groupDes as $dataDes)
                             @php
+                                $des = 0;
                                 if( $data->id_usuario === $dataDes->id_usuario) $des = 1;
                             @endphp
                         @endforeach
