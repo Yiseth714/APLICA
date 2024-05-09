@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Lector QR</title>
+  </head>
+  <body>
+    <h1>Por favor acerque el codigo RQ</h1>
+    <main>
+      <video id="preview"></video>
+    </main>
+    
+    <!-- <script type="text/javascript">
+      let scanner = new Instascan.Scanner({
+        video: document.getElementById("preview"),
+      });
+      scanner.addListener("scan", function (content) {
+        console.log(content);
+        $.ajax({
+          type: "POST",
+          url: "lol.php",
+          data: {
+            cod: content,
+          },
+          success: function (data) {
+            if (data == content) {
+              window.location.href = "resultado.php?id=" + content;
+            } else if (data == "mal") {
+              alert(
+                "La persona con esta identificación no se encuentra registrada"
+              );
+            }
+          },
+        });
+      });
+      Instascan.Camera.getCameras().then((cameras) => {
+        alert(JSON.stringify(cameras))
+        console.log(JSON.stringify(cameras))
+        if (cameras.length > 0) {
+          scanner.start(cameras[0]);
+        } else {
+          scanner.start(cameras[1]);
+          console.error("No existen registros");
+        }
+      }).catch(err => {
+        console.log(err)
+        alert('No pudimos abrir la camara')
+      });
+    </script> -->
+    <script type="module" src="./js/qr-scanner-worker.min.js"></script>
+    <script type="module" src="./js/qr-scanner.min.js"></script>
+    <script type="module" src="./js/main.js"></script>
+      
+  </body>
+</html>
