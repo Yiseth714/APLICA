@@ -130,7 +130,7 @@
                     <th><b>Ambiente</b></th>
                     <th><b>Registro</b></th>
                     <th><b>Aprendiz</b></th>
-                    <th><b>Participó</b></th>
+                    <th><b>Asistió</b></th>
                     <th><b>Retraso</b></th>
                     <th><b>Excusa</b></th>
                     <th><b>Fuga</b></th>
