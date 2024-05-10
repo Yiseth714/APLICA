@@ -237,11 +237,35 @@ class RepositorySql extends Model
             })
             ->where('r.id_ficha_academica', $id_ficha)
             ->where('r.status_at', '=', 'A')
-            ->whereNotNull('t.nota')
+            ->where('t.nota', '!=', '')
             ->select(
                 'u.id_usuario'
             )
             ->distinct()
+            ->get();
+
+    }
+
+    static function getGroupFal($id_ficha)
+    {
+        
+        date_default_timezone_set('America/Bogota');
+        $finicio = date('Y-m-d', strtotime("-90 days"));;
+        $ffin = date('Y-m-d');
+
+        return $respose = DB::table('grupos')
+            ->join('usuarios as u', 'u.id_usuario', '=', 'grupos.id_usuario')
+            ->join('asistencias as r', 'r.id_ficha_academica', '=', 'grupos.id_ficha_academica')
+            ->leftJoin('asistencias_read as t', function ($join) {
+                $join->on('t.id_asistencia', '=', 'r.id_asistencia');
+                $join->on('t.id_usuario', '=', 'u.id_usuario');
+            })
+            ->where('r.id_ficha_academica', $id_ficha)
+            ->where('r.status_at', '=', 'A')
+            ->where('t.falto', '=', '1')
+            ->whereBetween('r.fecha', [$finicio, $ffin])
+            ->groupBy('u.id_usuario')
+            ->select( DB::raw('COUNT(*) as cant, u.id_usuario') )
             ->get();
 
     }
