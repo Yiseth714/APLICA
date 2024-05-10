@@ -302,11 +302,12 @@ class AsistenciaController extends Controller
             $ambientes              = Ambiente::pluck('nombre', 'id_ambiente');
             $data_group             = Sql::getGroup($id_ficha, $fecha, $instructor);
             $data_groupObs          = Sql::getGroupObs($id_ficha);
+            $data_groupFal          = Sql::getGroupFal($id_ficha);
             $data_groupDes          = Sql::getGroupDes();
             
             date_default_timezone_set('America/Bogota');
             if($asistencia->fecha == date('Y-m-d')){
-                return view('asistencia.edit', compact('asistencia', 'data_group', 'data_groupObs', 'data_groupDes', 'instructores', 'fichasacademicasList', 'ambientes'));
+                return view('asistencia.edit', compact('asistencia', 'data_group', 'data_groupObs', 'data_groupDes', 'data_groupFal', 'instructores', 'fichasacademicasList', 'ambientes'));
             }
             else{
                 return redirect()->route('asistencias.index')->with('info', 'Solo se pueden actualizar asistencias del día');   
@@ -359,11 +360,12 @@ class AsistenciaController extends Controller
         $ambientes              = Ambiente::pluck('nombre', 'id_ambiente');
         $data_group             = Sql::getGroup($id_ficha, $fecha, $instructor);
         $data_groupObs          = Sql::getGroupObs($id_ficha);
+        $data_groupFal          = Sql::getGroupFal($id_ficha);
         $data_groupDes          = Sql::getGroupDes();
         
         date_default_timezone_set('America/Bogota');
         if($asistencia->fecha == date('Y-m-d')){
-            return view('asistencia.edit', compact('asistencia', 'data_group', 'data_groupObs', 'data_groupDes', 'instructores', 'fichasacademicasList', 'ambientes'));
+            return view('asistencia.edit', compact('asistencia', 'data_group', 'data_groupObs', 'data_groupDes', 'data_groupFal', 'instructores', 'fichasacademicasList', 'ambientes'));
         }
         else{
             return redirect()->route('asistencias.index')->with('info', 'Solo se pueden actualizar asistencias del día');   

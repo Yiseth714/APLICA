@@ -162,6 +162,9 @@
 </div>
 
 <h4 class="card-title"><br><b>PERSONAL ASISTENTE - En lista {{ count($data_group); }} aprendíces</b></h4>
+<img name="b_alert1" id="b_alert1" src="{{ asset('assets/images/icon/b_amarillo.png') }}">&nbsp;&nbsp;<label style="font-weight: bold;" class="control-label"> Con 3 o más faltas último trimestre. </label>&nbsp;&nbsp;
+<img name="b_alert2" id="b_alert2" src="{{ asset('assets/images/icon/b_verde.png') }}">&nbsp;&nbsp;<label style="font-weight: bold;" class="control-label"> Con observación. </label>&nbsp;&nbsp;
+<img name="b_alert3" id="b_alert3" src="{{ asset('assets/images/icon/b_rojo.png') }}">&nbsp;&nbsp;<label style="font-weight: bold;" class="control-label"> Con ruta de deserción activada. </label>&nbsp;&nbsp;
 <div class="row">
     <div class="table-responsive">
         <div class="demo-checkbox">
@@ -187,6 +190,7 @@
                         @php
                             $obs = 0;
                             $des = 0;
+                            $fal = 0;
                             $chk_p = 'md_checkbox_p_' . $data->id_usuario;
                             $chk_r = 'md_checkbox_r_' . $data->id_usuario;
                             $chk_e = 'md_checkbox_e_' . $data->id_usuario;
@@ -223,40 +227,72 @@
                             }
                         @endphp
 
+                        @foreach ($data_groupFal as $dataFal)
+                            @php
+                                if( ($data->id_usuario == $dataFal->id_usuario) && ($dataFal->cant > 2) ) $fal = 1;
+                            @endphp
+                        @endforeach
                         @foreach ($data_groupObs as $dataObs)
                             @php
-                                $obs = 0;
-                                if( $data->id_usuario === $dataObs->id_usuario) $obs = 1;
+                                if( $data->id_usuario == $dataObs->id_usuario) $obs = 1;
                             @endphp
                         @endforeach
                         @foreach ($data_groupDes as $dataDes)
                             @php
-                                $des = 0;
-                                if( $data->id_usuario === $dataDes->id_usuario) $des = 1;
+                                if( $data->id_usuario == $dataDes->id_usuario) $des = 1;
                             @endphp
                         @endforeach
+                        
                         <tr>
                             <td style="text-align:center;">{{ $data->rol_name }}<br>
                             @php
-                                if( ($obs === 1 ) && ($des === 1 ) ){
+                                if( ($fal == 1 ) && ($obs == 1 ) && ($des == 1 ) ){
                             @endphp
-                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_verde.png') }}">
-                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_rojo.png') }}"></td>
+                                <img name="b_alert1" id="b_alert1" src="{{ asset('assets/images/icon/b_amarillo.png') }}">    
+                                <img name="b_alert2" id="b_alert2" src="{{ asset('assets/images/icon/b_verde.png') }}">
+                                <img name="b_alert3" id="b_alert3" src="{{ asset('assets/images/icon/b_rojo.png') }}">
                             @php
-                                }elseif( ($obs === 1 ) && ($des === 0  ) ){
+                                }elseif( ($fal == 1 ) && ($obs == 1 ) && ($des == 0 ) ){
                             @endphp
-                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_verde.png') }}">
-                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_gris.png') }}"></td>
+                                <img name="b_alert1" id="b_alert1" src="{{ asset('assets/images/icon/b_amarillo.png') }}"> 
+                                <img name="b_alert2" id="b_alert2" src="{{ asset('assets/images/icon/b_verde.png') }}">
+                                <img name="b_alert3" id="b_alert3" src="{{ asset('assets/images/icon/b_gris.png') }}">
                             @php
-                                }elseif( ($obs === 0 ) && ($des === 1  ) ){
+                                }elseif( ($fal == 1 ) && ($obs == 0 ) && ($des == 0 ) ){
                             @endphp
-                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_gris.png') }}">
-                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_rojo.png') }}"></td>
+                                <img name="b_alert1" id="b_alert1" src="{{ asset('assets/images/icon/b_amarillo.png') }}"> 
+                                <img name="b_alert2" id="b_alert2" src="{{ asset('assets/images/icon/b_gris.png') }}">
+                                <img name="b_alert3" id="b_alert3" src="{{ asset('assets/images/icon/b_gris.png') }}">
+                            @php
+                                 }elseif( ($fal == 0 ) && ($obs == 1 ) && ($des == 1 ) ){
+                            @endphp
+                                <img name="b_alert1" id="b_alert1" src="{{ asset('assets/images/icon/b_gris.png') }}"> 
+                                <img name="b_alert2" id="b_alert2" src="{{ asset('assets/images/icon/b_verde.png') }}">
+                                <img name="b_alert3" id="b_alert3" src="{{ asset('assets/images/icon/b_rojo.png') }}">
+                            @php
+                                }elseif( ($fal == 0 ) && ($obs == 0 ) && ($des == 1 ) ){
+                            @endphp
+                                <img name="b_alert1" id="b_alert1" src="{{ asset('assets/images/icon/b_gris.png') }}"> 
+                                <img name="b_alert2" id="b_alert2" src="{{ asset('assets/images/icon/b_gris.png') }}">
+                                <img name="b_alert3" id="b_alert3" src="{{ asset('assets/images/icon/b_rojo.png') }}">
+                            @php
+                                }elseif( ($fal == 1 ) && ($obs == 0 ) && ($des == 1 ) ){
+                            @endphp
+                                <img name="b_alert1" id="b_alert1" src="{{ asset('assets/images/icon/b_amarillo.png') }}"> 
+                                <img name="b_alert2" id="b_alert2" src="{{ asset('assets/images/icon/b_gris.png') }}">
+                                <img name="b_alert3" id="b_alert3" src="{{ asset('assets/images/icon/b_rojo.png') }}">
+                            @php
+                                }elseif( ($fal == 0 ) && ($obs == 1 ) && ($des == 0 ) ){
+                            @endphp
+                                <img name="b_alert1" id="b_alert1" src="{{ asset('assets/images/icon/b_gris.png') }}"> 
+                                <img name="b_alert2" id="b_alert2" src="{{ asset('assets/images/icon/b_verde.png') }}">
+                                <img name="b_alert3" id="b_alert3" src="{{ asset('assets/images/icon/b_gris.png') }}">
                             @php
                                 }else{
                             @endphp
-                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_gris.png') }}">
-                                <img name="b_alert" id="b_alert" src="{{ asset('assets/images/icon/b_gris.png') }}"></td>
+                                <img name="b_alert1" id="b_alert1" src="{{ asset('assets/images/icon/b_gris.png') }}">
+                                <img name="b_alert2" id="b_alert2" src="{{ asset('assets/images/icon/b_gris.png') }}">
+                                <img name="b_alert3" id="b_alert3" src="{{ asset('assets/images/icon/b_gris.png') }}">
                             @php
                                 }
                             @endphp
