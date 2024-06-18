@@ -44,6 +44,16 @@
     <link href="{{ asset('resources/css/pages/dashboard4.css') }}" rel="stylesheet">
     <link href="{{ asset('resources/css/pages/dashboard1.css') }}" rel="stylesheet">
 
+    <!-- Page plugins css -->
+    <link href="{{ asset('assets/plugins/clockpicker/dist/jquery-clockpicker.min.css') }}" rel="stylesheet">
+    <!-- Color picker plugins css -->
+    <link href="{{ asset('assets/plugins/jquery-asColorPicker-master/css/asColorPicker.css') }}" rel="stylesheet">
+    <!-- Date picker plugins css -->
+    <link href="{{ asset('assets/plugins/bootstrap-datepicker/bootstrap-datepicker.min.css') }}" rel="stylesheet" type="text/css" />
+    <!-- Daterange picker plugins css -->
+    <link href="{{ asset('assets/plugins/timepicker/bootstrap-timepicker.min.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/plugins/bootstrap-daterangepicker/daterangepicker.css') }}" rel="stylesheet">
+
     <!-- Scripts -->
     <script src="{{ asset('resources/lib/jQuery/jQuery-2.1.4.min.js') }}"></script>
     <script type="text/javascript">
