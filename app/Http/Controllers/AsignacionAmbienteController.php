@@ -132,14 +132,6 @@ class AsignacionAmbienteController extends Controller
         // Reglas de validación para todos los campos, excepto 'horaI'
         $rules = AsignacionAmbiente::$rules;
 
-        // Agregar regla de validación personalizada para 'horaI'
-        // $rules['horaI'] = 'regex:/^[0-2]{1}[0-9]{1}:[0-5]{1}[0-9]{1}$/';
-        // $rules['horaS'] = 'nullable|regex:/^[0-2]{1}[0-9]{1}:[0-5]{1}[0-9]{1}$/';
-        //CON ESTE FORMATO PERMITE INGRESAR LA HORA CON 0 AL COMIENZO
-
-        $rules['horaI'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
-        $rules['horaS'] = ['nullable', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
-
         // Validar el formulario
         $validator = Validator::make($request->all(), $rules);
 
@@ -150,8 +142,23 @@ class AsignacionAmbienteController extends Controller
                 ->withInput();
         }
 
-        // Crear el registro en la base de datos
-        $asignacion_ambiente = AsignacionAmbiente::create($request->all());
+        //Validar asignación masiva
+        $fechas = explode(" - ", $request->input('fecha'));
+        $fechaI = date("Y-m-d", strtotime($fechas[0]));
+        $fechaF = date("Y-m-d", strtotime($fechas[1]));
+
+        $fechaInicialSegundos = strtotime($fechaI);
+        $fechaFinalSegundos = strtotime($fechaF);
+        $dias = ($fechaFinalSegundos - $fechaInicialSegundos) / 86400;
+
+        $data = $request->all();
+        $data['fecha'] = $fechaI;
+
+        for ($i = 0; $i <= $dias; $i++) {
+            $asignacion_ambiente = AsignacionAmbiente::create($data);
+            $data['id_asignacion_ambiente'] += 1;
+            $data['fecha'] = date("Y-m-d",strtotime($data['fecha']."+ 1 days"));
+        }
 
         return redirect()->route('asignacion_ambientes.index')
             ->with('success', 'Asignación de Ambiente creado correctamente.');
