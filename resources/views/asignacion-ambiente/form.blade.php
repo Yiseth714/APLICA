@@ -23,21 +23,12 @@
             {!! $errors->first('solicitante', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-3">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;" class="control-label">Ambiente</label>
-            {{ Form::select('id_ambiente', $ambientes, $asignacion_ambientes->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Ambiente']) }}
-            {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;">Fecha</label>
-            {{ Form::date('fecha', $asignacion_ambientes->fecha, ['class' => 'form-control' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            <label style="font-weight: bold; color: #979b9b;">Rango de fecha</label>
+            {{ Form::text('fecha', $asignacion_ambientes->fecha, ['class' => 'form-control input-daterange-datepicker' . ($errors->has('fecha') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('fecha', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
-    </div>
-    <div class="col-md-3">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;" class="control-label" id="horaI">Hora de ingreso</label>
             <div class="input-group clockpicker " data-placement="bottom" data-align="top" data-autoclose="true">
@@ -53,8 +44,6 @@
                     class="invalid-feedback">{{ $errors->first('horaI', 'El campo es requerido y el formato de hora utilizado debe ser HH:MM') }}</span>
             @endif
         </div>
-    </div>
-    <div class="col-md-3">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;" class="control-label" id="horaS">Hora de salida</label>
             <div class="input-group clockpicker " data-placement="bottom" data-align="top" data-autoclose="true">
@@ -71,7 +60,26 @@
             @endif
         </div>
     </div>
+    <div class="col-md-3">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;">Dias</label>  
+                <div class="demo-checkbox">
+                    <input type="checkbox" id="basic_checkbox_1" /><label for="basic_checkbox_1">Lunes</label>
+                    <input type="checkbox" id="basic_checkbox_2" /><label for="basic_checkbox_2">Martes</label>
+                    <input type="checkbox" id="basic_checkbox_3" /><label for="basic_checkbox_3">Miercoles</label>
+                    <input type="checkbox" id="basic_checkbox_4" /><label for="basic_checkbox_4">Jueves</label>
+                    <input type="checkbox" id="basic_checkbox_5" /><label for="basic_checkbox_5">Viernes</label>
+                    <input type="checkbox" id="basic_checkbox_6" /><label for="basic_checkbox_6">Sabado</label>
+                </div>
+        </div>
+    </div>
     <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Ambiente</label>
+            {{ Form::select('id_ambiente', $ambientes, $asignacion_ambientes->id_ambiente, ['class' => 'form-control' . ($errors->has('id_ambiente') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar Ambiente']) }}
+            {!! $errors->first('id_ambiente', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+        <br><br>
         <div class="form-group">
             <label class="control-label" style="font-weight: bold; color: #979b9b;">¿Acepta el inventario?</label>
             <hr style="border: 0; border-top: 2px solid rgb(229, 235, 239); margin: 0; padding: 0;">
@@ -96,8 +104,8 @@
     </div>
     <div class="col-md-12">
         <div class="form-group row">
-            <label style="font-weight: bold; color: #979b9b;" class="control-label text-left col-md-3">Observaciones generales de la asignación</label>
             <div class="col-md-12">
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Observaciones generales en la asignación</label>
                 {{ Form::textarea('observacion', $asignacion_ambientes->observacion, ['class' => 'form-control' . ($errors->has('observacion') ? ' is-invalid' : ''), 'placeholder' => 'Registre aqui novedades generales en la asingación del ambiente', 'style' => 'width:100%; height:100px;']) }}
                 {!! $errors->first('observacion', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
@@ -269,7 +277,7 @@
     });
     $('.input-daterange-timepicker').daterangepicker({
         timePicker: true,
-        format: 'MM/DD/YYYY h:mm A',
+        format: 'DD/MM/YYYY h:mm A',
         timePickerIncrement: 30,
         timePicker12Hour: true,
         timePickerSeconds: false,
@@ -278,11 +286,11 @@
         cancelClass: 'btn-inverse'
     });
     $('.input-limit-datepicker').daterangepicker({
-        format: 'MM/DD/YYYY',
-        minDate: '06/01/2015',
-        maxDate: '06/30/2015',
+        format: 'DD/MM/YYYY',
+        minDate: '01/01/2024',
+        maxDate: '31/12/2099',
         buttonClasses: ['btn', 'btn-sm'],
-        applyClass: 'btn-danger',
+        applyClass: 'btn-success',
         cancelClass: 'btn-inverse',
         dateLimit: {
             days: 6
