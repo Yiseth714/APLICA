@@ -64,12 +64,12 @@
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Dias</label>  
                 <div class="demo-checkbox">
-                    <input type="checkbox" id="basic_checkbox_1" /><label for="basic_checkbox_1">Lunes</label>
-                    <input type="checkbox" id="basic_checkbox_2" /><label for="basic_checkbox_2">Martes</label>
-                    <input type="checkbox" id="basic_checkbox_3" /><label for="basic_checkbox_3">Miercoles</label>
-                    <input type="checkbox" id="basic_checkbox_4" /><label for="basic_checkbox_4">Jueves</label>
-                    <input type="checkbox" id="basic_checkbox_5" /><label for="basic_checkbox_5">Viernes</label>
-                    <input type="checkbox" id="basic_checkbox_6" /><label for="basic_checkbox_6">Sabado</label>
+                    <input type="checkbox" id="dia_checkbox_1" name="dia_checkbox_1" value="Mon"/><label for="dia_checkbox_1">Lunes</label>
+                    <input type="checkbox" id="dia_checkbox_2" name="dia_checkbox_2" value="Tue"/><label for="dia_checkbox_2">Martes</label>
+                    <input type="checkbox" id="dia_checkbox_3" name="dia_checkbox_3" value="Wed" /><label for="dia_checkbox_3">Miercoles</label>
+                    <input type="checkbox" id="dia_checkbox_4" name="dia_checkbox_4" value="Thu" /><label for="dia_checkbox_4">Jueves</label>
+                    <input type="checkbox" id="dia_checkbox_5" name="dia_checkbox_5" value="Fri" /><label for="dia_checkbox_5">Viernes</label>
+                    <input type="checkbox" id="dia_checkbox_6" name="dia_checkbox_6" value="Sat" /><label for="dia_checkbox_6">Sabado</label>
                 </div>
         </div>
     </div>

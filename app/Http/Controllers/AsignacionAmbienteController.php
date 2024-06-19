@@ -150,14 +150,35 @@ class AsignacionAmbienteController extends Controller
         $fechaInicialSegundos = strtotime($fechaI);
         $fechaFinalSegundos = strtotime($fechaF);
         $dias = ($fechaFinalSegundos - $fechaInicialSegundos) / 86400;
-
-        $data = $request->all();
-        $data['fecha'] = $fechaI;
-
-        for ($i = 0; $i <= $dias; $i++) {
+      
+        if($dias == 0){
+            $data = $request->all();
+            $data['fecha'] = $fechaI;
             $asignacion_ambiente = AsignacionAmbiente::create($data);
-            $data['id_asignacion_ambiente'] += 1;
-            $data['fecha'] = date("Y-m-d",strtotime($data['fecha']."+ 1 days"));
+        }
+        else{
+            $Mon = $request->input('dia_checkbox_1') ?? null;
+            $Tue = $request->input('dia_checkbox_2') ?? null;
+            $Wes = $request->input('dia_checkbox_3') ?? null;
+            $Thu = $request->input('dia_checkbox_4') ?? null;
+            $Fri = $request->input('dia_checkbox_5') ?? null;
+            $Sat = $request->input('dia_checkbox_6') ?? null;
+    
+            $data = request()->except(['dia_checkbox_1','dia_checkbox_2','dia_checkbox_3','dia_checkbox_4','dia_checkbox_5','dia_checkbox_6']);
+            $data['fecha'] = $fechaI;
+
+            for ($i = 0; $i <= $dias; $i++) {
+
+                if( $Mon == date("D", strtotime($data['fecha'])) ) $asignacion_ambiente = AsignacionAmbiente::create($data);
+                elseif( $Tue == date("D", strtotime($data['fecha'])) ) $asignacion_ambiente = AsignacionAmbiente::create($data);
+                elseif( $Wes == date("D", strtotime($data['fecha'])) ) $asignacion_ambiente = AsignacionAmbiente::create($data);
+                elseif( $Thu == date("D", strtotime($data['fecha'])) ) $asignacion_ambiente = AsignacionAmbiente::create($data);
+                elseif( $Fri == date("D", strtotime($data['fecha'])) ) $asignacion_ambiente = AsignacionAmbiente::create($data);
+                elseif( $Sat == date("D", strtotime($data['fecha'])) ) $asignacion_ambiente = AsignacionAmbiente::create($data);
+                
+                $data['id_asignacion_ambiente'] += 1;
+                $data['fecha'] = date("Y-m-d",strtotime($data['fecha']."+ 1 days"));
+            }
         }
 
         return redirect()->route('asignacion_ambientes.index')
