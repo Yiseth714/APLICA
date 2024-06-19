@@ -234,6 +234,9 @@ class AsignacionAmbienteController extends Controller
         request()->updated_at = date('Y-m-d h:i:s');
 
         $datosForm = request()->except(['_token', '_method']);
+        $fechas = explode(" - ", $datosForm['fecha']);
+        $datosForm['fecha'] = date("Y-m-d", strtotime($fechas[0]));
+        
         AsignacionAmbiente::where('id_asignacion_ambiente', '=', $id_asignacion_ambiente)->update($datosForm);
         return redirect()->route('asignacion_ambientes.index')->with('success', 'Asignacion de Ambiente actualizada correctamente');
     }
