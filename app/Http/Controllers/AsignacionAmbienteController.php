@@ -56,13 +56,26 @@ class AsignacionAmbienteController extends Controller
         $userModAtList                = $this->queryFunctions->getUsermodAt($class, $table);
         $ambienteList                 = $this->queryFunctions->getAmbientesAsig($class, $table);
         $solicitanteList              = $this->queryFunctions->getSolicitanteAsignacion($class, $table);
+
+        $active_user            = Auth::user()->id_usuario;
+        $pefil_user             = Sql::getPerfil($active_user);
+
+        foreach ($pefil_user as $perfil) {
+            if ( ($perfil->nombre === 'Administrador') || ($perfil->nombre === 'Coordinador') ) {
+                $usermod_at    = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+                $solicitante  = isset($_GET['solicitante']) ? $_GET['solicitante'] : '';
+            } else {
+                $usermod_at    = $active_user;
+                $solicitante  = $active_user;
+            }
+        }
+
         $usermod_at                   = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at                    = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $id_asignacion_ambiente       = isset($_GET['id_asignacion_ambiente']) ? $_GET['id_asignacion_ambiente'] : '';
         $fecha                        = isset($_GET['fecha']) ? $_GET['fecha'] : '';
         $horaI                        = isset($_GET['horaI']) ? $_GET['horaI'] : '';
         $horaS                        = isset($_GET['horaS']) ? $_GET['horaS'] : '';
-        $solicitante                  = isset($_GET['solicitante']) ? $_GET['solicitante'] : '';
         $id_ambiente                  = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
 
 
