@@ -44,7 +44,7 @@ class AsignacionAmbiente extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_asignacion_ambiente','fecha','horaI','horaS','solicitante','id_ambiente','aceptado','observacion','usermod_at','status_at'];
+    protected $fillable = ['id_asignacion_ambiente','fecha','horaI','horaS','solicitante','id_ambiente','aceptado','observacion','dia_checkbox_1','dia_checkbox_2','dia_checkbox_3','dia_checkbox_4','dia_checkbox_5','dia_checkbox_6','usermod_at','status_at'];
 
 
     /**
