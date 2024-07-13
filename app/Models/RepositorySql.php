@@ -222,6 +222,7 @@ class RepositorySql extends Model
                 't.falto',
                 't.nota'
             )
+            ->orderBy('u.apellido','Asc')
             ->get();
     }
 
