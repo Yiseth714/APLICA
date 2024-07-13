@@ -139,7 +139,7 @@ function updateNote(id_cedula = "") {
         type: "POST",
         data: {
             id_asistencia: $("#id_asistencia").val(),
-            value_note: $(`#nota_md`).val(),
+            value_note: getDate() + $(`#nota_md`).val() + "\n",
             id_cedula: id_cedula,
         },
         complete: function () {
