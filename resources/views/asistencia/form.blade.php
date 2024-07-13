@@ -131,31 +131,35 @@
     </div>
     <div class="col-md-3">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;" class="control-label">Hora Inicio</label>&nbsp;&nbsp;(ejm
-            - 10:00 &nbsp;/24Hrs)
-            {{ Form::text('hinicio', $asistencia->hinicio, [
-                'class' => 'form-control' . ($errors->has('hinicio') ? ' is-invalid' : ''),
-                'placeholder' => 'HH:MM',
-                'data-rule' => 'formatoHinicio',
-            ]) }}
+            <label style="font-weight: bold; color: #979b9b;" class="control-label" id="hinicio">Hora Inicio</label>
+            <div class="input-group clockpicker " data-placement="bottom" data-align="top" data-autoclose="true">
+                {{ Form::text('hinicio', $asistencia->hinicio, [
+                    'class' => 'form-control' . ($errors->has('hinicio') ? ' is-invalid' : ''),
+                    'placeholder' => 'HH:MM',
+                    'data-rule' => 'formatoHinicio',
+                ]) }}
+                <span class="input-group-addon"> <span class="fa fa-clock-o"></span> </span>
+            </div>
             @if ($errors->has('hinicio'))
                 <span id="hinicio-error"
-                    class="invalid-feedback">{{ $errors->first('hinicio', 'El campo es requerido y el formato de hora utilizado debe ser HH:MM') }}</span>
+                class="invalid-feedback">{{ $errors->first('hinicio', 'El campo es requerido y el formato de hora utilizado debe ser HH:MM') }}</span>
             @endif
         </div>
     </div>
     <div class="col-md-3">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;" class="control-label">Hora Fin</label>&nbsp;&nbsp;(ejm -
-            18:35 &nbsp;/24Hrs)
-            {{ Form::text('hfin', $asistencia->hfin, [
-                'class' => 'form-control' . ($errors->has('hfin') ? ' is-invalid' : ''),
-                'placeholder' => 'HH:MM',
-                'data-rule' => 'formatoHfin',
-            ]) }}
+            <label style="font-weight: bold; color: #979b9b;" class="control-label" id="hfin">Hora Fin</label>
+            <div class="input-group clockpicker " data-placement="bottom" data-align="top" data-autoclose="true">
+                {{ Form::text('hfin', $asistencia->hfin, [
+                    'class' => 'form-control' . ($errors->has('hfin') ? ' is-invalid' : ''),
+                    'placeholder' => 'HH:MM',
+                    'data-rule' => 'formatohfin',
+                ]) }}
+                <span class="input-group-addon"> <span class="fa fa-clock-o"></span> </span>
+            </div>
             @if ($errors->has('hfin'))
                 <span id="hfin-error"
-                    class="invalid-feedback">{{ $errors->first('hfin', 'El campo es requerido y el formato de hora utilizado debe ser HH:MM') }}</span>
+                class="invalid-feedback">{{ $errors->first('hfin', 'El campo es requerido y el formato de hora utilizado debe ser HH:MM') }}</span>
             @endif
         </div>
     </div>
@@ -356,6 +360,98 @@
             {{ Form::text('status_at', $asistencia->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
     </div>
+    <!-- ============================================================== -->
+    <!-- Plugins for this page -->
+    <!-- ============================================================== -->
+    <!-- Plugin JavaScript -->
+    <script src="{{ asset('assets/plugins/moment/moment.js') }}"></script>
+    <script src="{{ asset('assets/plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js') }}"></script>
+    <!-- Clock Plugin JavaScript -->
+    <script src="{{ asset('assets/plugins/clockpicker/dist/jquery-clockpicker.min.js') }}"></script>
+    <!-- Color Picker Plugin JavaScript -->
+    <script src="{{ asset('assets/plugins/jquery-asColorPicker-master/libs/jquery-asColor.js') }}"></script>
+    <script src="{{ asset('assets/plugins/jquery-asColorPicker-master/libs/jquery-asGradient.js') }}"></script>
+    <script src="{{ asset('assets/plugins/jquery-asColorPicker-master/dist/jquery-asColorPicker.min.js') }}"></script>
+    <!-- Date Picker Plugin JavaScript -->
+    <script src="{{ asset('assets/plugins/bootstrap-datepicker/bootstrap-datepicker.min.js') }}"></script>
+    <!-- Date range Plugin JavaScript -->
+    <script src="{{ asset('assets/plugins/timepicker/bootstrap-timepicker.min.js') }}"></script>
+    <script src="{{ asset('assets/plugins/bootstrap-daterangepicker/daterangepicker.js') }}"></script>
+    <script>
+    // MAterial Date picker    
+    $('#mdate').bootstrapMaterialDatePicker({ weekStart: 0, time: false });
+    $('#timepicker').bootstrapMaterialDatePicker({ format: 'HH:mm', time: true, date: false });
+    $('#date-format').bootstrapMaterialDatePicker({ format: 'dddd DD MMMM YYYY - HH:mm' });
+
+    $('#min-date').bootstrapMaterialDatePicker({ format: 'DD/MM/YYYY HH:mm', minDate: new Date() });
+    // Clock pickers
+    $('#single-input').clockpicker({
+        placement: 'bottom',
+        align: 'left',
+        autoclose: true,
+        'default': 'now'
+    });
+    $('.clockpicker').clockpicker({
+        donetext: 'Done',
+    }).find('input').change(function() {
+        console.log(this.value);
+    });
+    $('#check-minutes').click(function(e) {
+        // Have to stop propagation here
+        e.stopPropagation();
+        input.clockpicker('show').clockpicker('toggleView', 'minutes');
+    });
+    if (/mobile/i.test(navigator.userAgent)) {
+        $('input').prop('readOnly', true);
+    }
+    // Colorpicker
+    $(".colorpicker").asColorPicker();
+    $(".complex-colorpicker").asColorPicker({
+        mode: 'complex'
+    });
+    $(".gradient-colorpicker").asColorPicker({
+        mode: 'gradient'
+    });
+    // Date Picker
+    jQuery('.mydatepicker, #datepicker').datepicker();
+    jQuery('#datepicker-autoclose').datepicker({
+        autoclose: true,
+        todayHighlight: true
+    });
+    jQuery('#date-range').datepicker({
+        toggleActive: true
+    });
+    jQuery('#datepicker-inline').datepicker({
+        todayHighlight: true
+    });
+    // Daterange picker
+    $('.input-daterange-datepicker').daterangepicker({
+        buttonClasses: ['btn', 'btn-sm'],
+        applyClass: 'btn-danger',
+        cancelClass: 'btn-inverse'
+    });
+    $('.input-daterange-timepicker').daterangepicker({
+        timePicker: true,
+        format: 'DD/MM/YYYY h:mm A',
+        timePickerIncrement: 30,
+        timePicker12Hour: true,
+        timePickerSeconds: false,
+        buttonClasses: ['btn', 'btn-sm'],
+        applyClass: 'btn-danger',
+        cancelClass: 'btn-inverse'
+    });
+    $('.input-limit-datepicker').daterangepicker({
+        format: 'DD/MM/YYYY',
+        minDate: '01/01/2024',
+        maxDate: '31/12/2099',
+        buttonClasses: ['btn', 'btn-sm'],
+        applyClass: 'btn-success',
+        cancelClass: 'btn-inverse',
+        dateLimit: {
+            days: 6
+        }
+    });
+    </script>
 
     <script>
         // Espera a que el documento esté listo
@@ -425,6 +521,7 @@
             }
         });
     </script>
+
     <script>
         $(document).ready(function() {
                     // Configurar regla de validación personalizada
