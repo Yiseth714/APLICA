@@ -173,8 +173,6 @@
                 cellspacing="0" width="100%">
                 <thead>
                     <tr>
-                        <th><b>Rol</b></th>
-                        <th><b>Id Usuario</b></th>
                         <th><b>Asistente</b></th>
                         <th style="text-align:left;"><b>Asistió</b></th>
                         <th style="text-align:left;"><b>Retardo</b></th>
@@ -242,9 +240,9 @@
                                 if( $data->id_usuario == $dataDes->id_usuario) $des = 1;
                             @endphp
                         @endforeach
-                        
                         <tr>
-                            <td style="text-align:center;">{{ $data->rol_name }}<br>
+                            <td>{{ $data->id_usuario }} {{ $data->user_name }} {{ $data->user_apel }} 
+                            <br>
                             @php
                                 if( ($fal == 1 ) && ($obs == 1 ) && ($des == 1 ) ){
                             @endphp
@@ -297,8 +295,6 @@
                                 }
                             @endphp
                             </td>
-                            <td>{{ $data->id_usuario }}</td>
-                            <td>{{ $data->user_name }} {{ $data->user_apel }} </td>
                             <td style="text-align:center;"><input type="checkbox" id="{{ $chk_p }}"
                                     onclick="validarCheck({{ $data->id_usuario }}, 'p');" class="chk-col-teal"
                                     {{ $cheched_p }} /><label for="{{ $chk_p }}"></label></td>
