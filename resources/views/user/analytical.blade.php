@@ -159,7 +159,7 @@
                     </tr>
                 @endforeach
             </tbody>
-            @php else{ @endphp 
+            @php }else{ @endphp 
                 <thead class="thead">
                 <tr>
                     <th><b>Ficha Acádemica</b></th>
