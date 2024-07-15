@@ -121,6 +121,7 @@
 <div class="row">
     <div class="table-responsive m-t-40 pb-2">
         <table id="example23" class="display nowrap table-hover table-striped table-bordered" cellspacing="0" width="100%">
+            @php if($tipo === "Usuario"){  @endphp 
             <thead class="thead">
                 <tr>
                     <th><b>Id Asistencia</b></th>
@@ -158,10 +159,38 @@
                     </tr>
                 @endforeach
             </tbody>
+            @php else{ @endphp 
+                <thead class="thead">
+                <tr>
+                    <th><b>Ficha Acádemica</b></th>
+                    <th><b>Aprendiz</b></th>
+                    <th><b>Asistió</b></th>
+                    <th><b>Retraso</b></th>
+                    <th><b>Excusa</b></th>
+                    <th><b>Fuga</b></th>
+                    <th><b>Faltó</b></th>
+                </tr>
+            </thead>
+            <tbody>
+                @php
+                $i= 0;
+                @endphp
+                @foreach ($dataAsistencia as $data)
+                    <tr>
+                        <td>{{ $data->id_ficha_academica }}</td>
+                        <td>{{ $data->aprendiz }}</td>
+                        <td>{{ $data->participo }}</td>
+                        <td>{{ $data->retardo }}</td>
+                        <td>{{ $data->excusa }}</td>
+                        <td>{{ $data->fuga }}</td>
+                        <td>{{ $data->falto }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+            @php } @endphp                     
         </table>
     </div>
 </div>
-
 
 <script>
    /*

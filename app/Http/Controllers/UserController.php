@@ -61,14 +61,15 @@ class UserController extends Controller
         if (isset($esAprendiz[0]->id_usuario)){
             $dataAsistencia = Sql::getConsultaAsistenciaUsuario($criterio, $finicio, $ffin); 
             $EstaAsistencia = Sql::getEstadisticaAsistenciaUsuario($criterio, $finicio, $ffin);
-            
+            $tipo = "Usuario";            
         }
         else{
             $dataAsistencia = Sql::getConsultaAsistenciaFicha($criterio, $finicio, $ffin);
             $EstaAsistencia = Sql::getEstadisticaAsistenciaFicha($criterio, $finicio, $ffin);
+            $tipo = "Ficha";
         }
         
-        return view('user.analytical', compact('dataAsistencia', 'EstaAsistencia', 'criterio', 'finicio', 'ffin'));
+        return view('user.analytical', compact('dataAsistencia', 'tipo', 'EstaAsistencia', 'criterio', 'finicio', 'ffin'));
     }
 
     public function viewer(Request $request)
