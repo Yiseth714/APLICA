@@ -364,7 +364,12 @@ class FichaacademicaController extends Controller
                     }
                 }
             }
-
+            
+            //////////////////////// Regularizacion de datos duplicados en grupos para fichas academicas ///////////////////////////////////////////////
+            DB::statement("DELETE t1 FROM grupos t1
+            INNER JOIN grupos t2
+            WHERE t1.id_grupo > t2.id_grupo AND t1.id_ficha_academica = t2.id_ficha_academica AND t1.id_usuario = t2.id_usuario");
+                        
             //////////////////////// Formato al contenido para datos cargados ///////////////////////////////////////////////
             /* Area */
             DB::statement("UPDATE areas SET nombre = CONCAT(UCASE(LEFT(nombre, 1)), LCASE(SUBSTRING(nombre, 2)))");
