@@ -89,6 +89,8 @@ class UserController extends Controller
         foreach ($pefil_user as $perfil) {
             if ( ($perfil->nombre === 'Administrador') || ($perfil->nombre === 'Coordinador') ) {
                 $data_note = Sql::getObservacionesAll($finicio, $ffin);
+            } elseif($perfil->nombre === 'Instructor') {
+                $data_note = Sql::getObservacionesIns($active_user, $finicio, $ffin);
             } else {
                 $data_note = Sql::getObservaciones($active_user, $finicio, $ffin);
             }

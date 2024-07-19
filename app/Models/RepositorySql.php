@@ -95,6 +95,44 @@ class RepositorySql extends Model
         return $respose;
     }
 
+    static function getObservacionesIns($instructor, $finicio, $ffin)
+    {
+        if( isset($finicio) && isset($ffin) ){
+            $respose = DB::table('asistencias_read as t')
+            ->join('usuarios as u', 'u.id_usuario', '=', 't.id_usuario')
+            ->join('asistencias as a', 'a.id_asistencia', '=', 't.id_asistencia')
+            ->where('a.instructor', $instructor)
+            ->whereBetween('t.fecha_hora', [$finicio, $ffin])
+            ->whereRaw('t.nota <> ""')
+            ->select(
+                't.id_ambiente',
+                'u.id_usuario',
+                'u.nombre as user_name',
+                'u.apellido as user_apel',
+                't.nota',
+                't.fecha_hora'
+            )
+            ->get();
+        }
+        else{
+            $respose = DB::table('asistencias_read as t')
+            ->join('usuarios as u', 'u.id_usuario', '=', 't.id_usuario')
+            ->join('asistencias as a', 'a.id_asistencia', '=', 't.id_asistencia')
+            ->where('a.instructor', $instructor)
+            ->whereRaw('t.nota <> ""')
+            ->select(
+                't.id_ambiente',
+                'u.id_usuario',
+                'u.nombre as user_name',
+                'u.apellido as user_apel',
+                't.nota',
+                't.fecha_hora'
+            )
+            ->get();
+        }
+        return $respose;
+    }
+
     static function getObservacionesAll($finicio, $ffin)
     {
         if( isset($finicio) && isset($ffin) ){
