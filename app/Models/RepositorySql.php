@@ -40,11 +40,12 @@ class RepositorySql extends Model
         return $respose;
     }
 
-    static function getNoteIdUser($id_usuario)
+    static function getNoteIdUser($id_asistencia, $id_usuario)
     {
         return $respose = DB::table('asistencias_read')
-            ->select( DB::raw('CONCAT(fecha_hora, " - ", note) as nota'))   
+            ->where('id_asistencia', $id_asistencia)
             ->where('id_usuario', $id_usuario)
+            ->select('nota')
             ->get();
     }
 
