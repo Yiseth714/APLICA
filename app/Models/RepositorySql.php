@@ -137,7 +137,7 @@ class RepositorySql extends Model
     static function getConsultaAsistenciaFicha($criterio, $finicio, $ffin)
     {
         return $respose = DB::table('asistencias as a')
-        ->select('a.id_ficha_academica', DB::raw('CONCAT(b.id_usuario, " - ", d.nombre, " ", d.apellido) as aprendiz'), DB::raw('(SUM(b.participo)*100)/COUNT(*) as participo, (SUM(b.retardo)*100)/COUNT(*) as retardo, (SUM(b.excusa)*100)/COUNT(*) as excusa, (SUM(b.fuga)*100)/COUNT(*) as fuga, ( (SUM(b.falto) - SUM(b.fuga)) * 100 )/COUNT(*) as falto'))
+        ->select('a.id_ficha_academica', DB::raw('CONCAT(b.id_usuario, " - ", d.nombre, " ", d.apellido) as aprendiz'), DB::raw('SUM(b.participo) as participo, SUM(b.retardo) as retardo, SUM(b.excusa) as excusa, SUM(b.fuga) as fuga,  (SUM(b.falto) - SUM(b.fuga)) as falto'))
         ->join('asistencias_read as b', 'b.id_asistencia', '=', 'a.id_asistencia')
         ->join('usuarios as d', 'd.id_usuario', '=', 'b.id_usuario')
         ->where('a.status_at', '=', 'A')
