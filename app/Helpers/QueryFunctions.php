@@ -71,6 +71,7 @@ class QueryFunctions
     {
         return Usuario::where('id_rol', $rol)
             ->selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->OrderBy('nombre')
             ->pluck('nombre_completo', 'id_usuario');
     }
 
