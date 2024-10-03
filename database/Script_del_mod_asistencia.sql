@@ -105,3 +105,55 @@ delete from programas where id_area in (
 	select id_area from areas where id_area = '9219'
 );
 delete from areas where id_area = '9219';
+
+
+/* ******************************************************************************************************* */
+/* PROCEDIMIENTO DE ELIMINACION DE DATOS DE UNA FICHA ACADEMICA*/
+/* *******************************************************************************************************  */
+delete from novedades where id_asistencia in (
+    select id_asistencia from asistencias where id_ficha_academica = '2621337'
+);
+
+delete from asistencias_read where id_asistencia in(
+    select id_asistencia from asistencias where id_ficha_academica = '2621337'
+);
+
+delete from asistencias where id_ficha_academica = '2621337'
+;
+
+delete from deserciones where id_usuario in (
+    select id_usuario from grupos where id_ficha_academica = '2621337'
+);
+
+delete from documentos where id_usuario in (
+    select id_usuario from grupos where id_ficha_academica = '2621337'
+);
+
+delete from visitas where id_usuario in (
+    select id_usuario from grupos where id_ficha_academica= '2621337'
+);
+
+delete from detalle_practicas where id_practica in (
+	select id_practica from practicas where id_ficha_academica = '2621337'
+);
+
+delete from practicas where id_ficha_academica = '2621337'
+;
+
+delete from users where id_usuario in(
+    select id_usuario from grupos where id_ficha_academica = '2621337'
+);
+
+update usuarios set status_at = 'B', usermod_at='SYSTEM' where id_usuario in(
+    select id_usuario from grupos where id_ficha_academica = '2621337'
+);
+
+delete from grupos where id_ficha_academica = '2621337'
+;
+
+delete from usuarios where status_at = 'B' AND usermod_at = 'SYSTEM'
+;
+
+delete from fichaacademicas where id_ficha_academica = '2621337'
+;
+
