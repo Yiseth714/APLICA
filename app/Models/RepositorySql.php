@@ -247,7 +247,7 @@ class RepositorySql extends Model
             ->where('r.id_ficha_academica', $id_ficha)
             ->where('r.fecha', $fecha)
             ->where('r.instructor', $instructor)
-            ->where('r.status_at', '=', 'A')
+            ->where('grupos.status_at', '=', 'A')
             ->select(
                 'f.nombre as rol_name',
                 'u.id_usuario',
@@ -327,6 +327,7 @@ class RepositorySql extends Model
             ->join('usuarios as u', 'u.id_usuario', '=', 'grupos.id_usuario')
             ->join('roles as f', 'f.id_rol', '=', 'u.id_rol')
             ->where('grupos.id_ficha_academica', $id_ficha)
+            ->where('grupos.status_at', '=', 'A')
             ->select(
                 'f.nombre as rol_name',
                 'u.id_usuario',
