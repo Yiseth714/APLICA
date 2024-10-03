@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Usuario;
+use App\Models\Grupo;
 use App\Models\Role;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
@@ -173,6 +174,7 @@ class UsuarioController extends Controller
     {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
+            Grupo::where('id_usuario', '=', $id)->update(array('status_at' => 'B'));
             Usuario::where('id_usuario', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('usuarios.index')->with('success', 'Usuario Inactivado correctamente');
