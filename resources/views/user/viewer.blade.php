@@ -19,12 +19,21 @@
     <div class="col-12">
         <div class="card">
             <div class="card-body">
+
+                <form name="viewer" id="viewer" method="POST" action="{{ route('users.viewer1') }}" role="form">
+            
                 <div class="float-right">
-                    <a href="{{ route('users.viewer') }}" class="btn btn-circle btn-success float-right"
-                        data-placement="left" title="Crear nueva cuenta"><i class="fa fa-fw fa-search"></i></a>
+                    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
+                        class="fa fa-search"></i></button>
+                    <a href="{{ route('users.viewer1') }}" class="btn btn-circle btn-success float-right mr-2"
+                        data-placement="left" title="Limpiar"><i class="fa fa-fw fa-undo"></i></a>
+                    <a href="{{ route('users.viewer') }}" class="btn btn-circle btn-danger float-right mr-2"
+                        data-placement="left" title="Inicializar Periodo"><i class="fa fa-fw fa-power-off"></i></a>
                 </div>
                 <h4 class="card-title"><b>OBSERVADOR GENERAL</b></h4>
                 <h6 class="card-subtitle">Listado de observaciones registradas</h6>
+                
+                @csrf
                 <div class="row">
                     <!-- Row -->
                     <div class="col-md-6">
@@ -34,19 +43,19 @@
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
-                            <label class="control-label">Fecha Inicio</label>
-                            {{ Form::date('finicio', $users->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
-                            {!! $errors->first('finicio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                            <label class="control-label">Desde</label>
+                            {{ Form::date('finicio', $finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy', 'id' => 'finicio']) }}
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="form-group">
-                            <label class="control-label">Fecha Fin</label>
-                            {{ Form::date('ffin',$users->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy']) }}
-                            {!! $errors->first('ffin', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                            <label class="control-label">Hasta</label>
+                            {{ Form::date('ffin',$ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy', 'id' => 'ffin']) }}
                         </div>
                     </div>
                 </div>
+                </form>
+
                 <div class="table-responsive m-t-40 pb-2">
                     <table id="example23" class="display nowrap table-hover table-striped table-bordered" cellspacing="0" width="100%">
                         <thead class="thead">

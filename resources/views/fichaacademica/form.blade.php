@@ -24,18 +24,25 @@
             {!! $errors->first('id_programa', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-3">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Fecha Inicio</label>
             {{ Form::date('finicio', $fichaacademica->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('finicio', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
-    <div class="col-md-6">
+    <div class="col-md-3">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Fecha Fin</label>
             {{ Form::date('ffin', $fichaacademica->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => '']) }}
             {!! $errors->first('ffin', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <label style="font-weight: bold; color: #979b9b;" class="control-label">Instructor Gestor</label>
+            {{ Form::select('instructor', $instructores, $fichaacademica->instructor, ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar instructor']) }}
+            {!! $errors->first('instructor', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
     <div class="col-md-12">

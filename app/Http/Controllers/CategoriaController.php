@@ -96,6 +96,7 @@ class CategoriaController extends Controller
     public function store(Request $request)
     {
         request()->validate(Categoria::$rules);
+        request()->id_categoria = Sql::getMaxId('categorias', 'id_categoria');
         $categoria = categoria::create($request->all());
         return redirect()->route('categorias.index')->with('success', 'Categoria creada correctamente.');
     }

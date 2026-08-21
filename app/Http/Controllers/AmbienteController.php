@@ -113,6 +113,7 @@ class AmbienteController extends Controller
     public function store(Request $request)
     {
         request()->validate(Ambiente::$rules_store);
+        request()->id_ambiente = Sql::getMaxId('ambientes', 'id_ambiente'); 
         $ambiente = Ambiente::create($request->all());
         return redirect()->route('ambientes.index')->with('success', 'Ambiente creado correctamente.');
     }

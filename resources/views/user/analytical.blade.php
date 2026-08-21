@@ -18,7 +18,7 @@
 <!-- ============================================================== -->
 <div class="row">
     <div class="col-12">
-        <div class="card">
+        <div class="card default">
             <div class="card-body">
 
             <form name="analytical" id="analytical" method="POST" action="{{ route('users.analytical1') }}" role="form">
@@ -27,7 +27,7 @@
                     <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
                         class="fa fa-search"></i></button>
                     <a href="{{ route('users.analytical1') }}" class="btn btn-circle btn-success float-right mr-2"
-                        data-placement="left" title="Crear nueva cuenta"><i class="fa fa-fw fa-undo"></i></a>
+                        data-placement="left" title="Limpiar"><i class="fa fa-fw fa-undo"></i></a>
                 </div>
                 <h4 class="card-title"><b>REPORTES Y CONSULTAS ANALITICAS</b></h4>
                 <h6 class="card-subtitle">Generador de consultas e indicadores de comportamiento</h6>
@@ -35,21 +35,28 @@
                 @csrf
                 <div class="row">
                     <!-- Row -->
-                    <div class="col-md-6">
+                    <div class="col-md-3">
                         <div class="form-group">
-                            <label class="control-label">Critério de Búsqueda (Id Ficha / Id Aprendíz)</label>
+                            <label class="control-label">Buscar Id (Ficha/Aprendíz)</label>
                             {{ Form::text('criterio', $criterio, ['class' => 'form-control' . ($errors->has('criterio') ? ' is-invalid' : ''), 'placeholder' => '', 'id' => 'criterio']) }}
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-5">
                         <div class="form-group">
-                            <label class="control-label">Fecha Inicio</label>
+                            <label style="font-weight: bold; color: #979b9b;" class="control-label">Instructor(Opcional)</label>
+                            {{ Form::select('instructor', $instructores, $instructores, ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar instructor']) }}
+                            {!! $errors->first('instructor', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label class="control-label">Desde</label>
                             {{ Form::date('finicio', $finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy', 'id' => 'finicio']) }}
                         </div>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <div class="form-group">
-                            <label class="control-label">Fecha Fin</label>
+                            <label class="control-label">Hasta</label>
                             {{ Form::date('ffin',$ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => 'dd/mm/yyyy', 'id' => 'ffin']) }}
                         </div>
                     </div>
@@ -71,24 +78,24 @@
                 @foreach ($EstaAsistencia as $est)
                 <table class="table vm font-14">
                     <tr>
-                        <td class="b-0 text-success">Participación</td>
+                        <td class="b-0 text-success">Asistió</td>
                         <td class="text-right font-medium b-0">{{ number_format($est->p, 1) }}%</td>
+                    </tr>
+                    <tr>
+                        <td class="b-0 text-danger">No Asistió</td>
+                        <td class="text-right font-medium">{{ number_format($est->f, 1) }}%</td>
                     </tr>
                     <tr>
                         <td class="b-0 text-primary">Retrasos</td>
                         <td class="text-right font-medium">{{ number_format($est->r, 1) }}%</td>
                     </tr>
                     <tr>
-                        <td class="b-0 text-secondary">Excusas</td>
-                        <td class="text-right font-medium">{{ number_format($est->e, 1) }}%</td>
-                    </tr>
-                    <tr>
                         <td class="b-0 text-warning">Fugas</td>
                         <td class="text-right font-medium">{{ number_format($est->u, 1) }}%</td>
                     </tr>
                     <tr>
-                        <td class="b-0 text-danger">Fallas</td>
-                        <td class="text-right font-medium">{{ number_format($est->f, 1) }}%</td>
+                        <td class="b-0 text-secondary">Excusas</td>
+                        <td class="text-right font-medium">{{ number_format($est->e, 1) }}%</td>
                     </tr>
                 </table>
                 @endforeach
@@ -132,10 +139,10 @@
                     <th><b>Registro</b></th>
                     <th><b>Aprendiz</b></th>
                     <th><b>Asistió</b></th>
+                    <th><b>No Asistió</b></th>
                     <th><b>Retraso</b></th>
-                    <th><b>Excusa</b></th>
                     <th><b>Fuga</b></th>
-                    <th><b>Faltó</b></th>
+                    <th><b>Excusa</b></th>
                 </tr>
             </thead>
             <tbody>
@@ -152,10 +159,10 @@
                         <td>{{ $data->registro }}</td>
                         <td>{{ $data->aprendiz }}</td>
                         <td>{{ $data->participo }}</td>
-                        <td>{{ $data->retardo }}</td>
-                        <td>{{ $data->excusa }}</td>
-                        <td>{{ $data->fuga }}</td>
                         <td>{{ $data->falto }}</td>
+                        <td>{{ $data->retardo }}</td>
+                        <td>{{ $data->fuga }}</td>
+                        <td>{{ $data->excusa }}</td>
                     </tr>
                 @endforeach
             </tbody>
@@ -164,11 +171,11 @@
                 <tr>
                     <th><b>Ficha Acádemica</b></th>
                     <th><b>Aprendiz</b></th>
-                    <th><b>Asistió</b></th>
+                    <th><b>Asistió</b></th>´
+                    <th><b>No Asistió</b></th>
                     <th><b>Retraso</b></th>
-                    <th><b>Excusa</b></th>
                     <th><b>Fuga</b></th>
-                    <th><b>Faltó</b></th>
+                    <th><b>Excusa</b></th>
                 </tr>
             </thead>
             <tbody>
@@ -180,10 +187,10 @@
                         <td>{{ $data->id_ficha_academica }}</td>
                         <td>{{ $data->aprendiz }}</td>
                         <td>{{ $data->participo }}</td>
-                        <td>{{ $data->retardo }}</td>
-                        <td>{{ $data->excusa }}</td>
-                        <td>{{ $data->fuga }}</td>
                         <td>{{ $data->falto }}</td>
+                        <td>{{ $data->retardo }}</td>
+                        <td>{{ $data->fuga }}</td>
+                        <td>{{ $data->excusa }}</td>
                     </tr>
                 @endforeach
             </tbody>

@@ -96,6 +96,7 @@ class TipoNovAmbienteController extends Controller
     public function store(Request $request)
     {
         request()->validate(TipoNovAmbiente::$rules);
+        request()->id_tipo_novedad = Sql::getMaxId('tipo_nov_ambientes', 'id_tipo_novedad');
         $tipo_nov_ambientes = TipoNovAmbiente::create($request->all());
         return redirect()->route('tipo_nov_ambientes.index')->with('success', 'Tipo de Novedad creada correctamente.');
     }

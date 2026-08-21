@@ -10,6 +10,9 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
 use App\Models\Usuario;
+use App\Notifications\RutaDesercion;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Notification;
 
 /**
  * Class DesercioneController
@@ -100,11 +103,26 @@ class DesercioneController extends Controller
      */
     public function store(Request $request)
     {
-        // dd(request());
-        request()->validate(Desercione::$rules);
-        $deserciones = Desercione::create($request->all());
+        // Validar los datos del request
+        $validatedData = $request->validate(Desercione::$rules_create);
 
-        return redirect()->route('asistencias.edit', request('id_asistencia'))
+        // Obtener el próximo ID (asumiendo que Sql::getMaxId funciona correctamente)
+        $validatedData['id_desercion'] = Sql::getMaxId('deserciones', 'id_desercion');
+
+        // Crear el registro con los datos validados
+        // dd($validatedData);
+        $deserciones = Desercione::create($validatedData);
+        $recipients = [
+            'mvalenciaz@sena.edu.co' => 'Mauricio Valencia',
+             /*'dcmartinez@sena.edu.co'*/
+        ];
+
+        $aprendiz = Usuario::find($request->id_usuario);
+        $ficha = $aprendiz->grupos()->where('status_at', 'A')->first();
+
+        Notification::route('mail', $recipients)->notify(new RutaDesercion("{$aprendiz->nombre} {$aprendiz->apellido}", $ficha->id_ficha_academica, $deserciones->id_desercion));
+        // Redireccionar con mensaje de éxito
+        return redirect()->route('asistencias.edit', $request->id_asistencia)
             ->with('success', 'Ruta de deserción creada correctamente.');
     }
 
@@ -148,14 +166,22 @@ class DesercioneController extends Controller
      */
     public function update(Request $request, $id_desercion)
     {
-        request()->validate(Desercione::$rules);
-        request()->usermod_at = Auth::user()->id_usuario;
-        request()->updated_at = date('Y-m-d h:i:s');
+        // Validar excluyendo id_usuario
+        $validatedData = $request->validate(
+            array_diff_key(Desercione::$rules_update, ['id_usuario' => null])
+        );
 
-        $datosForm = request()->except(['_token', '_method']);
-        Desercione::where('id_desercion', '=', $id_desercion)->update($datosForm);
+        // Campos de auditoría
+        $updateData = array_merge($validatedData, [
+            'usermod_at' => Auth::id(),
+            'updated_at' => now()
+        ]);
+
+        Desercione::where('id_desercion', $id_desercion)
+                  ->update($updateData);
+
         return redirect()->route('deserciones.index')
-            ->with('success', 'Ruta de deserción actulaizada correctamente');
+               ->with('success', 'Ruta de deserción actualizada correctamente');
     }
 
     /**
@@ -179,5 +205,25 @@ class DesercioneController extends Controller
             Desercione::where('id_desercion', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('deserciones.index')->with('success', 'Ruta inactiva correctamente');
+    }
+
+    public function exportToPdf($id_desercion)
+    {
+        // Obtener los datos (similar a tu método show)
+        $desercion = Desercione::where('id_desercion', '=', $id_desercion)->firstOrFail();
+        $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
+            ->pluck('nombre_completo', 'id_usuario');
+
+        // Datos para el encabezado/footer
+        $empresa = [
+            'nombre' => 'Nombre de tu Empresa',
+            'logo' => public_path('images/logo.png'), // Asegúrate de tener un logo en public/images/
+            'fecha' => now()->format('d/m/Y')
+        ];
+
+        // Generar el PDF
+        $pdf = PDF::loadView('desercione.pdf', compact('desercion', 'usuario_grupo', 'empresa'));
+
+        return $pdf->download('reporte_desercion_'.$id_desercion.'.pdf');
     }
 }

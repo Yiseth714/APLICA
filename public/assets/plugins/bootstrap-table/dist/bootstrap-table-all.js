@@ -170,7 +170,7 @@
         height: undefined,
         undefinedText: '-',
         sortName: undefined,
-        sortOrder: 'asc',
+        sortOrder: 'desc',
         striped: false,
         columns: [],
         data: [],
@@ -369,7 +369,7 @@
         valign: undefined, // top, middle, bottom
         width: undefined,
         sortable: false,
-        order: 'asc', // asc, desc
+        order: 'desc', // asc, desc
         visible: true,
         switchable: true,
         clickToSelect: true,
@@ -752,10 +752,10 @@
         this.$header.add(this.$header_).find('span.order').remove();
 
         if (this.options.sortName === $this.data('field')) {
-            this.options.sortOrder = this.options.sortOrder === 'asc' ? 'desc' : 'asc';
+            this.options.sortOrder = this.options.sortOrder === 'desc' ? 'asc' : 'desc';
         } else {
             this.options.sortName = $this.data('field');
-            this.options.sortOrder = $this.data('order') === 'asc' ? 'desc' : 'asc';
+            this.options.sortOrder = $this.data('order') === 'desc' ? 'asc' : 'desc';
         }
         this.trigger('sort', this.options.sortName, this.options.sortOrder);
 

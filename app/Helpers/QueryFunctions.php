@@ -156,7 +156,7 @@ class QueryFunctions
     public function getCoordinadoresProgramas($class, $table)
     {
         $coordinadores = DB::table('programas')
-            ->select('programas.coordinador', DB::raw('CONCAT(usuarios.nombre, " ", usuarios.apellido) AS nombre_completo'))
+            ->select('programas.coordinador', DB::raw("CONCAT(usuarios.nombre, ' ', usuarios.apellido) AS nombre_completo"))
             ->join('usuarios', 'programas.coordinador', '=', 'usuarios.id_usuario')
             ->distinct()
             ->get();
@@ -166,7 +166,7 @@ class QueryFunctions
     public function getInstructorAsistencias($class, $table)
     {
         $instructores = DB::table('asistencias')
-            ->select('asistencias.instructor', DB::raw('CONCAT(usuarios.nombre, " ", usuarios.apellido) AS nombre_completo'))
+            ->select('asistencias.instructor', DB::raw("CONCAT(usuarios.nombre, ' ', usuarios.apellido) AS nombre_completo"))
             ->join('usuarios', 'asistencias.instructor', '=', 'usuarios.id_usuario')
             ->distinct()
             ->get();

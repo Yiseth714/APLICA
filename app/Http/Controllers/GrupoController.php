@@ -113,6 +113,7 @@ class GrupoController extends Controller
     public function store(Request $request)
     {
         request()->validate(Grupo::$rules);
+        request()->id_grupo = Sql::getMaxId('grupos', 'id_grupo');
         $grupo = Grupo::create($request->all());
         return redirect()->route('grupos.index')->with('success', 'Grupo creado satisfactoriamente.');
     }

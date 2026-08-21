@@ -118,6 +118,7 @@ class DetallePracticaController extends Controller
     {
 
         request()->validate(DetallePractica::$rules);
+        request()->id_detalle_practica = Sql::getMaxId('detalle_practicas', 'id_detalle_practica');
         $dtpracticas = DetallePractica::create($request->all());
         return redirect()->route('detalle-practica.index')
             ->with('success', 'Asignación exitosa.');

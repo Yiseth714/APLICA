@@ -117,6 +117,7 @@ class MotivocitacioneController extends Controller
     public function store(Request $request)
     {
         request()->validate(Motivocitacione::$rules);
+        request()->id_motivo_citacion = Sql::getMaxId('motivocitaciones', 'id_motivo_citacion');
         $motivocitacione = Motivocitacione::create($request->all());
 
         $datos = $request->input('id_datos_usuario');

@@ -195,6 +195,7 @@ class ComiteController extends Controller
 
         // Valida los datos del comité
         request()->validate(Comite::$rules);
+        request()->id_comite = Sql::getMaxId('comites', 'id_comite');
         // Crea el comité
         $comite = Comite::create($request->all());
 
