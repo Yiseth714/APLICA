@@ -1,7 +1,8 @@
 <div class="float-right">
-    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i
-            class="fa fa-save"></i></button>
-
+    <button type="submit" class="btn btn-circle btn-success float-right mr-2" title="Guardar"><i class="fa fa-save"></i></button>
+    
+    <a class="btn btn-circle btn-success float-right mr-2" data-placement="left" title="Exportar PDF"
+    href="{{ route('desercion.pdf', $deserciones->id_desercion) }}"><i class="fa fa-file-pdf-o"></i></a>
     @if (request('id_asistencia'))
         <input type="hidden" name="id_asistencia" value="{{ request('id_asistencia') }}">
         <a class="btn btn-circle btn-success float-right mr-2" data-placement="left" title="Regresar"

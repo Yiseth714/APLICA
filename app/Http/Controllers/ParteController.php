@@ -66,7 +66,7 @@ class ParteController extends Controller
     public function store(Request $request)
     {
         request()->validate(Parte::$rules);
-
+        request()->id_parte = Sql::getMaxId('partes', 'id_parte');
         $parte = Parte::create($request->all());
 
         return redirect()->route('partes.index')

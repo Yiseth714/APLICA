@@ -53,23 +53,25 @@ class UserController extends Controller
     public function analytical(Request $request)
     {
         $criterio = $request->input('criterio') ? : '';
+        $instructor = $request->input('instructor') ? : '';
         $finicio = $request->input('finicio') ? : '';
         $ffin = $request->input('ffin') ? : '';
 
         $esAprendiz = Sql::getEsAprendiz($criterio);
+        $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         if (isset($esAprendiz[0]->id_usuario)){
-            $dataAsistencia = Sql::getConsultaAsistenciaUsuario($criterio, $finicio, $ffin); 
-            $EstaAsistencia = Sql::getEstadisticaAsistenciaUsuario($criterio, $finicio, $ffin);
+            $dataAsistencia = Sql::getConsultaAsistenciaUsuario($criterio, $instructor, $finicio, $ffin); 
+            $EstaAsistencia = Sql::getEstadisticaAsistenciaUsuario($criterio, $instructor, $finicio, $ffin);
             $tipo = "Usuario";            
         }
         else{
-            $dataAsistencia = Sql::getConsultaAsistenciaFicha($criterio, $finicio, $ffin);
-            $EstaAsistencia = Sql::getEstadisticaAsistenciaFicha($criterio, $finicio, $ffin);
+            $dataAsistencia = Sql::getConsultaAsistenciaFicha($criterio, $instructor, $finicio, $ffin);
+            $EstaAsistencia = Sql::getEstadisticaAsistenciaFicha($criterio, $instructor, $finicio, $ffin);
             $tipo = "Ficha";
         }
         
-        return view('user.analytical', compact('dataAsistencia', 'tipo', 'EstaAsistencia', 'criterio', 'finicio', 'ffin'));
+        return view('user.analytical', compact('dataAsistencia', 'instructores', 'tipo', 'EstaAsistencia', 'criterio', 'finicio', 'ffin'));
     }
 
     public function viewer(Request $request)
@@ -80,8 +82,8 @@ class UserController extends Controller
         
         //validar captura de fecha desde el form
         //********************************************************* */
-        $finicio = $request->input('finicio');
-        $ffin = $request->input('ffin');
+        $finicio = $request->input('finicio') ? : date('Y-m-d h:i:s');
+        $ffin = $request->input('ffin') ? : date('Y-m-d h:i:s');
 
         // st::rlog($finicio);
         //********************************************************* */
@@ -96,7 +98,11 @@ class UserController extends Controller
             }
         }
 
-        return view('user.viewer', compact('users','data_note'));
+        // Ordenar los datos de forma descendente (asumiendo que hay un campo 'fecha')
+        $data_note = collect($data_note)->sortByDesc('fecha')->values()->all();
+        // Si el campo tiene otro nombre, cámbialo (ej: 'created_at', 'fecha_creacion', etc.)
+
+        return view('user.viewer', compact('users','data_note','finicio', 'ffin'));
     }
 
    
@@ -176,7 +182,7 @@ class UserController extends Controller
     public function store(Request $request)
     {
             request()->validate(User::$rules_store);
-            
+            request()->id = Sql::getMaxId('users', 'id');
             $users = $request->all();
             $users = User::create($users);
 

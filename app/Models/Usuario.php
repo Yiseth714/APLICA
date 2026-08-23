@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /**
  * Class Usuario
@@ -28,7 +29,7 @@ class Usuario extends Model
 {
 
     protected $table = 'usuarios';
-    
+
     static $rules_store = [
         'id_usuario' => 'required|unique:usuarios,id_usuario',
         'id_rol' => 'required',
@@ -40,7 +41,7 @@ class Usuario extends Model
         'usermod_at' => 'required',
         'status_at' => 'required',
     ];
-    
+
     static $rules_edit = [
         'id_usuario' => 'required',
         'id_rol' => 'required',

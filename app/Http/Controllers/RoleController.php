@@ -97,6 +97,7 @@ class RoleController extends Controller
     public function store(Request $request)
     {
         request()->validate(Role::$rules);
+        request()->id_rol = Sql::getMaxId('roles', 'id_rol');
         $role = Role::create($request->all());
         return redirect()->route('roles.index')->with('success', 'Rol creado satisfactoriamente.');
     }

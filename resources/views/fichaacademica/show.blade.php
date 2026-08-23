@@ -44,16 +44,22 @@
                                     <label style="font-weight: bold; color: #979b9b;">Programa</label>
                                     <input type="text" class="form-control" value="{{ $programas[$fichaacademica->id_programa] }}" disabled>                                </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label style="font-weight: bold; color: #979b9b;">Fecha Inicio</label>
                                     {{ Form::date('finicio', $fichaacademica->finicio, ['class' => 'form-control' . ($errors->has('finicio') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-3">
                                 <div class="form-group">
                                     <label style="font-weight: bold; color: #979b9b;">Fecha Fin</label>
                                     {{ Form::date('ffin', $fichaacademica->ffin, ['class' => 'form-control' . ($errors->has('ffin') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">Instructor Gestor</label>
+                                    {{ Form::text('instructor', $fichaacademica->instructor, ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-12">

@@ -39,7 +39,7 @@ class Asistencia extends Model
         'status_at' => 'required',
     ];
 
-    protected $perPage = 500;
+    protected $perPage = 2000;
 
     /**
      * Attributes that should be mass-assignable.

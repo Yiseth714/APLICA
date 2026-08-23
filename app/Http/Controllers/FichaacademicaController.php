@@ -36,16 +36,16 @@ class FichaacademicaController extends Controller
         /*********************************************************************************/
         $active_user = Auth::user()->id_usuario;
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
-        
+
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '2000');
         if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
-        
+
         else{
             $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '2300');
             if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene acceso para este recurso.');
         }
         /*********************************************************************************/
-        
+
         $class                  = Fichaacademica::class;
         $table                  = 'fichaacademicas';
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
@@ -99,12 +99,12 @@ class FichaacademicaController extends Controller
     {
         $titulo = '';
         $fichaacademica = new Fichaacademica();
-        // $fichaacademica->id_ficha_academica = Sql::getMaxId('fichaacademicas', 'id_ficha_academica');
+        $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
         $fichaacademica->usermod_at = Auth::user()->id_usuario;
         $fichaacademica->updated_at = date('Y-m-d h:i:s');
         $fichaacademica->status_at = 'A';
         $programas = Programa::pluck('nombre', 'id_programa');
-        return view('fichaacademica.create', compact('fichaacademica', 'programas'));
+        return view('fichaacademica.create', compact('fichaacademica', 'programas','instructores'));
     }
 
     /**
@@ -143,9 +143,10 @@ class FichaacademicaController extends Controller
     public function edit($id_ficha_academica)
     {
         $titulo = '';
+        $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
         $fichaacademica = Fichaacademica::where('id_ficha_academica', '=', $id_ficha_academica)->firstOrFail();
         $programas = Programa::pluck('nombre', 'id_programa');
-        return view('fichaacademica.edit', compact('fichaacademica', 'programas'));
+        return view('fichaacademica.edit', compact('fichaacademica', 'programas', 'instructores'));
     }
 
     /**
@@ -200,7 +201,7 @@ class FichaacademicaController extends Controller
     }
 
 
-    // Metodo para traer el archivo de excel y añadir a la base de datos todos los registros. 
+    // Metodo para traer el archivo de excel y añadir a la base de datos todos los registros.
     public function df14(Request $request)
     {
         try {
@@ -208,13 +209,13 @@ class FichaacademicaController extends Controller
             $request->validate([
                 'file' => 'required|mimes:xls,xlsx'
             ]);
-            // Convierto el archivo de excel en array y elimino las primeras 5 filas 
+            // Convierto el archivo de excel en array y elimino las primeras 5 filas
             $archivo = $request->file('file');
             $datosDf14 = Excel::toArray(null, $archivo)[0];
             $datosDf14 = array_slice($datosDf14, 5);
             // Eliminino los datos que hay dento de la tabla para subir los nuevos datos
             DB::table('ficha_import')->truncate();
-            // Actualizo la tabla con los datos del DF-14 
+            // Actualizo la tabla con los datos del DF-14
             foreach ($datosDf14 as $fila) {
                 DB::table('ficha_import')->insert([
                     'CODIGO_SEDE' => $fila[0],
@@ -253,20 +254,27 @@ class FichaacademicaController extends Controller
             ///////// insertar usuarios /////////////////////////////////////////////////////////////////////////
             $ids_usuarios = DB::table('usuarios')->pluck('id_usuario');
             $documentoId = DB::table('ficha_import')->where('ESTADO_FICHA', 'en ejecucion')->orWhere('ESTADO_FICHA', 'creada')->pluck('NUMERO_DOCUMENTO');
-            // Guardo los documentos que no existen en una variable 
+            // Guardo los documentos que no existen en una variable
             $idNoExsistente = $documentoId->diff($ids_usuarios);
-            // Guarda los elementos que existen en una variable  
+            // Guarda los elementos que existen en una variable
             $existentes = $documentoId->intersect($ids_usuarios);
             if (!empty($existentes)) {
                 // Cambio el estado de los usuarios existentes
                 foreach ($existentes as $usuarioExistente) {
-                    DB::statement("UPDATE usuarios SET status_at = 'A' WHERE id_usuario = $usuarioExistente");
+                    DB::statement("UPDATE usuarios SET status_at = 'A' WHERE id_usuario = '$usuarioExistente'");
                 }
             }
             if (!empty($idNoExsistente)) {
                 foreach ($idNoExsistente as  $usuarioNuevo) {
-                    DB::statement("REPLACE INTO usuarios ( id_usuario, id_rol, nombre, apellido, correo, telefono, direccion, usermod_at, status_at, created_at, updated_at)
-                SELECT NUMERO_DOCUMENTO , 4 , NOMBRE, CONCAT(PRIMER_APELLIDO, ' ', SEGUNDO_APELLIDO) APELLIDO, 'correo institucional', '13232', 'lugar de residencia', '75084677', 'A', now(), now() FROM ficha_import WHERE NUMERO_DOCUMENTO = $usuarioNuevo");
+                    DB::statement("INSERT INTO usuarios ( id_usuario, id_rol, nombre, apellido, correo, telefono, direccion, usermod_at, status_at, created_at, updated_at)
+                    SELECT NUMERO_DOCUMENTO, 4, NOMBRE, CONCAT(PRIMER_APELLIDO, ' ', SEGUNDO_APELLIDO), 'correo institucional', '13232', 'lugar de residencia', '75084677', 'A', now(), now()
+                    FROM ficha_import WHERE NUMERO_DOCUMENTO = '$usuarioNuevo'
+                    ON CONFLICT (id_usuario) DO UPDATE SET
+                        id_rol = EXCLUDED.id_rol,
+                        nombre = EXCLUDED.nombre,
+                        apellido = EXCLUDED.apellido,
+                        status_at = 'A',
+                        updated_at = now()");
                 }
             }
 
@@ -276,18 +284,18 @@ class FichaacademicaController extends Controller
 
             // Guardo las sedes que no existen en la base de datos segun el id del area
             $sedes_no_exsistente = $id_sede->diff($id_area);
-            // Guarda los elementos que existen en una variable  
+            // Guarda los elementos que existen en una variable
             $sedes_existentes = $id_sede->intersect($id_area);
-            
+
             if (!empty($sedes_no_exsistente)) {
                 foreach ($sedes_no_exsistente as $nueva_sede) {
-                    DB::statement("INSERT INTO areas(id_area, nombre, descripcion, usermod_at, status_at, created_at, updated_at) 
-                    SELECT DISTINCT CODIGO_SEDE, SEDE, SEDE, '75084677', 'A', now(), now() FROM ficha_import WHERE CODIGO_SEDE = $nueva_sede");
+                    DB::statement("INSERT INTO areas(id_area, nombre, descripcion, usermod_at, status_at, created_at, updated_at)
+                    SELECT DISTINCT CAST(CODIGO_SEDE AS INTEGER), SEDE, SEDE, '75084677', 'A', now(), now() FROM ficha_import WHERE CODIGO_SEDE = '$nueva_sede'");
                 }
             }
             if (!empty($sedes_existentes)) {
                 foreach ($sedes_existentes as $sede_existente) {
-                    DB::statement("UPDATE areas SET status_at = 'A' WHERE id_area = $sede_existente");
+                    DB::statement("UPDATE areas SET status_at = 'A' WHERE id_area = CAST('$sede_existente' AS INTEGER)");
                 }
             }
             $id_programa = DB::table('programas')->pluck('id_programa');
@@ -296,19 +304,19 @@ class FichaacademicaController extends Controller
                 ->select('CODIGO_PROGRAMA')
                 ->distinct()
                 ->pluck('CODIGO_PROGRAMA');
-            // Guardo llos programas que no existen en la base de datos segun el id 
+            // Guardo llos programas que no existen en la base de datos segun el id
             $programa_no_exsistente = $id_programa_df14->diff($id_programa);
-            // Guarda los elementos que existen en una variable  
+            // Guarda los elementos que existen en una variable
             $programa_existentes = $id_programa_df14->intersect($id_programa);
             if (!empty($programa_no_exsistente)) {
                 foreach ($programa_no_exsistente as $nuevo_programa) {
                     DB::statement("INSERT INTO programas (id_programa, id_area, nombre, descripcion, coordinador,usermod_at, status_at, created_at, updated_at)
-                    SELECT DISTINCT CODIGO_PROGRAMA, CODIGO_SEDE, PROGRAMA, PROGRAMA, 'nini', '75084677', 'A', now(), now() FROM ficha_import WHERE CODIGO_PROGRAMA = $nuevo_programa");
+                    SELECT DISTINCT CAST(CODIGO_PROGRAMA AS INTEGER), CAST(CODIGO_SEDE AS INTEGER), PROGRAMA, PROGRAMA, 'nini', '75084677', 'A', now(), now() FROM ficha_import WHERE CODIGO_PROGRAMA = '$nuevo_programa'");
                 }
             }
             if (!empty($programa_existentes)) {
                 foreach ($programa_existentes as $programa_existente) {
-                    DB::statement("UPDATE programas SET status_at = 'A' WHERE id_programa = $programa_existente");
+                    DB::statement("UPDATE programas SET status_at = 'A' WHERE id_programa = CAST('$programa_existente' AS INTEGER)");
                 }
             }
 
@@ -336,11 +344,11 @@ class FichaacademicaController extends Controller
                                 ->where('id_ficha_academica', $ficha_existente)
                                 ->exists();
                             if (!$exists) {
-                                DB::statement("INSERT INTO grupos (id_grupo, id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
-                                SELECT 0, B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
+                                DB::statement("INSERT INTO grupos (id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
+                                SELECT B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
                                 FROM ficha_import A
-                                INNER JOIN fichaacademicas B ON B.id_ficha_academica = A.FICHA
-                                WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = $id_usuario_nuevo_grupo_existente");
+                                INNER JOIN fichaacademicas B ON CAST(B.id_ficha_academica AS VARCHAR) = A.FICHA
+                                WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = '$id_usuario_nuevo_grupo_existente'");
                             }
                         }
                     }
@@ -351,65 +359,40 @@ class FichaacademicaController extends Controller
                 foreach ($ficha_no_exsistente as $nueva_ficha) {
                     // Sentencia SQL para la cracion de una nueva ficha dentro del sistema.
                     DB::statement("INSERT INTO fichaacademicas (id_ficha_academica, id_programa, finicio, ffin, descripcion, usermod_at, status_at, created_at, updated_at)
-                    SELECT DISTINCT FICHA, CODIGO_PROGRAMA, now(), now(), PROGRAMA, '75084677', 'A', now(), now()  FROM ficha_import WHERE FICHA = $nueva_ficha");
+                    SELECT DISTINCT CAST(FICHA AS INTEGER), CAST(CODIGO_PROGRAMA AS INTEGER), now(), now(), PROGRAMA, '75084677', 'A', now(), now() FROM ficha_import WHERE FICHA = '$nueva_ficha'");
                     // traigo todos los aprendices de la ficha que creé y los almaceno en una colleccion
                     $aprendices_ficha_nueva = DB::table("ficha_import")->where('FICHA', $nueva_ficha)->pluck('NUMERO_DOCUMENTO');
 
                     foreach ($aprendices_ficha_nueva as $id_usuario_grupo) {
-                        DB::statement("INSERT INTO grupos (id_grupo, id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
-                                    SELECT 0, B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
+                        DB::statement("INSERT INTO grupos (id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
+                                    SELECT B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
                                     FROM ficha_import A
-                                    INNER JOIN fichaacademicas B ON B.id_ficha_academica = A.FICHA
-                                    WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = $id_usuario_grupo ");
+                                    INNER JOIN fichaacademicas B ON CAST(B.id_ficha_academica AS VARCHAR) = A.FICHA
+                                    WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = '$id_usuario_grupo' ");
                     }
                 }
             }
-            
+
             //////////////////////// Regularizacion de datos duplicados en grupos para fichas academicas ///////////////////////////////////////////////
-            DB::statement("DELETE t1 FROM grupos t1
-            INNER JOIN grupos t2
+            DB::statement("DELETE FROM grupos t1
+            USING grupos t2
             WHERE t1.id_grupo > t2.id_grupo AND t1.id_ficha_academica = t2.id_ficha_academica AND t1.id_usuario = t2.id_usuario");
-                        
+
             //////////////////////// Formato al contenido para datos cargados ///////////////////////////////////////////////
             /* Area */
-            DB::statement("UPDATE areas SET nombre = CONCAT(UCASE(LEFT(nombre, 1)), LCASE(SUBSTRING(nombre, 2)))");
-            DB::statement("UPDATE areas SET descripcion = CONCAT(UCASE(LEFT(descripcion, 1)), LCASE(SUBSTRING(descripcion, 2)))");
+            DB::statement("UPDATE areas SET nombre = INITCAP(nombre)");
+            DB::statement("UPDATE areas SET descripcion = INITCAP(descripcion)");
 
             /* Programas */
-            DB::statement("UPDATE programas SET nombre = CONCAT(UCASE(LEFT(nombre, 1)), LCASE(SUBSTRING(nombre, 2)))");
-            DB::statement("UPDATE programas SET descripcion = CONCAT(UCASE(LEFT(descripcion, 1)), LCASE(SUBSTRING(descripcion, 2)))");
+            DB::statement("UPDATE programas SET nombre = INITCAP(nombre)");
+            DB::statement("UPDATE programas SET descripcion = INITCAP(descripcion)");
 
-            /* Nombre de usuario */
-            DB::statement("UPDATE usuarios a set a.nombre = (
-                SELECT
-                    CONCAT(
-                        UCASE(LEFT(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(b.nombre, ' ', 1), ' ', -1)),' ', 1), 1)),
-                        LCASE(SUBSTRING(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(b.nombre, ' ', 1), ' ', -1)),' ', 1), 2)), ' ',
-                        UCASE(LEFT(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(TRIM( SUBSTR( (b.nombre) , LOCATE(' ', (b.nombre) )) ), ' ', 1), ' ', -1)),' ', 1), 1)),
-                        LCASE(SUBSTRING(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(TRIM( SUBSTR( (b.nombre) , LOCATE(' ', (b.nombre) )) ), ' ', 1), ' ', -1)),' ', 1), 2))
-                    ) Nombre
-                FROM usuarios b
-                WHERE
-                    b.id_usuario = a.id_usuario
-                )");
-            
-            /* Apellidos de usuario */
-            DB::statement("UPDATE usuarios a set a.apellido = (
-                SELECT
-                    CONCAT(
-                        UCASE(LEFT(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(b.apellido, ' ', 1), ' ', -1)),' ', 1), 1)),
-                        LCASE(SUBSTRING(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(b.apellido, ' ', 1), ' ', -1)),' ', 1), 2)), ' ',
-                        UCASE(LEFT(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(TRIM( SUBSTR( (b.apellido) , LOCATE(' ', (b.apellido) )) ), ' ', 1), ' ', -1)),' ', 1), 1)),
-                        LCASE(SUBSTRING(SUBSTRING_INDEX((SUBSTRING_INDEX(SUBSTRING_INDEX(TRIM( SUBSTR( (b.apellido) , LOCATE(' ', (b.apellido) )) ), ' ', 1), ' ', -1)),' ', 1), 2))
-                    ) Apellido
-                FROM usuarios b
-                WHERE
-                    b.id_usuario = a.id_usuario
-                )");
+            /* Nombre y apellidos de usuario */
+            DB::statement("UPDATE usuarios SET nombre = INITCAP(nombre)");
+            DB::statement("UPDATE usuarios SET apellido = INITCAP(apellido)");
 
             return redirect()->route('fichaacademicas.index')->with('success', 'Actualización de formato DF-14 exitos');
         } catch (\Throwable $th) {
-            dd($th);
             return redirect::back()->with('error', 'Error al cargar DF-14' . $th->getMessage())->withInput();
         }
     }

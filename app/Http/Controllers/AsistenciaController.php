@@ -13,6 +13,7 @@ use App\Models\Fichaacademica;
 use App\Models\Usuario;
 use App\Models\Ambiente;
 use Illuminate\Support\Facades\Validator;
+use Carbon\Carbon;
 
 
 /**
@@ -103,6 +104,7 @@ class AsistenciaController extends Controller
             ->join('ambientes', 'asistencias.id_ambiente', '=', 'ambientes.id_ambiente')
 
             ->select('asistencias.*', 'ambientes.nombre as nombre_ambiente')
+            ->Orderby('id_asistencia','desc')
             ->paginate();
 
         return view('asistencia.index', compact('instructoresList', 'asistencias', 'userModAtList', 'fichasAcademicasList', 'horaInicioList', 'horaFinList', 'ambienteList', 'ambientes'))->with('i', (request()->input('page', 1) - 1) * $asistencias->perPage());
@@ -256,7 +258,7 @@ class AsistenciaController extends Controller
     public function store(Request $request)
     {
         $rules = Asistencia::$rules;
-
+        
         $rules['hinicio'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
         $rules['hfin'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
 
@@ -271,6 +273,7 @@ class AsistenciaController extends Controller
         }
 
         request()->validate(Asistencia::$rules);
+        request()->id_asistencia = Sql::getMaxId('asistencias', 'id_asistencia');
         
         // $existe = Asistencia::pluck($request->all());
         $id_ficha   = $request->input('id_ficha_academica');
@@ -364,11 +367,11 @@ class AsistenciaController extends Controller
         $data_groupDes          = Sql::getGroupDes();
         
         date_default_timezone_set('America/Bogota');
-        if($asistencia->fecha == date('Y-m-d')){
+        if($asistencia->fecha >= Carbon::now()->subDay()->format('Y-m-d')){
             return view('asistencia.edit', compact('asistencia', 'data_group', 'data_groupObs', 'data_groupDes', 'data_groupFal', 'instructores', 'fichasacademicasList', 'ambientes'));
         }
         else{
-            return redirect()->route('asistencias.index')->with('info', 'Solo se pueden actualizar asistencias del día');   
+            return redirect()->route('asistencias.index')->with('info', 'Asistencia no editable, supera las 24 horas de edición disponible.');   
         }
        
     }

@@ -27,6 +27,10 @@
             <div class="card">
                 <div class="card-body">
 
+                    <div class="float-right">
+                        <a href="{{ route('home') }}" class="btn btn-circle btn-danger float-right mr-2"
+                            data-placement="left" title="Inicializar Periodo"><i class="fa fa-fw fa-power-off"></i></a>
+                    </div>
                     <h4 class="card-title"><b>FORMULARIO RUTA DE DESERCIÓN DE LOS APRENDICES</b></h4>
                     <h6 class="card-subtitle">Seguimiento aprendices</h6>
 
@@ -64,11 +68,8 @@
                                 <tr>
                                     <th style="text-align:center;"><b>Id</b></th>
                                     <th><b>Aprendiz Vinculado</b></th>
-                                    <th><b>Situación de riesgo</b></th>
-                                    <th><b>Causa de la situación de riesgo</b></th>
                                     <th><b>¿Escaló el caso?</b></th>
                                     <th><b>Persona a quien se escaló el caso</b></th>
-                                    <th><b>Acciones adelantadas</b></th>
                                     <th><b>Estado aprendiz final trimestre</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
@@ -78,11 +79,8 @@
                                     <tr>
                                         <td style="text-align:center;">{{ $desercione->id_desercion }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->usuario->id_usuario }} - {{ $desercione->usuario->nombre }} {{ $desercione->usuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $desercione->situacion_riesgo }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $desercione->causa_situacion_riesgo }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->escala_caso === 'S' ? 'Sí' : 'No' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->persona_recibe_caso }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $desercione->acciones_adelantadas }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $desercione->estado_aprendiz_final_trimestre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:right">

@@ -138,6 +138,7 @@ class DetalleAsignacioneController extends Controller
     public function store(Request $request)
     {
         request()->validate(DetalleAsignacione::$rules);
+        request()->id_detalle_asignacion = Sql::getMaxId('detalle_asignaciones', 'id_detalle_asignacion');
         $detalle_asignaciones = DetalleAsignacione::create($request->all());
         return redirect()->route('detalle_asignacion_ambientes.index')->with('success', 'Novedad de ambiente creada correctamente.');
     }

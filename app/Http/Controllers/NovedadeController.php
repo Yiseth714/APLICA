@@ -6,12 +6,15 @@ use App\Models\Novedade;
 use App\Models\Tiponovedade;
 use App\Models\Asistencia;
 use App\Models\Fichaacademica;
+use App\Models\Usuario;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use App\Models\Documento;
+use App\Notifications\NovedadAprendiz;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Notification;
 use League\CommonMark\Node\Block\Document;
 
 /**
@@ -38,16 +41,16 @@ class NovedadeController extends Controller
         /*********************************************************************************/
         $active_user = Auth::user()->id_usuario;
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
-        
+
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '2000');
         if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
-        
+
         else{
             $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '2600');
             if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene acceso para este recurso.');
         }
         /*********************************************************************************/
-        
+
         $class = Novedade::class;
         $table = 'novedades';
         $table1 = 'fichaacademicas';
@@ -168,6 +171,19 @@ class NovedadeController extends Controller
                 'updated_at' => date('Y-m-d h:i:s'), // Utiliza Carbon para obtener la fecha y hora actual
                 // Resto de los campos de Novedad
             ]);
+
+            // Enviar notificación por correo al aprendiz al que se le genera la novedad
+            $usuario = Usuario::find($request->id_usuario);
+
+            if ($usuario && !empty($usuario->correo)) {
+                // $tipoNovedad = Tiponovedade::find($request->id_tipo_novedad);
+                $tipoNovedad = Tiponovedade::where('id_tipo_novedad', $request->id_tipo_novedad)->first();
+                // $ficha = Fichaacademica::find($request->id_ficha_academica);
+                $ficha = Fichaacademica::where('id_ficha_academica', $request->id_ficha_academica)->first();
+
+                Notification::route('mail', $usuario->correo)
+                    ->notify(new NovedadAprendiz($novedade, $usuario, $asistencia, $tipoNovedad, $ficha));
+            }
 
             return redirect()->route('novedades.index')->with('success', 'Novedad creada correctamente.');
         } else {

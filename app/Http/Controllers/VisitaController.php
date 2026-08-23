@@ -118,6 +118,7 @@ class VisitaController extends Controller
     public function store(Request $request)
     {
         request()->validate(Visita::$rules);
+        request()->id_visita = Sql::getMaxId('visitas', 'id_visita');
         $visita = Visita::create($request->all());
 
         $id_usuario = $request->input('id_usuario');

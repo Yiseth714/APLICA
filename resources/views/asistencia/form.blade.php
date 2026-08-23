@@ -164,6 +164,7 @@
     </div>
 </div>
 
+
 <h4 class="card-title"><br><b>PERSONAL ASISTENTE - En lista {{ count($data_group); }} aprendíces</b></h4>
 <img name="b_alert1" id="b_alert1" src="{{ asset('assets/images/icon/b_amarillo.png') }}">&nbsp;&nbsp;<label style="font-weight: bold;" class="control-label"> Con 3 o más faltas último trimestre. </label>&nbsp;&nbsp;
 <img name="b_alert2" id="b_alert2" src="{{ asset('assets/images/icon/b_verde.png') }}">&nbsp;&nbsp;<label style="font-weight: bold;" class="control-label"> Con observación. </label>&nbsp;&nbsp;
@@ -178,10 +179,10 @@
                     <tr>
                         <th><b>Asistente</b></th>
                         <th style="text-align:left;"><b>Asistió</b></th>
-                        <th style="text-align:left;"><b>Retardo</b></th>
-                        <th style="text-align:left;"><b>Excusa</b></th>
-                        <th style="text-align:left;"><b>Fuga</b></th>
                         <th style="text-align:left;"><b>No Asistió</b></th>
+                        <th style="text-align:left;"><b>Retardo</b></th>
+                        <th style="text-align:left;"><b>Fuga</b></th>
+                        <th style="text-align:left;"><b>Excusa</b></th>
                         <th style="text-align:center;"><b>Observación</b></th>
                         <th style="text-align:center;"><b>Deserción</b></th>
                     </tr>
@@ -301,18 +302,18 @@
                             <td style="text-align:center;"><input type="checkbox" id="{{ $chk_p }}"
                                     onclick="validarCheck({{ $data->id_usuario }}, 'p');" class="chk-col-teal"
                                     {{ $cheched_p }} /><label for="{{ $chk_p }}"></label></td>
-                            <td style="text-align:center;"><input type="checkbox" id="{{ $chk_r }}"
-                                    onclick="validarCheck({{ $data->id_usuario }}, 'r');" class="chk-col-light-blue"
-                                    {{ $cheched_r }} /><label for="{{ $chk_r }}"></label></td>
-                            <td style="text-align:center;"><input type="checkbox" id="{{ $chk_e }}"
-                                    onclick="validarCheck({{ $data->id_usuario }}, 'e');" class="chk-col-orange"
-                                    {{ $cheched_e }} /><label for="{{ $chk_e }}"></label></td>
-                            <td style="text-align:center;"><input type="checkbox" id="{{ $chk_n }}"
-                                    onclick="validarCheck({{ $data->id_usuario }}, 'n');" class="chk-col-orange"
-                                    {{ $cheched_n }} /><label for="{{ $chk_n }}"></label></td>
                             <td style="text-align:center;"><input type="checkbox" id="{{ $chk_f }}"
                                     onclick="validarCheck({{ $data->id_usuario }}, 'f');" class="chk-col-red"
                                     {{ $cheched_f }} /><label for="{{ $chk_f }}"></label></td>
+                            <td style="text-align:center;"><input type="checkbox" id="{{ $chk_r }}"
+                                    onclick="validarCheck({{ $data->id_usuario }}, 'r');" class="chk-col-light-blue"
+                                    {{ $cheched_r }} /><label for="{{ $chk_r }}"></label></td>
+                            <td style="text-align:center;"><input type="checkbox" id="{{ $chk_n }}"
+                                    onclick="validarCheck({{ $data->id_usuario }}, 'n');" class="chk-col-orange"
+                                    {{ $cheched_n }} /><label for="{{ $chk_n }}"></label></td>
+                            <td style="text-align:center;"><input type="checkbox" id="{{ $chk_e }}"
+                                    onclick="validarCheck({{ $data->id_usuario }}, 'e');" class="chk-col-orange"
+                                    {{ $cheched_e }} /><label for="{{ $chk_e }}"></label></td>
                             <td style="text-align:center;"><button type="button" id="qr_button"
                                     class="btn btn-success custom-button" data-toggle="modal"
                                     data-target="#note_modal" data-whatever="@mdo"

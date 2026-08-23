@@ -171,6 +171,7 @@ class DocumentoController extends Controller
     {
 
         request()->validate(Documento::$rules);
+        request()->id_documento = Sql::getMaxId('documentos', 'id_documento');
         // $documento = Documento::create($request->all());
 
         $urlFile = '';

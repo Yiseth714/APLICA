@@ -27,20 +27,25 @@ use Illuminate\Database\Eloquent\Model;
 class Desercione extends Model
 {
     
-    static $rules = [
+    static $rules_create = [
 		'id_desercion' => 'required',
 		'id_usuario' => 'required',
 		'situacion_riesgo' => 'required',
 		'causa_situacion_riesgo' => 'required',
 		'escala_caso' => 'required',
 		'persona_recibe_caso' => 'required',
-		// 'acciones_adelantadas' => 'required',
-		// 'estado_aprendiz_final_trimestre' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];
 
-    protected $perPage = 20;
+    static $rules_update = [
+      'acciones_adelantadas' => 'required',
+      'estado_aprendiz_final_trimestre' => 'required',
+      'usermod_at' => 'required',
+      'status_at' => 'required',
+      ];
+
+    protected $perPage = 5000;
 
     /**
      * Attributes that should be mass-assignable.

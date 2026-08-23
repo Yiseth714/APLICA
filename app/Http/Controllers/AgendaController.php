@@ -142,6 +142,7 @@ class AgendaController extends Controller
     {
         // dd($request);
         request()->validate(Agenda::$rules);
+        request()->id_agenda = Sql::getMaxId('agendas', 'id_agenda');
         $agenda = Agenda::create($request->all());
 
         return redirect()->route('agendas.index')

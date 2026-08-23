@@ -103,6 +103,7 @@ class TiponovedadeController extends Controller
     public function store(Request $request)
     {
         request()->validate(Tiponovedade::$rules);
+        request()->id_tipo_novedad = Sql::getMaxId('tiponovedades', 'id_tipo_novedad');
         $tiponovedade = Tiponovedade::create($request->all());
         return redirect()->route('tiponovedades.index')->with('success', 'Tipo de novedad creada correctamente.');
     }

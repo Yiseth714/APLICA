@@ -440,52 +440,58 @@
         <script>
             $(document).ready(function() {
                 absolute_route = "{{ url('/') }}";
-                $('#myTable').DataTable();
-                $(document).ready(function() {
-                    var table = $('#example').DataTable({
-                        "columnDefs": [{
-                            "visible": false,
-                            "targets": 2
-                        }],
-                        "order": [
-                            [2, 'asc']
-                        ],
-                        "displayLength": 25,
-                        "drawCallback": function(settings) {
-                            var api = this.api();
-                            var rows = api.rows({
-                                page: 'current'
-                            }).nodes();
-                            var last = null;
-                            api.column(2, {
-                                page: 'current'
-                            }).data().each(function(group, i) {
-                                if (last !== group) {
-                                    $(rows).eq(i).before(
-                                        '<tr class="group"><td colspan="5">' + group +
-                                        '</td></tr>');
-                                    last = group;
-                                }
-                            });
-                        }
-                    });
-                    // Order by the grouping
-                    $('#example tbody').on('click', 'tr.group', function() {
-                        var currentOrder = table.order()[0];
-                        if (currentOrder[0] === 2 && currentOrder[1] === 'asc') {
-                            table.order([2, 'desc']).draw();
-                        } else {
-                            table.order([2, 'asc']).draw();
-                        }
-                    });
+                
+                // Para myTable - agregamos orden descendente por la primera columna
+                $('#myTable').DataTable({
+                    "order": [[0, 'desc']]
                 });
-            });
-            $('#example23').DataTable({
-                dom: 'Bfrtip',
-                buttons: [
-                    'copy', 'csv', 'excel', 'pdf', 'print'
-                ],
-                pageLength: 20 //PAGINACIÓN POR CADA VISTA
+                
+                // Para example - ya tiene configuración de orden descendente
+                var table = $('#example').DataTable({
+                    "columnDefs": [{
+                        "visible": false,
+                        "targets": 2
+                    }],
+                    "order": [[0, 'desc']],  // Orden descendente por columna 0
+                    "displayLength": 50,
+                    "drawCallback": function(settings) {
+                        var api = this.api();
+                        var rows = api.rows({
+                            page: 'current'
+                        }).nodes();
+                        var last = null;
+                        api.column(2, {
+                            page: 'current'
+                        }).data().each(function(group, i) {
+                            if (last !== group) {
+                                $(rows).eq(i).before(
+                                    '<tr class="group"><td colspan="5">' + group +
+                                    '</td></tr>');
+                                last = group;
+                            }
+                        });
+                    }
+                });
+                
+                // Order by the grouping
+                $('#example tbody').on('click', 'tr.group', function() {
+                    var currentOrder = table.order()[0];
+                    if (currentOrder[0] === 2 && currentOrder[1] === 'desc') {
+                        table.order([0, 'asc']).draw();
+                    } else {
+                        table.order([0, 'desc']).draw();
+                    }
+                });
+
+                // Para example23 - ya tiene configuración de orden descendente
+                $('#example23').DataTable({
+                    dom: 'Bfrtip',
+                    buttons: [
+                        'copy', 'csv', 'excel', 'pdf', 'print'
+                    ],
+                    "order": [[0, 'desc']],  // Orden descendente por columna 0
+                    pageLength: 20
+                });
             });
         </script>
         <!-- ============================================================== -->

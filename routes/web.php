@@ -5,7 +5,6 @@ use Illuminate\Support\Facades\Auth;
 
 /*Gestión de usuarios*/
 use App\Http\Controllers\RoleController;
-use App\Http\Controllers\RolpermisoController;
 use App\Http\Controllers\UsuarioController;
 use App\Http\Controllers\PermisoController;
 use App\Http\Controllers\UserController;
@@ -45,6 +44,8 @@ use App\Http\Controllers\DesercioneController;
 use App\Http\Controllers\MotivocitacioneController;
 use App\Http\Controllers\ParteController;
 use App\Http\Controllers\PlanmejoramientoController;
+use App\Notifications\RutaDesercion;
+use Illuminate\Support\Facades\Notification;
 
 /*
 |--------------------------------------------------------------------------
@@ -83,7 +84,6 @@ Route::post('updateStatusNove', [NovedadeController::class, 'updateStatus']);
 Route::post('updateStatusPerm', [PermisoController::class, 'updateStatus']);
 Route::post('updateStatusProg', [ProgramaController::class, 'updateStatus']);
 Route::post('updateStatusRole', [RoleController::class, 'updateStatus']);
-Route::post('updateStatusRope', [RolpermisoController::class, 'updateStatus']);
 Route::post('updateStatusTino', [TiponovedadeController::class, 'updateStatus']);
 Route::post('updateStatusUsua', [UsuarioController::class, 'updateStatus']);
 Route::post('updateStatusUser', [UserController::class, 'updateStatus']);
@@ -103,6 +103,7 @@ Route::post('updateStatusVisita', [VisitaController::class, 'updateStatus']);
 Route::post('updateStatusPlanMejo', [PlanmejoramientoController::class, 'updateStatus']);
 
 //Rutas de formulario de Asistencias
+Route::get('/desercion/{id_desercion}/pdf', [DesercioneController::class, 'exportToPdf'])->name('desercion.pdf');
 Route::resource('areas', AreaController::class)->middleware('auth');
 Route::resource('asistencias', AsistenciaController::class)->middleware('auth');
 Route::resource('documentos', DocumentoController::class)->middleware('auth');
@@ -112,7 +113,6 @@ Route::resource('novedades', NovedadeController::class)->middleware('auth');
 Route::resource('permisos', PermisoController::class)->middleware('auth');
 Route::resource('programas', ProgramaController::class)->middleware('auth');
 Route::resource('roles', RoleController::class)->middleware('auth');
-Route::resource('rolpermisos', RolpermisoController::class)->middleware('auth');
 Route::resource('tiponovedades', TiponovedadeController::class)->middleware('auth');
 Route::resource('usuarios', UsuarioController::class)->middleware('auth');
 Route::resource('user', UserController::class)->middleware('auth');
@@ -133,6 +133,7 @@ Route::get('/analytical', [UserController::class, 'analytical'])->middleware('au
 Route::post('analytical', [UserController::class, 'analytical'])->middleware('auth')->name('users.analytical1');
 
 Route::get('/viewer', [UserController::class, 'viewer'])->middleware('auth')->name('users.viewer');
+Route::post('viewer', [UserController::class, 'viewer'])->middleware('auth')->name('users.viewer1');
 Route::get('/about', [UserController::class, 'about'])->middleware('auth')->name('users.about');
 
 Route::get('/lectorqr', [AsistenciaController::class, 'lectorqr'])->middleware('auth')->name('lectorqr');
