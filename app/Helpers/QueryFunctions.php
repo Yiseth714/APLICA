@@ -234,11 +234,9 @@ class QueryFunctions
         ->where('u.id_usuario', $active_user)
         ->where('t.status_at', '=', 'A')
         ->select('t.id_rol')
-        ->get();
+        ->first();
 
-        $id_rol = $respose[0] ?? 0;  
-
-        return $id_rol;
+        return $respose;
     }
 
     /*******************************************************************************/

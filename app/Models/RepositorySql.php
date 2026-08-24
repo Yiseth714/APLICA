@@ -25,19 +25,21 @@ class RepositorySql extends Model
 
     static function getFormularios($id_modulo, $id_rol)
     {
-        $formularios = [];
-        $respose = DB::table('formularios as a')
-        ->select('a.id_formulario', 'a.nombre', 
-            DB::raw('CASE WHEN 
-                        (SELECT t1.id_formulario FROM permisos as t1 WHERE t1.id_rol = \''.$id_rol.'\' AND t1.id_modulo = a.id_modulo AND t1.id_formulario = a.id_formulario) IS NOT NULL THEN
-                      \'1\' ELSE \'0\' END as funcion'), 
-            DB::raw('(SELECT t1.lectura FROM permisos as t1 WHERE t1.id_rol = \''.$id_rol.'\' AND t1.id_modulo = a.id_modulo AND t1.id_formulario = a.id_formulario) as lectura'))
+        $id_modulo = (int) $id_modulo;
+        $id_rol = (int) $id_rol;
+
+        if ($id_modulo <= 0) {
+            return collect();
+        }
+
+        return DB::table('formularios as a')
+        ->selectRaw("a.id_formulario, a.nombre,
+            CASE WHEN
+                        (SELECT t1.id_permiso FROM permisos as t1 WHERE t1.id_rol = ? AND t1.id_modulo = a.id_modulo AND t1.id_formulario = a.id_formulario AND t1.status_at = 'A') IS NOT NULL THEN
+                      '1' ELSE '0' END as funcion,
+            (SELECT t1.lectura FROM permisos as t1 WHERE t1.id_rol = ? AND t1.id_modulo = a.id_modulo AND t1.id_formulario = a.id_formulario AND t1.status_at = 'A') as lectura", [$id_rol, $id_rol])
         ->where('a.id_modulo', $id_modulo)
         ->get();
-        foreach ($respose as $key => $value) {
-            $formularios[$value->id_formulario] = $value->nombre;
-        }
-        return $respose;
     }
 
     static function getNoteIdUser($id_asistencia, $id_usuario)
