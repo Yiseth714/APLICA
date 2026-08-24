@@ -126,14 +126,14 @@ class AsistenciaController extends Controller
         $asistencia = new Asistencia();
         $asistencia->id_asistencia = Sql::getMaxId('asistencias', 'id_asistencia');
         $asistencia->usermod_at = Auth::user()->id_usuario;
-        $asistencia->updated_at = date('Y-m-d h:i:s');
+        $asistencia->updated_at = date('Y-m-d H:i:s');
         $asistencia->status_at = 'A';
         $data_group = [];
         
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
         $fichas_academicas = Fichaacademica::selectRaw("CONCAT(id_ficha_academica, ' - ', descripcion) AS descripcion, id_ficha_academica")
             ->pluck('descripcion', 'id_ficha_academica');
-        $fichasacademicasList = [];
+        $fichasacademicasList = Fichaacademica::all();
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
 
         return view('asistencia.create', compact('asistencia', 'data_group', 'instructores', 'fichas_academicas', 'ambientes', 'fichasacademicasList'));
@@ -172,7 +172,7 @@ class AsistenciaController extends Controller
         $data = $_POST;
         $data_query = '';
         $id_asistencia = $data['id_asistencia'];
-        $fecha_hora = date('Y-m-d h:i:s');
+        $fecha_hora = date('Y-m-d H:i:s');
         $id_usuario = $data['id_cedula'];
         $id_ambiente = '1';
         $participo = '0';
@@ -262,10 +262,14 @@ class AsistenciaController extends Controller
      */
     public function store(Request $request)
     {
-        $rules = Asistencia::$rules;
-        
-        $rules['hinicio'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
-        $rules['hfin'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
+        $rules = [
+            'id_ficha_academica' => 'required',
+            'fecha' => 'required',
+            'hinicio' => ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'],
+            'hfin' => ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'],
+            'instructor' => 'required',
+            'id_ambiente' => 'required',
+        ];
 
         // Validar el formulario
         $validator = Validator::make($request->all(), $rules);
@@ -277,27 +281,24 @@ class AsistenciaController extends Controller
                 ->withInput();
         }
 
-        request()->validate(Asistencia::$rules);
-        request()->id_asistencia = Sql::getMaxId('asistencias', 'id_asistencia');
-        
-        // $existe = Asistencia::pluck($request->all());
         $id_ficha   = $request->input('id_ficha_academica');
         $fecha      = $request->input('fecha');
         $instructor = $request->input('instructor');
 
         $existe = $this->queryFunctions->getvalidarDobleAsistencia($id_ficha, $fecha, $instructor);
         
-        if ($existe[0]->cant > 0 ){
+        if (isset($existe[0]) && $existe[0]->cant > 0 ){
             return redirect()->route('asistencias.index')->with('danger', 'Asistencia ya existente, por favor validar.');
         }
         else{
-            $asistencia = Asistencia::create($request->all());
-            $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
-            // return redirect()->route('asistencias.index')->with('success', 'Asistencia creada correctamente.');
+            $datosForm = $request->except(['_token', '_method', 'md_nota']);
+            $datosForm['id_asistencia'] = $request->input('id_asistencia') ?: Sql::getMaxId('asistencias', 'id_asistencia');
+            $datosForm['usermod_at'] = Auth::user()->id_usuario;
+            $datosForm['status_at'] = 'A';
+
+            $asistencia = Asistencia::create($datosForm);
             
-            //********************************************************************************* */
-            // $this->edit($request->input('id_asistencia'));
-            $id_asistencia = $request->input('id_asistencia');
+            $id_asistencia = $datosForm['id_asistencia'];
             $titulo = '';
             $asistencia = Asistencia::where('id_asistencia', '=', $id_asistencia)->firstOrFail();
 
@@ -320,7 +321,6 @@ class AsistenciaController extends Controller
             else{
                 return redirect()->route('asistencias.index')->with('info', 'Solo se pueden actualizar asistencias del día');   
             }
-            //********************************************************************************* */
         }
     }
 
@@ -390,11 +390,21 @@ class AsistenciaController extends Controller
      */
     public function update(Request $request, $id_asistencia)
     {
-        request()->validate(Asistencia::$rules);
-        request()->usermod_at = Auth::user()->id_usuario;
-        request()->updated_at = date('Y-m-d h:i:s');
+        $rules = [
+            'id_ficha_academica' => 'required',
+            'fecha' => 'required',
+            'hinicio' => ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'],
+            'hfin' => ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'],
+            'instructor' => 'required',
+            'id_ambiente' => 'required',
+        ];
 
-        $datosForm = request()->except(['_token', '_method', 'md_nota']);
+        $request->validate($rules);
+
+        $datosForm = $request->except(['_token', '_method', 'md_nota']);
+        $datosForm['usermod_at'] = Auth::user()->id_usuario;
+        $datosForm['updated_at'] = date('Y-m-d H:i:s');
+
         Asistencia::where('id_asistencia', '=', $id_asistencia)->update($datosForm);
         return redirect()->route('asistencias.index')->with('success', 'Asistencia actualizada correctamente');
     }

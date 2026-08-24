@@ -98,7 +98,7 @@
                                         <td>{{ $asistencia->fecha }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->hinicio }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->hfin }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $asistencia->instructor }} - {{ $asistencia->instructorUsuario->nombre }} {{ $asistencia->instructorUsuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $asistencia->instructor }} - {{ $asistencia->instructorUsuario?->nombre }} {{ $asistencia->instructorUsuario?->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $asistencia->nombre_ambiente}}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                              <div style="text-align:right">

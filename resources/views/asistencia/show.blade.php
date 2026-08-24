@@ -59,7 +59,7 @@
                                 <div class="form-group">
                                     <label class="control-label"
                                         style="font-weight: bold; color: #979b9b;">Instructor</label>
-                                    {{ Form::text('instructor', $asistencia->instructor . ' - ' . $asistencia->instructorUsuario->nombre . ' ' . $asistencia->instructorUsuario->apellido, ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
+                                    {{ Form::text('instructor', $asistencia->instructor . ' - ' . ($asistencia->instructorUsuario?->nombre ?? '') . ' ' . ($asistencia->instructorUsuario?->apellido ?? ''), ['class' => 'form-control' . ($errors->has('instructor') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -73,7 +73,7 @@
                                 <div class="form-group">
                                     <label class="control-label" style="font-weight: bold; color: #979b9b;">Ambiente</label>
                                     <input type="text" class="form-control"
-                                        value="{{ $ambientes[$asistencia->id_ambiente] }}" disabled>
+                                        value="{{ $ambientes[$asistencia->id_ambiente] ?? '' }}" disabled>
                                 </div>
                             </div>
                             <div class="col-md-3">
