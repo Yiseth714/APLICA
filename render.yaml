@@ -17,6 +17,8 @@ services:
         value: 5432
       - key: DB_SSLMODE
         value: require
+      - key: LOG_CHANNEL
+        value: stderr
       # Secretos: se solicitan en el dashboard al crear/sincronizar el servicio
       - key: APP_KEY
         sync: false

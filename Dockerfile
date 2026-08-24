@@ -15,7 +15,7 @@ RUN apt-get update && apt-get install -y \
 # Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# VirtualHost con DocumentRoot en public/ y AllowOverride para el .htaccess de Laravel
+# VirtualHost con DocumentRoot en public/, AllowOverride y logs hacia stderr/stdout
 RUN { \
       echo '<VirtualHost *:80>'; \
       echo '    DocumentRoot /var/www/html/public'; \
@@ -23,6 +23,8 @@ RUN { \
       echo '        AllowOverride All'; \
       echo '        Require all granted'; \
       echo '    </Directory>'; \
+      echo '    ErrorLog /dev/stderr'; \
+      echo '    CustomLog /dev/stdout combined'; \
       echo '</VirtualHost>'; \
     } > /etc/apache2/sites-available/000-default.conf
 
