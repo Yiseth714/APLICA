@@ -30,6 +30,9 @@ RUN { \
 
 WORKDIR /var/www/html
 
+# Logs de Laravel hacia stderr para que sean visibles en Render
+ENV LOG_CHANNEL=stderr
+
 # Capa de dependencias separada para aprovechar cache de Docker
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
