@@ -30,8 +30,13 @@ RUN { \
 
 WORKDIR /var/www/html
 
-# Logs de Laravel hacia stderr para que sean visibles en Render
-ENV LOG_CHANNEL=stderr
+# Defaults de entorno: visibles en logs y conexion PostgreSQL por defecto.
+# Los secretos (DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD, APP_KEY)
+# se establecen en el dashboard de Render y tienen prioridad sobre estos.
+ENV LOG_CHANNEL=stderr \
+    DB_CONNECTION=pgsql \
+    DB_PORT=6543 \
+    DB_SSLMODE=require
 
 # Capa de dependencias separada para aprovechar cache de Docker
 COPY composer.json composer.lock ./
