@@ -108,7 +108,7 @@
                                                 <a href="{{ route('asistencias.edit', $asistencia->id_asistencia) }}"><i
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
-                                                <a href=""
+                                                <a href="javascript:void(0)"
                                                     onClick="updateStatus('updateStatusAsis', {{ $asistencia->id_asistencia }})"><i
                                                         class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
