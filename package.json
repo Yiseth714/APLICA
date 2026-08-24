@@ -3,7 +3,7 @@
     "type": "module",
     "scripts": {
         "dev": "vite",
-        "build": "vite build"
+        "build": "echo 'El frontend usa assets estaticos en public/, no requiere compilacion'"
     },
     "devDependencies": {
         "@popperjs/core": "^2.11.6",
