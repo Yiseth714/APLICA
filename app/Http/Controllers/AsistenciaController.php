@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Asistencia;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
-use App\Http\Repository\RepositorySql;
+
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
@@ -62,6 +62,10 @@ class AsistenciaController extends Controller
 
         $active_user            = Auth::user()->id_usuario;
         $pefil_user             = Sql::getPerfil($active_user);
+
+        // Valores por defecto en caso de que el perfil no esté configurado
+        $usermod_at             = $active_user;
+        $instructor_asistencia  = $active_user;
 
         foreach ($pefil_user as $perfil) {
             if ( ($perfil->nombre === 'Administrador') || ($perfil->nombre === 'Coordinador') ) {
@@ -302,7 +306,7 @@ class AsistenciaController extends Controller
             $instructor = $asistencia->instructor;
 
             $instructores           = $this->queryFunctions->getUsuarioFiltradoRol('3');
-            $fichasacademicasList   = FichaAcademica::all();
+            $fichasacademicasList   = Fichaacademica::all();
             $ambientes              = Ambiente::pluck('nombre', 'id_ambiente');
             $data_group             = Sql::getGroup($id_ficha, $fecha, $instructor);
             $data_groupObs          = Sql::getGroupObs($id_ficha);
@@ -360,7 +364,7 @@ class AsistenciaController extends Controller
         $instructor = $asistencia->instructor;
 
         $instructores           = $this->queryFunctions->getUsuarioFiltradoRol('3');
-        $fichasacademicasList   = FichaAcademica::all();
+        $fichasacademicasList   = Fichaacademica::all();
         $ambientes              = Ambiente::pluck('nombre', 'id_ambiente');
         $data_group             = Sql::getGroup($id_ficha, $fecha, $instructor);
         $data_groupObs          = Sql::getGroupObs($id_ficha);
