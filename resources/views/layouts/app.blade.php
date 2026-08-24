@@ -167,10 +167,7 @@
                                 @endif
                                 <span class="hide-menu">
                                 @if (Auth::user()->name != 'Admin')
-
-                                    @foreach (explode(' ', Auth::user()->name) as $row[])
-                                    @endforeach
-                                    {{ __($row[0] . ' ' . $row[1]) }}
+                                    {{ Auth::user()->name }}
                                 @else
                                     {{ 'Administrador' }}
                                 @endif
