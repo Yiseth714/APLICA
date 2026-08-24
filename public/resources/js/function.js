@@ -15,27 +15,10 @@ $(document).ready(function () {
         updateNote(id_usuario_active);
     });
     $("#id_modulo").on("change", function (elem, item) {
-        // window.location.href = absolute_route + "/crearPermiso/"+$("#id_modulo").val();
         var slug = $("#id_modulo").val();
-    
-    let url = "{{ route('crearPermiso', ':id_modulo') }}";
-    url = url.replace(':id_modulo', slug);
-    // debugger;
-    document.location.href= absolute_route + "/crearPermiso/"+$("#id_modulo").val()+"/"+$("#id_roll").val();
-        
+        var id_rol = $("#id_rol").val() || 0;
+        document.location.href = absolute_route + "/crearPermiso/" + slug + "/" + id_rol;
     });
-    // $('#id_modulo').on('change', function() {
-    //     var data = {
-    //         'id': $(this).val()
-    //     };
-    //     console.log(data);
-    //     $.get('{{ route("crearPermiso") }}', data, function(data, textStatus, xhr) {
-    //         /*optional stuff to do after success */
-    //         console.log(data);
-    //         $('#id_modulo').html(data.id);
-    //         // $('#email').html(data.email);
-    //     });
-    // });
 });
 
 var absolute_route = "";

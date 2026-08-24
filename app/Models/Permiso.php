@@ -25,7 +25,7 @@ class Permiso extends Model
     static $rules = [
 		'id_permiso' => 'required',
 		'id_rol' => 'required',
-		'id_modelo' => 'required',
+		'id_modulo' => 'required',
     'id_formulario' => 'required',
     'lectura' => 'required',
 		'usermod_at' => 'required',
@@ -39,7 +39,7 @@ class Permiso extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_permiso','id_rol','id_modelo','id_formulario','lectura','usermod_at','status_at'];
+    protected $fillable = ['id_permiso','id_rol','id_modulo','id_formulario','lectura','usermod_at','status_at'];
 
 
     /**

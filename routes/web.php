@@ -68,39 +68,41 @@ Auth::routes();
 //Ruta menu principal
 Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
-//Ruta para filtro dinamicos
-Route::post('getAreas', [AreaController::class, 'getAreas']);
-Route::post('getNoteId', [AsistenciaController::class, 'getNoteIdUser']);
-Route::post('updateAsistence', [AsistenciaController::class, 'createAsistence']);
-Route::post('insertAssign', [PermisoController::class, 'assignFunction']);
-Route::post('updateAssign', [PermisoController::class, 'updateFunction']);
-Route::post('updateNote', [AsistenciaController::class, 'createNote']);
-Route::post('updateStatusArea', [AreaController::class, 'updateStatus']);
-Route::post('updateStatusAsis', [AsistenciaController::class, 'updateStatus']);
-Route::post('updateStatusDocu', [DocumentoController::class, 'updateStatus']);
-Route::post('updateStatusFiac', [FichaacademicaController::class, 'updateStatus']);
-Route::post('updateStatusGrup', [GrupoController::class, 'updateStatus']);
-Route::post('updateStatusNove', [NovedadeController::class, 'updateStatus']);
-Route::post('updateStatusPerm', [PermisoController::class, 'updateStatus']);
-Route::post('updateStatusProg', [ProgramaController::class, 'updateStatus']);
-Route::post('updateStatusRole', [RoleController::class, 'updateStatus']);
-Route::post('updateStatusTino', [TiponovedadeController::class, 'updateStatus']);
-Route::post('updateStatusUsua', [UsuarioController::class, 'updateStatus']);
-Route::post('updateStatusUser', [UserController::class, 'updateStatus']);
-Route::post('updateStatusComi', [ComiteController::class, 'updateStatus']);
-Route::post('updateStatusAgen', [AgendaController::class, 'updateStatus']);
-Route::post('updateStatusAmbi', [AmbienteController::class, 'updateStatus']);
-Route::post('updateStatusCate', [CategoriaController::class, 'updateStatus']);
-Route::post('updateStatusPrac', [PracticaController::class, 'updateStatus']);
-Route::post('updateStatusDetePrac', [DetallePracticaController::class, 'updateStatus']);
-Route::post('updateStatusDese', [DesercioneController::class, 'updateStatus']);
-Route::post('updateStatusTnovAmbi', [TipoNovAmbienteController::class, 'updateStatus']);
-Route::post('updateStatusMoci', [MotivocitacioneController::class, 'updateStatus']);
-Route::post('updateStatusInvent', [InventarioController::class, 'updateStatus']);
-Route::post('updateStatusAsigAmbi', [AsignacionAmbienteController::class, 'updateStatus']);
-Route::post('updateStatusDetalleAsig', [DetalleAsignacioneController::class, 'updateStatus']);
-Route::post('updateStatusVisita', [VisitaController::class, 'updateStatus']);
-Route::post('updateStatusPlanMejo', [PlanmejoramientoController::class, 'updateStatus']);
+//Rutas auxiliares POST protegidas por autenticación
+Route::middleware('auth')->group(function () {
+    Route::post('getAreas', [AreaController::class, 'getAreas']);
+    Route::post('getNoteId', [AsistenciaController::class, 'getNoteIdUser']);
+    Route::post('updateAsistence', [AsistenciaController::class, 'createAsistence']);
+    Route::post('insertAssign', [PermisoController::class, 'assignFunction']);
+    Route::post('updateAssign', [PermisoController::class, 'updateFunction']);
+    Route::post('updateNote', [AsistenciaController::class, 'createNote']);
+    Route::post('updateStatusArea', [AreaController::class, 'updateStatus']);
+    Route::post('updateStatusAsis', [AsistenciaController::class, 'updateStatus']);
+    Route::post('updateStatusDocu', [DocumentoController::class, 'updateStatus']);
+    Route::post('updateStatusFiac', [FichaacademicaController::class, 'updateStatus']);
+    Route::post('updateStatusGrup', [GrupoController::class, 'updateStatus']);
+    Route::post('updateStatusNove', [NovedadeController::class, 'updateStatus']);
+    Route::post('updateStatusPerm', [PermisoController::class, 'updateStatus']);
+    Route::post('updateStatusProg', [ProgramaController::class, 'updateStatus']);
+    Route::post('updateStatusRole', [RoleController::class, 'updateStatus']);
+    Route::post('updateStatusTino', [TiponovedadeController::class, 'updateStatus']);
+    Route::post('updateStatusUsua', [UsuarioController::class, 'updateStatus']);
+    Route::post('updateStatusUser', [UserController::class, 'updateStatus']);
+    Route::post('updateStatusComi', [ComiteController::class, 'updateStatus']);
+    Route::post('updateStatusAgen', [AgendaController::class, 'updateStatus']);
+    Route::post('updateStatusAmbi', [AmbienteController::class, 'updateStatus']);
+    Route::post('updateStatusCate', [CategoriaController::class, 'updateStatus']);
+    Route::post('updateStatusPrac', [PracticaController::class, 'updateStatus']);
+    Route::post('updateStatusDetePrac', [DetallePracticaController::class, 'updateStatus']);
+    Route::post('updateStatusDese', [DesercioneController::class, 'updateStatus']);
+    Route::post('updateStatusTnovAmbi', [TipoNovAmbienteController::class, 'updateStatus']);
+    Route::post('updateStatusMoci', [MotivocitacioneController::class, 'updateStatus']);
+    Route::post('updateStatusInvent', [InventarioController::class, 'updateStatus']);
+    Route::post('updateStatusAsigAmbi', [AsignacionAmbienteController::class, 'updateStatus']);
+    Route::post('updateStatusDetalleAsig', [DetalleAsignacioneController::class, 'updateStatus']);
+    Route::post('updateStatusVisita', [VisitaController::class, 'updateStatus']);
+    Route::post('updateStatusPlanMejo', [PlanmejoramientoController::class, 'updateStatus']);
+});
 
 //Rutas de formulario de Asistencias
 Route::get('/desercion/{id_desercion}/pdf', [DesercioneController::class, 'exportToPdf'])->name('desercion.pdf');

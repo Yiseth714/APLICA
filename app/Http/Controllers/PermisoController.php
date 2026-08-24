@@ -12,6 +12,7 @@ use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use App\Http\Debug_Structure as st;
 
 /**
@@ -38,6 +39,7 @@ class PermisoController extends Controller
         /*********************************************************************************/
         $active_user = Auth::user()->id_usuario;
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
+        if ($id_rol == 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de acceso para este módulo.');
         
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '1000');
         if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
@@ -90,11 +92,13 @@ class PermisoController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function create($id_modulo = '', $id_roll = '')
+    public function create($id_modulo = null, $id_roll = null)
     {
         $titulo = '';
+        $id_modulo = (int) $id_modulo;
+        $id_roll = (int) $id_roll;
         $permiso = new Permiso();
-        $permiso->id_permiso = Sql::getMaxId('permisos', 'id_permiso'); 
+        $permiso->id_permiso = Sql::getMaxId('permisos', 'id_permiso');
         $permiso->usermod_at = Auth::user()->id_usuario;
         $permiso->updated_at = date('Y-m-d h:i:s');
         $permiso->status_at = 'A';
@@ -119,6 +123,7 @@ class PermisoController extends Controller
         $fecha_hora = date('Y-m-d h:i:s');
         $id_formulario = $data['id_formulario'];
         $usermod_at = Auth::user()->id_usuario;
+        $lectura = '0';
         if (isset($data['flag_check'])) {
 
             switch ($data['id_check']) {
@@ -133,7 +138,7 @@ class PermisoController extends Controller
             $data_query = [
                 'id_rol'=>$id_rol,
                 'id_modulo'=>$id_modulo,
-                'id_formulario'=>$id_formulario	,	
+                'id_formulario'=>$id_formulario	,
                 'lectura'=>$lectura,
                 'usermod_at'=>$usermod_at,
                 'status_at'=>'A',
@@ -142,7 +147,25 @@ class PermisoController extends Controller
             ];
 
             if ($data['check_status'] == 'true') {
-                Sql::createPermiso($data_query);
+                // Upsert: si ya existe un registro (aunque esté inactivo) se reactiva, evitando duplicados
+                $existente = DB::table('permisos')
+                    ->where('id_rol', $id_rol)
+                    ->where('id_modulo', $id_modulo)
+                    ->where('id_formulario', $id_formulario)
+                    ->orderBy('id_permiso')
+                    ->first();
+                if ($existente) {
+                    DB::table('permisos')
+                        ->where('id_permiso', $existente->id_permiso)
+                        ->update([
+                            'lectura' => $lectura,
+                            'status_at' => 'A',
+                            'usermod_at' => $usermod_at,
+                            'updated_at' => $fecha_hora,
+                        ]);
+                } else {
+                    Sql::createPermiso($data_query);
+                }
             } else {
                 Sql::deletePermiso($data_query);
             }
@@ -197,8 +220,29 @@ class PermisoController extends Controller
      */
     public function store(Request $request)
     {
-        request()->validate(Permiso::$rules);
-        $permiso = Permiso::create($request->all());
+        request()->validate([
+            'id_rol' => 'required',
+            'id_modulo' => 'required',
+            'id_formulario' => 'required',
+        ]);
+
+        $datosForm = request()->except(['_token', '_method']);
+        $datosForm['usermod_at'] = Auth::user()->id_usuario;
+        $datosForm['status_at'] = 'A';
+        $datosForm['lectura'] = isset($datosForm['lectura']) ? $datosForm['lectura'] : '0';
+        unset($datosForm['id_permiso']);
+
+        // Evitar duplicados para el mismo rol, módulo y formulario
+        $existe = Permiso::where('id_rol', $datosForm['id_rol'])
+            ->where('id_modulo', $datosForm['id_modulo'])
+            ->where('id_formulario', $datosForm['id_formulario'])
+            ->where('status_at', 'A')
+            ->exists();
+        if ($existe) {
+            return redirect()->route('permisos.index')->with('info', 'El permiso ya existe para ese rol, módulo y formulario.');
+        }
+
+        Permiso::create($datosForm);
         return redirect()->route('permisos.index')->with('success', 'Permiso creado correctamente.');
     }
 
@@ -227,11 +271,10 @@ class PermisoController extends Controller
      */
     public function update(Request $request, $id_permiso)
     {
-        request()->validate(Permiso::$rules);
-        request()->usermod_at = Auth::user()->id_usuario;
-        request()->updated_at = date('Y-m-d h:i:s');
-        
         $datosForm = request()->except(['_token', '_method']);
+        $datosForm['usermod_at'] = Auth::user()->id_usuario;
+        $datosForm['updated_at'] = date('Y-m-d h:i:s');
+
         Permiso::where('id_permiso', '=', $id_permiso)->update($datosForm);
         return redirect()->route('permisos.index')->with('success', 'Permiso actualizado correctamente');
     }
