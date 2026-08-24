@@ -32,6 +32,9 @@ class Permiso extends Model
 		'status_at' => 'required',
     ];
 
+    protected $primaryKey = 'id_permiso';
+    public $incrementing = false;
+
     protected $perPage = 100;
 
     /**

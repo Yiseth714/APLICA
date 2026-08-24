@@ -165,7 +165,7 @@
 </div>
 
 
-<h4 class="card-title"><br><b>PERSONAL ASISTENTE - En lista {{ count($data_group); }} aprendíces</b></h4>
+<h4 class="card-title"><br><b>PERSONAL ASISTENTE - En lista {{ count($data_group) }} aprendíces</b></h4>
 <img name="b_alert1" id="b_alert1" src="{{ asset('assets/images/icon/b_amarillo.png') }}">&nbsp;&nbsp;<label style="font-weight: bold;" class="control-label"> Con 3 o más faltas último trimestre. </label>&nbsp;&nbsp;
 <img name="b_alert2" id="b_alert2" src="{{ asset('assets/images/icon/b_verde.png') }}">&nbsp;&nbsp;<label style="font-weight: bold;" class="control-label"> Con observación. </label>&nbsp;&nbsp;
 <img name="b_alert3" id="b_alert3" src="{{ asset('assets/images/icon/b_rojo.png') }}">&nbsp;&nbsp;<label style="font-weight: bold;" class="control-label"> Con ruta de deserción activada. </label>&nbsp;&nbsp;

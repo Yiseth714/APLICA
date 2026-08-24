@@ -32,6 +32,9 @@ class Role extends Model
         'status_at' => 'required',
     ];
 
+    protected $primaryKey = 'id_rol';
+    public $incrementing = false;
+
     protected $perPage = 100;
 
     /**
