@@ -1,9 +1,9 @@
 services:
   - type: web
     name: aplica
-    runtime: php
-    buildCommand: "composer install --optimize-autoloader --no-dev"
-    startCommand: php artisan serve --host=0.0.0.0 --port=$PORT
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
     envVars:
       - key: APP_ENV
         value: production
@@ -17,7 +17,7 @@ services:
         value: 5432
       - key: DB_SSLMODE
         value: require
-      # Secretos: se solicitan en el dashboard al crear el servicio (sync: false)
+      # Secretos: se solicitan en el dashboard al crear/sincronizar el servicio
       - key: APP_KEY
         sync: false
       - key: APP_URL
