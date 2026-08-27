@@ -27,8 +27,12 @@ use Illuminate\Database\Eloquent\Model;
 class Asistencia extends Model
 {
 
+    protected $table = 'asistencias';
+
+    protected $primaryKey = 'id_asistencia';
+
     static $rules = [
-        'id_asistencia' => 'required',
+        //'id_asistencia' => 'required',
         'id_ficha_academica' => 'required',
         'fecha' => 'required',
         'hinicio' => 'required',

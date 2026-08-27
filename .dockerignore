@@ -1,0 +1,16 @@
+node_modules
+vendor
+.git
+.env
+.env.*
+*.log
+storage/logs/*
+!storage/logs/.gitignore
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+tests
+.github
+.vercel
+package-lock.json
+README.md

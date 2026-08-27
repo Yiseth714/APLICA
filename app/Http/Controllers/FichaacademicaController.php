@@ -9,6 +9,7 @@ use App\Helpers\QueryFunctions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel;
 use Illuminate\Support\Facades\Redirect;
 
@@ -241,16 +242,16 @@ class FichaacademicaController extends Controller
                 ]);
             }
             // Convertir datos a minuscula
-            DB::statement("UPDATE ficha_import SET SEDE = LOWER(SEDE)");
-            DB::statement("UPDATE ficha_import SET REGIONAL = LOWER(REGIONAL)");
-            DB::statement("UPDATE ficha_import SET ESTADO_FICHA = LOWER(ESTADO_FICHA)");
-            DB::statement("UPDATE ficha_import SET PROGRAMA = LOWER(PROGRAMA)");
-            DB::statement("UPDATE ficha_import SET NIVEL_DE_FORMACION = LOWER(NIVEL_DE_FORMACION)");
-            DB::statement("UPDATE ficha_import SET TIPO_DOCUMENTO = LOWER(TIPO_DOCUMENTO)");
-            DB::statement("UPDATE ficha_import SET NOMBRE = LOWER(NOMBRE)");
-            DB::statement("UPDATE ficha_import SET PRIMER_APELLIDO = LOWER(PRIMER_APELLIDO)");
-            DB::statement("UPDATE ficha_import SET SEGUNDO_APELLIDO = LOWER(SEGUNDO_APELLIDO)");
-            DB::statement("UPDATE ficha_import SET ESTADO_APRENDIZ = LOWER(ESTADO_APRENDIZ)");
+            DB::statement('UPDATE ficha_import SET "SEDE" = LOWER("SEDE")');
+            DB::statement('UPDATE ficha_import SET "REGIONAL" = LOWER("REGIONAL")');
+            DB::statement('UPDATE ficha_import SET "ESTADO_FICHA" = LOWER("ESTADO_FICHA")');
+            DB::statement('UPDATE ficha_import SET "PROGRAMA" = LOWER("PROGRAMA")');
+            DB::statement('UPDATE ficha_import SET "NIVEL_DE_FORMACION" = LOWER("NIVEL_DE_FORMACION")');
+            DB::statement('UPDATE ficha_import SET "TIPO_DOCUMENTO" = LOWER("TIPO_DOCUMENTO")');
+            DB::statement('UPDATE ficha_import SET "NOMBRE" = LOWER("NOMBRE")');
+            DB::statement('UPDATE ficha_import SET "PRIMER_APELLIDO" = LOWER("PRIMER_APELLIDO")');
+            DB::statement('UPDATE ficha_import SET "SEGUNDO_APELLIDO" = LOWER("SEGUNDO_APELLIDO")');
+            DB::statement('UPDATE ficha_import SET "ESTADO_APRENDIZ" = LOWER("ESTADO_APRENDIZ")');
 
             ///////// insertar usuarios /////////////////////////////////////////////////////////////////////////
             $ids_usuarios = DB::table('usuarios')->pluck('id_usuario');
@@ -268,8 +269,8 @@ class FichaacademicaController extends Controller
             if (!empty($idNoExsistente)) {
                 foreach ($idNoExsistente as  $usuarioNuevo) {
                     DB::statement("INSERT INTO usuarios ( id_usuario, id_rol, nombre, apellido, correo, telefono, direccion, usermod_at, status_at, created_at, updated_at)
-                    SELECT NUMERO_DOCUMENTO, 4, NOMBRE, CONCAT(PRIMER_APELLIDO, ' ', SEGUNDO_APELLIDO), 'correo institucional', '13232', 'lugar de residencia', '75084677', 'A', now(), now()
-                    FROM ficha_import WHERE NUMERO_DOCUMENTO = '$usuarioNuevo'
+                    SELECT \"NUMERO_DOCUMENTO\", 4, \"NOMBRE\", CONCAT(\"PRIMER_APELLIDO\", ' ', \"SEGUNDO_APELLIDO\"), 'correo institucional', '13232', 'lugar de residencia', '75084677', 'A', now(), now()
+                    FROM ficha_import WHERE \"NUMERO_DOCUMENTO\" = '$usuarioNuevo'
                     ON CONFLICT (id_usuario) DO UPDATE SET
                         id_rol = EXCLUDED.id_rol,
                         nombre = EXCLUDED.nombre,
@@ -291,7 +292,7 @@ class FichaacademicaController extends Controller
             if (!empty($sedes_no_exsistente)) {
                 foreach ($sedes_no_exsistente as $nueva_sede) {
                     DB::statement("INSERT INTO areas(id_area, nombre, descripcion, usermod_at, status_at, created_at, updated_at)
-                    SELECT DISTINCT CAST(CODIGO_SEDE AS INTEGER), SEDE, SEDE, '75084677', 'A', now(), now() FROM ficha_import WHERE CODIGO_SEDE = '$nueva_sede'");
+                    SELECT DISTINCT CAST(\"CODIGO_SEDE\" AS INTEGER), \"SEDE\", \"SEDE\", '75084677', 'A', now(), now() FROM ficha_import WHERE \"CODIGO_SEDE\" = '$nueva_sede'");
                 }
             }
             if (!empty($sedes_existentes)) {
@@ -312,7 +313,7 @@ class FichaacademicaController extends Controller
             if (!empty($programa_no_exsistente)) {
                 foreach ($programa_no_exsistente as $nuevo_programa) {
                     DB::statement("INSERT INTO programas (id_programa, id_area, nombre, descripcion, coordinador,usermod_at, status_at, created_at, updated_at)
-                    SELECT DISTINCT CAST(CODIGO_PROGRAMA AS INTEGER), CAST(CODIGO_SEDE AS INTEGER), PROGRAMA, PROGRAMA, 'nini', '75084677', 'A', now(), now() FROM ficha_import WHERE CODIGO_PROGRAMA = '$nuevo_programa'");
+                    SELECT DISTINCT CAST(\"CODIGO_PROGRAMA\" AS INTEGER), CAST(\"CODIGO_SEDE\" AS INTEGER), \"PROGRAMA\", \"PROGRAMA\", 'nini', '75084677', 'A', now(), now() FROM ficha_import WHERE \"CODIGO_PROGRAMA\" = '$nuevo_programa'");
                 }
             }
             if (!empty($programa_existentes)) {
@@ -346,10 +347,10 @@ class FichaacademicaController extends Controller
                                 ->exists();
                             if (!$exists) {
                                 DB::statement("INSERT INTO grupos (id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
-                                SELECT B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
+                                SELECT B.id_ficha_academica, A.\"NUMERO_DOCUMENTO\", '75084677', 'A', now(), now()
                                 FROM ficha_import A
-                                INNER JOIN fichaacademicas B ON CAST(B.id_ficha_academica AS VARCHAR) = A.FICHA
-                                WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = '$id_usuario_nuevo_grupo_existente'");
+                                INNER JOIN fichaacademicas B ON CAST(B.id_ficha_academica AS VARCHAR) = A.\"FICHA\"
+                                WHERE A.\"ESTADO_APRENDIZ\" = 'formacion' AND B.status_at = 'A' AND A.\"NUMERO_DOCUMENTO\" = '$id_usuario_nuevo_grupo_existente'");
                             }
                         }
                     }
@@ -360,16 +361,16 @@ class FichaacademicaController extends Controller
                 foreach ($ficha_no_exsistente as $nueva_ficha) {
                     // Sentencia SQL para la cracion de una nueva ficha dentro del sistema.
                     DB::statement("INSERT INTO fichaacademicas (id_ficha_academica, id_programa, finicio, ffin, descripcion, usermod_at, status_at, created_at, updated_at)
-                    SELECT DISTINCT CAST(FICHA AS INTEGER), CAST(CODIGO_PROGRAMA AS INTEGER), now(), now(), PROGRAMA, '75084677', 'A', now(), now() FROM ficha_import WHERE FICHA = '$nueva_ficha'");
+                    SELECT DISTINCT CAST(\"FICHA\" AS INTEGER), CAST(\"CODIGO_PROGRAMA\" AS INTEGER), now(), now(), \"PROGRAMA\", '75084677', 'A', now(), now() FROM ficha_import WHERE \"FICHA\" = '$nueva_ficha'");
                     // traigo todos los aprendices de la ficha que creé y los almaceno en una colleccion
                     $aprendices_ficha_nueva = DB::table("ficha_import")->where('FICHA', $nueva_ficha)->pluck('NUMERO_DOCUMENTO');
 
                     foreach ($aprendices_ficha_nueva as $id_usuario_grupo) {
                         DB::statement("INSERT INTO grupos (id_ficha_academica, id_usuario, usermod_at, status_at, created_at, updated_at)
-                                    SELECT B.id_ficha_academica, A.NUMERO_DOCUMENTO, '75084677', 'A', now(), now()
+                                    SELECT B.id_ficha_academica, A.\"NUMERO_DOCUMENTO\", '75084677', 'A', now(), now()
                                     FROM ficha_import A
-                                    INNER JOIN fichaacademicas B ON CAST(B.id_ficha_academica AS VARCHAR) = A.FICHA
-                                    WHERE A.ESTADO_APRENDIZ = 'formacion' AND B.status_at = 'A' AND A.NUMERO_DOCUMENTO = '$id_usuario_grupo' ");
+                                    INNER JOIN fichaacademicas B ON CAST(B.id_ficha_academica AS VARCHAR) = A.\"FICHA\"
+                                    WHERE A.\"ESTADO_APRENDIZ\" = 'formacion' AND B.status_at = 'A' AND A.\"NUMERO_DOCUMENTO\" = '$id_usuario_grupo' ");
                     }
                 }
             }
@@ -392,9 +393,12 @@ class FichaacademicaController extends Controller
             DB::statement("UPDATE usuarios SET nombre = INITCAP(nombre)");
             DB::statement("UPDATE usuarios SET apellido = INITCAP(apellido)");
 
-            return redirect()->route('fichaacademicas.index')->with('success', 'Actualización de formato DF-14 exitos');
+            return redirect()->route('fichaacademicas.index')->with('success', 'Actualización de formato DF-14 exitosa');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            return redirect()->back()->withErrors($e->errors())->withInput();
         } catch (\Throwable $th) {
-            return redirect::back()->with('error', 'Error al cargar DF-14' . $th->getMessage())->withInput();
+            Log::error('Error al cargar DF-14: ' . $th->getMessage(), ['trace' => $th->getTraceAsString()]);
+            return redirect()->route('importDf14')->with('error', 'Error al cargar DF-14: ' . $th->getMessage())->withInput();
         }
     }
 }

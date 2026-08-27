@@ -9,6 +9,8 @@ $(function() {
     // ============================================================== 
     // Sales overview
     // ============================================================== 
+    if (!document.querySelector('#sales-overview2')) return;
+
     new Chartist.Line('#sales-overview2', {
         labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul'],
         series: [
@@ -48,6 +50,8 @@ $(function() {
     // ============================================================== 
     // Sales overview 2
     // ============================================================== 
+    if (!document.querySelector('#ct-sales3-chart')) return;
+
     new Chartist.Bar('#ct-sales3-chart', {
         labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
         series: [

@@ -106,7 +106,7 @@
                             <img src="{{ asset('assets/images/logo-text-home.png') }}" alt="homepage"
                                 class="dark-logo" />
                             <!-- Light Logo text -->
-                            <img src="{{ asset('assets/images/logo-light-text.png') }}" class="light-logo"
+                            <img src="{{ asset('assets/images/logo-text-home.png') }}" class="light-logo"
                                 alt="homepage" />
                         </span>
                     </a>

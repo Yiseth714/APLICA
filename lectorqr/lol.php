@@ -2,8 +2,9 @@
 	$a = $_POST['cod']; 
 	require 'x.php';
 
-	$select= mysqli_query($conexion, "SELECT * FROM qr2 WHERE id = '$a'");
-	$reg=mysqli_fetch_array($select);
+	$stmt = $conexion->prepare("SELECT * FROM qr2 WHERE id = ?");
+	$stmt->execute(array($a));
+	$reg = $stmt->fetch(PDO::FETCH_ASSOC);
 
 	if (! isset($reg['id'])) {
 		echo "mal";

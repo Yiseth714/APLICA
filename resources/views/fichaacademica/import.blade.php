@@ -18,6 +18,25 @@
         </div>
     </div>
     <!-- ============================================================== -->
+    @if ($message = Session::get('success'))
+        <div class="alert alert-success" id="success-message">
+            {{ $message }}
+        </div>
+    @endif
+    @if ($message = Session::get('error'))
+        <div class="alert alert-danger" id="error-message">
+            {{ $message }}
+        </div>
+    @endif
+    @if ($errors->any())
+        <div class="alert alert-danger" id="error-message">
+            <ul class="mb-0">
+                @foreach ($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
     <div class="row">
         <div class="col-12">
             <div class="card">

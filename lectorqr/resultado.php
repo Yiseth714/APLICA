@@ -2,8 +2,9 @@
 require 'x.php';
 
 $id = $_GET['id'];
-$select = mysqli_query($conexion, "SELECT * FROM qr2 WHERE id = '$id'");
-$reg = mysqli_fetch_array($select);
+$stmt = $conexion->prepare("SELECT * FROM qr2 WHERE id = ?");
+$stmt->execute(array($id));
+$reg = $stmt->fetch(PDO::FETCH_ASSOC);
 ?>
 
 <!DOCTYPE html>

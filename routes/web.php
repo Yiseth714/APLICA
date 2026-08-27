@@ -122,7 +122,7 @@ Route::resource('users', UserController::class)->middleware('auth');
 Route::resource('deserciones', DesercioneController::class)->middleware('auth');
 
 Route::get('/import', [FichaacademicaController::class, 'import'])->middleware('auth')->name('importDf14');
-Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->name('df14');
+Route::post('fichaacademicas.import',  [FichaacademicaController::class, 'df14'])->middleware('auth')->name('df14');
 
 Route::get('/show1/{id}', [UserController::class, 'show1'])->middleware('auth')->name('users.show1');
 Route::get('/edit1/{id}', [UserController::class, 'edit1'])->middleware('auth')->name('users.edit1');
