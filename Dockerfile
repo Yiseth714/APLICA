@@ -7,6 +7,7 @@ ENV COMPOSER_ALLOW_SUPERUSER=1
 RUN apk add --no-cache \
     nginx \
     supervisor \
+    gettext \
     curl \
     git \
     zip \
