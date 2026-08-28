@@ -394,7 +394,8 @@ class FichaacademicaController extends Controller
 
             return redirect()->route('fichaacademicas.index')->with('success', 'Actualización de formato DF-14 exitos');
         } catch (\Throwable $th) {
-            return redirect::back()->with('error', 'Error al cargar DF-14' . $th->getMessage())->withInput();
+            \Log::error('DF-14 importación fallida: ' . $th->getMessage(), ['trace' => $th->getTraceAsString()]);
+            return redirect::back()->with('error', 'Error al cargar DF-14: ' . $th->getMessage())->withInput();
         }
     }
 }

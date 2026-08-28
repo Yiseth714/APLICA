@@ -38,6 +38,13 @@ ENV LOG_CHANNEL=stderr \
     DB_PORT=6543 \
     DB_SSLMODE=require
 
+# Limites PHP adecuados para subir archivos DF-14 (Excel pesados) y ejectar la importacion
+RUN echo "upload_max_filesize=50M" > /usr/local/etc/php/conf.d/99-aplica.ini \
+    && echo "post_max_size=60M" >> /usr/local/etc/php/conf.d/99-aplica.ini \
+    && echo "memory_limit=512M" >> /usr/local/etc/php/conf.d/99-aplica.ini \
+    && echo "max_execution_time=300" >> /usr/local/etc/php/conf.d/99-aplica.ini \
+    && echo "max_input_time=300" >> /usr/local/etc/php/conf.d/99-aplica.ini
+
 # Capa de dependencias separada para aprovechar cache de Docker
 COPY composer.json composer.lock ./
 RUN composer install --no-dev --optimize-autoloader --no-interaction --no-scripts
