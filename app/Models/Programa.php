@@ -24,6 +24,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Programa extends Model
 {
+
+    protected $primaryKey = 'id_programa';
+    public $incrementing = false;
     
     static $rules_store = [
 		'id_programa' => 'required|unique:programas,id_programa',

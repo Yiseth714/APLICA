@@ -24,6 +24,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Practica extends Model
 {
+
+    protected $primaryKey = 'id_practica';
+    public $incrementing = false;
     
     static $rules = [
 		'id_practica' => 'required',

@@ -20,6 +20,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Docplantilla extends Model
 {
+
+    protected $primaryKey = 'id_doc_plantilla';
+    public $incrementing = false;
     
     static $rules = [
 		'id_doc_plantilla' => 'required',

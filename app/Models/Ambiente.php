@@ -25,6 +25,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Ambiente extends Model
 {
+
+    protected $primaryKey = 'id_ambiente';
+    public $incrementing = false;
     
     static $rules_store = [
 		'id_ambiente' => 'required|unique:ambientes,id_ambiente',

@@ -28,6 +28,9 @@ use App\Models\Usuario;
  */
 class Novedade extends Model
 {
+
+    protected $primaryKey = 'id_novedad';
+    public $incrementing = false;
     
     static $rules = [
 		'id_novedad' => 'required',
