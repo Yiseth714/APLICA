@@ -7,7 +7,6 @@ use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Debug_Structure as st;
 use App\Models\Fichaacademica;
 use App\Models\Usuario;
 use App\Models\Ambiente;
@@ -40,16 +39,16 @@ class AsistenciaController extends Controller
         $active_user = Auth::user()->id_usuario;
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
         if ($id_rol == 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de acceso para este módulo.');
-        
+
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '2000');
         if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
-        
+
         else{
             $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '2500');
             if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene acceso para este recurso.');
         }
         /*********************************************************************************/
-        
+
         $class = Asistencia::class;
         $table = 'asistencias';
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
@@ -78,7 +77,7 @@ class AsistenciaController extends Controller
         $hora_fin_asistencia    = isset($_GET['hfin']) ? $_GET['hfin'] : '';
         $ambientes              = isset($_GET['id_ambiente']) ? $_GET['id_ambiente'] : '';
         $ficha_academica        = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
-       
+
         $asistencias = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('asistencias.usermod_at', $usermod_at);
         })
@@ -124,7 +123,7 @@ class AsistenciaController extends Controller
         $asistencia->updated_at = date('Y-m-d h:i:s');
         $asistencia->status_at = 'A';
         $data_group = [];
-        
+
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
         $fichas_academicas = Fichaacademica::selectRaw("CONCAT(id_ficha_academica, ' - ', descripcion) AS descripcion, id_ficha_academica")
             ->pluck('descripcion', 'id_ficha_academica');
@@ -135,7 +134,7 @@ class AsistenciaController extends Controller
     }
 
     /**
-     * 
+     *
      * @return \Illuminate\Http\Response
      */
     public function createNote()
@@ -159,7 +158,7 @@ class AsistenciaController extends Controller
 
 
     /**
-     * 
+     *
      * @return \Illuminate\Http\Response
      */
     public function createAsistence()
@@ -258,7 +257,7 @@ class AsistenciaController extends Controller
     public function store(Request $request)
     {
         $rules = Asistencia::$rules;
-        
+
         $rules['hinicio'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
         $rules['hfin'] = ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'];
 
@@ -274,14 +273,14 @@ class AsistenciaController extends Controller
 
         request()->validate(Asistencia::$rules);
         request()->id_asistencia = Sql::getMaxId('asistencias', 'id_asistencia');
-        
+
         // $existe = Asistencia::pluck($request->all());
         $id_ficha   = $request->input('id_ficha_academica');
         $fecha      = $request->input('fecha');
         $instructor = $request->input('instructor');
 
         $existe = $this->queryFunctions->getvalidarDobleAsistencia($id_ficha, $fecha, $instructor);
-        
+
         if ($existe[0]->cant > 0 ){
             return redirect()->route('asistencias.index')->with('danger', 'Asistencia ya existente, por favor validar.');
         }
@@ -289,7 +288,7 @@ class AsistenciaController extends Controller
             $asistencia = Asistencia::create($request->all());
             $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
             // return redirect()->route('asistencias.index')->with('success', 'Asistencia creada correctamente.');
-            
+
             //********************************************************************************* */
             // $this->edit($request->input('id_asistencia'));
             $id_asistencia = $request->input('id_asistencia');
@@ -307,13 +306,13 @@ class AsistenciaController extends Controller
             $data_groupObs          = Sql::getGroupObs($id_ficha);
             $data_groupFal          = Sql::getGroupFal($id_ficha);
             $data_groupDes          = Sql::getGroupDes();
-            
+
             date_default_timezone_set('America/Bogota');
             if($asistencia->fecha == date('Y-m-d')){
                 return view('asistencia.edit', compact('asistencia', 'data_group', 'data_groupObs', 'data_groupDes', 'data_groupFal', 'instructores', 'fichasacademicasList', 'ambientes'));
             }
             else{
-                return redirect()->route('asistencias.index')->with('info', 'Solo se pueden actualizar asistencias del día');   
+                return redirect()->route('asistencias.index')->with('info', 'Solo se pueden actualizar asistencias del día');
             }
             //********************************************************************************* */
         }
@@ -365,15 +364,15 @@ class AsistenciaController extends Controller
         $data_groupObs          = Sql::getGroupObs($id_ficha);
         $data_groupFal          = Sql::getGroupFal($id_ficha);
         $data_groupDes          = Sql::getGroupDes();
-        
+
         date_default_timezone_set('America/Bogota');
         if($asistencia->fecha >= Carbon::now()->subDay()->format('Y-m-d')){
             return view('asistencia.edit', compact('asistencia', 'data_group', 'data_groupObs', 'data_groupDes', 'data_groupFal', 'instructores', 'fichasacademicasList', 'ambientes'));
         }
         else{
-            return redirect()->route('asistencias.index')->with('info', 'Asistencia no editable, supera las 24 horas de edición disponible.');   
+            return redirect()->route('asistencias.index')->with('info', 'Asistencia no editable, supera las 24 horas de edición disponible.');
         }
-       
+
     }
 
     /**

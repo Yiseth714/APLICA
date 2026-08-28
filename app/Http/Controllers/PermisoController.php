@@ -12,7 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use App\Http\Debug_Structure as st;
+
 
 /**
  * Class PermisoController
@@ -39,10 +39,10 @@ class PermisoController extends Controller
         $active_user = Auth::user()->id_usuario;
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
         if ($id_rol == 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de acceso para este módulo.');
-        
+
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '1000');
         if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
-        
+
         else{
             $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '1400');
             if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene acceso para este recurso.');
@@ -60,7 +60,7 @@ class PermisoController extends Controller
         $id_modulo      = isset($_GET['id_modulo']) ? $_GET['id_modulo'] : '';
         $id_formulario  = isset($_GET['id_formulario']) ? $_GET['id_formulario'] : '';
         $lectura        = isset($_GET['lectura']) ? $_GET['lectura'] : '';
-       
+
         $permisos = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
         })
@@ -108,9 +108,9 @@ class PermisoController extends Controller
         $formularios = Sql::getFormularios($id_modulo, $id_roll);
         return view('permiso.create', compact('permiso', 'roles', 'modulos', 'formularios'));
     }
-    
+
         /**
-     * 
+     *
      * @return \Illuminate\Http\Response
      */
     public function assignFunction()
@@ -194,12 +194,12 @@ class PermisoController extends Controller
             }
             if ($data['check_status'] == 'true') {
                 $lectura = '1';
-            } 
+            }
 
             $data_query = [
                 'id_rol'=>$id_rol,
                 'id_modulo'=>$id_modulo,
-                'id_formulario'=>$id_formulario	,	
+                'id_formulario'=>$id_formulario	,
                 'lectura'=>$lectura,
                 'usermod_at'=>$usermod_at,
                 'status_at'=>'A',
@@ -210,7 +210,7 @@ class PermisoController extends Controller
         }
         echo json_encode($data_query);
     }
-    
+
     /**
      * Store a newly created resource in storage.
      *
@@ -298,5 +298,5 @@ class PermisoController extends Controller
         }
         return redirect()->route('permisos.index')->with('success', 'permiso inactivo correctamente');
     }
-   
+
 }

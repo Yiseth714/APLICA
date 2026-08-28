@@ -10,7 +10,6 @@ use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Auth;
 
 
-use App\Http\Debug_Structure as st;
 use Illuminate\Support\Facades\Hash;
 
 /**
@@ -60,16 +59,16 @@ class UserController extends Controller
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         if (isset($esAprendiz[0]->id_usuario)){
-            $dataAsistencia = Sql::getConsultaAsistenciaUsuario($criterio, $instructor, $finicio, $ffin); 
+            $dataAsistencia = Sql::getConsultaAsistenciaUsuario($criterio, $instructor, $finicio, $ffin);
             $EstaAsistencia = Sql::getEstadisticaAsistenciaUsuario($criterio, $instructor, $finicio, $ffin);
-            $tipo = "Usuario";            
+            $tipo = "Usuario";
         }
         else{
             $dataAsistencia = Sql::getConsultaAsistenciaFicha($criterio, $instructor, $finicio, $ffin);
             $EstaAsistencia = Sql::getEstadisticaAsistenciaFicha($criterio, $instructor, $finicio, $ffin);
             $tipo = "Ficha";
         }
-        
+
         return view('user.analytical', compact('dataAsistencia', 'instructores', 'tipo', 'EstaAsistencia', 'criterio', 'finicio', 'ffin'));
     }
 
@@ -78,7 +77,7 @@ class UserController extends Controller
         $users = new User();
         $active_user = Auth::user()->id_usuario;
         $pefil_user = Sql::getPerfil($active_user);
-        
+
         //validar captura de fecha desde el form
         //********************************************************* */
         $finicio = $request->input('finicio') ? : date('Y-m-d h:i:s');
@@ -104,7 +103,7 @@ class UserController extends Controller
         return view('user.viewer', compact('users','data_note','finicio', 'ffin'));
     }
 
-   
+
     /**
      * Display a listing of the resource.
      *
@@ -117,10 +116,10 @@ class UserController extends Controller
         $active_user = Auth::user()->id_usuario;
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
         if ($id_rol == 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de acceso para este módulo.');
-        
+
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '1000');
         if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
-        
+
         else{
             $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '1100');
             if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene acceso para este recurso.');
@@ -248,7 +247,7 @@ class UserController extends Controller
         }
 
         $user->update($datosuser);
-        
+
         return redirect()->route('user.show', ['user' => Auth::user()])
             ->with('success', 'Usuario actulizado y guardado con éxito');
     }
@@ -257,7 +256,7 @@ class UserController extends Controller
     {
         $request->validate(User::$rulesUpdateCuenta);
         $datos = request()->except('_token');
-        
+
         if ($request->hasFile('foto')) {
             $datos['foto'] = $request->file('foto')->store('uploads/imagenes', 'public');
         }

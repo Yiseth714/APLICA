@@ -7,7 +7,6 @@ use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Debug_Structure as st;
 use App\Models\Usuario;
 use App\Notifications\RutaDesercion;
 use Barryvdh\DomPDF\Facade\Pdf;

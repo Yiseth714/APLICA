@@ -7,7 +7,6 @@ use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Debug_Structure as st;
 
 
 /**
@@ -35,16 +34,16 @@ class AmbienteController extends Controller
         $active_user = Auth::user()->id_usuario;
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
         if ($id_rol == 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de acceso para este módulo.');
-        
+
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '6000');
         if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
-        
+
         else{
             $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '6100');
             if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene acceso para este recurso.');
         }
         /*********************************************************************************/
-        
+
         $class = Ambiente::class;
         $table = 'ambientes';
         $userModAtList        = $this->queryFunctions->getUsermodAt($class, $table);
@@ -57,7 +56,7 @@ class AmbienteController extends Controller
         $localizacion         = isset($_GET['localizacion']) ? $_GET['localizacion'] : '';
         $tipo_ambiente        = isset($_GET['tipo_ambiente']) ? $_GET['tipo_ambiente'] : '';
         $estado_ambiente      = isset($_GET['estado_ambiente']) ? $_GET['estado_ambiente'] : '';
-        
+
 
         $ambientes = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
@@ -97,13 +96,13 @@ class AmbienteController extends Controller
     {
         $titulo = '';
         $ambiente = new Ambiente();
-        $ambiente->id_ambiente = Sql::getMaxId('ambientes', 'id_ambiente'); 
+        $ambiente->id_ambiente = Sql::getMaxId('ambientes', 'id_ambiente');
         $ambiente->usermod_at = Auth::user()->id_usuario;
         $ambiente->updated_at = date('Y-m-d h:i:s');
         $ambiente->status_at = 'A';
         return view('ambiente.create', compact('ambiente'));
     }
-    
+
     /**
      * Store a newly created resource in storage.
      *
@@ -113,7 +112,7 @@ class AmbienteController extends Controller
     public function store(Request $request)
     {
         request()->validate(Ambiente::$rules_store);
-        request()->id_ambiente = Sql::getMaxId('ambientes', 'id_ambiente'); 
+        request()->id_ambiente = Sql::getMaxId('ambientes', 'id_ambiente');
         $ambiente = Ambiente::create($request->all());
         return redirect()->route('ambientes.index')->with('success', 'Ambiente creado correctamente.');
     }

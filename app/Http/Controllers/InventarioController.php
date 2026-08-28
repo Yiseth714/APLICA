@@ -7,7 +7,6 @@ use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Debug_Structure as st;
 use App\Models\Ambiente;
 use App\Models\Categoria;
 
@@ -36,16 +35,16 @@ class InventarioController extends Controller
         $active_user = Auth::user()->id_usuario;
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
         if ($id_rol == 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de acceso para este módulo.');
-        
+
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '6000');
         if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
-        
+
         else{
             $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '6300');
             if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene acceso para este recurso.');
         }
         /*********************************************************************************/
-        
+
         $class = Inventario::class;
         $table = 'inventarios';
         $userModAtList              = $this->queryFunctions->getUsermodAt($class, $table);
@@ -99,7 +98,7 @@ class InventarioController extends Controller
     {
         $titulo = '';
         $inventario = new Inventario();
-        // $inventario->id_numero_placa = Sql::getMaxId('inventarios', 'id_numero_placa'); 
+        // $inventario->id_numero_placa = Sql::getMaxId('inventarios', 'id_numero_placa');
         $inventario->usermod_at = Auth::user()->id_usuario;
         $inventario->updated_at = date('Y-m-d h:i:s');
         $inventario->status_at = 'A';

@@ -8,7 +8,6 @@ use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Http\Debug_Structure as st;
 use App\Models\Ambiente;
 use App\Models\Fichaacademica;
 use App\Models\Usuario;
@@ -41,16 +40,16 @@ class AsignacionAmbienteController extends Controller
         $active_user = Auth::user()->id_usuario;
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
         if ($id_rol == 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de acceso para este módulo.');
-        
+
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '6000');
         if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
-        
+
         else{
             $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '6400');
             if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene acceso para este recurso.');
         }
         /*********************************************************************************/
-        
+
         $class = AsignacionAmbiente::class;
         $table = 'asignacion_ambientes';
         $userModAtList                = $this->queryFunctions->getUsermodAt($class, $table);
@@ -124,7 +123,7 @@ class AsignacionAmbienteController extends Controller
         $asignacion_ambientes->usermod_at = Auth::user()->id_usuario;
         $asignacion_ambientes->updated_at = date('Y-m-d h:i:s');
         $asignacion_ambientes->status_at = 'A';
-        
+
         $usuarios = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
@@ -163,7 +162,7 @@ class AsignacionAmbienteController extends Controller
         $fechaInicialSegundos = strtotime($fechaI);
         $fechaFinalSegundos = strtotime($fechaF);
         $dias = ($fechaFinalSegundos - $fechaInicialSegundos) / 86400;
-      
+
         if($dias == 0){
             $data = $request->all();
             $data['fecha'] = $fechaI;
@@ -176,7 +175,7 @@ class AsignacionAmbienteController extends Controller
             $Thu = $request->input('dia_checkbox_4') ?? null;
             $Fri = $request->input('dia_checkbox_5') ?? null;
             $Sat = $request->input('dia_checkbox_6') ?? null;
-    
+
             $data = request()->except(['dia_checkbox_1','dia_checkbox_2','dia_checkbox_3','dia_checkbox_4','dia_checkbox_5','dia_checkbox_6']);
             $data['fecha'] = $fechaI;
 
@@ -188,7 +187,7 @@ class AsignacionAmbienteController extends Controller
                 elseif( $Thu == date("D", strtotime($data['fecha'])) ) $asignacion_ambiente = AsignacionAmbiente::create($data);
                 elseif( $Fri == date("D", strtotime($data['fecha'])) ) $asignacion_ambiente = AsignacionAmbiente::create($data);
                 elseif( $Sat == date("D", strtotime($data['fecha'])) ) $asignacion_ambiente = AsignacionAmbiente::create($data);
-                
+
                 $data['id_asignacion_ambiente'] += 1;
                 $data['fecha'] = date("Y-m-d",strtotime($data['fecha']."+ 1 days"));
             }
@@ -198,7 +197,7 @@ class AsignacionAmbienteController extends Controller
             ->with('success', 'Asignación de Ambiente creado correctamente.');
     }
     /**
-     
+
      *
      * @param  int $id_asignacion_ambiente
      * @return \Illuminate\Http\Response
@@ -211,7 +210,7 @@ class AsignacionAmbienteController extends Controller
 
         // Consulta el inventario donde el ID del ambiente sea igual al ID de ambiente en la asignación
         $inventarios = Inventario::where('id_ambiente', $asignacion_ambiente->id_ambiente)->get();
-        
+
         return view('asignacion-ambiente.show', compact('asignacion_ambiente', 'usuarios', 'ambientes', 'inventarios'));
     }
 
@@ -249,7 +248,7 @@ class AsignacionAmbienteController extends Controller
         $datosForm = request()->except(['_token', '_method']);
         $fechas = explode(" - ", $datosForm['fecha']);
         $datosForm['fecha'] = date("Y-m-d", strtotime($fechas[0]));
-        
+
         AsignacionAmbiente::where('id_asignacion_ambiente', '=', $id_asignacion_ambiente)->update($datosForm);
         return redirect()->route('asignacion_ambientes.index')->with('success', 'Asignacion de Ambiente actualizada correctamente');
     }
