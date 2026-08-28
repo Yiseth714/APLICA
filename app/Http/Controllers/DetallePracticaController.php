@@ -11,7 +11,6 @@ use App\Models\Area;
 use App\Models\Usuario;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
-use App\Http\Repository\RepositorySql;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Database\Query\Builder;

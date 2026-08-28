@@ -10,7 +10,6 @@ use App\Models\Area;
 use App\Models\Usuario;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
-use App\Http\Repository\RepositorySql;
 use App\Models\DetallePractica;
 use App\Models\Grupo;
 use Illuminate\Http\Request;

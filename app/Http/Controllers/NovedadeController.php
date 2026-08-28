@@ -9,7 +9,6 @@ use App\Models\Fichaacademica;
 use App\Models\Usuario;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
-use App\Http\Repository\RepositorySql;
 use App\Models\Documento;
 use App\Notifications\NovedadAprendiz;
 use Illuminate\Http\Request;

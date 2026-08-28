@@ -14,9 +14,9 @@ use App\Models\Novedade;
 use App\Models\TipoNovedade;
 use App\Models\Permiso;
 use App\Models\Programa;
-use App\Models\Reglamento;
+
 use App\Models\Role;
-use App\Models\Rolpermiso;
+
 use App\Models\Usuario;
 use App\Models\Ambiente;
 use App\Models\Categoria;
@@ -310,7 +310,7 @@ class QueryFunctions
         return Agenda::select('hora')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
 
-    public function getHorasComites($class, $table)
+    public function getHorasComites($class = null, $table = null)
     {
         return Comite::select('hora')->distinct()->get();  //con esta creo listas que sean de campos intermedios 
     }
@@ -335,7 +335,7 @@ class QueryFunctions
         return Fichaacademica::select('ffin')->distinct()->get();
     }
 
-    public function getFechaInicioComites()
+    public function getFechaInicioComites($class = null, $table = null)
     {
         return Comite::where('status_at', 'A')->distinct()->pluck('finicio');
     }
@@ -350,17 +350,17 @@ class QueryFunctions
         return Ambiente::select('localizacion')->distinct()->get();
     }
 
-    public function getDescargosComites()
+    public function getDescargosComites($class = null, $table = null)
     {
         return Comite::select('descargos');
     }
 
-    public function getDecisionComites()
+    public function getDecisionComites($class = null, $table = null)
     {
         return Comite::select('decision');
     }
 
-    public function getApelacionComites()
+    public function getApelacionComites($class = null, $table = null)
     {
         return Comite::select('apelacion');
     }
@@ -457,12 +457,12 @@ class QueryFunctions
         return Comite::all();
     }
 
-    public function getIdTipoDecisionComites()
+    public function getIdTipoDecisionComites($class = null, $table = null)
     {
         return Tipodecisione::all();
     }
 
-    public function getIdEstadoComites()
+    public function getIdEstadoComites($class = null, $table = null)
     {
         return Estadocomite::all();
     }

@@ -8,7 +8,6 @@ use App\Models\Usuario;
 use App\Models\Documento;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
-use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
