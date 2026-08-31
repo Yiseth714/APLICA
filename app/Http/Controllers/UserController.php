@@ -52,10 +52,10 @@ class UserController extends Controller
 
     public function analytical(Request $request)
     {
-        $criterio = $request->input('criterio') ? : '';
-        $instructor = $request->input('instructor') ? : '';
-        $finicio = $request->input('finicio') ? : '';
-        $ffin = $request->input('ffin') ? : '';
+        $criterio = $request->input('criterio') ? : null;
+        $instructor = $request->input('instructor') ? : null;
+        $finicio = $request->input('finicio') ? : null;
+        $ffin = $request->input('ffin') ? : null;
 
         $esAprendiz = Sql::getEsAprendiz($criterio);
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');

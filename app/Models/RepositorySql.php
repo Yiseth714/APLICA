@@ -185,25 +185,32 @@ class RepositorySql extends Model
     {
         if(!empty($instructor)){      
             return $respose = DB::table('asistencias as a')
-            ->select('a.id_ficha_academica', DB::raw("CONCAT(b.id_usuario, ' - ', d.nombre, ' - ', d.apellido) as aprendiz"), DB::raw('SUM(CAST(b.participo AS INTEGER)) as participo, SUM(CAST(b.retardo AS INTEGER)) as retardo, SUM(CAST(b.excusa AS INTEGER)) as excusa, SUM(CAST(b.fuga AS INTEGER)) as fuga,  (SUM(CAST(b.falto AS INTEGER)) - SUM(CAST(b.fuga AS INTEGER))) as falto'))
             ->join('asistencias_read as b', 'b.id_asistencia', '=', 'a.id_asistencia')
             ->join('usuarios as d', 'd.id_usuario', '=', 'b.id_usuario')
             ->where('a.status_at', '=', 'A')
-            ->where('a.id_ficha_academica', $criterio)
-            ->Where('a.instructor', '=', $instructor)
-            ->whereBetween('a.fecha', [$finicio, $ffin])
+            ->when($criterio, function ($query, $criterio) {
+                return $query->where('a.id_ficha_academica', $criterio);
+            })
+            ->when($finicio && $ffin, function ($query) use ($finicio, $ffin) {
+                return $query->whereBetween('a.fecha', [$finicio, $ffin]);
+            })
             ->groupBy('a.id_ficha_academica','b.id_usuario','d.nombre','d.apellido')
+            ->select('a.id_ficha_academica', DB::raw("CONCAT(b.id_usuario, ' - ', d.nombre, ' ', d.apellido) as aprendiz"), DB::raw('SUM(CAST(b.participo AS INTEGER)) as participo, SUM(CAST(b.retardo AS INTEGER)) as retardo, SUM(CAST(b.excusa AS INTEGER)) as excusa, SUM(CAST(b.fuga AS INTEGER)) as fuga,  (SUM(CAST(b.falto AS INTEGER)) - SUM(CAST(b.fuga AS INTEGER))) as falto'))
             ->get();
         }
         else{
             return $respose = DB::table('asistencias as a')
-            ->select('a.id_ficha_academica', DB::raw("CONCAT(b.id_usuario, ' - ', d.nombre, '- ', d.apellido) as aprendiz"), DB::raw('SUM(CAST(b.participo AS INTEGER)) as participo, SUM(CAST(b.retardo AS INTEGER)) as retardo, SUM(CAST(b.excusa AS INTEGER)) as excusa, SUM(CAST(b.fuga AS INTEGER)) as fuga,  (SUM(CAST(b.falto AS INTEGER)) - SUM(CAST(b.fuga AS INTEGER))) as falto'))
             ->join('asistencias_read as b', 'b.id_asistencia', '=', 'a.id_asistencia')
             ->join('usuarios as d', 'd.id_usuario', '=', 'b.id_usuario')
             ->where('a.status_at', '=', 'A')
-            ->where('a.id_ficha_academica', $criterio)
-            ->whereBetween('a.fecha', [$finicio, $ffin])
+            ->when($criterio, function ($query, $criterio) {
+                return $query->where('a.id_ficha_academica', $criterio);
+            })
+            ->when($finicio && $ffin, function ($query) use ($finicio, $ffin) {
+                return $query->whereBetween('a.fecha', [$finicio, $ffin]);
+            })
             ->groupBy('a.id_ficha_academica','b.id_usuario','d.nombre','d.apellido')
+            ->select('a.id_ficha_academica', DB::raw("CONCAT(b.id_usuario, ' - ', d.nombre, '  ', d.apellido) as aprendiz"), DB::raw('SUM(CAST(b.participo AS INTEGER)) as participo, SUM(CAST(b.retardo AS INTEGER)) as retardo, SUM(CAST(b.excusa AS INTEGER)) as excusa, SUM(CAST(b.fuga AS INTEGER)) as fuga,  (SUM(CAST(b.falto AS INTEGER)) - SUM(CAST(b.fuga AS INTEGER))) as falto'))
             ->get();
         }
     }
