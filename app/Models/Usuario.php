@@ -57,6 +57,7 @@ class Usuario extends Model
     protected $perPage = 500;
 
     protected $primaryKey = 'id_usuario';
+    public $incrementing = false;
 
     /**
      * Attributes that should be mass-assignable.

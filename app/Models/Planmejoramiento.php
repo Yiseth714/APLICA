@@ -24,6 +24,9 @@ use Illuminate\Database\Eloquent\Model;
 class Planmejoramiento extends Model
 {
 
+    protected $primaryKey = 'id_plan_mejoramiento';
+    public $incrementing = false;
+
   static $rules = [
     'id_plan_mejoramiento' => 'required',
     'id_comite' => 'nullable',

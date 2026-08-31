@@ -23,6 +23,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Visita extends Model
 {
+
+    protected $primaryKey = 'id_visita';
+    public $incrementing = false;
     
     static $rules = [
 		'id_visita' => 'required',

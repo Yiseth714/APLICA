@@ -21,6 +21,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Area extends Model
 {
+
+    protected $primaryKey = 'id_area';
+    public $incrementing = false;
     
     static $rules_store = [
 		'id_area' => 'required|unique:areas,id_area',

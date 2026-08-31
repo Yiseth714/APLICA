@@ -27,6 +27,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class DetalleAsignacione extends Model
 {
+
+    protected $primaryKey = 'id_detalle_asignacion';
+    public $incrementing = false;
     
     static $rules = [
 		'id_detalle_asignacion' => 'required',
