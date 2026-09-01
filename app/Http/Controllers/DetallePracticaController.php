@@ -48,17 +48,19 @@ class DetallePracticaController extends Controller
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
         $alternativasList       = $this->queryFunctions->getAlternativas($class, $table);
 
-        $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : null;
-        $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $usuario                = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : 'A';
-        $lider                  = isset($_GET['lider']) ? $_GET['lider'] : 'A';
-        $alternativa            = isset($_GET['id_tipo_practica']) ? $_GET['id_tipo_practica'] : 'A';
+$usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : '';
+        $usuario                = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
+        $lider                  = isset($_GET['lider']) ? $_GET['lider'] : '';
+        $alternativa            = isset($_GET['id_tipo_practica']) ? $_GET['id_tipo_practica'] : '';
 
         $detallePracticas = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
         })
             ->when($status_at, function ($query) use ($status_at) {
-                return $query->orWhere('detalle_practicas.status_at', $status_at);
+                return $query->where('detalle_practicas.status_at', $status_at);
+            }, function ($query) {
+                return $query->where('detalle_practicas.status_at', 'A');
             })
             ->when($usuario, function ($query) use ($usuario) {
                 return $query->orWhere('detalle_practicas.id_usuario', 'LIKE', '%' . $usuario . '%');
@@ -69,8 +71,6 @@ class DetallePracticaController extends Controller
             ->when($alternativa, function ($query) use ($alternativa) {
                 return $query->orWhere('detalle_practicas.id_tipo_practica', $alternativa);
             })
-
-            ->where('detalle_practicas.status_at', 'A')
             ->paginate();
 
         return view('detalle-practica.index', compact('detallePracticas', 'userModAtList', 'alternativasList'))

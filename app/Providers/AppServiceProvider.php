@@ -20,11 +20,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(UrlGenerator $url): void
     {
-<<<<<<< HEAD
-        if (env('APP_ENV') === 'production') {
-=======
         if ($this->app->isProduction()) {
->>>>>>> Despliegue_render
             $url->forceScheme('https');
         }
     }
