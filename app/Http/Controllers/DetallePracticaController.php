@@ -48,7 +48,7 @@ class DetallePracticaController extends Controller
         $userModAtList          = $this->queryFunctions->getUsermodAt($class, $table);
         $alternativasList       = $this->queryFunctions->getAlternativas($class, $table);
 
-        $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
+        $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : null;
         $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $usuario                = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : 'A';
         $lider                  = isset($_GET['lider']) ? $_GET['lider'] : 'A';
