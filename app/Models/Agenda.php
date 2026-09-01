@@ -22,6 +22,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Agenda extends Model
 {
+
+    protected $primaryKey = 'id_agenda';
+    public $incrementing = false;
     
     static $rules = [
 		'id_agenda' => 'required',

@@ -20,6 +20,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Estadocomite extends Model
 {
+
+    protected $primaryKey = 'id_estado_comite';
+    public $incrementing = false;
     
     static $rules = [
 		'id_estado_comite' => 'required',

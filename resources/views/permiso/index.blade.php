@@ -60,9 +60,9 @@
                                 @foreach ($permisos as $permiso)
                                     <tr>
                                         <td style="text-align:center;">{{ $permiso->id_permiso }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $permiso->roles->nombre }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $permiso->modulos->nombre }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $permiso->formularios->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $permiso->roles?->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $permiso->modulos?->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>{{ $permiso->formularios?->nombre }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $permiso->lectura=== '1' ? 'Solo lectura' : 'Lecto-escritura' }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             <div style="text-align:right">

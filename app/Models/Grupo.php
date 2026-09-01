@@ -22,6 +22,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Grupo extends Model
 {
+
+    protected $primaryKey = 'id_grupo';
+    public $incrementing = false;
     
     static $rules = [
 		'id_grupo' => 'required',

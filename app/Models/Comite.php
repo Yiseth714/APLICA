@@ -33,7 +33,8 @@ use Illuminate\Database\Eloquent\Model;
 class Comite extends Model
 {
 
-    // protected $primaryKey = 'id_comite';
+    protected $primaryKey = 'id_comite';
+    public $incrementing = false;
 
     static $rules = [
         'id_comite' => 'required',

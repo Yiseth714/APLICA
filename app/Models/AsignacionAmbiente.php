@@ -26,6 +26,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class AsignacionAmbiente extends Model
 {
+
+    protected $primaryKey = 'id_asignacion_ambiente';
+    public $incrementing = false;
     
     static $rules = [
 		'id_asignacion_ambiente' => 'required',

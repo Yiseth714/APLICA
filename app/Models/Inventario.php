@@ -26,6 +26,9 @@ use Illuminate\Database\Eloquent\Model;
 class Inventario extends Model
 {
 
+    protected $primaryKey = 'id_numero_placa';
+    public $incrementing = false;
+
     static $rules_store = [
 		'id_numero_placa' => 'required|unique:inventarios,id_numero_placa',
 		'nombre' => 'required',

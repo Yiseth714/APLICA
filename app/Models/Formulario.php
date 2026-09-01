@@ -19,6 +19,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Formulario extends Model
 {
+
+    protected $primaryKey = 'id_formulario';
+    public $incrementing = false;
     
     static $rules = [
 		'id_formulario' => 'required|unique:Formularios,id_formulario',

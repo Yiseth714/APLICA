@@ -22,6 +22,7 @@ class Parte extends Model
 {
 
   protected $primaryKey = 'id_parte';
+  public $incrementing = false;
 
   static $rules = [
     'id_parte' => 'required',

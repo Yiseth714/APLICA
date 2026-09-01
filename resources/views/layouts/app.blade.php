@@ -167,10 +167,7 @@
                                 @endif
                                 <span class="hide-menu">
                                 @if (Auth::user()->name != 'Admin')
-
-                                    @foreach (explode(' ', Auth::user()->name) as $row[])
-                                    @endforeach
-                                    {{ __($row[0] . ' ' . $row[1]) }}
+                                    {{ Auth::user()->name }}
                                 @else
                                     {{ 'Administrador' }}
                                 @endif
@@ -394,7 +391,47 @@
         <!-- Toast-Alert  -->
         <script src="{{ asset('assets/plugins/toast-master/js/jquery.toast.js') }}"></script>
         <script src="{{ asset('resources/js/toastr.js') }}"></script>
-        
+
+        @if(session('success'))
+        <script>
+            $.toast({
+                heading: 'Éxito',
+                text: {!! json_encode(session('success')) !!},
+                position: 'top-right',
+                loaderBg: '#2fbe4e',
+                icon: 'success',
+                hideAfter: 3500,
+                stack: 6
+            });
+        </script>
+        @endif
+        @if(session('error'))
+        <script>
+            $.toast({
+                heading: 'Error',
+                text: {!! json_encode(session('error')) !!},
+                position: 'top-right',
+                loaderBg: '#ff6849',
+                icon: 'error',
+                hideAfter: 8000,
+                stack: 6
+            });
+        </script>
+        @endif
+        @if(session('info'))
+        <script>
+            $.toast({
+                heading: 'Aviso',
+                text: {!! json_encode(session('info')) !!},
+                position: 'top-right',
+                loaderBg: '#398bf7',
+                icon: 'info',
+                hideAfter: 5000,
+                stack: 6
+            });
+        </script>
+        @endif
+
         {{-- LÍNEA PARA VALIDAR LA HORA --}}
         <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.3/jquery.validate.min.js"></script>
 

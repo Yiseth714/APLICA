@@ -25,6 +25,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Fichaacademica extends Model
 {
+
+    protected $primaryKey = 'id_ficha_academica';
+    public $incrementing = false;
     
     static $rules_store = [
 		'id_ficha_academica' => 'required|unique:fichaacademicas,id_ficha_academica',

@@ -26,6 +26,9 @@ use Illuminate\Database\Eloquent\Model;
 class Motivocitacione extends Model
 {
 
+    protected $primaryKey = 'id_motivo_citacion';
+    public $incrementing = false;
+
     static $rules = [
         'id_motivo_citacion' => 'required',
         'id_usuario' => 'required',

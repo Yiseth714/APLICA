@@ -287,17 +287,34 @@ function startCamera() {
 }
 
 function updateStatus(route, id) {
-    $.ajax({
-        url: route,
-        type: "POST",
-        data: { id: id },
-        complete: function () {
-            // alert('termina');
-        },
-        error: function () {
-            console.log();
-        },
-    });
+    if (window.event) {
+        window.event.preventDefault();
+    }
+    
+    if (confirm("¿Está seguro de que desea eliminar / inactivar este registro?")) {
+        var base_url = window.location.origin;
+        var url_target = route.startsWith('http') ? route : (base_url + (route.startsWith('/') ? '' : '/') + route);
+        var token = $('meta[name="csrf-token"]').attr('content') || '';
+
+        $.ajax({
+            url: url_target,
+            type: "POST",
+            data: { 
+                id: id,
+                _token: token
+            },
+            headers: {
+                'X-CSRF-TOKEN': token
+            },
+            success: function (response) {
+                location.reload();
+            },
+            error: function (xhr, status, error) {
+                console.error("Error al actualizar estado:", error, xhr.responseText);
+                location.reload();
+            },
+        });
+    }
 }
 
 function startSelect2(options) {

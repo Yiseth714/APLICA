@@ -19,6 +19,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Modulo extends Model
 {
+
+    protected $primaryKey = 'id_modulo';
+    public $incrementing = false;
     
     static $rules_store = [
 		'id_modulo' => 'required|unique:Modulos,id_modulo',

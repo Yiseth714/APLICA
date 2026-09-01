@@ -37,7 +37,7 @@ class FichaacademicaController extends Controller
         /*********************************************************************************/
         $active_user = Auth::user()->id_usuario;
         $id_rol = $this->queryFunctions->getPerfil_id($active_user);
-        if ($id_rol == 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de acceso para este módulo.');
+        if ($id_rol === null) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de acceso para este módulo.');
 
         $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '2000');
         if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
@@ -242,6 +242,7 @@ class FichaacademicaController extends Controller
                 ]);
             }
             // Convertir datos a minuscula
+<<<<<<< HEAD
             DB::statement('UPDATE ficha_import SET "SEDE" = LOWER("SEDE")');
             DB::statement('UPDATE ficha_import SET "REGIONAL" = LOWER("REGIONAL")');
             DB::statement('UPDATE ficha_import SET "ESTADO_FICHA" = LOWER("ESTADO_FICHA")');
@@ -252,6 +253,18 @@ class FichaacademicaController extends Controller
             DB::statement('UPDATE ficha_import SET "PRIMER_APELLIDO" = LOWER("PRIMER_APELLIDO")');
             DB::statement('UPDATE ficha_import SET "SEGUNDO_APELLIDO" = LOWER("SEGUNDO_APELLIDO")');
             DB::statement('UPDATE ficha_import SET "ESTADO_APRENDIZ" = LOWER("ESTADO_APRENDIZ")');
+=======
+            DB::statement("UPDATE ficha_import SET \"SEDE\" = LOWER(\"SEDE\")");
+            DB::statement("UPDATE ficha_import SET \"REGIONAL\" = LOWER(\"REGIONAL\")");
+            DB::statement("UPDATE ficha_import SET \"ESTADO_FICHA\" = LOWER(\"ESTADO_FICHA\")");
+            DB::statement("UPDATE ficha_import SET \"PROGRAMA\" = LOWER(\"PROGRAMA\")");
+            DB::statement("UPDATE ficha_import SET \"NIVEL_DE_FORMACION\" = LOWER(\"NIVEL_DE_FORMACION\")");
+            DB::statement("UPDATE ficha_import SET \"TIPO_DOCUMENTO\" = LOWER(\"TIPO_DOCUMENTO\")");
+            DB::statement("UPDATE ficha_import SET \"NOMBRE\" = LOWER(\"NOMBRE\")");
+            DB::statement("UPDATE ficha_import SET \"PRIMER_APELLIDO\" = LOWER(\"PRIMER_APELLIDO\")");
+            DB::statement("UPDATE ficha_import SET \"SEGUNDO_APELLIDO\" = LOWER(\"SEGUNDO_APELLIDO\")");
+            DB::statement("UPDATE ficha_import SET \"ESTADO_APRENDIZ\" = LOWER(\"ESTADO_APRENDIZ\")");
+>>>>>>> Despliegue_render
 
             ///////// insertar usuarios /////////////////////////////////////////////////////////////////////////
             $ids_usuarios = DB::table('usuarios')->pluck('id_usuario');
@@ -397,8 +410,13 @@ class FichaacademicaController extends Controller
         } catch (\Illuminate\Validation\ValidationException $e) {
             return redirect()->back()->withErrors($e->errors())->withInput();
         } catch (\Throwable $th) {
+<<<<<<< HEAD
             Log::error('Error al cargar DF-14: ' . $th->getMessage(), ['trace' => $th->getTraceAsString()]);
             return redirect()->route('importDf14')->with('error', 'Error al cargar DF-14: ' . $th->getMessage())->withInput();
+=======
+            \Log::error('DF-14 importación fallida: ' . $th->getMessage(), ['trace' => $th->getTraceAsString()]);
+            return redirect::back()->with('error', 'Error al cargar DF-14: ' . $th->getMessage())->withInput();
+>>>>>>> Despliegue_render
         }
     }
 }

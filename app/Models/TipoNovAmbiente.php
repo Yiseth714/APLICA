@@ -20,6 +20,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class TipoNovAmbiente extends Model
 {
+
+    protected $primaryKey = 'id_tipo_novedad';
+    public $incrementing = false;
     
     static $rules = [
 		'id_tipo_novedad' => 'required',

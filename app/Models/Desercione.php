@@ -26,6 +26,9 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Desercione extends Model
 {
+
+    protected $primaryKey = 'id_desercion';
+    public $incrementing = false;
     
     static $rules_create = [
 		'id_desercion' => 'required',
