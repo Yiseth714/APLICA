@@ -43,7 +43,6 @@ class Asistencia extends Model
         'status_at' => 'required',
     ];
 
-    protected $primaryKey = 'id_asistencia';
     public $incrementing = false;
 
     protected $perPage = 2000;
