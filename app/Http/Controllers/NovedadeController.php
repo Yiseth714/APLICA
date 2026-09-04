@@ -157,6 +157,14 @@ class NovedadeController extends Controller
 
             $id_asistencia  = $asistencia->id_asistencia;
             $id_documento   = Sql::getMaxId('documentos', 'id_documento');
+            while (Documento::where('id_documento', $id_documento)->exists()) {
+                $id_documento++;
+            }
+
+            $id_novedad = Sql::getMaxId('novedades', 'id_novedad');
+            while (Novedade::where('id_novedad', $id_novedad)->exists()) {
+                $id_novedad++;
+            }
 
             $urlFile = '';
 
@@ -177,7 +185,7 @@ class NovedadeController extends Controller
             }
 
             $novedade = Novedade::create([
-                'id_novedad' => $request->id_novedad,
+                'id_novedad' => $id_novedad,
                 'id_tipo_novedad' => $request->id_tipo_novedad,
                 'categoria' => $request->categoria,
                 'id_asistencia' => $id_asistencia,
