@@ -67,7 +67,7 @@ class ComiteController extends Controller
 
         $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $comite                 = isset($_GET['id_comite']) ? Comite::where('id_comite', $_GET['id_comite'])
+        $comite                 = (isset($_GET['id_comite']) && $_GET['id_comite'] !== '') ? Comite::where('id_comite', $_GET['id_comite'])
             ->where('status_at', 'A')
             ->pluck('id_comite')
             ->first() : '';
