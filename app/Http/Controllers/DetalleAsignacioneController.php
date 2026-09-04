@@ -63,7 +63,11 @@ class DetalleAsignacioneController extends Controller
         $id_tipo_novedad             = isset($_GET['id_tipo_novedad']) ? $_GET['id_tipo_novedad'] : '';
         $novedad                     = isset($_GET['novedad']) ? $_GET['novedad'] : '';
         $solucion                    = isset($_GET['solucion']) ? $_GET['solucion'] : '';
-        $tipo_nov_ambientes          = TipoNovAmbiente::select('nombre')->where('id_tipo_novedad', $id_tipo_novedad)->get();
+        $tipo_nov_ambientes = TipoNovAmbiente::select('nombre')
+            ->when($id_tipo_novedad, function ($query) use ($id_tipo_novedad) {
+                return $query->where('id_tipo_novedad', $id_tipo_novedad);
+            })
+            ->get();
 
         $detalle_asignaciones = $class::when($usermod_at, function ($query) use ($usermod_at) {
             return $query->orWhere('usermod_at', $usermod_at);
