@@ -79,7 +79,7 @@ class NovedadeController extends Controller
             $query->whereIn('id_asistencia', function ($subquery) use ($ficha_academica) {
                 $subquery->select('id_asistencia')
                     ->from('asistencias')
-                    ->where('id_ficha_academica', 'LIKE', '%' . $ficha_academica . '%');
+                    ->where('id_ficha_academica', $ficha_academica);
             });
         })
 
