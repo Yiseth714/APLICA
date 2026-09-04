@@ -26,11 +26,14 @@
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Aprendiz Vinculado</label>
-            @if ($planmejoramiento->comite)
-                {{ Form::text('id_comite', $planmejoramiento->comite->id_comite . ' - ' . $planmejoramiento->comite->motivocitacione->usuarios->id_usuario . ' - ' . $planmejoramiento->comite->motivocitacione->usuarios->nombre . ' ' . $planmejoramiento->comite->motivocitacione->usuarios->apellido, ['class' => 'form-control', 'readonly']) }}
-            @else
-                {{ Form::text('id_comite', $planmejoramiento->comite->id_comite . ' - ' . $planmejoramiento->comite->motivocitacione->usuarios->id_usuario . ' - ' . $planmejoramiento->comite->motivocitacione->usuarios->nombre . ' ' . $planmejoramiento->comite->motivocitacione->usuarios->apellido, ['class' => 'form-control', 'readonly']) }}
-            @endif
+            @php
+                $comite = $planmejoramiento->comite;
+                $aprendiz = optional(optional($comite)->motivocitacione)->usuarios;
+                $textoAprendiz = $comite
+                    ? $comite->id_comite . ' - ' . optional($aprendiz)->id_usuario . ' - ' . optional($aprendiz)->nombre . ' ' . optional($aprendiz)->apellido
+                    : $planmejoramiento->id_comite . ' - Sin comité asociado';
+            @endphp
+            {{ Form::text('id_comite_txt', $textoAprendiz, ['class' => 'form-control', 'readonly']) }}
             {{ Form::hidden('id_comite', $planmejoramiento->id_comite) }}
         </div>
     </div>
@@ -126,7 +129,7 @@
             <label style="font-weight: bold; color: #979b9b;">Estado</label>
             {{ Form::text('status_at', $planmejoramiento->status_at, ['class' => 'form-control' . ($errors->has('status_at') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
         </div>
-    </div>}
+    </div>
 
     <script>
         $(document).ready(function() {

@@ -95,6 +95,10 @@ class PlanmejoramientoController extends Controller
     public function create($id_comite)
     {
         $titulo = '';
+        $comite = Comite::find($id_comite);
+        if (!$comite) {
+            return redirect()->route('planmejoramientos.index')->with('danger', 'El comité asociado no existe. Cree primero el comité y luego genere el plan de mejoramiento.');
+        }
         $planmejoramiento = new Planmejoramiento();
         $documento = new Documento();
         $planmejoramiento->id_plan_mejoramiento = Sql::getMaxId('planmejoramientos', 'id_plan_mejoramiento');
