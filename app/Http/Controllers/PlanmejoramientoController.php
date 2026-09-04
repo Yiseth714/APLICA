@@ -57,7 +57,7 @@ class PlanmejoramientoController extends Controller
 
         $usermod_at         = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at          = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
-        $comite             = isset($_GET['id_comite']) ? $_GET['id_comite'] : 'A';
+        $comite             = isset($_GET['id_comite']) ? $_GET['id_comite'] : '';
         $responsable        = isset($_GET['responsable']) ? $_GET['responsable'] : '';
         $fechaPlan          = isset($_GET['fecha_entrega']) ? $_GET['fecha_entrega'] : '';
         $Aprobado           = isset($_GET['aprobado']) ? $_GET['aprobado'] : '';
