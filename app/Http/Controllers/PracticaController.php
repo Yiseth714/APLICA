@@ -60,7 +60,7 @@ class PracticaController extends Controller
         $responsableList        = $this->queryFunctions->getUsuariosPracticas();
 
 
-        $usermod_at      = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : 'A';
+        $usermod_at      = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $status_at       = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $ficha           = isset($_GET['id_ficha_academica']) ? $_GET['id_ficha_academica'] : '';
         $responsable     = isset($_GET['responsable']) ? $_GET['responsable'] : '';
@@ -75,7 +75,7 @@ class PracticaController extends Controller
                 return $query->orWhere('status_at', $status_at);
             })
             ->when($ficha, function ($query) use ($ficha) {
-                return $query->orWhere('id_ficha_academica', 'LIKE', '%' . $ficha . '%');
+                return $query->orWhere('id_ficha_academica', $ficha);
             })
             ->when($responsable, function ($query) use ($responsable) {
                 return $query->orWhere('responsable', $responsable);
