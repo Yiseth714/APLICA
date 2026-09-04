@@ -56,7 +56,7 @@ class MotivocitacioneController extends Controller
         $status_at              = isset($_GET['status_at']) ? $_GET['status_at'] : 'A';
         $esFalta                = isset($_GET['es_falta']) ? $_GET['es_falta'] : '';
         $prioridad              = isset($_GET['prioridad']) ? $_GET['prioridad'] : '';
-        $id_motivo_citacion     = isset($_GET['id_motivo_citacion']) ? $_GET['id_motivo_citacion'] : 'A';
+        $id_motivo_citacion     = isset($_GET['id_motivo_citacion']) ? $_GET['id_motivo_citacion'] : '';
 
 
         $usuario = Usuario::selectRaw("CONCAT(nombre, ' ', apellido) AS nombre_completo")
