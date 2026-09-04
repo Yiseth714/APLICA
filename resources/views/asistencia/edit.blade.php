@@ -34,7 +34,7 @@
 
     @includeif('partials.errors')
     <form method="POST" action="{{ route('asistencias.update', $asistencia->id_asistencia) }}" role="form"
-        enctype="multipart/form-data">
+        enctype="multipart/form-data" id="form-asistencia">
         <div class="card ">
             <div class="card-body">
                 @csrf

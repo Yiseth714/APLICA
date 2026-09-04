@@ -24,7 +24,7 @@
             <div class="card card-default">
                 <div class="card-body">
                     <form method="POST" action="{{ route('asistencias.store') }}" role="form"
-                        enctype="multipart/form-data">
+                        enctype="multipart/form-data" id="form-asistencia">
                         @csrf
                         @include('asistencia.form')
                     </form>

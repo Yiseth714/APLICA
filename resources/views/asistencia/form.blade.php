@@ -524,23 +524,23 @@
 
     <script>
         $(document).ready(function() {
-                    // Configurar regla de validación personalizada
-                    $.validator.addMethod("formatoHora", function(value, element) {
-                        var regex = /^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/
-                        ';
-                        return regex.test(value);
-                    }, "El formato de hora es inválido. Debe ser en formato HH:MM (por ejemplo, 12:34).");
+            // Configurar regla de validación personalizada
+            $.validator.addMethod("formatoHora", function(value, element) {
+                var regex = /^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/;
+                return regex.test(value);
+            }, "El formato de hora es inválido. Debe ser en formato HH:MM (por ejemplo, 12:34).");
 
-                    // Configurar validación en el formulario
-                    $("#tuFormularioID").validate({
-                            rules: {
-                                hinicio: {
-                                    hfin: {
-                                        formatoHinicio: true
-                                        formatoHfin: true
-                                    }
-                                }
-                            });
-                    });
+            // Configurar validación en el formulario
+            $("#form-asistencia").validate({
+                rules: {
+                    hinicio: {
+                        formatoHora: true
+                    },
+                    hfin: {
+                        formatoHora: true
+                    }
+                }
+            });
+        });
     </script>
 </div>
