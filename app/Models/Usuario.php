@@ -58,6 +58,7 @@ class Usuario extends Model
 
     protected $primaryKey = 'id_usuario';
     public $incrementing = false;
+    protected $keyType = 'string';
 
     /**
      * Attributes that should be mass-assignable.

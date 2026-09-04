@@ -28,6 +28,7 @@ class Inventario extends Model
 
     protected $primaryKey = 'id_numero_placa';
     public $incrementing = false;
+    protected $keyType = 'string';
 
     static $rules_store = [
 		'id_numero_placa' => 'required|unique:inventarios,id_numero_placa',
