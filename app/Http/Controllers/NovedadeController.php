@@ -191,17 +191,20 @@ class NovedadeController extends Controller
                 // Resto de los campos de Novedad
             ]);
 
-            // Enviar notificación por correo al aprendiz al que se le genera la novedad
+            // Enviar notificación por correo al aprendiz al que se le genera la novedad.
+            // El correo es opcional: varios aprendices no tienen uno y el envío nunca debe bloquear la novedad.
             $usuario = Usuario::find($request->id_usuario);
 
-            if ($usuario && !empty($usuario->correo)) {
-                // $tipoNovedad = Tiponovedade::find($request->id_tipo_novedad);
-                $tipoNovedad = Tiponovedade::where('id_tipo_novedad', $request->id_tipo_novedad)->first();
-                // $ficha = Fichaacademica::find($request->id_ficha_academica);
-                $ficha = Fichaacademica::where('id_ficha_academica', $request->id_ficha_academica)->first();
+            if ($usuario && filter_var(trim($usuario->correo ?? ''), FILTER_VALIDATE_EMAIL)) {
+                try {
+                    $tipoNovedad = Tiponovedade::where('id_tipo_novedad', $request->id_tipo_novedad)->first();
+                    $ficha = Fichaacademica::where('id_ficha_academica', $request->id_ficha_academica)->first();
 
-                Notification::route('mail', $usuario->correo)
-                    ->notify(new NovedadAprendiz($novedade, $usuario, $asistencia, $tipoNovedad, $ficha));
+                    Notification::route('mail', trim($usuario->correo))
+                        ->notify(new NovedadAprendiz($novedade, $usuario, $asistencia, $tipoNovedad, $ficha));
+                } catch (\Throwable $e) {
+                    // Si falla el envío del correo, la novedad ya quedó registrada.
+                }
             }
 
             return redirect()->route('novedades.index')->with('success', 'Novedad creada correctamente.');
