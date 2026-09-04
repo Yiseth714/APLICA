@@ -20,7 +20,7 @@
     <!-- ============================================================== -->
     @includeif('partials.errors')
     <form method="POST" action="{{ route('comites.update', $comite->id_comite) }}" role="form"
-        enctype="multipart/form-data">
+        enctype="multipart/form-data" id="form-comite">
         <div class="card ">
             <div class="card-body">
                 @csrf

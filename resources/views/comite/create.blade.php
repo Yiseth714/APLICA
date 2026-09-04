@@ -23,7 +23,7 @@
             @includeif('partials.errors')
             <div class="card card-default">
                 <div class="card-body">
-                    <form method="POST" action="{{ route('comites.store') }}" role="form" enctype="multipart/form-data">
+                    <form method="POST" action="{{ route('comites.store') }}" role="form" enctype="multipart/form-data" id="form-comite">
                         @csrf
                         @include('comite.form')
                     </form>
