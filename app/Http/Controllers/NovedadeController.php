@@ -13,6 +13,7 @@ use App\Http\Repository\RepositorySql;
 use App\Models\Documento;
 use App\Notifications\NovedadAprendiz;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Notification;
 use League\CommonMark\Node\Block\Document;
@@ -130,6 +131,23 @@ class NovedadeController extends Controller
 
     public function store(Request $request)
     {
+        $rules = [
+            'id_tipo_novedad' => 'required',
+            'categoria' => 'required',
+            'id_usuario' => 'required',
+            'justificacion' => 'required',
+            'id_ficha_academica' => 'required',
+            'fechadia' => 'required',
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
         $id_asistencia = '';
         $asistencia = Asistencia::where('id_ficha_academica', '=', $request->id_ficha_academica)
             ->where('fecha', '=', $request->fechadia)
@@ -233,6 +251,21 @@ class NovedadeController extends Controller
      */
     public function update(Request $request, $id_novedad)
     {
+        $rules = [
+            'id_tipo_novedad' => 'required',
+            'categoria' => 'required',
+            'id_usuario' => 'required',
+            'justificacion' => 'required',
+        ];
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return redirect()->back()
+                ->withErrors($validator)
+                ->withInput();
+        }
+
         $urlFile = '';
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
