@@ -143,6 +143,8 @@ Route::patch('/user/{id}/update-password', [UserController::class, 'updatePasswo
 
 Route::get('/get/grupos/usuarios', [GrupoController::class, 'getUsuariosSelect2']);
 Route::get('/get/grupos/usuarios/id', [GrupoController::class, 'getUsuarioSelect2']);
+Route::get('/get/grupos/fichas', [GrupoController::class, 'getFichasSelect2']);
+Route::get('/get/grupos/fichas/id', [GrupoController::class, 'getFichaSelect2']);
 
 Route::get('/get/asistencias/fichas', [AsistenciaController::class, 'getFichasSelect2']);
 Route::get('/get/asistencias/fichas/id', [AsistenciaController::class, 'getFichaSelect2']);

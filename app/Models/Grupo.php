@@ -28,8 +28,8 @@ class Grupo extends Model
     
     static $rules = [
 		'id_grupo' => 'required',
-		'id_ficha_academica' => 'required',
-		'id_usuario' => 'required',
+		'id_ficha_academica' => 'required|exists:fichaacademicas,id_ficha_academica',
+		'id_usuario' => 'required|exists:usuarios,id_usuario',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
     ];

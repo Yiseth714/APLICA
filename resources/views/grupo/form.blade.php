@@ -20,7 +20,14 @@
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Código Ficha Académica</label>
-            {{ Form::text('id_ficha_academica', $grupo->id_ficha_academica, ['class' => 'form-control' . ($errors->has('id_ficha_academica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+            <select id="id_ficha_academica_select2" class="form-control" name="id_ficha_academica" style="width: 100%">
+                @foreach ($fichasacademicasList as $ficha)
+                    <option value="{{ $ficha->id_ficha_academica }}"
+                        {{ $ficha->id_ficha_academica == $grupo->id_ficha_academica ? 'selected' : '' }}>
+                        {{ $ficha->id_ficha_academica }} - {{ $ficha->descripcion }}
+                    </option>
+                @endforeach
+            </select>
             {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
@@ -113,6 +120,28 @@
                     }
                 });
             }
+
+            // Initialize Select2 for ficha académica
+            $('#id_ficha_academica_select2').select2({
+                placeholder: 'Buscar una ficha por código o descripción',
+                ajax: {
+                    url: '{{ url('get/grupos/fichas') }}',
+                    dataType: 'json',
+                    delay: 250,
+
+                    data: function(params) {
+                        return {
+                            q: params.term // Send the search query as 'q' parameter to the server
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+            });
         });
     </script>
 </div>

@@ -6,6 +6,7 @@ use App\Models\Grupo;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
+use App\Models\Fichaacademica;
 use App\Models\Usuario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -63,22 +64,20 @@ class GrupoController extends Controller
         /*   $status_at          = !empty($status_at) ? $status_at : 'A'; */
 
         $grupos = $class::when($usermod_at, function ($query) use ($usermod_at) {
-            return $query->orWhere('usermod_at', $usermod_at);
+            return $query->where('usermod_at', $usermod_at);
         })
             ->when($status_at, function ($query) use ($status_at) {
-                return $query->orWhere('status_at', $status_at);
+                return $query->where('status_at', $status_at);
             })
-            // ->when($grupo, function ($query) use ($grupo) {
-            //     return $query->orWhere('id_grupo', $grupo);
-            // })
             ->when($ficha_academica, function ($query) use ($ficha_academica) {
-                return $query->orWhere('id_ficha_academica', $ficha_academica);
+                return $query->where('id_ficha_academica', $ficha_academica);
             })
             ->when($usuario_grupo, function ($query) use ($usuario_grupo) {
-                return $query->orWhere('id_usuario', 'LIKE', '%' . $usuario_grupo . '%');
+                return $query->where('id_usuario', 'LIKE', '%' . $usuario_grupo . '%');
             })
 
             ->where('status_at', 'A')
+            ->orderBy('id_grupo', 'desc')
             ->paginate();
 
         return view('grupo.index', compact('grupos', 'userModAtList', 'fichasAcademicasList', 'usuariosList'))->with('i', (request()->input('page', 1) - 1) * $grupos->perPage());
@@ -101,8 +100,9 @@ class GrupoController extends Controller
         $usuarios = Usuario::where('id_usuario', $grupo->id_usuario)->first();
         $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
+        $fichasacademicasList = Fichaacademica::all();
 
-        return view('grupo.create', compact('grupo', 'usuario_grupo', 'usuarios'));
+        return view('grupo.create', compact('grupo', 'usuario_grupo', 'usuarios', 'fichasacademicasList'));
     }
 
     /**
@@ -148,8 +148,9 @@ class GrupoController extends Controller
         $usuarios = Usuario::where('id_usuario', $grupo->id_usuario)->first();
         $usuario_grupo = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
+        $fichasacademicasList = Fichaacademica::all();
 
-        return view('grupo.edit', compact('grupo', 'usuarios', 'usuario_grupo'));
+        return view('grupo.edit', compact('grupo', 'usuarios', 'usuario_grupo', 'fichasacademicasList'));
     }
 
     /**
@@ -221,6 +222,37 @@ class GrupoController extends Controller
 
         if ($item) {
             return response()->json(['id' => $item->id_usuario, 'text' =>  '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido]); // Replace 'name' with the actual attribute you want to display in the dropdown
+        }
+
+        return response()->json(null);
+    }
+
+    public function getFichasSelect2(Request $request)
+    {
+        $search = $request->input('q');
+        $data = Fichaacademica::where('id_ficha_academica', 'LIKE', '%' . $search . '%')
+
+            ->when($search, function ($query) use ($search) {
+                return $query->orWhere('descripcion', 'LIKE', '%' . $search . '%');
+            })
+
+            ->paginate(20);
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_ficha_academica, 'text' =>  '( ' . $item->id_ficha_academica . ' ) - ' . $item->descripcion];
+        }
+
+        return response()->json($results);
+    }
+
+    public function getFichaSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Fichaacademica::find($id);
+
+        if ($item) {
+            return response()->json(['id' => $item->id_ficha_academica, 'text' =>  '( ' . $item->id_ficha_academica . ' ) - ' . $item->descripcion]);
         }
 
         return response()->json(null);
