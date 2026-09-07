@@ -87,6 +87,9 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        <div class="mt-3">
+                            {!! $usuarios->links() !!}
+                        </div>
                     </div>
                 </div>
             </div>

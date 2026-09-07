@@ -88,6 +88,9 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        <div class="mt-3">
+                            {!! $ambientes->links() !!}
+                        </div>
                     </div>
                 </div>
             </div>

@@ -64,28 +64,29 @@ class FichaacademicaController extends Controller
         $descripcion        = isset($_GET['descripcion']) ? $_GET['descripcion'] : '';
 
         $fichaacademicas = $class::when($usermod_at, function ($query) use ($usermod_at) {
-            return $query->orWhere('usermod_at', $usermod_at);
+            return $query->where('usermod_at', $usermod_at);
         })
             ->when($status_at, function ($query) use ($status_at) {
-                return $query->orWhere('status_at', $status_at);
+                return $query->where('status_at', $status_at);
             })
             ->when($programa, function ($query) use ($programa) {
-                return $query->orWhere('id_programa', $programa);
+                return $query->where('id_programa', $programa);
             })
             ->when($ficha_academica, function ($query) use ($ficha_academica) {
-                return $query->orWhere('id_ficha_academica', $ficha_academica);
+                return $query->where('id_ficha_academica', $ficha_academica);
             })
             ->when($finicio, function ($query) use ($finicio) {
-                return $query->orWhere('finicio', 'LIKE', '%' . $finicio . '%');
+                return $query->where('finicio', 'LIKE', '%' . $finicio . '%');
             })
             ->when($ffin, function ($query) use ($ffin) {
-                return $query->orWhere('ffin', $ffin);
+                return $query->where('ffin', $ffin);
             })
             ->when($descripcion, function ($query) use ($descripcion) {
-                return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
+                return $query->where('descripcion', 'LIKE', '%' . $descripcion . '%');
             })
 
             ->where('status_at', 'A')
+            ->orderBy('id_ficha_academica', 'desc')
             ->paginate();
 
         return view('fichaacademica.index', compact('fichaacademicas', 'fichasAcademicasList', 'userModAtList', 'programasList', 'finicioList', 'ffinList'))->with('i', (request()->input('page', 1) - 1) * $fichaacademicas->perPage());

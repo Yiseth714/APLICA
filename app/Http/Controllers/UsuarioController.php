@@ -61,25 +61,26 @@ class UsuarioController extends Controller
         // $status_at      = !empty($status_at) ? $status_at : 'A';
 
         $usuarios = $class::when($usermod_at, function ($query) use ($usermod_at) {
-            return $query->orWhere('usermod_at', $usermod_at);
+            return $query->where('usermod_at', $usermod_at);
         })
             ->when($status_at, function ($query) use ($status_at) {
-                return $query->orWhere('status_at', $status_at);
+                return $query->where('status_at', $status_at);
             })
             ->when($id_rol, function ($query) use ($id_rol) {
-                return $query->orWhere('id_rol', $id_rol);
+                return $query->where('id_rol', $id_rol);
             })
             ->when($nombre, function ($query) use ($nombre) {
-                return $query->orWhere('nombre', 'LIKE', '%' . $nombre . '%');
+                return $query->where('nombre', 'LIKE', '%' . $nombre . '%');
             })
             ->when($apellido, function ($query) use ($apellido) {
-                return $query->orWhere('apellido', 'LIKE', '%' . $apellido . '%');
+                return $query->where('apellido', 'LIKE', '%' . $apellido . '%');
             })
             ->when($id_usuario, function ($query) use ($id_usuario) {
-                return $query->orWhere('usuarios.id_usuario', 'LIKE', '%' . $id_usuario . '%');
+                return $query->where('usuarios.id_usuario', 'LIKE', '%' . $id_usuario . '%');
             })
 
             ->where('status_at', 'A')
+            ->orderBy('id_usuario', 'desc')
             ->paginate();
 
 

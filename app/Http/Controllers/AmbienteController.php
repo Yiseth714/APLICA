@@ -61,28 +61,29 @@ class AmbienteController extends Controller
         
 
         $ambientes = $class::when($usermod_at, function ($query) use ($usermod_at) {
-            return $query->orWhere('usermod_at', $usermod_at);
+            return $query->where('usermod_at', $usermod_at);
         })
             ->when($status_at, function ($query) use ($status_at) {
-                return $query->orWhere('status_at', $status_at);
+                return $query->where('status_at', $status_at);
             })
             ->when($nombre, function ($query) use ($nombre) {
-                return $query->orWhere('nombre', $nombre);
+                return $query->where('nombre', $nombre);
             })
             ->when($descripcion, function ($query) use ($descripcion) {
-                return $query->orWhere('descripcion', 'LIKE', '%' . $descripcion . '%');
+                return $query->where('descripcion', 'LIKE', '%' . $descripcion . '%');
             })
             ->when($localizacion, function ($query) use ($localizacion) {
-                return $query->orWhere('localizacion', $localizacion);
+                return $query->where('localizacion', $localizacion);
             })
             ->when($tipo_ambiente, function ($query) use ($tipo_ambiente) {
-                return $query->orWhere('tipo_ambiente', $tipo_ambiente);
+                return $query->where('tipo_ambiente', $tipo_ambiente);
             })
             ->when($estado_ambiente, function ($query) use ($estado_ambiente) {
-                return $query->orWhere('estado_ambiente', $estado_ambiente);
+                return $query->where('estado_ambiente', $estado_ambiente);
             })
 
             ->where('status_at', 'A')
+            ->orderBy('id_ambiente', 'desc')
             ->paginate();
 
 

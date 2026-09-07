@@ -90,6 +90,9 @@
                                 @endforeach
                             </tbody>
                         </table>
+                        <div class="mt-3">
+                            {!! $fichaacademicas->links() !!}
+                        </div>
                     </div>
                 </div>
             </div>
