@@ -171,6 +171,7 @@ Route::get('agendas/{id_agenda}/edit', [AgendaController::class, 'edit'])->middl
 
 //Rutas para formularios de seguimieno a paractica
 Route::resource('practicas', PracticaController::class)->middleware('auth');
+Route::get('/get/detalle-practicas/aprendices', [DetallePracticaController::class, 'getAprendicesSelect2']);
 Route::resource('visitas', VisitaController::class)->middleware('auth');
 Route::resource('detalle-practica', DetallePracticaController::class)->middleware('auth');
 

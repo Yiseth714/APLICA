@@ -198,4 +198,31 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         }
         return redirect()->route('detalle-practica.index')->with('success', ' Se inactivo el aprendiz de manera correcta correctamente');
     }
+
+    public function getAprendicesSelect2(Request $request)
+    {
+        $id_practica = $request->input('id_practica');
+        $search = $request->input('q');
+
+        $query = DetallePractica::where('detalle_practicas.id_practica', $id_practica)
+            ->where('detalle_practicas.status_at', 'A')
+            ->join('usuarios', 'usuarios.id_usuario', '=', 'detalle_practicas.id_usuario');
+
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('usuarios.id_usuario', 'LIKE', '%' . $search . '%')
+                    ->orWhere('usuarios.nombre', 'LIKE', '%' . $search . '%')
+                    ->orWhere('usuarios.apellido', 'LIKE', '%' . $search . '%');
+            });
+        }
+
+        $data = $query->paginate(20);
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_usuario, 'text' => '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido];
+        }
+
+        return response()->json($results);
+    }
 }

@@ -19,7 +19,7 @@
             <div class="form-group">
                 <label style="font-weight: bold; color: #979b9b;">Id Práctica</label>
                 @if (empty($detallePractica->id_practica))
-                    {{ Form::select('id_practica', $idPractica, $idPractica, ['class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
+                    {{ Form::select('id_practica', $idPractica, $idPractica, ['id' => 'id_practica', 'class' => 'form-control' . ($errors->has('id_practica') ? ' is-invalid' : ''), 'placeholder' => '']) }}
                     {!! $errors->first('id_practica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
                 @else
                     {{ Form::text('id_practica', $detallePractica->id_practica, ['class' => 'form-control', 'readonly' => true]) }}
@@ -176,13 +176,14 @@
             $('#id_usuario_select2').select2({
                 placeholder: 'Buscar un usuario por cédula o nombre',
                 ajax: {
-                    url: '{{ url('get/grupos/usuarios') }}',
+                    url: '{{ url('get/detalle-practicas/aprendices') }}',
                     dataType: 'json',
                     delay: 250,
 
                     data: function(params) {
                         return {
-                            q: params.term // Send the search query as 'q' parameter to the server
+                            q: params.term, // Send the search query as 'q' parameter to the server
+                            id_practica: $('#id_practica').val() // Send the selected practice id
                         };
                     },
                     processResults: function(data) {
@@ -193,6 +194,11 @@
                     cache: true
                 }
 
+            });
+
+            // Cuando cambie la practica, limpiar el aprendiz seleccionado
+            $('#id_practica').on('change', function() {
+                $('#id_usuario_select2').val(null).trigger('change');
             });
 
             var defaultValue = $('#id_usuario_select2').data('default');
