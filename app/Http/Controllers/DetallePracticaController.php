@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\DetallePractica;
 use App\Models\Practica;
+use App\Models\Grupo;
 use App\Models\Fichaacademica;
 use App\Models\User;
 use App\Models\Programa;
@@ -204,9 +205,12 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $id_practica = $request->input('id_practica');
         $search = $request->input('q');
 
-        $query = DetallePractica::where('detalle_practicas.id_practica', $id_practica)
-            ->where('detalle_practicas.status_at', 'A')
-            ->join('usuarios', 'usuarios.id_usuario', '=', 'detalle_practicas.id_usuario');
+        $id_ficha_academica = Practica::where('id_practica', $id_practica)->value('id_ficha_academica');
+
+        $query = Grupo::where('grupos.id_ficha_academica', $id_ficha_academica)
+            ->where('grupos.status_at', 'A')
+            ->join('usuarios', 'usuarios.id_usuario', '=', 'grupos.id_usuario')
+            ->where('usuarios.status_at', 'A');
 
         if (!empty($search)) {
             $query->where(function ($q) use ($search) {
