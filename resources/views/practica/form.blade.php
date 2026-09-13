@@ -46,8 +46,8 @@
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Lider seguimiento</label>
-            <select id="id_lider" class="form-control" name="lider" required
-                data-default="{{ $practica->lider }}" style="width: 100%"></select>
+            <select id="id_lider" class="form-control" name="lideres[]" multiple
+                data-defaults='@json($lideresActuales)' style="width: 100%"></select>
             {!! $errors->first('lider', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
@@ -95,7 +95,8 @@
         $(document).ready(function() {
             // Initialize Select2
             $('#id_lider').select2({
-                placeholder: 'Buscar un usuario por cédula o nombre',
+                placeholder: 'Buscar uno o varios usuarios por cédula o nombre',
+                multiple: true,
                 ajax: {
                     url: '{{ url('get/partes/usuarios') }}',
                     dataType: 'json',
@@ -116,21 +117,23 @@
                 }
             });
 
-            var defaultValue = $('#id_lider').data('default');
-            if (defaultValue) {
-                // Fetch the text for the default value from the server
-                $.ajax({
-                    url: '{{ url('get/partes/usuarios/id') }}',
-                    dataType: 'json',
-                    data: {
-                        id: defaultValue
-                    },
-                    success: function(data) {
-                        if (data && data.text) {
-                            var option = new Option(data.text, data.id, true, true);
-                            $('#id_lider').append(option).trigger('change');
+            var defaultLideres = $('#id_lider').data('defaults');
+            if (defaultLideres && defaultLideres.length) {
+                defaultLideres.forEach(function(idLider) {
+                    // Fetch the text for each default value from the server
+                    $.ajax({
+                        url: '{{ url('get/partes/usuarios/id') }}',
+                        dataType: 'json',
+                        data: {
+                            id: idLider
+                        },
+                        success: function(data) {
+                            if (data && data.text) {
+                                var option = new Option(data.text, data.id, true, true);
+                                $('#id_lider').append(option).trigger('change');
+                            }
                         }
-                    }
+                    });
                 });
             }
         });

@@ -71,6 +71,14 @@ class Practica extends Model
         return $this->hasOne('App\Models\Usuario', 'id_usuario', 'responsable');
     }
     
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function lideres()
+    {
+        return $this->belongsToMany('App\Models\Usuario', 'practica_lideres', 'id_practica', 'id_usuario');
+    }
+    
       /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */

@@ -447,7 +447,7 @@ CREATE TABLE IF NOT EXISTS "practicas" (
     "id_practica" INTEGER NOT NULL,
     "id_ficha_academica" INTEGER NOT NULL,
     "responsable" VARCHAR(20) NOT NULL,
-    "lider" VARCHAR(20) NOT NULL,
+    "lider" VARCHAR(20) DEFAULT NULL,
     "observacion" VARCHAR(300) NOT NULL,
     "usermod_at" VARCHAR(20) NOT NULL,
     "status_at" CHAR(1) NOT NULL,
@@ -469,6 +469,20 @@ CREATE TABLE IF NOT EXISTS "detalle_practicas" (
     "created_at" TIMESTAMP NULL DEFAULT NULL,
     "updated_at" TIMESTAMP NULL DEFAULT NULL,
     CONSTRAINT "detalle_practicas_pkey" PRIMARY KEY ("id_detalle_practica")
+);
+
+CREATE TABLE IF NOT EXISTS "practica_lideres" (
+    "id_practica" INTEGER NOT NULL,
+    "id_usuario" VARCHAR(20) NOT NULL,
+    "status_at" CHAR(1) NOT NULL DEFAULT 'A',
+    CONSTRAINT "practica_lideres_pkey" PRIMARY KEY ("id_practica", "id_usuario")
+);
+
+CREATE TABLE IF NOT EXISTS "detalle_practica_lideres" (
+    "id_detalle_practica" INTEGER NOT NULL,
+    "id_usuario" VARCHAR(20) NOT NULL,
+    "status_at" CHAR(1) NOT NULL DEFAULT 'A',
+    CONSTRAINT "detalle_practica_lideres_pkey" PRIMARY KEY ("id_detalle_practica", "id_usuario")
 );
 
 CREATE TABLE IF NOT EXISTS "visitas" (

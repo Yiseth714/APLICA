@@ -114,8 +114,9 @@ class PracticaController extends Controller
                 return $id_usuario . ' - ' . $nombre . ' ' . $apellido;
             });
         $fichasAcademicas = Fichaacademica::pluck("id_ficha_academica");
+        $lideresActuales = [];
 
-        return view('practica.create', compact('usuarios', 'lideres', 'fichasAcademicas', 'practica'));
+        return view('practica.create', compact('usuarios', 'lideres', 'fichasAcademicas', 'practica', 'lideresActuales'));
     }
 
     /**
@@ -129,14 +130,18 @@ class PracticaController extends Controller
         // Valida los datos de la práctica
         request()->validate(Practica::$rules);
 
+        $lideresSeleccionados = $request->input('lideres', []);
+        $request->merge(['lider' => $lideresSeleccionados[0] ?? null]);
+
         // Verifica si la ficha académica ya existe en la base de datos
         $fichaExistente = Practica::where('id_practica', $request->id_practica)->first();
         if ($fichaExistente) {
             // La ficha ya existe, puedes manejar el error o redireccionar con un mensaje
             return redirect()->route('practicas.create')->with('danger', 'No se pudo crear la practica.');
         } else {
-            // La ficha no existe, puedes crear la práctica
+            // La ficha no existe, puedes crear la práctica (su lider principal es el primero seleccionado)
             $practica = Practica::create($request->all());
+            $this->sincronizarLideresPractica($practica->id_practica, $lideresSeleccionados);
             // Traemos los usuarios de la ficha academica creada 
             $usermod_at = Auth::user()->usermod_at;
             $usuariosDeLaPractica = Grupo::where('id_ficha_academica', '=', $request->id_ficha_academica)->pluck('id_usuario');
@@ -147,10 +152,12 @@ class PracticaController extends Controller
                     'id_detalle_practica' => $idDetallePractica,
                     'id_practica' => $request->id_practica,
                     'id_usuario' => $idUsuario,
-                    'lider' => $request->lider,
+                    'lider' => $lideresSeleccionados[0] ?? null,
                     'usermod_at' => $usermod_at,
                     'status_at' => 'A'
                 ]);
+                // Cada aprendiz hereda los lideres de la practica
+                $this->sincronizarLideresDetalle($idDetallePractica, $lideresSeleccionados);
             }
             return redirect()->route('practicas.index')->with('success', 'Práctica creada exitosamente.');
         }
@@ -186,7 +193,8 @@ class PracticaController extends Controller
         $fichasAcademicas = Fichaacademica::all()->pluck('id_ficha_academica');
         $practica = Practica::where('id_practica', '=', $id_practica)->firstOrFail();
         $practica->updated_at = now()->format('Y-m-d h:i:s');
-        return view('practica.edit', compact('practica', 'fichasAcademicas', 'usuarios', 'lideres'));
+        $lideresActuales = $practica->lideres()->pluck('usuarios.id_usuario')->toArray();
+        return view('practica.edit', compact('practica', 'fichasAcademicas', 'usuarios', 'lideres', 'lideresActuales'));
     }
 
     /**
@@ -202,9 +210,13 @@ class PracticaController extends Controller
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 
-        $datosForm = request()->except(['_token', '_method']);
+        $lideresSeleccionados = $request->input('lideres', []);
+        $datosForm = $request->except(['_token', '_method']);
+        $datosForm['lider'] = $lideresSeleccionados[0] ?? null;
         Practica::where('id_practica', '=', $id_practica)->update($datosForm);
-        DetallePractica::where('id_practica', $id_practica)->update(['lider' => $request->lider]);
+        $this->sincronizarLideresPractica($id_practica, $lideresSeleccionados);
+        // Actualiza el lider principal de cada aprendiz sin tocar sus lideres asignados manualmente
+        DetallePractica::where('id_practica', $id_practica)->update(['lider' => $datosForm['lider']]);
         return redirect()->route('practica.index')->with('success', 'Práctica actualizada correctamente');
     }
 
@@ -260,5 +272,35 @@ class PracticaController extends Controller
         }
 
         return response()->json($results);
+    }
+
+    /**
+     * Reemplaza los lideres de una practica en la tabla pivot practica_lideres.
+     */
+    private function sincronizarLideresPractica($id_practica, array $lideres)
+    {
+        DB::table('practica_lideres')->where('id_practica', $id_practica)->delete();
+        foreach ($lideres as $id_usuario) {
+            DB::table('practica_lideres')->insert([
+                'id_practica' => $id_practica,
+                'id_usuario' => $id_usuario,
+                'status_at' => 'A',
+            ]);
+        }
+    }
+
+    /**
+     * Reemplaza los lideres de un aprendiz en la tabla pivot detalle_practica_lideres.
+     */
+    private function sincronizarLideresDetalle($id_detalle_practica, array $lideres)
+    {
+        DB::table('detalle_practica_lideres')->where('id_detalle_practica', $id_detalle_practica)->delete();
+        foreach ($lideres as $id_usuario) {
+            DB::table('detalle_practica_lideres')->insert([
+                'id_detalle_practica' => $id_detalle_practica,
+                'id_usuario' => $id_usuario,
+                'status_at' => 'A',
+            ]);
+        }
     }
 }

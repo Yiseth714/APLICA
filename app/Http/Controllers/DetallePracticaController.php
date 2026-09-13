@@ -105,8 +105,9 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre', 'id_tipo_practica');
+        $lideresActuales = [];
 
-        return view('detalle-practica.create', compact('detallePractica', 'idPractica', 'idUsuario', 'idTipoPractica', 'instructores'));
+        return view('detalle-practica.create', compact('detallePractica', 'idPractica', 'idUsuario', 'idTipoPractica', 'instructores', 'lideresActuales'));
     }
 
     /**
@@ -119,8 +120,11 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
     {
 
         request()->validate(DetallePractica::$rules);
+        $lideresSeleccionados = $request->input('lideres', []);
+        request()->merge(['lider' => $lideresSeleccionados[0] ?? null]);
         request()->id_detalle_practica = Sql::getMaxId('detalle_practicas', 'id_detalle_practica');
         $dtpracticas = DetallePractica::create($request->all());
+        $this->sincronizarLideresDetalle($dtpracticas->id_detalle_practica, $lideresSeleccionados);
         return redirect()->route('detalle-practica.index')
             ->with('success', 'Asignación exitosa.');
     }
@@ -158,7 +162,8 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre', 'id_tipo_practica');
-        return view('detalle-practica.edit', compact('detallePractica', 'idPractica', 'idUsuario', 'idTipoPractica', 'instructores'));
+        $lideresActuales = $detallePractica->lideres()->pluck('usuarios.id_usuario')->toArray();
+        return view('detalle-practica.edit', compact('detallePractica', 'idPractica', 'idUsuario', 'idTipoPractica', 'instructores', 'lideresActuales'));
     }
 
     /**
@@ -171,9 +176,12 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
     public function update(Request $request, $id_detalle_practica)
     {
         request()->validate(DetallePractica::$rules);
-        $detallePracticaActualizar = request()->except(['_token', '_method']);
+        $lideresSeleccionados = $request->input('lideres', []);
+        $detallePracticaActualizar = $request->except(['_token', '_method']);
+        $detallePracticaActualizar['lider'] = $lideresSeleccionados[0] ?? null;
 
         DetallePractica::where('id_detalle_practica', '=', $id_detalle_practica)->update($detallePracticaActualizar);
+        $this->sincronizarLideresDetalle($id_detalle_practica, $lideresSeleccionados);
         $id_practica = $request->id_practica;
 
         return Redirect::route('detallePracticaPorFicha', $id_practica);
@@ -198,6 +206,21 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
             DetallePractica::where('id_detalle_practica', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('detalle-practica.index')->with('success', ' Se inactivo el aprendiz de manera correcta correctamente');
+    }
+
+    /**
+     * Reemplaza los lideres de un aprendiz en la tabla pivot detalle_practica_lideres.
+     */
+    private function sincronizarLideresDetalle($id_detalle_practica, array $lideres)
+    {
+        DB::table('detalle_practica_lideres')->where('id_detalle_practica', $id_detalle_practica)->delete();
+        foreach ($lideres as $id_usuario) {
+            DB::table('detalle_practica_lideres')->insert([
+                'id_detalle_practica' => $id_detalle_practica,
+                'id_usuario' => $id_usuario,
+                'status_at' => 'A',
+            ]);
+        }
     }
 
     public function getAprendicesSelect2(Request $request)

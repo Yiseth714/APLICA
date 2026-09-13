@@ -105,6 +105,14 @@ class DetallePractica extends Model
     }
 
     /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsToMany
+     */
+    public function lideres()
+    {
+        return $this->belongsToMany('App\Models\Usuario', 'detalle_practica_lideres', 'id_detalle_practica', 'id_usuario');
+    }
+
+    /**
      * @return \Illuminate\Database\Eloquent\Relations\HasOne
      */
     public function tipoPractica()

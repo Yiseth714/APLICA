@@ -64,8 +64,7 @@
                                         <td style="text-align: center">{{ $practica->id_ficha_academica }}&nbsp;&nbsp;</td>
                                         <td>{{ $practica->usuario->nombre }}
                                             {{ $practica->usuario->apellido }}&nbsp;&nbsp;</td>
-                                        <td>{{ $practica->liderSegui->nombre }}
-                                            {{ $practica->liderSegui->apellido }}&nbsp;&nbsp;</td>
+                                        <td>@if ($practica->lideres->isNotEmpty())@foreach ($practica->lideres as $lider){{ $lider->nombre }} {{ $lider->apellido }}<br>@endforeach@else---@endif&nbsp;&nbsp;</td>
                                         <td style="text-align: center"><a title="Seguimiento por ficha académica"
                                                 href="{{ route('detallePracticaPorFicha', $practica->id_practica) }}"><i
                                                     class="fa fa-building-o" style="font-size:12px;color:#106e56;"></i><i

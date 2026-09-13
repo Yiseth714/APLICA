@@ -45,7 +45,7 @@
             <div class="form-group">
                 <label style="font-weight: bold; color: #979b9b;" class="control-label">Instructor de
                     Seguimiento</label>
-                {{ Form::select('lider', $instructores, $detallePractica->lider, ['class' => 'form-control' . ($errors->has('lider') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar instructor']) }}
+                {{ Form::select('lideres[]', $instructores, $lideresActuales, ['id' => 'id_lider_select2', 'class' => 'form-control' . ($errors->has('lider') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar uno o varios instructores', 'multiple']) }}
                 {!! $errors->first('lider', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
@@ -172,6 +172,11 @@
     </div>
     <script>
         $(document).ready(function() {
+            // Initialize Select2 para los lideres de seguimiento
+            $('#id_lider_select2').select2({
+                placeholder: 'Seleccionar uno o varios instructores'
+            });
+
             // Initialize Select2
             $('#id_usuario_select2').select2({
                 placeholder: 'Buscar un usuario por cédula o nombre',
