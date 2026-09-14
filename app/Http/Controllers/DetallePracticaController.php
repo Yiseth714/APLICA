@@ -177,7 +177,7 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
     {
         request()->validate(DetallePractica::$rules);
         $lideresSeleccionados = $request->input('lideres', []);
-        $detallePracticaActualizar = $request->except(['_token', '_method']);
+        $detallePracticaActualizar = $request->except(['_token', '_method', 'lideres']);
         $detallePracticaActualizar['lider'] = $lideresSeleccionados[0] ?? null;
 
         DetallePractica::where('id_detalle_practica', '=', $id_detalle_practica)->update($detallePracticaActualizar);

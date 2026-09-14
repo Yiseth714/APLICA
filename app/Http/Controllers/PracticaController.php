@@ -211,7 +211,7 @@ class PracticaController extends Controller
         request()->updated_at = date('Y-m-d h:i:s');
 
         $lideresSeleccionados = $request->input('lideres', []);
-        $datosForm = $request->except(['_token', '_method']);
+        $datosForm = $request->except(['_token', '_method', 'lideres']);
         $datosForm['lider'] = $lideresSeleccionados[0] ?? null;
         Practica::where('id_practica', '=', $id_practica)->update($datosForm);
         $this->sincronizarLideresPractica($id_practica, $lideresSeleccionados);
