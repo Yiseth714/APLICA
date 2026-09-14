@@ -68,6 +68,26 @@
                                 </div>
                             </div>
 
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">Documento de la visita</label>
+                                    @if ($documento && $documento->url)
+                                        <div class="d-flex align-items-center">
+                                            <a href="{{ asset('storage/' . $documento->url) }}" target="_blank" class="mr-2"
+                                                title="Abrir documento">
+                                                <i class="fa fa-folder-open" style="font-size: 1.8em; color:#145da7;"></i>
+                                            </a>
+                                            <span style="font-size: 1.4em;" title="Haga clic para abrir el documento">
+                                                <a href="{{ asset('storage/' . $documento->url) }}"
+                                                    target="_blank">{{ $documento->nombre }}</a>
+                                            </span>
+                                        </div>
+                                    @else
+                                        <h6 class="card-subtitle" style="color:#979b9b;">No se adjuntó documento para esta visita</h6>
+                                    @endif
+                                </div>
+                            </div>
+
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>
                             </div>

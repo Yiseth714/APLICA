@@ -176,7 +176,13 @@ class VisitaController extends Controller
         $usuario_visitas   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
-        return view('visita.show', compact('visita', 'usuario_visitas'));
+        $documento = Documento::where('id_usuario', $visita->id_usuario)
+            ->where('origen', 'PRA')
+            ->where('status_at', 'A')
+            ->orderByDesc('id_documento')
+            ->first();
+
+        return view('visita.show', compact('visita', 'usuario_visitas', 'documento'));
     }
 
     /**
