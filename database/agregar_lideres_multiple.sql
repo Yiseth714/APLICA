@@ -31,3 +31,23 @@ ON CONFLICT ("id_practica", "id_usuario") DO NOTHING;
 INSERT INTO "detalle_practica_lideres" ("id_detalle_practica", "id_usuario", "status_at")
 SELECT "id_detalle_practica", "lider", 'A' FROM "detalle_practicas" WHERE "lider" IS NOT NULL
 ON CONFLICT ("id_detalle_practica", "id_usuario") DO NOTHING;
+
+-- Permitir detalle_practicas incompletas al crearse junto con la practica (los datos por aprendiz se
+-- completan despues en el formulario de detalle-practica). Solo quita NOT NULL a columnas existentes.
+DO $$
+DECLARE
+    col TEXT;
+    cols TEXT[] := ARRAY['id_tipo_practica', 'fecha', 'hinicio', 'hfin', 'observacion'];
+BEGIN
+    FOREACH col IN ARRAY cols LOOP
+        IF EXISTS (
+            SELECT 1 FROM information_schema.columns
+            WHERE table_schema = 'public'
+              AND table_name   = 'detalle_practicas'
+              AND column_name  = col
+              AND is_nullable  = 'NO'
+        ) THEN
+            EXECUTE format('ALTER TABLE "detalle_practicas" ALTER COLUMN %I DROP NOT NULL', col);
+        END IF;
+    END LOOP;
+END $$;
