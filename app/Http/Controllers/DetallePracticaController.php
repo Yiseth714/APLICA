@@ -99,7 +99,7 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $detallePractica->id_detalle_practica = Sql::getMaxId('detalle_practicas', 'id_detalle_practica');
         $detallePractica->status_at = 'A';
         $detallePractica->updated_at = now();
-        $idPractica = Practica::pluck('id_ficha_academica', 'id_practica');
+        $idPractica = Practica::where('status_at', 'A')->pluck('id_ficha_academica', 'id_practica');
         $idUsuario = Usuario::pluck('nombre', 'id_usuario');
 
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
@@ -155,7 +155,7 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $detallePractica->usermod_at = Auth::user()->usermod_at;
         $detallePractica->status_at = 'A';
         $detallePractica->updated_at = now();
-        $idPractica = Practica::pluck('id_ficha_academica', 'id_practica');
+        $idPractica = Practica::where('status_at', 'A')->pluck('id_ficha_academica', 'id_practica');
         //Tener en cuenta la lectura de usuairos, ya que se hara segun la ficha y no todos los usuarios del sistema 
         $idUsuario = Usuario::pluck('nombre', 'id_usuario');
 
