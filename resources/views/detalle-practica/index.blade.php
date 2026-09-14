@@ -87,7 +87,7 @@
                                         <td>{{ $detallePractica->fecha_primer_visita }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->fecha_visita_final }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->nit_empresa }}&nbsp;&nbsp;</td>
-                                        <td>{{ $detallePractica->nom_empresa }}&nbsp;&nbsp;</td>
+                                        <td>@if (!empty($detallePractica->nit_empresa))<span class="badge badge-pill badge-success">Asignada</span>@else<span class="badge badge-pill badge-warning">Pendiente</span>@endif {{ $detallePractica->nom_empresa }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->especialidad }}&nbsp;&nbsp;</td>
                                         <td>{{ $detallePractica->id_tipo_practica === 1 ? 'Pasantia' : ($detallePractica->id_tipo_practica === 2 ? 'Contrato de aprendizaje' : ($detallePractica->id_tipo_practica === 3 ? 'Vinculación laboral' : ($detallePractica->id_tipo_practica === 4 ? 'Proyecto productivo' : ''))) }}
                                             &nbsp;&nbsp;</td>

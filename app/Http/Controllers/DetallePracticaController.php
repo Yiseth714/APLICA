@@ -54,23 +54,34 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $usuario                = isset($_GET['id_usuario']) ? $_GET['id_usuario'] : '';
         $lider                  = isset($_GET['lider']) ? $_GET['lider'] : '';
         $alternativa            = isset($_GET['id_tipo_practica']) ? $_GET['id_tipo_practica'] : '';
+        $empresa                = isset($_GET['empresa']) ? $_GET['empresa'] : '';
 
-        $detallePracticas = $class::when($usermod_at, function ($query) use ($usermod_at) {
-            return $query->orWhere('usermod_at', $usermod_at);
-        })
+        $detallePracticas = $class::query()
             ->when($status_at, function ($query) use ($status_at) {
                 return $query->where('detalle_practicas.status_at', $status_at);
             }, function ($query) {
                 return $query->where('detalle_practicas.status_at', 'A');
             })
+            ->when($usermod_at, function ($query) use ($usermod_at) {
+                return $query->where('usermod_at', $usermod_at);
+            })
             ->when($usuario, function ($query) use ($usuario) {
-                return $query->orWhere('detalle_practicas.id_usuario', 'LIKE', '%' . $usuario . '%');
+                return $query->where('detalle_practicas.id_usuario', 'LIKE', '%' . $usuario . '%');
             })
             ->when($lider, function ($query) use ($lider) {
-                return $query->orWhere('detalle_practicas.lider', 'LIKE', '%' . $lider . '%');
+                return $query->where('detalle_practicas.lider', 'LIKE', '%' . $lider . '%');
             })
             ->when($alternativa, function ($query) use ($alternativa) {
-                return $query->orWhere('detalle_practicas.id_tipo_practica', $alternativa);
+                return $query->where('detalle_practicas.id_tipo_practica', $alternativa);
+            })
+            ->when($empresa == 'si', function ($query) {
+                return $query->whereNotNull('detalle_practicas.nit_empresa')->where('detalle_practicas.nit_empresa', '!=', '');
+            })
+            ->when($empresa == 'no', function ($query) {
+                return $query->where(function ($q) {
+                    return $q->whereNull('detalle_practicas.nit_empresa')
+                        ->orWhere('detalle_practicas.nit_empresa', '');
+                });
             })
             ->paginate();
 

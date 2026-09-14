@@ -222,6 +222,7 @@
                             @include('general.filtros.filtro-id_usuario_grupo')
                             @include('general.filtros.filtro-lider_detalle_practica')
                             @include('general.filtros.filtro-id_tipo_practica')
+                            @include('general.filtros.filtro-empresa_detalle_practica')
                             @include('general.filtros.filtro-usermod_at')
                             @include('general.filtros.filtro-status_at')
                         @endif
