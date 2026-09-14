@@ -57,6 +57,11 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $empresa                = isset($_GET['empresa']) ? $_GET['empresa'] : '';
 
         $detallePracticas = $class::query()
+            ->whereIn('detalle_practicas.id_detalle_practica', function ($query) {
+                $query->selectRaw('MAX(id_detalle_practica)')
+                    ->from('detalle_practicas')
+                    ->groupBy('id_usuario', 'id_practica');
+            })
             ->when($status_at, function ($query) use ($status_at) {
                 return $query->where('detalle_practicas.status_at', $status_at);
             }, function ($query) {
@@ -92,7 +97,13 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
     public function detallePracticaPorFicha($id_practica)
     {
 
-        $detallePracticas = DetallePractica::where('id_practica', $id_practica)->paginate();
+        $detallePracticas = DetallePractica::where('id_practica', $id_practica)
+            ->whereIn('id_detalle_practica', function ($query) {
+                $query->selectRaw('MAX(id_detalle_practica)')
+                    ->from('detalle_practicas')
+                    ->groupBy('id_usuario', 'id_practica');
+            })
+            ->paginate();
 
         return view('detalle-practica.index', compact('detallePracticas'))
             ->with('i', (request()->input('page', 1) - 1) * $detallePracticas->perPage());
@@ -133,10 +144,22 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         request()->validate(DetallePractica::$rules);
         $lideresSeleccionados = $request->input('lideres', []);
         request()->merge(['lider' => $lideresSeleccionados[0] ?? null]);
+
+        $idPractica = $request->id_practica;
+        $yaAsignado = DetallePractica::where('id_usuario', $request->id_usuario)
+            ->where('id_practica', $idPractica)
+            ->where('status_at', 'A')
+            ->exists();
+
+        if ($yaAsignado) {
+            return Redirect::route('detallePracticaPorFicha', $idPractica)
+                ->with('error', 'Este aprendiz ya tiene una práctica asignada en esta ficha.');
+        }
+
         request()->id_detalle_practica = Sql::getMaxId('detalle_practicas', 'id_detalle_practica');
         $dtpracticas = DetallePractica::create($request->all());
         $this->sincronizarLideresDetalle($dtpracticas->id_detalle_practica, $lideresSeleccionados);
-        return redirect()->route('detalle-practica.index')
+        return redirect()->route('detallePracticaPorFicha', $idPractica)
             ->with('success', 'Asignación exitosa.');
     }
 
@@ -205,7 +228,12 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
      */
     public function destroy($id_detalle_practica)
     {
-        $detallePractica = DetallePractica::where('id_detalle_practica', '=', $id_detalle_practica)->delete();
+        $detalle = DetallePractica::where('id_detalle_practica', '=', $id_detalle_practica)->first();
+        if ($detalle) {
+            DetallePractica::where('id_detalle_practica', '=', $id_detalle_practica)->delete();
+            return redirect()->route('detallePracticaPorFicha', $detalle->id_practica)
+                ->with('success', 'Detalles de la practica eliminados correctamente');
+        }
         return redirect()->route('detalle-practica.index')
             ->with('success', 'Detalles de la practica eliminados correctamente');
     }
@@ -214,7 +242,12 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
     {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
         if (!empty($id)) {
+            $detalle = DetallePractica::where('id_detalle_practica', '=', $id)->first();
             DetallePractica::where('id_detalle_practica', '=', $id)->update(array('status_at' => 'B'));
+            if ($detalle) {
+                return redirect()->route('detallePracticaPorFicha', $detalle->id_practica)
+                    ->with('success', ' Se inactivo el aprendiz de manera correcta correctamente');
+            }
         }
         return redirect()->route('detalle-practica.index')->with('success', ' Se inactivo el aprendiz de manera correcta correctamente');
     }

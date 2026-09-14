@@ -43,9 +43,14 @@
                             <p>{{ $message }}</p>
                         </div>
                     @endif
+                    @if ($message = Session::get('error'))
+                        <div class="alert alert-danger" id="error-message">
+                            <p>{{ $message }}</p>
+                        </div>
+                    @endif
                     <script>
                         setTimeout(function() {
-                            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                            document.querySelectorAll('.alert.alert-success, .alert.alert-danger').forEach(function(element) {
                                 element.style.display = 'none';
                             });
                         }, 5000);
