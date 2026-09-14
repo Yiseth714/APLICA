@@ -57,9 +57,14 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $empresa                = isset($_GET['empresa']) ? $_GET['empresa'] : '';
 
         $detallePracticas = $class::query()
-            ->whereIn('detalle_practicas.id_detalle_practica', function ($query) {
+            ->whereIn('detalle_practicas.id_detalle_practica', function ($query) use ($status_at) {
                 $query->selectRaw('MAX(id_detalle_practica)')
                     ->from('detalle_practicas')
+                    ->when($status_at, function ($q) use ($status_at) {
+                        return $q->where('status_at', $status_at);
+                    }, function ($q) {
+                        return $q->where('status_at', 'A');
+                    })
                     ->groupBy('id_usuario', 'id_practica');
             })
             ->when($status_at, function ($query) use ($status_at) {
@@ -98,9 +103,11 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
     {
 
         $detallePracticas = DetallePractica::where('id_practica', $id_practica)
+            ->where('status_at', 'A')
             ->whereIn('id_detalle_practica', function ($query) {
                 $query->selectRaw('MAX(id_detalle_practica)')
                     ->from('detalle_practicas')
+                    ->where('status_at', 'A')
                     ->groupBy('id_usuario', 'id_practica');
             })
             ->paginate();
