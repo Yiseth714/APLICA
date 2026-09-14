@@ -131,7 +131,7 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         $idPractica = Practica::where('status_at', 'A')->pluck('id_ficha_academica', 'id_practica');
         $idUsuario = Usuario::pluck('nombre', 'id_usuario');
 
-        $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
+        $instructores = collect();
 
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre', 'id_tipo_practica');
         $lideresActuales = [];
@@ -200,7 +200,7 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
         //Tener en cuenta la lectura de usuairos, ya que se hara segun la ficha y no todos los usuarios del sistema 
         $idUsuario = Usuario::pluck('nombre', 'id_usuario');
 
-        $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
+        $instructores = $this->getLideresDePractica($detallePractica->id_practica);
 
         $idTipoPractica = DB::table('tipo_practicas')->pluck('nombre', 'id_tipo_practica');
         $lideresActuales = $detallePractica->lideres()->pluck('usuarios.id_usuario')->toArray();
@@ -272,6 +272,53 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
                 'status_at' => 'A',
             ]);
         }
+    }
+
+    /**
+     * Retorna los lideres de seguimiento asignados a una practica/ficha
+     * (tabla pivot practica_lideres) con su nombre completo.
+     */
+    private function getLideresDePractica($id_practica)
+    {
+        return Practica::where('practicas.id_practica', $id_practica)
+            ->where('practicas.status_at', 'A')
+            ->join('practica_lideres', 'practica_lideres.id_practica', '=', 'practicas.id_practica')
+            ->join('usuarios', 'usuarios.id_usuario', '=', 'practica_lideres.id_usuario')
+            ->where('practica_lideres.status_at', 'A')
+            ->where('usuarios.status_at', 'A')
+            ->selectRaw("CONCAT(usuarios.id_usuario, ' - ', ' ', usuarios.nombre, ' ', usuarios.apellido) AS nombre_completo, usuarios.id_usuario")
+            ->orderBy('usuarios.nombre')
+            ->pluck('nombre_completo', 'id_usuario');
+    }
+
+    public function getLideresSelect2(Request $request)
+    {
+        $id_practica = $request->input('id_practica');
+        $search = $request->input('q');
+
+        $query = Practica::where('practicas.id_practica', $id_practica)
+            ->where('practicas.status_at', 'A')
+            ->join('practica_lideres', 'practica_lideres.id_practica', '=', 'practicas.id_practica')
+            ->join('usuarios', 'usuarios.id_usuario', '=', 'practica_lideres.id_usuario')
+            ->where('practica_lideres.status_at', 'A')
+            ->where('usuarios.status_at', 'A');
+
+        if (!empty($search)) {
+            $query->where(function ($q) use ($search) {
+                $q->where('usuarios.id_usuario', 'LIKE', '%' . $search . '%')
+                    ->orWhere('usuarios.nombre', 'LIKE', '%' . $search . '%')
+                    ->orWhere('usuarios.apellido', 'LIKE', '%' . $search . '%');
+            });
+        }
+
+        $data = $query->get();
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = ['id' => $item->id_usuario, 'text' => '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido];
+        }
+
+        return response()->json($results);
     }
 
     public function getAprendicesSelect2(Request $request)

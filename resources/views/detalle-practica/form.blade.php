@@ -173,8 +173,28 @@
     <script>
         $(document).ready(function() {
             // Initialize Select2 para los lideres de seguimiento
+            // Solo se muestran los instructores asignados como lideres de la ficha (practica_lideres)
             $('#id_lider_select2').select2({
-                placeholder: 'Seleccionar uno o varios instructores'
+                placeholder: 'Seleccionar uno o varios instructores',
+                ajax: {
+                    url: '{{ url('get/detalle-practicas/lideres') }}',
+                    dataType: 'json',
+                    delay: 250,
+
+                    data: function(params) {
+                        return {
+                            q: params.term, // Send the search query as 'q' parameter to the server
+                            id_practica: $('#id_practica').val() // Send the selected practice id
+                        };
+                    },
+                    processResults: function(data) {
+                        return {
+                            results: data
+                        };
+                    },
+                    cache: true
+                }
+
             });
 
             // Initialize Select2
@@ -201,9 +221,10 @@
 
             });
 
-            // Cuando cambie la practica, limpiar el aprendiz seleccionado
+            // Cuando cambie la practica, limpiar el aprendiz y los lideres seleccionados
             $('#id_practica').on('change', function() {
                 $('#id_usuario_select2').val(null).trigger('change');
+                $('#id_lider_select2').val(null).trigger('change');
             });
 
             var defaultValue = $('#id_usuario_select2').data('default');
