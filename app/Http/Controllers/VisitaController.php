@@ -107,6 +107,11 @@ class VisitaController extends Controller
         $visita->updated_at = date('Y-m-d h:i:s');
         $visita->status_at = 'A';
 
+        $id_usuario = request('id_usuario');
+        if ($id_usuario) {
+            $visita->id_usuario = $id_usuario;
+        }
+
         return view('visita.create', compact('visita', 'documento'));
     }
 

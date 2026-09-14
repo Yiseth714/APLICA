@@ -33,8 +33,9 @@
                             </a>
                         @endif
 
-                        <a href="{{ route('visitas.create') }}" class="btn btn-circle btn-success float-right"
-                            data-placement="left" title="Crear nueva visita"><i class="fa fa-fw fa-file"></i></a>
+                        <a href="{{ route('visitas.create', request()->route('id_usuario') ? ['id_usuario' => request()->route('id_usuario')] : []) }}"
+                            class="btn btn-circle btn-success float-right" data-placement="left"
+                            title="Crear nueva visita"><i class="fa fa-fw fa-file"></i></a>
                         @if (!request()->route()->hasParameter('id_usuario'))
                             @include('general.filtros.index')
                         @endif
