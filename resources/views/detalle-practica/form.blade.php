@@ -45,7 +45,7 @@
             <div class="form-group">
                 <label style="font-weight: bold; color: #979b9b;" class="control-label">Instructor de
                     Seguimiento</label>
-                {{ Form::select('lideres[]', $instructores, $lideresActuales, ['id' => 'id_lider_select2', 'class' => 'form-control' . ($errors->has('lider') ? ' is-invalid' : ''), 'placeholder' => 'Seleccionar uno o varios instructores', 'multiple']) }}
+                {{ Form::select('lideres[]', $instructores, $lideresActuales, ['id' => 'id_lider_select2', 'class' => 'form-control' . ($errors->has('lider') ? ' is-invalid' : ''), 'multiple']) }}
                 {!! $errors->first('lider', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>

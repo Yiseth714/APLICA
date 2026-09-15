@@ -129,7 +129,7 @@ class PracticaController extends Controller
         // Valida los datos de la práctica
         request()->validate(Practica::$rules);
 
-        $lideresSeleccionados = $request->input('lideres', []);
+        $lideresSeleccionados = $this->filtrarLideresSeleccionados($request->input('lideres', []));
         $request->merge(['lider' => $lideresSeleccionados[0] ?? null]);
 
         // Verifica si la ficha académica ya existe en la base de datos
@@ -192,7 +192,7 @@ class PracticaController extends Controller
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 
-        $lideresSeleccionados = $request->input('lideres', []);
+        $lideresSeleccionados = $this->filtrarLideresSeleccionados($request->input('lideres', []));
         $datosForm = $request->except(['_token', '_method', 'lideres']);
         $datosForm['lider'] = $lideresSeleccionados[0] ?? null;
         Practica::where('id_practica', '=', $id_practica)->update($datosForm);
@@ -263,11 +263,21 @@ class PracticaController extends Controller
     {
         DB::table('practica_lideres')->where('id_practica', $id_practica)->delete();
         foreach ($lideres as $id_usuario) {
+            if ($id_usuario === null || $id_usuario === '' || trim((string) $id_usuario) === '') {
+                continue;
+            }
             DB::table('practica_lideres')->insert([
                 'id_practica' => $id_practica,
                 'id_usuario' => $id_usuario,
                 'status_at' => 'A',
             ]);
         }
+    }
+
+    private function filtrarLideresSeleccionados($lideres)
+    {
+        return array_values(array_filter($lideres, function ($id) {
+            return $id !== null && $id !== '' && trim((string) $id) !== '';
+        }));
     }
 }

@@ -149,7 +149,7 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
     {
 
         request()->validate(DetallePractica::$rules);
-        $lideresSeleccionados = $request->input('lideres', []);
+        $lideresSeleccionados = $this->filtrarLideresSeleccionados($request->input('lideres', []));
         request()->merge(['lider' => $lideresSeleccionados[0] ?? null]);
 
         $idPractica = $request->id_practica;
@@ -217,7 +217,7 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
     public function update(Request $request, $id_detalle_practica)
     {
         request()->validate(DetallePractica::$rules);
-        $lideresSeleccionados = $request->input('lideres', []);
+        $lideresSeleccionados = $this->filtrarLideresSeleccionados($request->input('lideres', []));
         $detallePracticaActualizar = $request->except(['_token', '_method', 'lideres']);
         $detallePracticaActualizar['lider'] = $lideresSeleccionados[0] ?? null;
 
@@ -266,12 +266,22 @@ $usermod_at             = isset($_GET['usermod_at']) ? $_GET['usermod_at'] : '';
     {
         DB::table('detalle_practica_lideres')->where('id_detalle_practica', $id_detalle_practica)->delete();
         foreach ($lideres as $id_usuario) {
+            if ($id_usuario === null || $id_usuario === '' || trim((string) $id_usuario) === '') {
+                continue;
+            }
             DB::table('detalle_practica_lideres')->insert([
                 'id_detalle_practica' => $id_detalle_practica,
                 'id_usuario' => $id_usuario,
                 'status_at' => 'A',
             ]);
         }
+    }
+
+    private function filtrarLideresSeleccionados($lideres)
+    {
+        return array_values(array_filter($lideres, function ($id) {
+            return $id !== null && $id !== '' && trim((string) $id) !== '';
+        }));
     }
 
     /**
