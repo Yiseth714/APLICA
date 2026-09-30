@@ -220,7 +220,7 @@ class NovedadeController extends Controller
                         ->notify(new NovedadAprendiz($novedade, $usuario, $asistencia, $tipoNovedad, $ficha));
 
                     Log::info('Notificación de novedad enviada al aprendiz.', [
-                        'id_novedad' => $novedad->id_novedad,
+                        'id_novedad' => $novedade->id_novedad,
                         'id_usuario' => $usuario->id_usuario,
                         'correo' => $correoAprendiz,
                     ]);
@@ -228,7 +228,7 @@ class NovedadeController extends Controller
                     $advertencias[] = 'No se pudo enviar el correo al aprendiz.';
 
                     Log::error('Falló el envío del correo de novedad al aprendiz.', [
-                        'id_novedad' => $novedad->id_novedad,
+                        'id_novedad' => $novedade->id_novedad,
                         'id_usuario' => $usuario->id_usuario,
                         'correo' => $correoAprendiz,
                         'excepcion' => $e->getMessage(),
@@ -238,7 +238,7 @@ class NovedadeController extends Controller
                 $advertencias[] = 'El aprendiz no tiene un correo válido registrado, por lo que no fue notificado.';
 
                 Log::warning('Novedad creada sin notificación al aprendiz: correo ausente o inválido.', [
-                    'id_novedad' => $novedad->id_novedad,
+                    'id_novedad' => $novedade->id_novedad,
                     'id_usuario' => $request->id_usuario,
                     'correo' => $correoAprendiz,
                 ]);
@@ -251,7 +251,7 @@ class NovedadeController extends Controller
                 $advertencias[] = 'No hay correos de coordinación configurados en NOVEDADES_COPIAS_COORDINACION, por lo que no se envió la copia.';
 
                 Log::warning('Novedad creada sin copia a coordinación: la lista de correos está vacía.', [
-                    'id_novedad' => $novedad->id_novedad,
+                    'id_novedad' => $novedade->id_novedad,
                 ]);
             } else {
                 try {
@@ -261,14 +261,14 @@ class NovedadeController extends Controller
                         ->notify(new NovedadCoordinacion($novedade, $usuario ?? new Usuario, $asistencia, $tipoNovedad, $ficha));
 
                     Log::info('Copia de la novedad enviada a coordinación.', [
-                        'id_novedad' => $novedad->id_novedad,
+                        'id_novedad' => $novedade->id_novedad,
                         'correos' => $correosCoordinacion,
                     ]);
                 } catch (\Throwable $e) {
                     $advertencias[] = 'No se pudo enviar la copia a coordinación.';
 
                     Log::error('Falló el envío de la copia de novedad a coordinación.', [
-                        'id_novedad' => $novedad->id_novedad,
+                        'id_novedad' => $novedade->id_novedad,
                         'correos' => $correosCoordinacion,
                         'excepcion' => $e->getMessage(),
                     ]);
