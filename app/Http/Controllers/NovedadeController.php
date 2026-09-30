@@ -156,19 +156,17 @@ class NovedadeController extends Controller
         if ($asistencia !== null) {
 
             $id_asistencia  = $asistencia->id_asistencia;
-            $id_documento   = Sql::getMaxId('documentos', 'id_documento');
-            while (Documento::where('id_documento', $id_documento)->exists()) {
-                $id_documento++;
-            }
 
             $id_novedad = Sql::getMaxId('novedades', 'id_novedad');
             while (Novedade::where('id_novedad', $id_novedad)->exists()) {
                 $id_novedad++;
             }
 
-            $urlFile = '';
+            // El documento es opcional: solo existe una fila en "documentos" si se adjunta archivo.
+            $id_documento = null;
 
             if ($request->hasFile('file')) {
+                $id_documento = Sql::getMaxId('documentos', 'id_documento');
                 $urlFile = $request->file('file')->store('uploads/documentos', 'public');
 
                 Documento::create([
@@ -179,7 +177,7 @@ class NovedadeController extends Controller
                     'url' => $urlFile,
                     'created_at' => Auth::user()->id_usuario,
                     'usermod_at' => Auth::user()->id_usuario,
-                    'status_at' => $request->status_at,
+                    'status_at' => 'A',
                     'updated_at' => date('Y-m-d h:i:s'),
                 ]);
             }

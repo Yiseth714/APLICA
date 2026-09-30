@@ -80,7 +80,7 @@
         <div class="form-group">
             @if ($modo == 'Crear')
                 <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
-                <h6 class="card-title">(Carga acá tú documento)</h6>
+                <h6 class="card-title">(Carga acá tú documento, es opcional)</h6>
                 @if ($documento->id_documento)
                     <div class="mt-4">
                         <strong><span style="font-size: 1.4em;">Archivo actual: </span></strong>
