@@ -164,12 +164,15 @@
 
                         data: function(params) {
                             return {
-                                q: params.term
+                                q: params.term,
+                                page: params.page || 1
                             };
                         },
                         processResults: function(data) {
+                            // 'pagination.more' hace que Select2 pida el siguiente bloque al hacer scroll.
                             return {
-                                results: data
+                                results: data.results,
+                                pagination: data.pagination
                             };
                         },
                         cache: false

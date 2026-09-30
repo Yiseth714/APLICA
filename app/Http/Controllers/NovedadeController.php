@@ -315,10 +315,14 @@ class NovedadeController extends Controller
 
     /**
      * Fichas académicas activas para el Select2 del formulario de novedades.
+     *
+     * Devuelve paginación para que Select2 cargue el siguiente bloque al hacer scroll
+     * y así queden accesibles las ~550 fichas activas sin payloads grandes.
      */
     public function getFichasSelect2(Request $request)
     {
         $search = $request->input('q');
+        $page = max(1, (int) $request->input('page', 1));
 
         $data = Fichaacademica::where('status_at', 'A')
             ->when($search, function ($query) use ($search) {
@@ -328,7 +332,7 @@ class NovedadeController extends Controller
                 });
             })
             ->orderBy('id_ficha_academica')
-            ->paginate(20);
+            ->paginate(20, ['*'], 'page', $page);
 
         $results = [];
         foreach ($data as $item) {
@@ -338,7 +342,12 @@ class NovedadeController extends Controller
             ];
         }
 
-        return response()->json($results);
+        return response()->json([
+            'results' => $results,
+            'pagination' => [
+                'more' => $data->hasMorePages(),
+            ],
+        ]);
     }
 
     /**
