@@ -153,9 +153,6 @@ Route::get('/get/novedades/aprendices', [NovedadeController::class, 'getAprendic
 Route::get('/get/asistencias/fichas', [AsistenciaController::class, 'getFichasSelect2'])->middleware('auth');
 Route::get('/get/asistencias/fichas/id', [AsistenciaController::class, 'getFichaSelect2'])->middleware('auth');
 
-Route::get('/get/asistencias/instructores', [AsistenciaController::class, 'getInstructoresSelect2'])->middleware('auth');
-Route::get('/get/asistencias/instructores/id', [AsistenciaController::class, 'getInstructorSelect2'])->middleware('auth');
-
 //Rutas para formularios comité
 Route::resource('motivocitaciones', MotivocitacioneController::class)->middleware('auth');
 Route::resource('agendas', AgendaController::class)->middleware('auth');
