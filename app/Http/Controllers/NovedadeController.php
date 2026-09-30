@@ -6,6 +6,7 @@ use App\Models\Novedade;
 use App\Models\Tiponovedade;
 use App\Models\Asistencia;
 use App\Models\Fichaacademica;
+use App\Models\Grupo;
 use App\Models\Usuario;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
@@ -310,5 +311,91 @@ class NovedadeController extends Controller
             Novedade::where('id_novedad', '=', $id)->update(array('status_at' => 'B'));
         }
         return redirect()->route('novedades.index')->with('success', 'Novedad inactiva correctamente');
+    }
+
+    /**
+     * Fichas académicas activas para el Select2 del formulario de novedades.
+     */
+    public function getFichasSelect2(Request $request)
+    {
+        $search = $request->input('q');
+
+        $data = Fichaacademica::where('status_at', 'A')
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('id_ficha_academica', 'LIKE', '%' . $search . '%')
+                        ->orWhere('descripcion', 'LIKE', '%' . $search . '%');
+                });
+            })
+            ->orderBy('id_ficha_academica')
+            ->paginate(20);
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = [
+                'id' => $item->id_ficha_academica,
+                'text' => '( ' . $item->id_ficha_academica . ' ) - ' . $item->descripcion,
+            ];
+        }
+
+        return response()->json($results);
+    }
+
+    /**
+     * Resuelve el texto de una ficha para repoblarla tras un error de validación.
+     */
+    public function getFichaSelect2(Request $request)
+    {
+        $id = $request->input('id');
+        $item = Fichaacademica::where('id_ficha_academica', $id)
+            ->where('status_at', 'A')
+            ->first();
+
+        if ($item) {
+            return response()->json([
+                'id' => $item->id_ficha_academica,
+                'text' => '( ' . $item->id_ficha_academica . ' ) - ' . $item->descripcion,
+            ]);
+        }
+
+        return response()->json(null);
+    }
+
+    /**
+     * Aprendices activos de una ficha académica para el Select2 de novedades.
+     */
+    public function getAprendicesSelect2(Request $request)
+    {
+        $id_ficha_academica = $request->input('id_ficha_academica');
+        $search = $request->input('q');
+
+        if (empty($id_ficha_academica)) {
+            return response()->json([]);
+        }
+
+        $data = Grupo::where('grupos.id_ficha_academica', $id_ficha_academica)
+            ->where('grupos.status_at', 'A')
+            ->join('usuarios', 'usuarios.id_usuario', '=', 'grupos.id_usuario')
+            ->where('usuarios.status_at', 'A')
+            ->when($search, function ($query) use ($search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('usuarios.id_usuario', 'LIKE', '%' . $search . '%')
+                        ->orWhere('usuarios.nombre', 'LIKE', '%' . $search . '%')
+                        ->orWhere('usuarios.apellido', 'LIKE', '%' . $search . '%');
+                });
+            })
+            ->orderBy('usuarios.apellido')
+            ->orderBy('usuarios.nombre')
+            ->paginate(20);
+
+        $results = [];
+        foreach ($data as $item) {
+            $results[] = [
+                'id' => $item->id_usuario,
+                'text' => '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido,
+            ];
+        }
+
+        return response()->json($results);
     }
 }

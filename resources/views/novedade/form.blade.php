@@ -36,14 +36,17 @@
         <div class="col-md-4">
             <div class="form-group">
                 <label style="font-weight: bold; color: #979b9b;">Ficha Académica</label>
-                <input type="text" class="form-control" id="id_ficha_academica" name="id_ficha_academica"
-                    value="{{ $novedade->id_ficha_academica }}" />
+                <select id="id_ficha_academica_select2" class="form-control" name="id_ficha_academica"
+                    data-default="{{ old('id_ficha_academica', $novedade->id_ficha_academica) }}"
+                    style="width: 100%"></select>
+                {!! $errors->first('id_ficha_academica', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
             </div>
         </div>
         <div class="col-md-4">
             <div class="form-group">
-                <label style="font-weight: bold; color: #979b9b;">Asistencia para el día</label>
-                <input type="date" class="form-control" id="fechadia" name="fechadia" value="" />
+                <label style="font-weight: bold; color: #979b9b;">Fecha de la novedad</label>
+                <input type="date" class="form-control" id="fechadia" name="fechadia"
+                    value="{{ old('fechadia') }}" />
             </div>
         </div>
     @elseif($modo == "Editar")
@@ -56,7 +59,7 @@
     </div>
     <div class="col-md-4">
         <div class="form-group">
-            <label style="font-weight: bold; color: #979b9b;">Asistencia para el día</label>
+            <label style="font-weight: bold; color: #979b9b;">Fecha de la novedad</label>
             <input type="date" class="form-control" id="fechadia" name="fechadia" value="" readonly/>
         </div>
     </div>
@@ -64,8 +67,13 @@
     <div class="col-md-12">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Id de usuario y nombre completo</label>
-            <select id="id_usuario_select2" class="form-control" name="id_usuario"
-                data-default="{{ $novedade->id_usuario }}" style="width: 100%"></select>
+            @if ($modo == 'Crear')
+                <select id="id_usuario_select2" class="form-control" name="id_usuario"
+                    data-default="{{ old('id_usuario', $novedade->id_usuario) }}" style="width: 100%"></select>
+            @else
+                <select id="id_usuario_select2" class="form-control" name="id_usuario"
+                    data-default="{{ $novedade->id_usuario }}" style="width: 100%"></select>
+            @endif
             {!! $errors->first('id_usuario', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>
@@ -129,46 +137,124 @@
 
     <script>
         $(document).ready(function() {
-            // Initialize Select2
-            $('#id_usuario_select2').select2({
-                placeholder: 'Buscar un usuario por cédula o nombre',
-                ajax: {
-                    url: '{{ url('get/grupos/usuarios') }}',
+            // Resuelve el texto de un valor ya seleccionado y lo agrega al Select2.
+            function restaurarSeleccion($select, url, id) {
+                return $.ajax({
+                    url: url,
                     dataType: 'json',
-                    delay: 250,
-
-                    data: function(params) {
-                        return {
-                            q: params.term // Send the search query as 'q' parameter to the server
-                        };
-                    },
-                    processResults: function(data) {
-                        return {
-                            results: data
-                        };
-                    },
-                    cache: true
-                }
-
-            });
-
-            var defaultValue = $('#id_usuario_select2').data('default');
-            if (defaultValue) {
-                // Fetch the text for the default value from the server
-                $.ajax({
-                    url: '{{ url('get/grupos/usuarios/id') }}',
-                    dataType: 'json',
-                    data: {
-                        id: defaultValue
-                    },
+                    data: { id: id },
                     success: function(data) {
                         if (data && data.text) {
-                            var option = new Option(data.text, data.id, true, true);
-                            $('#id_usuario_select2').append(option).trigger('change');
+                            $select.append(new Option(data.text, data.id, true, true)).trigger('change');
                         }
                     }
                 });
             }
+
+            @if ($modo == 'Crear')
+                var fichaPorDefecto = $('#id_ficha_academica_select2').data('default');
+                var usuarioPorDefecto = $('#id_usuario_select2').data('default');
+
+                $('#id_ficha_academica_select2').select2({
+                    placeholder: 'Buscar una ficha académica activa',
+                    ajax: {
+                        url: '{{ url('get/novedades/fichas') }}',
+                        dataType: 'json',
+                        delay: 250,
+
+                        data: function(params) {
+                            return {
+                                q: params.term
+                            };
+                        },
+                        processResults: function(data) {
+                            return {
+                                results: data
+                            };
+                        },
+                        cache: false
+                    }
+                });
+
+                $('#id_usuario_select2').select2({
+                    placeholder: 'Seleccione una ficha académica primero',
+                    disabled: true,
+                    ajax: {
+                        url: '{{ url('get/novedades/aprendices') }}',
+                        dataType: 'json',
+                        delay: 250,
+
+                        data: function(params) {
+                            return {
+                                q: params.term,
+                                id_ficha_academica: $('#id_ficha_academica_select2').val()
+                            };
+                        },
+                        processResults: function(data) {
+                            return {
+                                results: data
+                            };
+                        },
+                        // Sin caché: los resultados dependen de la ficha seleccionada.
+                        cache: false
+                    }
+                });
+
+                function sincronizarBuscadorAprendices() {
+                    $('#id_usuario_select2').prop('disabled', !$('#id_ficha_academica_select2').val());
+                }
+
+                // Al cambiar de ficha se descarta el aprendiz anterior: puede no pertenecer a la nueva.
+                $('#id_ficha_academica_select2').on('change', function() {
+                    $('#id_usuario_select2').val(null).trigger('change');
+                    sincronizarBuscadorAprendices();
+                });
+
+                if (fichaPorDefecto) {
+                    // El aprendiz solo se repuebla después de resuelta la ficha.
+                    restaurarSeleccion($('#id_ficha_academica_select2'),
+                        '{{ url('get/novedades/fichas/id') }}', fichaPorDefecto)
+                        .then(function() {
+                            if (usuarioPorDefecto) {
+                                restaurarSeleccion($('#id_usuario_select2'),
+                                    '{{ url('get/grupos/usuarios/id') }}', usuarioPorDefecto);
+                            }
+                        });
+                } else {
+                    sincronizarBuscadorAprendices();
+                    if (usuarioPorDefecto) {
+                        restaurarSeleccion($('#id_usuario_select2'),
+                            '{{ url('get/grupos/usuarios/id') }}', usuarioPorDefecto);
+                    }
+                }
+            @else
+                $('#id_usuario_select2').select2({
+                    placeholder: 'Buscar un usuario por cédula o nombre',
+                    ajax: {
+                        url: '{{ url('get/grupos/usuarios') }}',
+                        dataType: 'json',
+                        delay: 250,
+
+                        data: function(params) {
+                            return {
+                                q: params.term
+                            };
+                        },
+                        processResults: function(data) {
+                            return {
+                                results: data
+                            };
+                        },
+                        cache: true
+                    }
+                });
+
+                var defaultValue = $('#id_usuario_select2').data('default');
+                if (defaultValue) {
+                    restaurarSeleccion($('#id_usuario_select2'),
+                        '{{ url('get/grupos/usuarios/id') }}', defaultValue);
+                }
+            @endif
         });
     </script>
 </div>
