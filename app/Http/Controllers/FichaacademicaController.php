@@ -269,7 +269,7 @@ class FichaacademicaController extends Controller
             if (!empty($idNoExsistente)) {
                 foreach ($idNoExsistente as  $usuarioNuevo) {
                     DB::statement("INSERT INTO usuarios ( id_usuario, id_rol, nombre, apellido, correo, telefono, direccion, usermod_at, status_at, created_at, updated_at)
-                    SELECT NUMERO_DOCUMENTO, 4, NOMBRE, CONCAT(PRIMER_APELLIDO, ' ', SEGUNDO_APELLIDO), 'correo institucional', '13232', 'lugar de residencia', '75084677', 'A', now(), now()
+                    SELECT NUMERO_DOCUMENTO, 4, NOMBRE, CONCAT(PRIMER_APELLIDO, ' ', SEGUNDO_APELLIDO), NULL, NULL, NULL, '75084677', 'A', now(), now()
                     FROM ficha_import WHERE NUMERO_DOCUMENTO = '$usuarioNuevo'
                     ON CONFLICT (id_usuario) DO UPDATE SET
                         id_rol = EXCLUDED.id_rol,

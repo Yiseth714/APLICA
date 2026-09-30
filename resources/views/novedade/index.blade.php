@@ -63,6 +63,19 @@
                         }, 5000);
                     </script>
 
+                    @if ($message = Session::get('warning'))
+                        <div class="alert alert-warning" id="warning-message">
+                            <p>{{ $message }}</p>
+                        </div>
+                    @endif
+                    <script>
+                        setTimeout(function() {
+                            document.querySelectorAll('.alert.alert-warning').forEach(function(element) {
+                                element.style.display = 'none';
+                            });
+                        }, 10000);
+                    </script>
+
                     <div class="table-responsive m-t-40 pb-2">
                         <table id="example23" class="display nowrap table-hover table-striped table-bordered"
                             cellspacing="0" width="100%">

@@ -13,9 +13,11 @@ use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use App\Models\Documento;
 use App\Notifications\NovedadAprendiz;
+use App\Notifications\NovedadCoordinacion;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 use League\CommonMark\Node\Block\Document;
 
@@ -198,23 +200,87 @@ class NovedadeController extends Controller
                 // Resto de los campos de Novedad
             ]);
 
-            // Enviar notificación por correo al aprendiz al que se le genera la novedad.
-            // El correo es opcional: varios aprendices no tienen uno y el envío nunca debe bloquear la novedad.
+            // Notificar por correo. Siempre se intentan dos envíos independientes:
+            // uno al aprendiz destinatario y una copia a coordinación, de modo que ningún
+            // caso quede sin registro aunque el aprendiz no tenga correo válido.
+            // Un fallo de correo nunca debe bloquear ni revertir la novedad ya registrada.
             $usuario = Usuario::find($request->id_usuario);
+            $tipoNovedad = Tiponovedade::where('id_tipo_novedad', $request->id_tipo_novedad)->first();
+            $ficha = Fichaacademica::where('id_ficha_academica', $request->id_ficha_academica)->first();
 
-            if ($usuario && filter_var(trim($usuario->correo ?? ''), FILTER_VALIDATE_EMAIL)) {
+            $advertencias = [];
+
+            // 1) Aprendiz destinatario. El correo es opcional: la mayoría de los
+            //    aprendices importados no tienen uno válido.
+            $correoAprendiz = trim((string) ($usuario->correo ?? ''));
+
+            if ($usuario && filter_var($correoAprendiz, FILTER_VALIDATE_EMAIL)) {
                 try {
-                    $tipoNovedad = Tiponovedade::where('id_tipo_novedad', $request->id_tipo_novedad)->first();
-                    $ficha = Fichaacademica::where('id_ficha_academica', $request->id_ficha_academica)->first();
-
-                    Notification::route('mail', trim($usuario->correo))
+                    Notification::route('mail', $correoAprendiz)
                         ->notify(new NovedadAprendiz($novedade, $usuario, $asistencia, $tipoNovedad, $ficha));
+
+                    Log::info('Notificación de novedad enviada al aprendiz.', [
+                        'id_novedad' => $novedad->id_novedad,
+                        'id_usuario' => $usuario->id_usuario,
+                        'correo' => $correoAprendiz,
+                    ]);
                 } catch (\Throwable $e) {
-                    // Si falla el envío del correo, la novedad ya quedó registrada.
+                    $advertencias[] = 'No se pudo enviar el correo al aprendiz.';
+
+                    Log::error('Falló el envío del correo de novedad al aprendiz.', [
+                        'id_novedad' => $novedad->id_novedad,
+                        'id_usuario' => $usuario->id_usuario,
+                        'correo' => $correoAprendiz,
+                        'excepcion' => $e->getMessage(),
+                    ]);
+                }
+            } else {
+                $advertencias[] = 'El aprendiz no tiene un correo válido registrado, por lo que no fue notificado.';
+
+                Log::warning('Novedad creada sin notificación al aprendiz: correo ausente o inválido.', [
+                    'id_novedad' => $novedad->id_novedad,
+                    'id_usuario' => $request->id_usuario,
+                    'correo' => $correoAprendiz,
+                ]);
+            }
+
+            // 2) Copia a coordinación, independientemente del correo del aprendiz.
+            $correosCoordinacion = config('notificaciones.novedades.correos_coordinacion', []);
+
+            if (empty($correosCoordinacion)) {
+                $advertencias[] = 'No hay correos de coordinación configurados en NOVEDADES_COPIAS_COORDINACION, por lo que no se envió la copia.';
+
+                Log::warning('Novedad creada sin copia a coordinación: la lista de correos está vacía.', [
+                    'id_novedad' => $novedad->id_novedad,
+                ]);
+            } else {
+                try {
+                    // Si el usuario no llegara a existir, la copia se envía igual
+                    // con un objeto vacío para que coordinación nunca se quede sin registro.
+                    Notification::route('mail', $correosCoordinacion)
+                        ->notify(new NovedadCoordinacion($novedade, $usuario ?? new Usuario, $asistencia, $tipoNovedad, $ficha));
+
+                    Log::info('Copia de la novedad enviada a coordinación.', [
+                        'id_novedad' => $novedad->id_novedad,
+                        'correos' => $correosCoordinacion,
+                    ]);
+                } catch (\Throwable $e) {
+                    $advertencias[] = 'No se pudo enviar la copia a coordinación.';
+
+                    Log::error('Falló el envío de la copia de novedad a coordinación.', [
+                        'id_novedad' => $novedad->id_novedad,
+                        'correos' => $correosCoordinacion,
+                        'excepcion' => $e->getMessage(),
+                    ]);
                 }
             }
 
-            return redirect()->route('novedades.index')->with('success', 'Novedad creada correctamente.');
+            $mensaje = empty($advertencias)
+                ? 'Novedad creada correctamente. Se notificó al aprendiz y a coordinación.'
+                : 'Novedad creada, pero con observaciones en las notificaciones por correo: ' . implode(' ', $advertencias);
+
+            return redirect()->route('novedades.index')
+                ->with(empty($advertencias) ? 'success' : 'warning', $mensaje);
         } else {
             return redirect()->route('novedades.index')->with('danger', 'FALLO: La novedad a registrar requiere una fecha de asistencia válida.');
         }
