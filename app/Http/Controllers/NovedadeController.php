@@ -296,10 +296,7 @@ class NovedadeController extends Controller
     {
         $novedade = Novedade::where('id_novedad', '=', $id_novedad)->firstOrFail();
         $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
-        $asis_nove = Asistencia::selectRaw("CONCAT(id_asistencia, ' - ', fecha, ' ', hinicio, ' / ', hfin) AS asistenciaDia, id_asistencia")
-            ->pluck('asistenciaDia', 'id_asistencia');
-
-        return view('novedade.show', compact('novedade', 'asis_nove', 'tiponovedade'));
+        return view('novedade.show', compact('novedade', 'tiponovedade'));
     }
 
     /**
