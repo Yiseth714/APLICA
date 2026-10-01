@@ -372,11 +372,11 @@ class AsistenciaController extends Controller
         $data_groupDes          = Sql::getGroupDes();
         
         date_default_timezone_set('America/Bogota');
-        if($asistencia->fecha >= Carbon::now()->subDay()->format('Y-m-d')){
+        if($asistencia->fecha >= Carbon::now()->subDay(2)->format('Y-m-d')){
             return view('asistencia.edit', compact('asistencia', 'data_group', 'data_groupObs', 'data_groupDes', 'data_groupFal', 'instructores', 'fichasacademicasList', 'ambientes'));
         }
         else{
-            return redirect()->route('asistencias.index')->with('info', 'Asistencia no editable, supera las 24 horas de edición disponible.');   
+            return redirect()->route('asistencias.index')->with('info', 'Asistencia no editable, supera las 48 horas de edición disponible.');   
         }
        
     }
