@@ -633,7 +633,7 @@
         </div>
 
         <script>
-            function verDocumentoModal(url, titulo) {
+            function verDocumentoModal(url, titulo, extension) {
                 if (!url || url.trim() === '') {
                     if (typeof swal === 'function') {
                         swal('Aviso', 'No se ha proporcionado una ruta válida para el documento.', 'warning');
@@ -649,8 +649,10 @@
                 $('#visorDocLoading').show();
                 $('#visorDocContenedor').hide().empty();
 
-                var cleanUrl = url.split('?')[0].toLowerCase();
-                var extension = cleanUrl.split('.').pop();
+                if (!extension) {
+                    extension = url.split('?')[0].toLowerCase().split('.').pop();
+                }
+                extension = String(extension).toLowerCase().replace(/^\./, '');
                 $('#visorDocInfo').text('FORMATO: ' + extension.toUpperCase());
 
                 var html = '';

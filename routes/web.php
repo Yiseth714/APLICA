@@ -181,7 +181,8 @@ Route::get('crear', [PracticaController::class, 'create'])->middleware('auth')->
 Route::get('index', [PracticaController::class, 'index'])->middleware('auth')->name('practica.index');
 Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::class, 'detallePracticaPorFicha'])->middleware('auth')->name('detallePracticaPorFicha');
 Route::get('detallePracticaDocumento/{id_usuario}', [DocumentoController::class, 'detallePracticaDocumento'])->middleware('auth')->name('detallePracticaDocumento');
-Route::get('vistasPorAprendiz/{id_usuario}', [VisitaController::class, 'visitasPorAprendiz'])->middleware('auth')->name('vistasPorAprendiz');
+Route::get('descargarDocumento/{id_documento}', [DocumentoController::class, 'descargar'])->middleware('auth')->name('documentos.descargar');
+Route::get('visitasPorAprendiz/{id_usuario}', [VisitaController::class, 'visitasPorAprendiz'])->middleware('auth')->name('visitasPorAprendiz');
 Route::get('crearPermiso/{id_modulo}/{id_roll}', [PermisoController::class, 'create'])->middleware('auth')->name('crearPermiso');
 Route::get('/obtenerUsuarioPorMotivo/{id_motivo_citacion}', [ComiteController::class, 'obtenerUsuarioPorMotivo'])->middleware('auth');
 
@@ -196,11 +197,15 @@ Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middlew
 //Rutas para formularios modulo de ayudas
 Route::get('/visorpdf/{pdf}', [DocumentoController::class, 'visorpdf'])->middleware('auth')->name('documentos.visorpdf');
 
-// Ruta de acceso directo a archivos de storage
+// Respaldo para cuando el enlace public/storage no existe: sirve el archivo
+// desde el disco public. Requiere sesion iniciada.
 Route::get('/storage/{path}', function ($path) {
+    if (str_contains($path, '..')) {
+        abort(404);
+    }
     $filePath = storage_path('app/public/' . $path);
-    if (!file_exists($filePath)) {
+    if (!is_file($filePath)) {
         abort(404, 'El archivo solicitado no se encuentra en el servidor.');
     }
     return response()->file($filePath);
-})->where('path', '.*')->name('storage.file');
+})->where('path', '.*')->middleware('auth')->name('storage.file');

@@ -73,11 +73,11 @@
                                     <label style="font-weight: bold; color: #979b9b;">Documento de la visita</label>
                                     @if ($documento && $documento->url)
                                         @php
-                                            $visitaDocUrl = asset('storage/' . $documento->url);
+                                            $visitaDocUrl = route('documentos.descargar', $documento->id_documento);
                                             $visitaExt = strtolower(pathinfo($documento->url, PATHINFO_EXTENSION));
                                         @endphp
                                         <div class="d-flex align-items-center mb-2">
-                                            <a href="javascript:void(0)" onclick="verDocumentoModal('{{ $visitaDocUrl }}', '{{ $documento->nombre }}')" class="btn btn-success btn-sm mr-2" title="Previsualizar">
+                                            <a href="javascript:void(0)" onclick="verDocumentoModal('{{ $visitaDocUrl }}', '{{ $documento->nombre }}', '{{ $visitaExt }}')" class="btn btn-success btn-sm mr-2" title="Previsualizar">
                                                 <i class="fa fa-search-plus"></i> Previsualizar
                                             </a>
                                             <a href="{{ $visitaDocUrl }}" target="_blank" class="btn btn-outline-primary btn-sm mr-2">

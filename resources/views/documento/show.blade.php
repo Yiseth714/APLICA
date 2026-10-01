@@ -62,7 +62,7 @@
                                     <label style="font-weight: bold; color: #979b9b;">Documento Adjunto</label>
                                     @if ($documento->url)
                                         @php
-                                            $docUrl = asset('storage/' . $documento->url);
+                                            $docUrl = route('documentos.descargar', $documento->id_documento);
                                             $extension = strtolower(pathinfo($documento->url, PATHINFO_EXTENSION));
                                         @endphp
                                         <div class="d-flex align-items-center mb-3">

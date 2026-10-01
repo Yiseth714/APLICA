@@ -30,6 +30,10 @@ RUN { \
 
 WORKDIR /var/www/html
 
+# Configuracion de PHP: limites de carga de archivos. Sin esto, la imagen
+# php:8.2-apache usa upload_max_filesize=2M y los PDF mas grandes fallan.
+COPY docker/php.ini /usr/local/etc/php/conf.d/zz-app.ini
+
 # Defaults de entorno: visibles en logs y conexion PostgreSQL por defecto.
 # Los secretos (DB_HOST, DB_DATABASE, DB_USERNAME, DB_PASSWORD, APP_KEY)
 # se establecen en el dashboard de Render y tienen prioridad sobre estos.
@@ -45,8 +49,16 @@ RUN composer install --no-dev --optimize-autoloader --no-interaction --no-script
 # Codigo completo de la aplicacion
 COPY . .
 
-RUN php artisan package:discover \
-    && php artisan storage:link || true \
+RUN php artisan package:discover
+
+# El enlace public/storage y los permisos de storage/app/public se resuelven
+# en tiempo de ejecucion (docker/entrypoint-apache.sh) porque el disco
+# persistente de Render se monta despues del build.
+COPY docker/entrypoint-apache.sh /usr/local/bin/entrypoint-apache.sh
+RUN chmod +x /usr/local/bin/entrypoint-apache.sh \
+    && mkdir -p storage/app/public/uploads/documentos \
     && chown -R www-data:www-data storage bootstrap/cache
 
 EXPOSE 80
+
+ENTRYPOINT ["/usr/local/bin/entrypoint-apache.sh"]

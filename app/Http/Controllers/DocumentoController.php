@@ -9,6 +9,7 @@ use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Class DocumentoController
@@ -116,7 +117,37 @@ class DocumentoController extends Controller
 
 
     /**
-     * Show the form for editing the specified resource.
+     * Sirve el archivo fisico de un documento en linea.
+     *
+     * Evita depender del enlace simbolico public/storage, que en despliegue
+     * puede no existir, y devuelve un 404 controlado cuando el archivo ya no
+     * esta disponible en el servidor en lugar de una excepcion.
+     *
+     * @param  int $id_documento
+     * @return \Symfony\Component\HttpFoundation\BinaryFileResponse|\Illuminate\Http\RedirectResponse
+     */
+    public function descargar($id_documento)
+    {
+        $documento = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
+
+        if (empty($documento->url) || !Storage::disk('public')->exists($documento->url)) {
+            return back()->with('info', 'El archivo no esta disponible en el servidor. Por favor vuelva a cargarlo.');
+        }
+
+        $path = Storage::disk('public')->path($documento->url);
+
+        // 'inline' para que el navegador lo previsualice en vez de descargarlo.
+        $response = response()->file($path);
+        $nombre = $documento->nombre ?: basename($documento->url);
+        if (!str_contains($nombre, '.')) {
+            $nombre .= '.' . pathinfo($documento->url, PATHINFO_EXTENSION);
+        }
+
+        return $response->setContentDisposition('inline', $nombre, mb_convert_encoding($nombre, 'ASCII', 'UTF-8'));
+    }
+
+    /**
+     * Show the form for editing a resource.
      *
      * @param  int $id
      * @return \Illuminate\Http\Response

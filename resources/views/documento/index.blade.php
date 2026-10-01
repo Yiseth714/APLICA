@@ -77,7 +77,7 @@
                                         <td>{{ $documento->origen }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>
                                             @if(!empty($documento->url))
-                                                <a href="javascript:void(0)" onclick="verDocumentoModal('{{ asset('storage/' . $documento->url) }}', '{{ $documento->nombre }}')" class="text-primary font-weight-bold" title="Previsualizar documento">
+                                                <a href="javascript:void(0)" onclick="verDocumentoModal('{{ route('documentos.descargar', $documento->id_documento) }}', '{{ $documento->nombre }}', '{{ pathinfo($documento->url, PATHINFO_EXTENSION) }}')" class="text-primary font-weight-bold" title="Previsualizar documento">
                                                     <i class="fa fa-file-text-o text-success mr-1"></i> {{ $documento->nombre }}
                                                 </a>
                                             @else
@@ -88,7 +88,7 @@
                                         <td>
                                             <div style="text-align:right">
                                                 @if(!empty($documento->url))
-                                                    <a href="javascript:void(0)" onclick="verDocumentoModal('{{ asset('storage/' . $documento->url) }}', '{{ $documento->nombre }}')" title="Previsualizar en pantalla">
+                                                    <a href="javascript:void(0)" onclick="verDocumentoModal('{{ route('documentos.descargar', $documento->id_documento) }}', '{{ $documento->nombre }}', '{{ pathinfo($documento->url, PATHINFO_EXTENSION) }}')" title="Previsualizar en pantalla">
                                                         <i class="fa fa-fw fa-search-plus" style="font-size:20px;color:#00897b;margin-right:5px;"></i>
                                                     </a>
                                                 @endif

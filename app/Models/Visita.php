@@ -35,6 +35,10 @@ class Visita extends Model
 		'observaciones' => 'required',
 		'usermod_at' => 'required',
 		'status_at' => 'required',
+		// Sin esta regla, un archivo que excede upload_max_filesize se descarta
+		// en silencio porque hasFile() devuelve false y la visita se guarda sin
+		// documento y sin avisar nada.
+		'file' => 'nullable|file|mimes:pdf,jpg,jpeg,png,doc,docx,xls,xlsx|max:10240',
     ];
 
     protected $perPage = 20;
