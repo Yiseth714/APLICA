@@ -72,33 +72,44 @@ class NovedadAprendiz extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $tipoNovedadNombre = $this->tipoNovedad ? $this->tipoNovedad->nombre : $this->novedad->id_tipo_novedad;
+        $tipoNovedadNombre = $this->tipoNovedad ? $this->tipoNovedad->nombre : ($this->novedad->tiponovedade ? $this->novedad->tiponovedade->nombre : 'Novedad #' . $this->novedad->id_tipo_novedad);
         $fichaCodigo = $this->ficha
             ? $this->ficha->id_ficha_academica
             : ($this->asistencia ? $this->asistencia->id_ficha_academica : null);
 
+        $categorias = [
+            'E' => 'Excusa (E)',
+            'F' => 'Falta (F)',
+            'R' => 'Retraso (R)',
+            'O' => 'Observación (O)',
+        ];
+        $categoriaTexto = $categorias[$this->novedad->categoria] ?? $this->novedad->categoria;
+        $nombreAprendiz = trim(($this->usuario->nombre ?? '') . ' ' . ($this->usuario->apellido ?? ''));
+
         $mail = (new MailMessage)
-            ->subject('Nueva novedad registrada')
-            ->greeting('Hola ' . $this->usuario->nombre . ' ' . $this->usuario->apellido)
-            ->line('Se ha registrado una nueva novedad en el sistema con la siguiente información:')
-            ->line('ID de novedad: ' . $this->novedad->id_novedad)
-            ->line('Tipo de novedad: ' . $tipoNovedadNombre)
-            ->line('Categoría: ' . $this->novedad->categoria)
-            ->line('Justificación: ' . $this->novedad->justificacion);
+            ->subject('Notificación de Novedad: ' . $tipoNovedadNombre)
+            ->greeting('Estimado(a) ' . ($nombreAprendiz !== '' ? $nombreAprendiz : 'Aprendiz') . ',')
+            ->line('Le informamos que se ha registrado una nueva novedad a su nombre en el sistema **' . config('app.name', 'Aplica Pro') . '**.')
+            ->line('**Detalles de la novedad:**')
+            ->line('• **ID Novedad:** ' . $this->novedad->id_novedad)
+            ->line('• **Tipo de novedad:** ' . $tipoNovedadNombre)
+            ->line('• **Categoría:** ' . $categoriaTexto)
+            ->line('• **Justificación / Motivo:** ' . $this->novedad->justificacion);
 
         if ($this->asistencia) {
-            $mail->line('Fecha de asistencia: ' . $this->asistencia->fecha)
-                ->line('Horario: ' . $this->asistencia->hinicio . ' - ' . $this->asistencia->hfin);
+            $mail->line('• **Fecha de asistencia:** ' . $this->asistencia->fecha)
+                ->line('• **Horario:** ' . $this->asistencia->hinicio . ' - ' . $this->asistencia->hfin);
         }
 
         if ($fichaCodigo) {
-            $mail->line('Ficha académica: ' . $fichaCodigo);
+            $mail->line('• **Ficha académica:** ' . $fichaCodigo);
         }
 
         $mail->action(
             'Ver novedad en la plataforma',
             url('novedades/' . $this->novedad->id_novedad)
-        );
+        )
+        ->salutation('Atentamente, ' . config('app.name', 'Aplica Pro'));
 
         return $mail;
     }

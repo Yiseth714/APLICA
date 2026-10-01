@@ -208,10 +208,10 @@ class NovedadeController extends Controller
             $tipoNovedad = Tiponovedade::where('id_tipo_novedad', $request->id_tipo_novedad)->first();
             $ficha = Fichaacademica::where('id_ficha_academica', $request->id_ficha_academica)->first();
 
-            $advertencias = [];
+            $notificadoAprendiz = false;
+            $notificadoCoordinacion = false;
 
-            // 1) Aprendiz destinatario. El correo es opcional: la mayoría de los
-            //    aprendices importados no tienen uno válido.
+            // 1) Aprendiz destinatario.
             $correoAprendiz = trim((string) ($usuario->correo ?? ''));
 
             if ($usuario && filter_var($correoAprendiz, FILTER_VALIDATE_EMAIL)) {
@@ -219,13 +219,14 @@ class NovedadeController extends Controller
                     Notification::route('mail', $correoAprendiz)
                         ->notify(new NovedadAprendiz($novedade, $usuario, $asistencia, $tipoNovedad, $ficha));
 
+                    $notificadoAprendiz = true;
                     Log::info('Notificación de novedad enviada al aprendiz.', [
                         'id_novedad' => $novedade->id_novedad,
                         'id_usuario' => $usuario->id_usuario,
                         'correo' => $correoAprendiz,
                     ]);
                 } catch (\Throwable $e) {
-                    $advertencias[] = 'No se pudo enviar el correo al aprendiz.';
+                    $advertencias[] = 'No se pudo enviar el correo al aprendiz (' . $e->getMessage() . ').';
 
                     Log::error('Falló el envío del correo de novedad al aprendiz.', [
                         'id_novedad' => $novedade->id_novedad,
@@ -235,7 +236,7 @@ class NovedadeController extends Controller
                     ]);
                 }
             } else {
-                $advertencias[] = 'El aprendiz no tiene un correo válido registrado, por lo que no fue notificado.';
+                $advertencias[] = 'El aprendiz no tiene un correo electrónico registrado en el sistema.';
 
                 Log::warning('Novedad creada sin notificación al aprendiz: correo ausente o inválido.', [
                     'id_novedad' => $novedade->id_novedad,
@@ -245,10 +246,10 @@ class NovedadeController extends Controller
             }
 
             // 2) Copia a coordinación, independientemente del correo del aprendiz.
-            $correosCoordinacion = config('notificaciones.novedades.correos_coordinacion', []);
+            $correosCoordinacion = config('notificaciones.novedades.correos_coordinacion', ['yisethvaleguti@gmail.com']);
 
             if (empty($correosCoordinacion)) {
-                $advertencias[] = 'No hay correos de coordinación configurados en NOVEDADES_COPIAS_COORDINACION, por lo que no se envió la copia.';
+                $advertencias[] = 'No hay correos de coordinación configurados, por lo que no se envió la copia.';
 
                 Log::warning('Novedad creada sin copia a coordinación: la lista de correos está vacía.', [
                     'id_novedad' => $novedade->id_novedad,
@@ -260,12 +261,13 @@ class NovedadeController extends Controller
                     Notification::route('mail', $correosCoordinacion)
                         ->notify(new NovedadCoordinacion($novedade, $usuario ?? new Usuario, $asistencia, $tipoNovedad, $ficha));
 
+                    $notificadoCoordinacion = true;
                     Log::info('Copia de la novedad enviada a coordinación.', [
                         'id_novedad' => $novedade->id_novedad,
                         'correos' => $correosCoordinacion,
                     ]);
                 } catch (\Throwable $e) {
-                    $advertencias[] = 'No se pudo enviar la copia a coordinación.';
+                    $advertencias[] = 'No se pudo enviar la copia a coordinación (' . $e->getMessage() . ').';
 
                     Log::error('Falló el envío de la copia de novedad a coordinación.', [
                         'id_novedad' => $novedade->id_novedad,
@@ -275,12 +277,19 @@ class NovedadeController extends Controller
                 }
             }
 
-            $mensaje = empty($advertencias)
-                ? 'Novedad creada correctamente. Se notificó al aprendiz y a coordinación.'
-                : 'Novedad creada, pero con observaciones en las notificaciones por correo: ' . implode(' ', $advertencias);
+            if ($notificadoAprendiz && $notificadoCoordinacion) {
+                $mensaje = 'Novedad registrada exitosamente. Se notificó al aprendiz y se envió copia a coordinación.';
+                $tipoAlerta = 'success';
+            } elseif ($notificadoCoordinacion && !$notificadoAprendiz) {
+                $mensaje = 'Novedad registrada exitosamente. Se notificó a coordinación (el aprendiz no cuenta con correo registrado).';
+                $tipoAlerta = 'success';
+            } else {
+                $mensaje = 'Novedad registrada. Observaciones en el envío de correos: ' . implode(' ', $advertencias);
+                $tipoAlerta = 'warning';
+            }
 
             return redirect()->route('novedades.index')
-                ->with(empty($advertencias) ? 'success' : 'warning', $mensaje);
+                ->with($tipoAlerta, $mensaje);
         } else {
             return redirect()->route('novedades.index')->with('danger', 'FALLO: La novedad a registrar requiere una fecha de asistencia válida.');
         }

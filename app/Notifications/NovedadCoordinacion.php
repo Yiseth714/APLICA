@@ -72,44 +72,60 @@ class NovedadCoordinacion extends Notification
      */
     public function toMail(object $notifiable): MailMessage
     {
-        $tipoNovedadNombre = $this->tipoNovedad ? $this->tipoNovedad->nombre : $this->novedad->id_tipo_novedad;
+        $tipoNovedadNombre = $this->tipoNovedad ? $this->tipoNovedad->nombre : ($this->novedad->tiponovedade ? $this->novedad->tiponovedade->nombre : 'Novedad #' . $this->novedad->id_tipo_novedad);
         $fichaCodigo = $this->ficha
             ? $this->ficha->id_ficha_academica
             : ($this->asistencia ? $this->asistencia->id_ficha_academica : null);
 
         $correoAprendiz = trim((string) ($this->usuario->correo ?? ''));
         $nombreAprendiz = trim(($this->usuario->nombre ?? '') . ' ' . ($this->usuario->apellido ?? ''));
+        $tieneCorreoValido = filter_var($correoAprendiz, FILTER_VALIDATE_EMAIL);
+
+        $categorias = [
+            'E' => 'Excusa (E)',
+            'F' => 'Falta (F)',
+            'R' => 'Retraso (R)',
+            'O' => 'Observación (O)',
+        ];
+        $categoriaTexto = $categorias[$this->novedad->categoria] ?? $this->novedad->categoria;
+
+        $asunto = $tieneCorreoValido
+            ? 'Copia de Novedad: ' . $tipoNovedadNombre . ' - Aprendiz: ' . ($nombreAprendiz !== '' ? $nombreAprendiz : $this->usuario->id_usuario)
+            : '[ALERTA: Sin Correo] Novedad: ' . $tipoNovedadNombre . ' - Aprendiz: ' . ($nombreAprendiz !== '' ? $nombreAprendiz : $this->usuario->id_usuario);
 
         $mail = (new MailMessage)
-            ->subject('Nueva novedad registrada (ID ' . $this->novedad->id_novedad . ')')
-            ->greeting('Hola,')
-            ->line('Se ha registrado una nueva novedad en el sistema con la siguiente información:')
-            ->line('ID de novedad: ' . $this->novedad->id_novedad)
-            ->line('Aprendiz (ID usuario): ' . $this->usuario->id_usuario)
-            ->line('Nombre del aprendiz: ' . ($nombreAprendiz !== '' ? $nombreAprendiz : 'no disponible'))
-            ->line('Tipo de novedad: ' . $tipoNovedadNombre)
-            ->line('Categoría: ' . $this->novedad->categoria)
-            ->line('Justificación: ' . $this->novedad->justificacion);
+            ->subject($asunto)
+            ->greeting('Hola Coordinación,')
+            ->line('Se ha registrado una nueva novedad en el sistema **' . config('app.name', 'Aplica Pro') . '** con la siguiente información:');
+
+        if (!$tieneCorreoValido) {
+            $mail->line('⚠️ **IMPORTANTE:** El aprendiz **' . ($nombreAprendiz !== '' ? $nombreAprendiz : $this->usuario->id_usuario) . '** (Documento/ID: ' . $this->usuario->id_usuario . ') **NO tiene un correo electrónico válido registrado**, por lo que **NO recibió la notificación** por correo.');
+        } else {
+            $mail->line('ℹ️ **Notificación al aprendiz:** Correo enviado exitosamente a `' . $correoAprendiz . '`.');
+        }
+
+        $mail->line('---')
+            ->line('**Detalles de la novedad:**')
+            ->line('• **ID Novedad:** ' . $this->novedad->id_novedad)
+            ->line('• **Aprendiz:** ' . ($nombreAprendiz !== '' ? $nombreAprendiz : 'No registrado') . ' (ID: ' . $this->usuario->id_usuario . ')')
+            ->line('• **Tipo de novedad:** ' . $tipoNovedadNombre)
+            ->line('• **Categoría:** ' . $categoriaTexto)
+            ->line('• **Justificación / Motivo:** ' . $this->novedad->justificacion);
 
         if ($this->asistencia) {
-            $mail->line('Fecha de asistencia: ' . $this->asistencia->fecha)
-                ->line('Horario: ' . $this->asistencia->hinicio . ' - ' . $this->asistencia->hfin);
+            $mail->line('• **Fecha de asistencia:** ' . $this->asistencia->fecha)
+                ->line('• **Horario:** ' . $this->asistencia->hinicio . ' - ' . $this->asistencia->hfin);
         }
 
         if ($fichaCodigo) {
-            $mail->line('Ficha académica: ' . $fichaCodigo);
-        }
-
-        if (filter_var($correoAprendiz, FILTER_VALIDATE_EMAIL)) {
-            $mail->line('Aprendiz notificado: ' . $correoAprendiz);
-        } else {
-            $mail->line('ATENCIÓN: el aprendiz ' . $this->usuario->id_usuario . ' no tiene un correo válido registrado, por lo que no fue notificado.');
+            $mail->line('• **Ficha académica:** ' . $fichaCodigo);
         }
 
         $mail->action(
             'Ver novedad en la plataforma',
             url('novedades/' . $this->novedad->id_novedad)
-        );
+        )
+        ->salutation('Sistema de Gestión - ' . config('app.name', 'Aplica Pro'));
 
         return $mail;
     }
