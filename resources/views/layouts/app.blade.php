@@ -591,11 +591,95 @@
                     // Traducción personalizada de "Showing" a "Mostrando"
                     var translatedText = "Mostrando " + parts[1] + " al " + parts[3] + " de " + parts[5] + " entradas ";
 
-                    // Actualiza el contenido del div con el texto traducido
-                    infoDiv.textContent = translatedText;
+        <!-- ============================================================== -->
+        <!-- Modal Global Visor de Documentos (PDFs, Imágenes) -->
+        <!-- ============================================================== -->
+        <div class="modal fade" id="modalVisorDocumento" tabindex="-1" role="dialog" aria-labelledby="modalVisorDocumentoLabel" aria-hidden="true">
+            <div class="modal-dialog modal-xl modal-dialog-centered" role="document" style="max-width: 90vw; margin: 1.75rem auto;">
+                <div class="modal-content shadow-lg" style="border-radius: 12px; overflow: hidden; border: none;">
+                    <div class="modal-header bg-success text-white py-3">
+                        <h5 class="modal-title font-weight-bold d-flex align-items-center" id="modalVisorDocumentoLabel" style="color: #fff;">
+                            <i class="fa fa-file-text-o mr-2" style="font-size: 1.2rem;"></i> <span id="visorDocTitulo">Visualizador de Documento</span>
+                        </h5>
+                        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close" style="opacity: 0.9; font-size: 1.5rem;">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body p-0" style="background-color: #2b2b2b; min-height: 75vh; position: relative;">
+                        <div id="visorDocLoading" class="text-center py-5" style="color: #fff;">
+                            <div class="spinner-border text-success" role="status" style="width: 3rem; height: 3rem;">
+                                <span class="sr-only">Cargando...</span>
+                            </div>
+                            <p class="mt-3 font-weight-bold" style="color: #ccc;">Cargando documento...</p>
+                        </div>
+                        <div id="visorDocContenedor" style="width: 100%; height: 75vh; display: none;"></div>
+                    </div>
+                    <div class="modal-footer bg-light py-2 justify-content-between">
+                        <div>
+                            <span id="visorDocInfo" class="badge badge-success text-white font-weight-bold px-2 py-1"></span>
+                        </div>
+                        <div>
+                            <a id="visorDocDescargar" href="#" download class="btn btn-outline-success btn-sm">
+                                <i class="fa fa-download"></i> Descargar
+                            </a>
+                            <a id="visorDocNuevaPestana" href="#" target="_blank" class="btn btn-outline-primary btn-sm ml-1">
+                                <i class="fa fa-external-link"></i> Abrir en pestaña nueva
+                            </a>
+                            <button type="button" class="btn btn-secondary btn-sm ml-1" data-dismiss="modal">Cerrar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <script>
+            function verDocumentoModal(url, titulo) {
+                if (!url || url.trim() === '') {
+                    if (typeof swal === 'function') {
+                        swal('Aviso', 'No se ha proporcionado una ruta válida para el documento.', 'warning');
+                    } else {
+                        alert('No se ha proporcionado una ruta válida para el documento.');
+                    }
+                    return;
                 }
-            });
+
+                $('#visorDocTitulo').text(titulo || 'Visualizador de Documento');
+                $('#visorDocDescargar').attr('href', url);
+                $('#visorDocNuevaPestana').attr('href', url);
+                $('#visorDocLoading').show();
+                $('#visorDocContenedor').hide().empty();
+
+                var cleanUrl = url.split('?')[0].toLowerCase();
+                var extension = cleanUrl.split('.').pop();
+                $('#visorDocInfo').text('FORMATO: ' + extension.toUpperCase());
+
+                var html = '';
+                if (['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg', 'bmp'].includes(extension)) {
+                    html = '<div class="d-flex justify-content-center align-items-center h-100 p-3" style="background: #1e1e1e;">' +
+                           '<img src="' + url + '" class="img-fluid rounded shadow" style="max-height: 72vh; max-width: 100%; object-fit: contain;" alt="Vista previa del documento" onerror="this.parentElement.innerHTML=\'<div class=\\\'text-white text-center py-5\\\'><i class=\\\'fa fa-exclamation-triangle fa-3x text-warning mb-3\\\'></i><h5>No se pudo cargar la imagen</h5><p class=\\\'text-muted\\\'>El archivo no fue encontrado en el servidor.</p></div>\'" />' +
+                           '</div>';
+                } else if (extension === 'pdf') {
+                    html = '<iframe src="' + url + '#toolbar=1&navpanes=0" width="100%" height="100%" style="border: none; min-height: 75vh;" frameborder="0"></iframe>';
+                } else {
+                    html = '<div class="text-center py-5 text-white" style="background: #2b2b2b;">' +
+                           '<i class="fa fa-file-text-o fa-4x text-info mb-3"></i>' +
+                           '<h5 class="text-white">Previsualización no disponible directamente para este formato (.' + extension + ')</h5>' +
+                           '<p class="text-muted">Puedes descargar el archivo o abrirlo con una aplicación externa.</p>' +
+                           '<a href="' + url + '" class="btn btn-success mt-2" download><i class="fa fa-download"></i> Descargar Archivo</a>' +
+                           '</div>';
+                }
+
+                $('#visorDocContenedor').html(html);
+
+                setTimeout(function() {
+                    $('#visorDocLoading').hide();
+                    $('#visorDocContenedor').fadeIn(200);
+                }, 350);
+
+                $('#modalVisorDocumento').modal('show');
+            }
         </script>
 </body>
 
 </html>
+

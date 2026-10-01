@@ -54,9 +54,14 @@
                 <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
                 <h6 class="card-title">(Carga acá tú documento)</h6>
                 @if ($documento->url)
-                    <div class="mt-4">
-                        <strong><span style="font-size: 1.4em;">Archivo actual: </span></strong>
-                        <a href="{{ asset('storage/' . $documento->url) }}" target="_blank">{{ $documento->nombre }}</a>
+                    <div class="mt-4 mb-2">
+                        <strong><span style="font-size: 1.1em;">Archivo actual: </span></strong>
+                        <a href="javascript:void(0)" onclick="verDocumentoModal('{{ asset('storage/' . $documento->url) }}', '{{ $documento->nombre }}')" class="btn btn-outline-success btn-sm ml-2">
+                            <i class="fa fa-search-plus"></i> Previsualizar ({{ $documento->nombre }})
+                        </a>
+                        <a href="{{ asset('storage/' . $documento->url) }}" target="_blank" class="btn btn-outline-primary btn-sm ml-1">
+                            <i class="fa fa-external-link"></i> Abrir
+                        </a>
                     </div>
                 @endif
                 <div id="fileInputContainer">

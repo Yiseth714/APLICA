@@ -59,16 +59,44 @@
                             </div>
                             <div class="col-md-12">
                                 <div class="form-group">
-                                    <label style="font-weight: bold; color: #979b9b;">Documento</label>
-                                    <div class="d-flex align-items-center">
-                                        <a href="{{ asset('storage/' . $documento->url) }}" target="_blank" class="mr-2">
-                                            <i class="fa fa-folder-open"></i>
-                                        </a>
-                                        <span style="font-size: 1.4em;" title="Haga clic para abrir el documento">
-                                            <a href="{{ asset('storage/' . $documento->url) }}"
-                                                target="_blank">{{ $documento->nombre }}</a>
-                                        </span>
-                                    </div>
+                                    <label style="font-weight: bold; color: #979b9b;">Documento Adjunto</label>
+                                    @if ($documento->url)
+                                        @php
+                                            $docUrl = asset('storage/' . $documento->url);
+                                            $extension = strtolower(pathinfo($documento->url, PATHINFO_EXTENSION));
+                                        @endphp
+                                        <div class="d-flex align-items-center mb-3">
+                                            <a href="javascript:void(0)" onclick="verDocumentoModal('{{ $docUrl }}', '{{ $documento->nombre }}')" class="btn btn-success btn-sm mr-2" title="Previsualizar en modal">
+                                                <i class="fa fa-search-plus"></i> Previsualizar Pantalla Completa
+                                            </a>
+                                            <a href="{{ $docUrl }}" target="_blank" class="btn btn-outline-primary btn-sm mr-2">
+                                                <i class="fa fa-external-link"></i> Abrir en pestaña
+                                            </a>
+                                            <a href="{{ $docUrl }}" download class="btn btn-outline-secondary btn-sm">
+                                                <i class="fa fa-download"></i> Descargar
+                                            </a>
+                                        </div>
+
+                                        <div class="card border mt-2">
+                                            <div class="card-header bg-light py-2">
+                                                <strong>Vista previa del archivo:</strong> {{ $documento->nombre }}
+                                            </div>
+                                            <div class="card-body p-0 text-center" style="background-color: #f8f9fa;">
+                                                @if (in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg']))
+                                                    <img src="{{ $docUrl }}" class="img-fluid p-3" style="max-height: 500px; object-fit: contain;" alt="{{ $documento->nombre }}">
+                                                @elseif ($extension === 'pdf')
+                                                    <iframe src="{{ $docUrl }}#toolbar=1" width="100%" height="550px" style="border: none;"></iframe>
+                                                @else
+                                                    <div class="py-4">
+                                                        <i class="fa fa-file-text-o fa-3x text-muted mb-2"></i>
+                                                        <p class="text-muted">Formato no visualizable directamente. Utiliza los botones de arriba para descargar.</p>
+                                                    </div>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    @else
+                                        <div class="alert alert-warning">No hay un archivo adjunto registrado para este documento.</div>
+                                    @endif
                                 </div>
                             </div>
 

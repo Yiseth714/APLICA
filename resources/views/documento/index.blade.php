@@ -75,17 +75,31 @@
                                         <td style="text-align:center;">{{ $documento->id_documento }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $documento->usuario->nombre }} {{ $documento->usuario->apellido }} - {{ $documento->id_usuario }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $documento->origen }}&nbsp;&nbsp;&nbsp;</td>
-                                        <td>{{ $documento->nombre }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td>
+                                            @if(!empty($documento->url))
+                                                <a href="javascript:void(0)" onclick="verDocumentoModal('{{ asset('storage/' . $documento->url) }}', '{{ $documento->nombre }}')" class="text-primary font-weight-bold" title="Previsualizar documento">
+                                                    <i class="fa fa-file-text-o text-success mr-1"></i> {{ $documento->nombre }}
+                                                </a>
+                                            @else
+                                                {{ $documento->nombre }}
+                                            @endif
+                                            &nbsp;&nbsp;
+                                        </td>
                                         <td>
                                             <div style="text-align:right">
-                                                <a href="{{ route('documentos.show', $documento->id_documento) }}"><i
+                                                @if(!empty($documento->url))
+                                                    <a href="javascript:void(0)" onclick="verDocumentoModal('{{ asset('storage/' . $documento->url) }}', '{{ $documento->nombre }}')" title="Previsualizar en pantalla">
+                                                        <i class="fa fa-fw fa-search-plus" style="font-size:20px;color:#00897b;margin-right:5px;"></i>
+                                                    </a>
+                                                @endif
+                                                <a href="{{ route('documentos.show', $documento->id_documento) }}" title="Detalles"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
-                                                <a href="{{ route('documentos.edit', $documento->id_documento) }}"><i
+                                                <a href="{{ route('documentos.edit', $documento->id_documento) }}" title="Editar"><i
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
-                                                    onClick="updateStatus('updateStatusDocu', {{ $documento->id_documento }})"><i
+                                                    onClick="updateStatus('updateStatusDocu', {{ $documento->id_documento }})" title="Inactivar"><i
                                                         class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>

@@ -72,15 +72,20 @@
                                 <div class="form-group">
                                     <label style="font-weight: bold; color: #979b9b;">Documento de la visita</label>
                                     @if ($documento && $documento->url)
-                                        <div class="d-flex align-items-center">
-                                            <a href="{{ asset('storage/' . $documento->url) }}" target="_blank" class="mr-2"
-                                                title="Abrir documento">
-                                                <i class="fa fa-folder-open" style="font-size: 1.8em; color:#145da7;"></i>
+                                        @php
+                                            $visitaDocUrl = asset('storage/' . $documento->url);
+                                            $visitaExt = strtolower(pathinfo($documento->url, PATHINFO_EXTENSION));
+                                        @endphp
+                                        <div class="d-flex align-items-center mb-2">
+                                            <a href="javascript:void(0)" onclick="verDocumentoModal('{{ $visitaDocUrl }}', '{{ $documento->nombre }}')" class="btn btn-success btn-sm mr-2" title="Previsualizar">
+                                                <i class="fa fa-search-plus"></i> Previsualizar
                                             </a>
-                                            <span style="font-size: 1.4em;" title="Haga clic para abrir el documento">
-                                                <a href="{{ asset('storage/' . $documento->url) }}"
-                                                    target="_blank">{{ $documento->nombre }}</a>
-                                            </span>
+                                            <a href="{{ $visitaDocUrl }}" target="_blank" class="btn btn-outline-primary btn-sm mr-2">
+                                                <i class="fa fa-external-link"></i> Abrir en pestaña
+                                            </a>
+                                            <a href="{{ $visitaDocUrl }}" download class="btn btn-outline-secondary btn-sm">
+                                                <i class="fa fa-download"></i> Descargar
+                                            </a>
                                         </div>
                                     @else
                                         <h6 class="card-subtitle" style="color:#979b9b;">No se adjuntó documento para esta visita</h6>

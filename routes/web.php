@@ -195,3 +195,12 @@ Route::resource('tipo_nov_ambientes', TipoNovAmbienteController::class)->middlew
 
 //Rutas para formularios modulo de ayudas
 Route::get('/visorpdf/{pdf}', [DocumentoController::class, 'visorpdf'])->middleware('auth')->name('documentos.visorpdf');
+
+// Ruta de acceso directo a archivos de storage
+Route::get('/storage/{path}', function ($path) {
+    $filePath = storage_path('app/public/' . $path);
+    if (!file_exists($filePath)) {
+        abort(404, 'El archivo solicitado no se encuentra en el servidor.');
+    }
+    return response()->file($filePath);
+})->where('path', '.*')->name('storage.file');
