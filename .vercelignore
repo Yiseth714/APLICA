@@ -1,0 +1,11 @@
+.git
+.github
+.env
+.env.*
+tests
+phpunit.xml
+Dockerfile
+docker
+render.yaml
+node_modules
+*.md
