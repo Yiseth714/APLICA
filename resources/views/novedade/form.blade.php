@@ -49,6 +49,15 @@
                     value="{{ old('fechadia') }}" />
             </div>
         </div>
+        <div class="col-md-4">
+            <div class="form-group">
+                <label style="font-weight: bold; color: #979b9b;">Sesión (horario de la asistencia)</label>
+                <select id="id_asistencia_select2" class="form-control" name="id_asistencia"
+                    data-default="{{ old('id_asistencia') }}"
+                    style="width: 100%"></select>
+                {!! $errors->first('id_asistencia', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
+            </div>
+        </div>
     @elseif($modo == "Editar")
     <div class="col-md-4">
         <div class="form-group">
@@ -212,10 +221,72 @@
                     $('#id_usuario_select2').prop('disabled', !$('#id_ficha_academica_select2').val());
                 }
 
-                // Al cambiar de ficha se descarta el aprendiz anterior: puede no pertenecer a la nueva.
+                // Una ficha puede tener varias asistencias por día, así que la
+                // novedad debe apuntar a una sesión concreta y no solo a la fecha.
+                $('#id_asistencia_select2').select2({
+                    placeholder: 'Seleccione la ficha y la fecha primero',
+                    disabled: true,
+                    ajax: {
+                        url: '{{ url('get/novedades/asistencias') }}',
+                        dataType: 'json',
+                        delay: 250,
+
+                        data: function(params) {
+                            return {
+                                q: params.term,
+                                id_ficha_academica: $('#id_ficha_academica_select2').val(),
+                                fecha: $('#fechadia').val()
+                            };
+                        },
+                        processResults: function(data) {
+                            return {
+                                results: data
+                            };
+                        },
+                        // Sin caché: las sesiones dependen de la ficha y la fecha elegidas.
+                        cache: false
+                    }
+                });
+
+                function sincronizarBuscadorSesiones() {
+                    var hayFicha = !!$('#id_ficha_academica_select2').val();
+                    var hayFecha = !!$('#fechadia').val();
+                    $('#id_asistencia_select2').prop('disabled', !(hayFicha && hayFecha));
+                    if (!hayFecha) {
+                        $('#id_asistencia_select2').val(null).trigger('change');
+                    }
+                }
+
+                // Tras un error de validación se repuebla la sesión elegida: el
+                // endpoint devuelve todas las de esa fecha y se elige la que coincide.
+                function restaurarSesion(id) {
+                    var $select = $('#id_asistencia_select2');
+                    $select.empty();
+                    $.getJSON('{{ url('get/novedades/asistencias') }}', {
+                        id_ficha_academica: $('#id_ficha_academica_select2').val(),
+                        fecha: $('#fechadia').val()
+                    }, function(data) {
+                        data.forEach(function(o) {
+                            $select.append(new Option(o.text, o.id, String(o.id) === String(id), String(o.id) === String(id)));
+                        });
+                        $select.trigger('change');
+                    });
+                }
+
+                var sesionPorDefecto = $('#id_asistencia_select2').data('default');
+
                 $('#id_ficha_academica_select2').on('change', function() {
+                    // La ficha define qué apprentices y qué sesiones existen: se descarta
+                    // lo anterior, que puede no pertenecer a la nueva.
                     $('#id_usuario_select2').val(null).trigger('change');
+                    $('#id_asistencia_select2').val(null).trigger('change');
                     sincronizarBuscadorAprendices();
+                    sincronizarBuscadorSesiones();
+                });
+
+                $('#fechadia').on('change', function() {
+                    $('#id_asistencia_select2').val(null).trigger('change');
+                    sincronizarBuscadorSesiones();
                 });
 
                 if (fichaPorDefecto) {
@@ -223,6 +294,10 @@
                     restaurarSeleccion($('#id_ficha_academica_select2'),
                         '{{ url('get/novedades/fichas/id') }}', fichaPorDefecto)
                         .then(function() {
+                            sincronizarBuscadorSesiones();
+                            if (sesionPorDefecto) {
+                                restaurarSesion(sesionPorDefecto);
+                            }
                             if (usuarioPorDefecto) {
                                 restaurarSeleccion($('#id_usuario_select2'),
                                     '{{ url('get/grupos/usuarios/id') }}', usuarioPorDefecto);
@@ -230,6 +305,7 @@
                         });
                 } else {
                     sincronizarBuscadorAprendices();
+                    sincronizarBuscadorSesiones();
                     if (usuarioPorDefecto) {
                         restaurarSeleccion($('#id_usuario_select2'),
                             '{{ url('get/grupos/usuarios/id') }}', usuarioPorDefecto);

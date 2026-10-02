@@ -125,14 +125,52 @@ class QueryFunctions
             ->get();
     }
 
-    public function getvalidarDobleAsistencia($id_ficha, $fecha, $instructor)
+    /**
+     * Normaliza una hora al formato HH:MM en mayúsculas.
+     *
+     * "asistencias.hinicio"/"hfin" son character(5) y en la base conviven
+     * "06:00" con "6:00  " (rellenado con espacios). Sin normalizar, dos
+     * horarios visualmente idénticos no compararían igual.
+     */
+    public static function normalizarHora($hora)
     {
-        return Asistencia::selectRaw("COUNT(*) AS cant")
+        $hora = trim((string) $hora);
+        if (!preg_match('/^(\d{1,2}):(\d{2})$/', $hora, $m)) {
+            return $hora;
+        }
+        return sprintf('%02d:%02d', (int) $m[1], (int) $m[2]);
+    }
+
+    /**
+     * Detecta una asistencia duplicada.
+     *
+     * Se permiten varias asistencias para la misma ficha y fecha (p.ej. una
+     * mañana y otra tarde). Lo único que no puede repetirse es exactamente
+     * la misma sesión: misma ficha, misma fecha, mismo instructor y mismo
+     * horario.
+     *
+     * @param mixed $excluir Id de asistencia a ignorar, para no contar a sí
+     *                        misma durante una actualización.
+     */
+    public function getvalidarDobleAsistencia($id_ficha, $fecha, $instructor, $hinicio = null, $hfin = null, $excluir = null)
+    {
+        $query = Asistencia::selectRaw("COUNT(*) AS cant")
             ->where('id_ficha_academica', $id_ficha)
             ->where('fecha', $fecha)
             ->where('instructor', $instructor)
-            ->where('status_at', '=', 'A')
-            ->get();
+            ->where('status_at', '=', 'A');
+
+        if ($excluir !== null) {
+            $query->where('id_asistencia', '!=', $excluir);
+        }
+
+        if ($hinicio !== null && $hfin !== null) {
+            // Se compara contra la columna normalizada, no contra el valor crudo.
+            $query->whereRaw("lpad(btrim(hinicio), 5, '0') = ?", [self::normalizarHora($hinicio)])
+                ->whereRaw("lpad(btrim(hfin), 5, '0') = ?", [self::normalizarHora($hfin)]);
+        }
+
+        return $query->get();
     }
 
     public function getSolicitanteAsignacion($class, $table)

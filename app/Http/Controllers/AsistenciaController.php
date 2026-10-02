@@ -266,7 +266,12 @@ class AsistenciaController extends Controller
             'id_ficha_academica' => 'required',
             'fecha' => 'required',
             'hinicio' => ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'],
-            'hfin' => ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'],
+            'hfin' => ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/', function ($attribute, $value, $fail) use ($request) {
+                $inicio = QueryFunctions::normalizarHora($request->input('hinicio'));
+                if (preg_match('/^\d{2}:\d{2}$/', $inicio) && QueryFunctions::normalizarHora($value) <= $inicio) {
+                    $fail('La hora fin debe ser posterior a la hora inicio.');
+                }
+            }],
             'instructor' => 'required',
             'id_ambiente' => 'required',
         ];
@@ -284,17 +289,21 @@ class AsistenciaController extends Controller
         $id_ficha   = $request->input('id_ficha_academica');
         $fecha      = $request->input('fecha');
         $instructor = $request->input('instructor');
+        $hinicio    = $request->input('hinicio');
+        $hfin       = $request->input('hfin');
 
-        $existe = $this->queryFunctions->getvalidarDobleAsistencia($id_ficha, $fecha, $instructor);
-        
+        $existe = $this->queryFunctions->getvalidarDobleAsistencia($id_ficha, $fecha, $instructor, $hinicio, $hfin);
+
         if (isset($existe[0]) && $existe[0]->cant > 0 ){
-            return redirect()->route('asistencias.index')->with('danger', 'Asistencia ya existente, por favor validar.');
+            return redirect()->route('asistencias.index')->with('danger', 'Ya existe una asistencia registrada para esta ficha en ese mismo horario. Verifique la hora de inicio y fin.');
         }
         else{
             $datosForm = $request->except(['_token', '_method', 'md_nota']);
             $datosForm['id_asistencia'] = $request->input('id_asistencia') ?: Sql::getMaxId('asistencias', 'id_asistencia');
             $datosForm['usermod_at'] = Auth::user()->id_usuario;
             $datosForm['status_at'] = 'A';
+            $datosForm['hinicio'] = QueryFunctions::normalizarHora($hinicio);
+            $datosForm['hfin'] = QueryFunctions::normalizarHora($hfin);
 
             $asistencia = Asistencia::create($datosForm);
             
@@ -394,16 +403,36 @@ class AsistenciaController extends Controller
             'id_ficha_academica' => 'required',
             'fecha' => 'required',
             'hinicio' => ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'],
-            'hfin' => ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'],
+            'hfin' => ['required', 'regex:/^(0?[1-9]|1[0-9]|2[0-3]):[0-5][0-9]$/', function ($attribute, $value, $fail) use ($request) {
+                $inicio = QueryFunctions::normalizarHora($request->input('hinicio'));
+                if (preg_match('/^\d{2}:\d{2}$/', $inicio) && QueryFunctions::normalizarHora($value) <= $inicio) {
+                    $fail('La hora fin debe ser posterior a la hora inicio.');
+                }
+            }],
             'instructor' => 'required',
             'id_ambiente' => 'required',
         ];
 
         $request->validate($rules);
 
+        $existe = $this->queryFunctions->getvalidarDobleAsistencia(
+            $request->input('id_ficha_academica'),
+            $request->input('fecha'),
+            $request->input('instructor'),
+            $request->input('hinicio'),
+            $request->input('hfin'),
+            $id_asistencia
+        );
+
+        if (isset($existe[0]) && $existe[0]->cant > 0) {
+            return redirect()->route('asistencias.index')->with('danger', 'Ya existe otra asistencia registrada para esta ficha en ese mismo horario. Verifique la hora de inicio y fin.');
+        }
+
         $datosForm = $request->except(['_token', '_method', 'md_nota']);
         $datosForm['usermod_at'] = Auth::user()->id_usuario;
         $datosForm['updated_at'] = date('Y-m-d H:i:s');
+        $datosForm['hinicio'] = QueryFunctions::normalizarHora($request->input('hinicio'));
+        $datosForm['hfin'] = QueryFunctions::normalizarHora($request->input('hfin'));
 
         Asistencia::where('id_asistencia', '=', $id_asistencia)->update($datosForm);
         return redirect()->route('asistencias.index')->with('success', 'Asistencia actualizada correctamente');

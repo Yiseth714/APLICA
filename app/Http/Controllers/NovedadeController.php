@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Novedade;
 use App\Models\Tiponovedade;
 use App\Models\Asistencia;
+use App\Models\Ambiente;
 use App\Models\Fichaacademica;
 use App\Models\Grupo;
 use App\Models\Usuario;
@@ -141,6 +142,7 @@ class NovedadeController extends Controller
             'justificacion' => 'required',
             'id_ficha_academica' => 'required',
             'fechadia' => 'required',
+            'id_asistencia' => 'required',
         ];
 
         $validator = Validator::make($request->all(), $rules);
@@ -152,7 +154,11 @@ class NovedadeController extends Controller
         }
 
         $id_asistencia = '';
-        $asistencia = Asistencia::where('id_ficha_academica', '=', $request->id_ficha_academica)
+        // Una ficha puede tener varias asistencias el mismo día, así que la
+        // novedad se archiva en la sesión que eligió el usuario. Se valida que
+        // esa sesión pertenezca realmente a la ficha y fecha indicadas.
+        $asistencia = Asistencia::where('id_asistencia', '=', $request->id_asistencia)
+            ->where('id_ficha_academica', '=', $request->id_ficha_academica)
             ->where('fecha', '=', $request->fechadia)
             ->first();
 
@@ -291,7 +297,7 @@ class NovedadeController extends Controller
             return redirect()->route('novedades.index')
                 ->with($tipoAlerta, $mensaje);
         } else {
-            return redirect()->route('novedades.index')->with('danger', 'FALLO: La novedad a registrar requiere una fecha de asistencia válida.');
+            return redirect()->route('novedades.index')->with('danger', 'FALLO: La sesión de asistencia seleccionada no pertenece a esa ficha o a esa fecha.');
         }
     }
 
@@ -474,6 +480,43 @@ class NovedadeController extends Controller
             $results[] = [
                 'id' => $item->id_usuario,
                 'text' => '( ' . $item->id_usuario . ' ) - ' . $item->nombre . ' ' . $item->apellido,
+            ];
+        }
+
+        return response()->json($results);
+    }
+
+    /**
+     * Sesiones (asistencias) de una ficha en una fecha concreta.
+     *
+     * Una ficha puede tener más de una asistencia por día, así que la novedad
+     * ya no puede resolverse con ficha + fecha: hay que elegir en cuál de las
+     * sesiones ocurrió.
+     */
+    public function getAsistenciasSelect2(Request $request)
+    {
+        $id_ficha_academica = $request->input('id_ficha_academica');
+        $fecha = $request->input('fecha');
+
+        if (empty($id_ficha_academica) || empty($fecha)) {
+            return response()->json([]);
+        }
+
+        $ambientes = Ambiente::pluck('nombre', 'id_ambiente');
+
+        $data = Asistencia::where('id_ficha_academica', $id_ficha_academica)
+            ->where('fecha', $fecha)
+            ->orderBy('hinicio')
+            ->orderBy('id_asistencia')
+            ->get(['id_asistencia', 'hinicio', 'hfin', 'id_ambiente', 'status_at']);
+
+        $results = [];
+        foreach ($data as $item) {
+            $ambiente = $ambientes[$item->id_ambiente] ?? 'Sin ambiente';
+            $results[] = [
+                'id' => $item->id_asistencia,
+                'text' => trim(($item->hinicio ?? '') . ' - ' . ($item->hfin ?? '') . ' | ' . $ambiente)
+                    . ($item->status_at === 'A' ? '' : ' (inactiva)'),
             ];
         }
 
