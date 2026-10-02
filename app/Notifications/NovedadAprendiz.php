@@ -104,14 +104,16 @@ class NovedadAprendiz extends Notification
         if ($fichaCodigo) {
             $mail->line('• **Ficha académica:** ' . $fichaCodigo);
         }
-
-        $mail->action(
+        
+        /*
+       $mail->action(
             'Ver novedad en la plataforma',
             url('novedades/' . $this->novedad->id_novedad)
         )
         ->salutation('Atentamente, ' . config('app.name', 'Aplica Pro'));
 
         return $mail;
+        */
     }
 
     /**
