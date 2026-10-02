@@ -309,7 +309,7 @@ class AsistenciaController extends Controller
             $instructores           = $this->queryFunctions->getUsuarioFiltradoRol('3');
             $fichasacademicasList   = Fichaacademica::all();
             $ambientes              = Ambiente::pluck('nombre', 'id_ambiente');
-            $data_group             = Sql::getGroup($id_ficha, $fecha, $instructor);
+            $data_group             = Sql::getGroup($asistencia->id_asistencia);
             $data_groupObs          = Sql::getGroupObs($id_ficha);
             $data_groupFal          = Sql::getGroupFal($id_ficha);
             $data_groupDes          = Sql::getGroupDes();
@@ -337,7 +337,7 @@ class AsistenciaController extends Controller
         $fecha      = $asistencia->fecha;
         $instructor = $asistencia->instructor;
 
-        $data_group = Sql::getGroup($id_ficha, $fecha, $instructor);
+        $data_group = Sql::getGroup($asistencia->id_asistencia);
 
         $instructores = $this->queryFunctions->getUsuarioFiltradoRol('3');
 
@@ -366,7 +366,7 @@ class AsistenciaController extends Controller
         $instructores           = $this->queryFunctions->getUsuarioFiltradoRol('3');
         $fichasacademicasList   = Fichaacademica::all();
         $ambientes              = Ambiente::pluck('nombre', 'id_ambiente');
-        $data_group             = Sql::getGroup($id_ficha, $fecha, $instructor);
+        $data_group             = Sql::getGroup($asistencia->id_asistencia);
         $data_groupObs          = Sql::getGroupObs($id_ficha);
         $data_groupFal          = Sql::getGroupFal($id_ficha);
         $data_groupDes          = Sql::getGroupDes();

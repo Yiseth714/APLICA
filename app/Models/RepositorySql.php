@@ -307,19 +307,19 @@ class RepositorySql extends Model
             ->get();
     }
 
-    static function getGroup($id_ficha, $fecha, $instructor)
+    static function getGroup($id_asistencia)
     {
         return $respose = DB::table('grupos')
             ->join('usuarios as u', 'u.id_usuario', '=', 'grupos.id_usuario')
             ->join('roles as f', 'f.id_rol', '=', 'u.id_rol')
-            ->join('asistencias as r', 'r.id_ficha_academica', '=', 'grupos.id_ficha_academica')
+            ->join('asistencias as r', function ($join) use ($id_asistencia) {
+                $join->on('r.id_ficha_academica', '=', 'grupos.id_ficha_academica');
+                $join->where('r.id_asistencia', '=', $id_asistencia);
+            })
             ->leftJoin('asistencias_read as t', function ($join) {
                 $join->on('t.id_asistencia', '=', 'r.id_asistencia');
                 $join->on('t.id_usuario', '=', 'u.id_usuario');
             })
-            ->where('r.id_ficha_academica', $id_ficha)
-            ->where('r.fecha', $fecha)
-            ->where('r.instructor', $instructor)
             ->where('grupos.status_at', '=', 'A')
             ->select(
                 'f.nombre as rol_name',

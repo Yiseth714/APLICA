@@ -112,8 +112,10 @@ class NovedadAprendiz extends Notification
         )
         ->salutation('Atentamente, ' . config('app.name', 'Aplica Pro'));
 
-        return $mail;
         */
+        
+        return $mail;
+        
     }
 
     /**
