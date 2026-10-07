@@ -1,5 +1,7 @@
 <?php
 
+$fromName = env('MAIL_FROM_NAME', 'Aplica Pro');
+
 return [
 
     /*
@@ -104,7 +106,9 @@ return [
 
     'from' => [
         'address' => env('MAIL_FROM_ADDRESS', 'hello@example.com'),
-        'name' => env('MAIL_FROM_NAME', 'Example'),
+        // Si MAIL_FROM_NAME quedó como placeholder sin resolver (p. ej. "${APP_NAME}"),
+        // se envía a nombre de "Aplica Pro".
+        'name' => str_contains((string) $fromName, '${') ? 'Aplica Pro' : $fromName,
     ],
 
     /*
