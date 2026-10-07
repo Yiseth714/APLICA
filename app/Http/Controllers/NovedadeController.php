@@ -252,7 +252,7 @@ class NovedadeController extends Controller
             }
 
             // 2) Copia a coordinación, independientemente del correo del aprendiz.
-            $correosCoordinacion = config('notificaciones.novedades.correos_coordinacion', ['yisethvaleguti@gmail.com']);
+            $correosCoordinacion = config('notificaciones.novedades.correos_coordinacion', ['contactocai@sena.edu.co']);
 
             if (empty($correosCoordinacion)) {
                 $advertencias[] = 'No hay correos de coordinación configurados, por lo que no se envió la copia.';

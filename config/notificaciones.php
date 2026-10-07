@@ -30,7 +30,7 @@ return [
 
     'novedades' => [
         'correos_coordinacion' => array_values(array_filter(
-            array_map('trim', explode(',', (string) env('NOVEDADES_COPIAS_COORDINACION', 'yisethvaleguti@gmail.com'))),
+            array_map('trim', explode(',', (string) env('NOVEDADES_COPIAS_COORDINACION', 'contactocai@sena.edu.co'))),
             fn ($correo) => filter_var($correo, FILTER_VALIDATE_EMAIL)
         )),
     ],
