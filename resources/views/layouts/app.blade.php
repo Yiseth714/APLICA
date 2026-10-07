@@ -43,6 +43,8 @@
     <!-- Dashboard 1 Page CSS -->
     <link href="{{ asset('resources/css/pages/dashboard4.css') }}" rel="stylesheet">
     <link href="{{ asset('resources/css/pages/dashboard1.css') }}" rel="stylesheet">
+    <!-- Custom styles del proyecto -->
+    <link href="{{ asset('resources/css/custom.css') }}" rel="stylesheet">
 
     <!-- Page plugins css -->
     <link href="{{ asset('assets/plugins/clockpicker/dist/jquery-clockpicker.min.css') }}" rel="stylesheet">
