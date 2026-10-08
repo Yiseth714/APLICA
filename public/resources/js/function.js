@@ -290,7 +290,7 @@ function updateStatus(route, id) {
     if (window.event) {
         window.event.preventDefault();
     }
-    
+
     if (confirm("¿Está seguro de que desea eliminar / inactivar este registro?")) {
         var base_url = window.location.origin;
         var url_target = route.startsWith('http') ? route : (base_url + (route.startsWith('/') ? '' : '/') + route);
@@ -304,17 +304,50 @@ function updateStatus(route, id) {
                 _token: token
             },
             headers: {
-                'X-CSRF-TOKEN': token
+                'X-CSRF-TOKEN': token,
+                'Accept': 'application/json'
             },
             success: function (response) {
-                location.reload();
+                if (response && typeof response === 'object' && typeof response.success !== 'undefined') {
+                    if (response.success) {
+                        sessionStorage.setItem('flashToast', JSON.stringify({
+                            type: 'success',
+                            message: response.message || 'Registro eliminado correctamente'
+                        }));
+                        location.reload();
+                    } else {
+                        mostrarToastStatus(false, response.message || 'No se pudo eliminar el registro');
+                    }
+                } else {
+                    location.reload();
+                }
             },
             error: function (xhr, status, error) {
                 console.error("Error al actualizar estado:", error, xhr.responseText);
-                location.reload();
+                var msg = null;
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    msg = xhr.responseJSON.message;
+                } else if (xhr.status === 0) {
+                    msg = 'No se pudo conectar con el servidor, verifique su conexión e intente de nuevo';
+                } else {
+                    msg = 'Error del servidor' + (xhr.status ? ' (HTTP ' + xhr.status + ')' : '') + (error ? ': ' + error : '');
+                }
+                mostrarToastStatus(false, msg);
             },
         });
     }
+}
+
+function mostrarToastStatus(esExito, mensaje) {
+    $.toast({
+        heading: esExito ? 'Éxito' : 'Error',
+        text: mensaje,
+        position: 'top-right',
+        loaderBg: esExito ? '#2fbe4e' : '#ff6849',
+        icon: esExito ? 'success' : 'error',
+        hideAfter: esExito ? 3500 : 8000,
+        stack: 6
+    });
 }
 
 function startSelect2(options) {

@@ -434,6 +434,27 @@
         </script>
         @endif
 
+        <script>
+            (function () {
+                var flash = sessionStorage.getItem('flashToast');
+                if (flash) {
+                    sessionStorage.removeItem('flashToast');
+                    try {
+                        var data = JSON.parse(flash);
+                        $.toast({
+                            heading: data.type === 'success' ? 'Éxito' : 'Error',
+                            text: data.message,
+                            position: 'top-right',
+                            loaderBg: data.type === 'success' ? '#2fbe4e' : '#ff6849',
+                            icon: data.type === 'success' ? 'success' : 'error',
+                            hideAfter: data.type === 'success' ? 3500 : 8000,
+                            stack: 6
+                        });
+                    } catch (e) {}
+                }
+            })();
+        </script>
+
         {{-- LÍNEA PARA VALIDAR LA HORA --}}
         <script src="https://cdn.jsdelivr.net/jquery.validation/1.19.3/jquery.validate.min.js"></script>
 

@@ -452,10 +452,36 @@ class AsistenciaController extends Controller
     public function updateStatus()
     {
         $id = isset($_POST['id']) ? $_POST['id'] : '';
-        if (!empty($id)) {
-            Asistencia::where('id_asistencia', '=', $id)->update(array('status_at' => 'B'));
+
+        if (empty($id)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No se recibió el id de la asistencia',
+            ], 422);
         }
-        return redirect()->route('asistencias.index')->with('success', 'Asistencia inactiva correctamente');
+
+        try {
+            $exists = Asistencia::where('id_asistencia', '=', $id)->exists();
+
+            if (!$exists) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'No se encontró la asistencia con id ' . $id . ', pudo haber sido eliminada previamente',
+                ], 404);
+            }
+
+            Asistencia::where('id_asistencia', '=', $id)->update(array('status_at' => 'B'));
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Asistencia eliminada correctamente',
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No se pudo eliminar la asistencia: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 
     public function getFichasSelect2(Request $request)
