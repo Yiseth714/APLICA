@@ -291,10 +291,16 @@ function updateStatus(route, id) {
         window.event.preventDefault();
     }
 
+    if (updateStatus.enProceso) {
+        return;
+    }
+
     if (confirm("¿Está seguro de que desea eliminar / inactivar este registro?")) {
-        var base_url = window.location.origin;
+        var base_url = (window.absolute_route || window.location.origin || '').replace(/\/+$/, '');
         var url_target = route.startsWith('http') ? route : (base_url + (route.startsWith('/') ? '' : '/') + route);
         var token = $('meta[name="csrf-token"]').attr('content') || '';
+
+        updateStatus.enProceso = true;
 
         $.ajax({
             url: url_target,
@@ -307,7 +313,9 @@ function updateStatus(route, id) {
                 'X-CSRF-TOKEN': token,
                 'Accept': 'application/json'
             },
+            timeout: 20000,
             success: function (response) {
+                updateStatus.enProceso = false;
                 if (response && typeof response === 'object' && typeof response.success !== 'undefined') {
                     if (response.success) {
                         sessionStorage.setItem('flashToast', JSON.stringify({
@@ -323,19 +331,31 @@ function updateStatus(route, id) {
                 }
             },
             error: function (xhr, status, error) {
+                updateStatus.enProceso = false;
                 console.error("Error al actualizar estado:", error, xhr.responseText);
-                var msg = null;
-                if (xhr.responseJSON && xhr.responseJSON.message) {
-                    msg = xhr.responseJSON.message;
-                } else if (xhr.status === 0) {
-                    msg = 'No se pudo conectar con el servidor, verifique su conexión e intente de nuevo';
-                } else {
-                    msg = 'Error del servidor' + (xhr.status ? ' (HTTP ' + xhr.status + ')' : '') + (error ? ': ' + error : '');
-                }
-                mostrarToastStatus(false, msg);
+                mostrarToastStatus(false, mensajeErrorStatus(xhr, status, error));
             },
         });
     }
+}
+
+function mensajeErrorStatus(xhr, status, error) {
+    if (status === 'timeout') {
+        return 'El servidor tardó demasiado en responder (puede estar iniciando). Espere unos segundos y intente de nuevo.';
+    }
+    if (xhr.status === 0) {
+        return 'No se pudo conectar con el servidor, verifique su conexión e intente de nuevo.';
+    }
+    if (xhr.responseJSON && xhr.responseJSON.message) {
+        return xhr.responseJSON.message;
+    }
+    if (xhr.status === 503 || xhr.status === 502 || xhr.status === 504) {
+        return 'El servidor no está disponible en este momento (puede estar iniciando o actualizando). Espere unos segundos y recargue la página.';
+    }
+    if (xhr.status === 419) {
+        return 'La sesión de seguridad expiró. Recargue la página e intente de nuevo.';
+    }
+    return 'Error del servidor' + (xhr.status ? ' (HTTP ' + xhr.status + ')' : '') + (error ? ': ' + error : '');
 }
 
 function mostrarToastStatus(esExito, mensaje) {

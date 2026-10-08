@@ -476,7 +476,7 @@
         <script src="{{ asset('assets/plugins/styleswitcher/jQuery.style.switcher.js') }}"></script>
         <script src="{{ asset('resources/lib/select2/js/select2.js') }}"></script>
         <script src="{{ asset('resources/js/instascan.min.js') }}"></script>
-        <script src="{{ asset('resources/js/function.js') }}"></script>
+        <script src="{{ asset('resources/js/function.js') }}?v={{ @filemtime(public_path('resources/js/function.js')) }}"></script>
         <!-- <script src="{{ asset('resources/js/jquery-3.3.1.js') }}"></script> -->
         <!-- This is data table -->
         <script src="{{ asset('assets/plugins/datatables/jquery.dataTables.min.js') }}"></script>
