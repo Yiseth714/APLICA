@@ -118,11 +118,19 @@ class QueryFunctions
 
     public function getDocumentoPorNovedad($id_novedad)
     {
-        return Documento::where('documentos.id_documento', $id_novedad)
+        $novedad = \App\Models\Novedade::find($id_novedad);
+        if ($novedad && $novedad->id_documento) {
+            $doc = Documento::where('id_documento', $novedad->id_documento)->first();
+            if ($doc) {
+                return $doc;
+            }
+        }
+
+        return Documento::join('novedades', 'novedades.id_documento', '=', 'documentos.id_documento')
+            ->where('novedades.id_novedad', $id_novedad)
             ->where('documentos.status_at', 'A')
-            ->join('novedades', 'novedades.id_documento', '=', 'documentos.id_documento')
-            ->select('documentos.id_documento', 'documentos.url', 'documentos.nombre')
-            ->get();
+            ->select('documentos.*')
+            ->first() ?? new Documento();
     }
 
     /**

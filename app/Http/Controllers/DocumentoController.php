@@ -10,6 +10,7 @@ use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use App\Services\DocumentoService;
 
 /**
  * Class DocumentoController
@@ -108,7 +109,10 @@ class DocumentoController extends Controller
      */
     public function detallePracticaDocumento($id_usuario)
     {
-        $documentos = Documento::where('id_usuario', $id_usuario)->paginate();
+        $documentos = Documento::where('id_usuario', (string) $id_usuario)
+            ->where('status_at', 'A')
+            ->orderByDesc('id_documento')
+            ->paginate();
 
         return view('documento.index', compact('documentos'))
             ->with('i', (request()->input('page', 1) - 1) * $documentos->perPage());
@@ -128,22 +132,12 @@ class DocumentoController extends Controller
      */
     public function descargar($id_documento)
     {
-        $documento = Documento::where('id_documento', '=', $id_documento)->firstOrFail();
+        return DocumentoService::servirDescarga((int) $id_documento, true);
+    }
 
-        if (empty($documento->url) || !Storage::disk('public')->exists($documento->url)) {
-            return back()->with('info', 'El archivo no esta disponible en el servidor. Por favor vuelva a cargarlo.');
-        }
-
-        $path = Storage::disk('public')->path($documento->url);
-
-        // 'inline' para que el navegador lo previsualice en vez de descargarlo.
-        $response = response()->file($path);
-        $nombre = $documento->nombre ?: basename($documento->url);
-        if (!str_contains($nombre, '.')) {
-            $nombre .= '.' . pathinfo($documento->url, PATHINFO_EXTENSION);
-        }
-
-        return $response->setContentDisposition('inline', $nombre, mb_convert_encoding($nombre, 'ASCII', 'UTF-8'));
+    public function forzarDescarga($id_documento)
+    {
+        return DocumentoService::servirDescarga((int) $id_documento, false);
     }
 
     /**
@@ -202,28 +196,33 @@ class DocumentoController extends Controller
      */
     public function store(Request $request)
     {
-
         request()->validate(Documento::$rules);
-        request()->id_documento = Sql::getMaxId('documentos', 'id_documento');
-        // $documento = Documento::create($request->all());
-
-        $urlFile = '';
 
         if ($request->hasFile('file')) {
-            $urlFile = $request->file('file')->store('uploads/documentos', 'public');
+            DocumentoService::guardarArchivo(
+                $request->file('file'),
+                $request->id_usuario,
+                $request->origen ?: 'DOC',
+                $request->nombre,
+                $request->status_at ?: 'A'
+            );
+        } else {
+            $id_documento = Sql::getMaxId('documentos', 'id_documento');
+            while (Documento::where('id_documento', $id_documento)->exists()) {
+                $id_documento++;
+            }
+            Documento::create([
+                'id_documento' => $id_documento,
+                'id_usuario'   => (string) $request->id_usuario,
+                'origen'       => $request->origen ?: 'DOC',
+                'nombre'       => $request->nombre,
+                'url'          => '',
+                'created_at'   => \Carbon\Carbon::now(),
+                'usermod_at'   => (string) Auth::user()->id_usuario,
+                'status_at'    => $request->status_at ?: 'A',
+                'updated_at'   => \Carbon\Carbon::now(),
+            ]);
         }
-
-        Documento::create([
-            'id_documento' => $request->id_documento,
-            'id_usuario' => $request->id_usuario,
-            'origen' => $request->origen,
-            'nombre' => $request->nombre,
-            'url' => $urlFile,
-            'created_at' => Auth::user()->id_usuario,
-            'usermod_at' => Auth::user()->id_usuario,
-            'status_at' => $request->status_at,
-            'updated_at' => date('Y-m-d h:i:s'),
-        ]);
 
         return redirect()->route('documentos.index')->with('success', 'Documento creado correctamente.');
     }
@@ -270,23 +269,25 @@ class DocumentoController extends Controller
     {
         request()->validate(Documento::$rulesupdate);
 
-        $urlFile = '';
-
         if ($request->hasFile('file')) {
-            $urlFile = $request->file('file')->store('uploads/documentos', 'public');
+            DocumentoService::actualizarArchivo(
+                (int) $id_documento,
+                $request->file('file'),
+                $request->id_usuario,
+                $request->nombre,
+                $request->status_at ?: 'A'
+            );
         } else {
-            $urlFile = $request->oldFile;
+            $doc = Documento::findOrFail($id_documento);
+            $doc->id_usuario = (string) $request->id_usuario;
+            $doc->nombre = $request->nombre;
+            if ($request->filled('status_at')) {
+                $doc->status_at = $request->status_at;
+            }
+            $doc->usermod_at = (string) Auth::user()->id_usuario;
+            $doc->updated_at = \Carbon\Carbon::now();
+            $doc->save();
         }
-        Documento::where('id_documento', '=', $id_documento)->update([
-            'id_documento' => $request->id_documento,
-            'id_usuario' => $request->id_usuario,
-            'nombre' => $request->nombre,
-            'url' => $urlFile,
-            'usermod_at' => Auth::user()->id_usuario,
-            'status_at' => $request->status_at,
-            'updated_at' => date('Y-m-d h:i:s'),
-            // Resto de los campos del documento
-        ]);
 
         return redirect()->route('documentos.index')->with('success', 'Documento actualizado correctamente');
     }

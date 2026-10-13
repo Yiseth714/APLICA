@@ -12,6 +12,7 @@ use App\Http\Debug_Structure as st;
 use App\Models\Comite;
 use App\Models\Documento;
 use App\Models\Usuario;
+use App\Services\DocumentoService;
 
 /**
  * Class PlanmejoramientoController
@@ -120,28 +121,35 @@ class PlanmejoramientoController extends Controller
     public function store(Request $request)
     {
         request()->validate(Planmejoramiento::$rules);
-        $planmejoramiento = Planmejoramiento::create($request->all());
-        $planmejoramiento->id_comite = $request->input('id_comite');
+
         $id_usuario = $request->input('responsable');
+        $id_documento = null;
 
-        $urlFile = '';
         if ($request->hasFile('file')) {
-
-            $id_documento   = Sql::getMaxId('documentos', 'id_documento');
-            $urlFile = $request->file('file')->store('uploads/documentos', 'public');
-
-            Documento::create([
-                'id_documento' => $id_documento,
-                'id_usuario' => $id_usuario,
-                'origen' => 'PLM',
-                'nombre' => $id_usuario . '_File_' . date('Y-m-d h:i:s'),
-                'url' => $urlFile,
-                'created_at' => Auth::user()->id_usuario,
-                'usermod_at' => Auth::user()->id_usuario,
-                'status_at' => $request->status_at,
-                'updated_at' => date('Y-m-d h:i:s'),
-            ]);
+            $doc = DocumentoService::guardarArchivo(
+                $request->file('file'),
+                $id_usuario,
+                'PLM',
+                null,
+                $request->status_at ?: 'A'
+            );
+            $id_documento = $doc->id_documento;
         }
+
+        $id_plan = $request->input('id_plan_mejoramiento') ?: Sql::getMaxId('planmejoramientos', 'id_plan_mejoramiento');
+        while (Planmejoramiento::where('id_plan_mejoramiento', $id_plan)->exists()) {
+            $id_plan++;
+        }
+
+        $datos = $request->except(['_token', '_method', 'file', 'oldFile']);
+        $datos['id_plan_mejoramiento'] = $id_plan;
+        $datos['id_comite'] = $request->input('id_comite');
+        $datos['id_documento'] = $id_documento;
+        $datos['usermod_at'] = Auth::user()->id_usuario;
+        $datos['status_at'] = $request->status_at ?: 'A';
+
+        $planmejoramiento = Planmejoramiento::create($datos);
+
         return redirect()->route('planmejoramientos.index')->with('success', 'Plan de mejoramiento creado correctamente.');
     }
 
@@ -154,7 +162,19 @@ class PlanmejoramientoController extends Controller
     public function show($id_plan_mejoramiento)
     {
         $planmejoramiento = Planmejoramiento::where('id_plan_mejoramiento', '=', $id_plan_mejoramiento)->firstOrFail();
-        return view('planmejoramiento.show', compact('planmejoramiento'));
+        $documento = null;
+        if ($planmejoramiento->id_documento) {
+            $documento = Documento::find($planmejoramiento->id_documento);
+        }
+        if (!$documento) {
+            $documento = Documento::where('id_usuario', $planmejoramiento->responsable)
+                ->where('origen', 'PLM')
+                ->where('status_at', 'A')
+                ->orderByDesc('id_documento')
+                ->first();
+        }
+
+        return view('planmejoramiento.show', compact('planmejoramiento', 'documento'));
     }
 
     /**
@@ -165,10 +185,20 @@ class PlanmejoramientoController extends Controller
      */
     public function edit($id_plan_mejoramiento)
     {
-
-        $titulo = '';
-        $documento = new Documento();
+        $titulo = 'EDITAR PLAN DE MEJORAMIENTO';
         $planmejoramiento = Planmejoramiento::where('id_plan_mejoramiento', '=', $id_plan_mejoramiento)->firstOrFail();
+        $documento = null;
+        if ($planmejoramiento->id_documento) {
+            $documento = Documento::find($planmejoramiento->id_documento);
+        }
+        if (!$documento) {
+            $documento = Documento::where('id_usuario', $planmejoramiento->responsable)
+                ->where('origen', 'PLM')
+                ->where('status_at', 'A')
+                ->orderByDesc('id_documento')
+                ->first() ?? new Documento();
+        }
+
         return view('planmejoramiento.edit', compact('planmejoramiento', 'documento'));
     }
 
@@ -182,11 +212,28 @@ class PlanmejoramientoController extends Controller
     public function update(Request $request, $id_plan_mejoramiento)
     {
         request()->validate(Planmejoramiento::$rules);
-        request()->usermod_at = Auth::user()->id_usuario;
-        request()->updated_at = date('Y-m-d h:i:s');
 
-        $datosForm = request()->except(['_token', '_method']);
+        $planmejoramiento = Planmejoramiento::where('id_plan_mejoramiento', '=', $id_plan_mejoramiento)->firstOrFail();
+        $id_documento = $planmejoramiento->id_documento;
+
+        if ($request->hasFile('file')) {
+            $doc = DocumentoService::guardarArchivo(
+                $request->file('file'),
+                $request->responsable ?: $planmejoramiento->responsable,
+                'PLM',
+                null,
+                $request->status_at ?: 'A'
+            );
+            $id_documento = $doc->id_documento;
+        }
+
+        $datosForm = $request->except(['_token', '_method', 'file', 'oldFile']);
+        $datosForm['id_documento'] = $id_documento;
+        $datosForm['usermod_at'] = Auth::user()->id_usuario;
+        $datosForm['updated_at'] = \Carbon\Carbon::now();
+
         Planmejoramiento::where('id_plan_mejoramiento', '=', $id_plan_mejoramiento)->update($datosForm);
+
         return redirect()->route('planmejoramientos.index')->with('success', 'Plan de mejoramiento actualizado correctamente');
     }
 

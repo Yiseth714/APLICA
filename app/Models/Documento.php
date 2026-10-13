@@ -53,7 +53,7 @@ class Documento extends Model
    *
    * @var array
    */
-  protected $fillable = ['id_documento', 'id_usuario', 'origen', 'nombre', 'url', 'usermod_at', 'status_at'];
+  protected $fillable = ['id_documento', 'id_usuario', 'origen', 'nombre', 'url', 'archivo', 'mime_type', 'tamano', 'usermod_at', 'status_at'];
 
 
   /**

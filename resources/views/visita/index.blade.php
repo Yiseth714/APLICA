@@ -73,11 +73,15 @@
                                     <th><b>Practicante</b></th>
                                     <th><b>Atendido por</b></th>
                                     <th><b>Observaciones</b></th>
+                                    <th style="text-align:center;"><b>Documento</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($visitas as $visita)
+                                    @php
+                                        $docVisita = $visita->documento ?: \App\Models\Documento::where('id_usuario', $visita->id_usuario)->where('origen', 'PRA')->where('status_at', 'A')->latest('id_documento')->first();
+                                    @endphp
                                     <tr>
                                         <td style="text-align:center;">{{ $visita->id_visita }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $visita->fecha }}&nbsp;&nbsp;&nbsp;</td>
@@ -85,16 +89,30 @@
                                             {{ $visita->usuario->apellido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $visita->atendido }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $visita->observaciones }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">
+                                            @if ($docVisita)
+                                                <a href="javascript:void(0)" onclick="verDocumentoModal('{{ route('documentos.descargar', $docVisita->id_documento) }}', '{{ $docVisita->nombre }}', '{{ pathinfo($docVisita->url ?: $docVisita->nombre, PATHINFO_EXTENSION) }}')" class="btn btn-xs btn-outline-danger" title="Previsualizar o descargar PDF">
+                                                    <i class="fa fa-file-pdf-o text-danger mr-1"></i> Ver PDF
+                                                </a>
+                                            @else
+                                                <span class="text-muted" style="font-size: 0.85em;">Sin documento</span>
+                                            @endif
+                                        </td>
                                         <td>
                                             <div style="text-align:right;">
-                                                <a href="{{ route('visitas.show', $visita->id_visita) }}"><i
+                                                @if ($docVisita)
+                                                    <a href="javascript:void(0)" onclick="verDocumentoModal('{{ route('documentos.descargar', $docVisita->id_documento) }}', '{{ $docVisita->nombre }}', '{{ pathinfo($docVisita->url ?: $docVisita->nombre, PATHINFO_EXTENSION) }}')" title="Previsualizar Documento">
+                                                        <i class="fa fa-fw fa-search-plus" style="font-size:20px;color:#00897b;margin-right:4px;"></i>
+                                                    </a>
+                                                @endif
+                                                <a href="{{ route('visitas.show', $visita->id_visita) }}" title="Detalles"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
-                                                <a href="{{ route('visitas.edit', $visita->id_visita) }}"><i
+                                                <a href="{{ route('visitas.edit', $visita->id_visita) }}" title="Editar"><i
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
-                                                    onClick="updateStatus('updateStatusVisita', {{ $visita->id_visita }})"><i
+                                                    onClick="updateStatus('updateStatusVisita', {{ $visita->id_visita }})" title="Inactivar"><i
                                                         class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>

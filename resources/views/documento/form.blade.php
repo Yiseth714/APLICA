@@ -50,26 +50,31 @@
     </div>
     <div class="col-md-12">
         <div class="form-group">
-            @if ($modo == 'Crear')
-                <label style="font-weight: bold; color: #979b9b;">Url Documento</label>
-                <h6 class="card-title">(Carga acá tú documento)</h6>
-                @if ($documento->url)
-                    <div class="mt-4 mb-2">
-                        <strong><span style="font-size: 1.1em;">Archivo actual: </span></strong>
-                        <a href="javascript:void(0)" onclick="verDocumentoModal('{{ route('documentos.descargar', $documento->id_documento) }}', '{{ $documento->nombre }}', '{{ pathinfo($documento->url, PATHINFO_EXTENSION) }}')" class="btn btn-outline-success btn-sm ml-2">
-                            <i class="fa fa-search-plus"></i> Previsualizar ({{ $documento->nombre }})
+            <label style="font-weight: bold; color: #979b9b;">Archivo / Documento</label>
+            <h6 class="card-title">(Carga acá tu documento PDF o imagen)</h6>
+            @if (!empty($documento->id_documento) && (!empty($documento->url) || !empty($documento->archivo)))
+                <div class="mt-2 mb-3 p-3 bg-light rounded border">
+                    <strong><span style="font-size: 1.05em;"><i class="fa fa-paperclip text-success"></i> Archivo actual:</span></strong>
+                    <span class="badge badge-info ml-1" style="font-size: 0.9em;">{{ $documento->nombre }}</span>
+                    <div class="mt-2">
+                        <a href="javascript:void(0)" onclick="verDocumentoModal('{{ route('documentos.descargar', $documento->id_documento) }}', '{{ $documento->nombre }}', '{{ pathinfo($documento->url ?: $documento->nombre, PATHINFO_EXTENSION) }}')" class="btn btn-success btn-sm mr-1">
+                            <i class="fa fa-search-plus"></i> Previsualizar
                         </a>
-                        <a href="{{ route('documentos.descargar', $documento->id_documento) }}" target="_blank" class="btn btn-outline-primary btn-sm ml-1">
-                            <i class="fa fa-external-link"></i> Abrir
+                        <a href="{{ route('documentos.descargar', $documento->id_documento) }}" target="_blank" class="btn btn-outline-primary btn-sm mr-1">
+                            <i class="fa fa-external-link"></i> Abrir en pestaña
+                        </a>
+                        <a href="{{ route('documentos.forzarDescargar', $documento->id_documento) }}" class="btn btn-outline-secondary btn-sm">
+                            <i class="fa fa-download"></i> Descargar
                         </a>
                     </div>
-                @endif
-                <div id="fileInputContainer">
-                    <input type="file" id="input-file-now" class="dropify file-input" name="file" />
                 </div>
-                @if ($documento->url)
-                    <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
-                @endif
+            @endif
+            <div id="fileInputContainer">
+                <input type="file" id="input-file-now" class="dropify file-input" name="file" data-max-file-size="10M" data-allowed-file-extensions="pdf png jpg jpeg doc docx xls xlsx" />
+                <small class="form-text text-muted">Seleccione un archivo nuevo si desea reemplazar el documento actual.</small>
+            </div>
+            @if ($documento->url)
+                <input type="hidden" name="oldFile" value="{{ $documento->url }}" />
             @endif
         </div>
     </div>
