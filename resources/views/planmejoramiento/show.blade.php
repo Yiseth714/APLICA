@@ -87,6 +87,31 @@
                                 </div>
                             </div>
 
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">Evidencia / Documento del Plan de Mejoramiento</label>
+                                    @if ($documento && (!empty($documento->url) || !empty($documento->archivo)))
+                                        @php
+                                            $planDocUrl = route('documentos.descargar', $documento->id_documento);
+                                            $planDescargarUrl = route('documentos.forzarDescargar', $documento->id_documento);
+                                            $planExt = strtolower(pathinfo($documento->url ?: $documento->nombre, PATHINFO_EXTENSION));
+                                        @endphp
+                                        <div class="d-flex align-items-center mb-2">
+                                            <a href="javascript:void(0)" onclick="verDocumentoModal('{{ $planDocUrl }}', '{{ $documento->nombre }}', '{{ $planExt }}')" class="btn btn-success btn-sm mr-2" title="Previsualizar">
+                                                <i class="fa fa-search-plus"></i> Previsualizar ({{ $documento->nombre }})
+                                            </a>
+                                            <a href="{{ $planDocUrl }}" target="_blank" class="btn btn-outline-primary btn-sm mr-2">
+                                                <i class="fa fa-external-link"></i> Abrir en pestaña
+                                            </a>
+                                            <a href="{{ $planDescargarUrl }}" class="btn btn-outline-secondary btn-sm">
+                                                <i class="fa fa-download"></i> Descargar
+                                            </a>
+                                        </div>
+                                    @else
+                                        <h6 class="card-subtitle" style="color:#979b9b;">No se adjuntó evidencia documental para este plan de mejoramiento</h6>
+                                    @endif
+                                </div>
+                            </div>
 
                             <div class="card-header bg-success">
                                 <h4 class="m-b-0 text-white">Datos de control para el registro</h4>

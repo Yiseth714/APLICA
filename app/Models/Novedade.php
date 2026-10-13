@@ -67,7 +67,12 @@ class Novedade extends Model
      */
     public function documentos()
     {
-        return $this->hasOne('App\Models\Documento', 'id_documento', 'id_documento');
+        return $this->belongsTo('App\Models\Documento', 'id_documento', 'id_documento');
+    }
+
+    public function documento()
+    {
+        return $this->belongsTo('App\Models\Documento', 'id_documento', 'id_documento');
     }
     
     /**

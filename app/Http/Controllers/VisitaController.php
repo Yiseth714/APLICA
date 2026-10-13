@@ -12,6 +12,7 @@ use App\Http\Repository\RepositorySql;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use App\Services\DocumentoService;
 use League\CommonMark\Node\Block\Document;
 
 
@@ -124,41 +125,48 @@ class VisitaController extends Controller
     public function store(Request $request)
     {
         request()->validate(Visita::$rules);
-        request()->id_visita = Sql::getMaxId('visitas', 'id_visita');
-        $visita = Visita::create($request->all());
 
         $id_usuario = $request->input('id_usuario');
         $fecha = $request->input('fecha');
 
-        $aprendiz = DetallePractica::where('id_usuario', $id_usuario)->first();
-
-        if (is_null($aprendiz->fecha_concertacion)) {
-            $aprendiz->where('id_usuario', $id_usuario)->update(['fecha_concertacion' => $fecha]);
-        } elseif (is_null($aprendiz->fecha_primer_visita)) {
-            $aprendiz->where('id_usuario', $id_usuario)->update(['fecha_primer_visita' => $fecha]);
-        } elseif (is_null($aprendiz->fecha_visita_final)) {
-            $aprendiz->where('id_usuario', $id_usuario)->update(['fecha_visita_final' => $fecha]);
-        } elseif (is_null($aprendiz->bitacora)) {
-            $aprendiz->where('id_usuario', $id_usuario)->update(['bitacora' => $fecha]);
+        // Calcular ID de visita con protección anti-colisión
+        $id_visita = Sql::getMaxId('visitas', 'id_visita');
+        while (Visita::where('id_visita', $id_visita)->exists()) {
+            $id_visita++;
         }
 
-        $urlFile = '';
+        // Guardar documento si se adjuntó archivo
+        $id_documento = null;
         if ($request->hasFile('file')) {
+            $doc = DocumentoService::guardarArchivo(
+                $request->file('file'),
+                $id_usuario,
+                'PRA',
+                null,
+                $request->status_at ?: 'A'
+            );
+            $id_documento = $doc->id_documento;
+        }
 
-            $id_documento   = Sql::getMaxId('documentos', 'id_documento');
-            $urlFile = $request->file('file')->store('uploads/documentos', 'public');
+        $datos = $request->except(['_token', '_method', 'file', 'oldFile']);
+        $datos['id_visita'] = $id_visita;
+        $datos['id_documento'] = $id_documento;
+        $datos['usermod_at'] = Auth::user()->id_usuario;
+        $datos['status_at'] = $request->status_at ?: 'A';
 
-            Documento::create([
-                'id_documento' => $id_documento,
-                'id_usuario' => $id_usuario,
-                'origen' => 'PRA',
-                'nombre' => $id_usuario . '_File_' . date('Y-m-d h:i:s'),
-                'url' => $urlFile,
-                'created_at' => Auth::user()->id_usuario,
-                'usermod_at' => Auth::user()->id_usuario,
-                'status_at' => $request->status_at,
-                'updated_at' => date('Y-m-d h:i:s'),
-            ]);
+        $visita = Visita::create($datos);
+
+        $aprendiz = DetallePractica::where('id_usuario', $id_usuario)->first();
+        if ($aprendiz) {
+            if (is_null($aprendiz->fecha_concertacion)) {
+                $aprendiz->update(['fecha_concertacion' => $fecha]);
+            } elseif (is_null($aprendiz->fecha_primer_visita)) {
+                $aprendiz->update(['fecha_primer_visita' => $fecha]);
+            } elseif (is_null($aprendiz->fecha_visita_final)) {
+                $aprendiz->update(['fecha_visita_final' => $fecha]);
+            } elseif (is_null($aprendiz->bitacora)) {
+                $aprendiz->update(['bitacora' => $fecha]);
+            }
         }
 
         return redirect()->route('visitas.index')->with('success', 'Visita creada correctamente.');
@@ -176,11 +184,17 @@ class VisitaController extends Controller
         $usuario_visitas   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
 
-        $documento = Documento::where('id_usuario', $visita->id_usuario)
-            ->where('origen', 'PRA')
-            ->where('status_at', 'A')
-            ->orderByDesc('id_documento')
-            ->first();
+        $documento = null;
+        if ($visita->id_documento) {
+            $documento = Documento::find($visita->id_documento);
+        }
+        if (!$documento) {
+            $documento = Documento::where('id_usuario', $visita->id_usuario)
+                ->where('origen', 'PRA')
+                ->where('status_at', 'A')
+                ->orderByDesc('id_documento')
+                ->first();
+        }
 
         return view('visita.show', compact('visita', 'usuario_visitas', 'documento'));
     }
@@ -193,11 +207,22 @@ class VisitaController extends Controller
      */
     public function edit($id_visita)
     {
-        $titulo = '';
-        $documento = new Documento();
+        $titulo = 'EDITAR VISITA';
         $visita = Visita::where('id_visita', '=', $id_visita)->firstOrFail();
         $usuario_visitas   = Usuario::selectRaw("CONCAT(id_usuario, ' - ', ' ', nombre, ' ', apellido) AS nombre_completo, id_usuario")
             ->pluck('nombre_completo', 'id_usuario');
+
+        $documento = null;
+        if ($visita->id_documento) {
+            $documento = Documento::find($visita->id_documento);
+        }
+        if (!$documento) {
+            $documento = Documento::where('id_usuario', $visita->id_usuario)
+                ->where('origen', 'PRA')
+                ->where('status_at', 'A')
+                ->orderByDesc('id_documento')
+                ->first() ?? new Documento();
+        }
 
         return view('visita.edit', compact('visita', 'usuario_visitas', 'documento'));
     }
@@ -212,11 +237,28 @@ class VisitaController extends Controller
     public function update(Request $request, $id_visita)
     {
         request()->validate(Visita::$rules);
-        request()->usermod_at = Auth::user()->id_usuario;
-        request()->updated_at = date('Y-m-d h:i:s');
 
-        $datosForm = request()->except(['_token', '_method']);
+        $visita = Visita::where('id_visita', '=', $id_visita)->firstOrFail();
+        $id_documento = $visita->id_documento;
+
+        if ($request->hasFile('file')) {
+            $doc = DocumentoService::guardarArchivo(
+                $request->file('file'),
+                $request->id_usuario ?: $visita->id_usuario,
+                'PRA',
+                null,
+                $request->status_at ?: 'A'
+            );
+            $id_documento = $doc->id_documento;
+        }
+
+        $datosForm = request()->except(['_token', '_method', 'file', 'oldFile']);
+        $datosForm['id_documento'] = $id_documento;
+        $datosForm['usermod_at'] = Auth::user()->id_usuario;
+        $datosForm['updated_at'] = \Carbon\Carbon::now();
+
         Visita::where('id_visita', '=', $id_visita)->update($datosForm);
+
         return redirect()->route('visitas.index')->with('success', 'Visita actualizada correctamente');
     }
 

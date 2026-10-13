@@ -183,6 +183,7 @@ Route::get('index', [PracticaController::class, 'index'])->middleware('auth')->n
 Route::get('detallePracticaPorFicha/{id_practica}', [DetallePracticaController::class, 'detallePracticaPorFicha'])->middleware('auth')->name('detallePracticaPorFicha');
 Route::get('detallePracticaDocumento/{id_usuario}', [DocumentoController::class, 'detallePracticaDocumento'])->middleware('auth')->name('detallePracticaDocumento');
 Route::get('descargarDocumento/{id_documento}', [DocumentoController::class, 'descargar'])->middleware('auth')->name('documentos.descargar');
+Route::get('forzarDescargarDocumento/{id_documento}', [DocumentoController::class, 'forzarDescarga'])->middleware('auth')->name('documentos.forzarDescargar');
 Route::get('visitasPorAprendiz/{id_usuario}', [VisitaController::class, 'visitasPorAprendiz'])->middleware('auth')->name('visitasPorAprendiz');
 Route::get('crearPermiso/{id_modulo}/{id_roll}', [PermisoController::class, 'create'])->middleware('auth')->name('crearPermiso');
 Route::get('/obtenerUsuarioPorMotivo/{id_motivo_citacion}', [ComiteController::class, 'obtenerUsuarioPorMotivo'])->middleware('auth');

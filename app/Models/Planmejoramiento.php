@@ -45,7 +45,7 @@ class Planmejoramiento extends Model
    *
    * @var array
    */
-  protected $fillable = ['id_plan_mejoramiento', 'id_comite', 'actividad', 'fecha_entrega', 'responsable', 'aprobado', 'usermod_at', 'status_at'];
+  protected $fillable = ['id_plan_mejoramiento', 'id_comite', 'actividad', 'fecha_entrega', 'responsable', 'aprobado', 'id_documento', 'usermod_at', 'status_at'];
 
 
   /**
@@ -54,6 +54,11 @@ class Planmejoramiento extends Model
   public function comite()
   {
     return $this->hasOne('App\Models\Comite', 'id_comite', 'id_comite');
+  }
+
+  public function documento()
+  {
+    return $this->belongsTo('App\Models\Documento', 'id_documento', 'id_documento');
   }
 
   public function responsablePlan()

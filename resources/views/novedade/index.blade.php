@@ -87,11 +87,15 @@
                                     <th><b>Ficha Académica</b></th>
                                     <th><b>Asistencia para el día</b></th>
                                     <th><b>Usuario con la novedad</b></th>
+                                    <th style="text-align:center;"><b>Documento</b></th>
                                     <th style="text-align:right;"><b>Acciones</b></th>
                                 </tr>
                             </thead>
                             <tbody>
                                 @foreach ($novedades as $novedade)
+                                    @php
+                                        $docNovedad = $novedade->documento ?: ($novedade->id_documento ? \App\Models\Documento::find($novedade->id_documento) : null);
+                                    @endphp
                                     <tr>
                                         <td style="text-align:center;">{{ $novedade->id_novedad }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $novedade->tiponovedade->nombre }}&nbsp;&nbsp;&nbsp;</td>
@@ -120,16 +124,30 @@
                                         <td>{{ $novedade->asistencia->id_ficha_academica }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $novedade->asistencia->fecha }}&nbsp;&nbsp;&nbsp;</td>
                                         <td>{{ $novedade->id_usuario }} - {{ $novedade->usuarios->nombre }} {{ $novedade->usuarios->apellido }}&nbsp;&nbsp;&nbsp;</td>
+                                        <td style="text-align:center;">
+                                            @if ($docNovedad)
+                                                <a href="javascript:void(0)" onclick="verDocumentoModal('{{ route('documentos.descargar', $docNovedad->id_documento) }}', '{{ $docNovedad->nombre }}', '{{ pathinfo($docNovedad->url ?: $docNovedad->nombre, PATHINFO_EXTENSION) }}')" class="btn btn-xs btn-outline-danger" title="Previsualizar o descargar PDF">
+                                                    <i class="fa fa-file-pdf-o text-danger mr-1"></i> Ver PDF
+                                                </a>
+                                            @else
+                                                <span class="text-muted" style="font-size: 0.85em;">Sin documento</span>
+                                            @endif
+                                        </td>
                                         <td>
                                              <div style="text-align:right;">
-                                                <a href="{{ route('novedades.show', $novedade->id_novedad) }}"><i
+                                                @if ($docNovedad)
+                                                    <a href="javascript:void(0)" onclick="verDocumentoModal('{{ route('documentos.descargar', $docNovedad->id_documento) }}', '{{ $docNovedad->nombre }}', '{{ pathinfo($docNovedad->url ?: $docNovedad->nombre, PATHINFO_EXTENSION) }}')" title="Previsualizar Documento">
+                                                        <i class="fa fa-fw fa-search-plus" style="font-size:20px;color:#00897b;margin-right:4px;"></i>
+                                                    </a>
+                                                @endif
+                                                <a href="{{ route('novedades.show', $novedade->id_novedad) }}" title="Detalles"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>
-                                                <a href="{{ route('novedades.edit', $novedade->id_novedad) }}"><i
+                                                <a href="{{ route('novedades.edit', $novedade->id_novedad) }}" title="Editar"><i
                                                         class="fa fa-fw fa-edit"
                                                         style="font-size:20px;color:#df8b08;"></i></a>
                                                 <a href=""
-                                                    onClick="updateStatus('updateStatusNove', {{ $novedade->id_novedad }})"><i
+                                                    onClick="updateStatus('updateStatusNove', {{ $novedade->id_novedad }})" title="Inactivar"><i
                                                         class="fa fa-fw fa-trash"
                                                         style="font-size:20px;color:#C14061;"></i></a>
                                             </div>

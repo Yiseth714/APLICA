@@ -71,19 +71,20 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     <label style="font-weight: bold; color: #979b9b;">Documento de la visita</label>
-                                    @if ($documento && $documento->url)
+                                    @if ($documento && (!empty($documento->url) || !empty($documento->archivo)))
                                         @php
                                             $visitaDocUrl = route('documentos.descargar', $documento->id_documento);
-                                            $visitaExt = strtolower(pathinfo($documento->url, PATHINFO_EXTENSION));
+                                            $visitaDescargarUrl = route('documentos.forzarDescargar', $documento->id_documento);
+                                            $visitaExt = strtolower(pathinfo($documento->url ?: $documento->nombre, PATHINFO_EXTENSION));
                                         @endphp
                                         <div class="d-flex align-items-center mb-2">
                                             <a href="javascript:void(0)" onclick="verDocumentoModal('{{ $visitaDocUrl }}', '{{ $documento->nombre }}', '{{ $visitaExt }}')" class="btn btn-success btn-sm mr-2" title="Previsualizar">
-                                                <i class="fa fa-search-plus"></i> Previsualizar
+                                                <i class="fa fa-search-plus"></i> Previsualizar ({{ $documento->nombre }})
                                             </a>
                                             <a href="{{ $visitaDocUrl }}" target="_blank" class="btn btn-outline-primary btn-sm mr-2">
                                                 <i class="fa fa-external-link"></i> Abrir en pestaña
                                             </a>
-                                            <a href="{{ $visitaDocUrl }}" download class="btn btn-outline-secondary btn-sm">
+                                            <a href="{{ $visitaDescargarUrl }}" class="btn btn-outline-secondary btn-sm">
                                                 <i class="fa fa-download"></i> Descargar
                                             </a>
                                         </div>

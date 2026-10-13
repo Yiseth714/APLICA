@@ -48,7 +48,7 @@ class Visita extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_visita','id_usuario','fecha','atendido','observaciones','usermod_at','status_at'];
+    protected $fillable = ['id_visita','id_usuario','fecha','atendido','observaciones','id_documento','usermod_at','status_at'];
 
 
     /**
@@ -57,5 +57,13 @@ class Visita extends Model
     public function usuario()
     {
         return $this->hasOne('App\Models\Usuario', 'id_usuario', 'id_usuario');
+    }
+
+    /**
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function documento()
+    {
+        return $this->belongsTo('App\Models\Documento', 'id_documento', 'id_documento');
     }
 }

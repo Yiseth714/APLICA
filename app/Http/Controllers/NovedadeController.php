@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
+use App\Services\DocumentoService;
 use League\CommonMark\Node\Block\Document;
 
 /**
@@ -171,24 +172,17 @@ class NovedadeController extends Controller
                 $id_novedad++;
             }
 
-            // El documento es opcional: solo existe una fila en "documentos" si se adjunta archivo.
+            // El documento es opcional: se guarda de forma permanente si se adjunta archivo.
             $id_documento = null;
-
             if ($request->hasFile('file')) {
-                $id_documento = Sql::getMaxId('documentos', 'id_documento');
-                $urlFile = $request->file('file')->store('uploads/documentos', 'public');
-
-                Documento::create([
-                    'id_documento' => $id_documento,
-                    'id_usuario' => $request->id_usuario,
-                    'origen' => 'ASI',
-                    'nombre' => $request->id_usuario . '_File_' . date('Y-m-d h:i:s'),
-                    'url' => $urlFile,
-                    'created_at' => Auth::user()->id_usuario,
-                    'usermod_at' => Auth::user()->id_usuario,
-                    'status_at' => 'A',
-                    'updated_at' => date('Y-m-d h:i:s'),
-                ]);
+                $doc = DocumentoService::guardarArchivo(
+                    $request->file('file'),
+                    $request->id_usuario,
+                    'ASI',
+                    null,
+                    $request->status_at ?: 'A'
+                );
+                $id_documento = $doc->id_documento;
             }
 
             $novedade = Novedade::create([
@@ -311,7 +305,9 @@ class NovedadeController extends Controller
     {
         $novedade = Novedade::where('id_novedad', '=', $id_novedad)->firstOrFail();
         $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
-        return view('novedade.show', compact('novedade', 'tiponovedade'));
+        $documento = $novedade->id_documento ? Documento::find($novedade->id_documento) : $this->queryFunctions->getDocumentoPorNovedad($id_novedad);
+
+        return view('novedade.show', compact('novedade', 'tiponovedade', 'documento'));
     }
 
     /**
@@ -322,10 +318,10 @@ class NovedadeController extends Controller
      */
     public function edit($id_novedad)
     {
-        $titulo = '';
+        $titulo = 'EDITAR NOVEDAD';
         $novedade = Novedade::where('id_novedad', '=', $id_novedad)->firstOrFail();
         $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
-        $documento = $this->queryFunctions->getDocumentoPorNovedad($id_novedad);
+        $documento = $novedade->id_documento ? Documento::find($novedade->id_documento) : $this->queryFunctions->getDocumentoPorNovedad($id_novedad);
 
         return view('novedade.edit', compact('novedade', 'tiponovedade', 'documento'));
     }
@@ -354,21 +350,28 @@ class NovedadeController extends Controller
                 ->withInput();
         }
 
-        $urlFile = '';
-        request()->usermod_at = Auth::user()->id_usuario;
-        request()->updated_at = date('Y-m-d h:i:s');
-
+        $novedade = Novedade::where('id_novedad', '=', $id_novedad)->firstOrFail();
+        $id_documento = $novedade->id_documento;
 
         if ($request->hasFile('file')) {
-            $urlFile = $request->file('file')->store('uploads/documentos', 'public');
-
-            $datosForm = request()->except(['_token', '_method']);
-            Novedade::where('id_novedad', '=', $id_novedad)->update($datosForm);
-
-            return redirect()->route('novedades.index')->with('success', 'Novedad actualizada correctamente');
-        } else {
-            return redirect()->route('novedades.index')->with('danger', 'FALLO: La novedad a registrar requiere una fecha de asistencia válida.');
+            $doc = DocumentoService::guardarArchivo(
+                $request->file('file'),
+                $request->id_usuario ?: $novedade->id_usuario,
+                'ASI',
+                null,
+                $request->status_at ?: 'A'
+            );
+            $id_documento = $doc->id_documento;
         }
+
+        $datosForm = $request->except(['_token', '_method', 'file', 'oldFile']);
+        $datosForm['id_documento'] = $id_documento;
+        $datosForm['usermod_at'] = Auth::user()->id_usuario;
+        $datosForm['updated_at'] = \Carbon\Carbon::now();
+
+        Novedade::where('id_novedad', '=', $id_novedad)->update($datosForm);
+
+        return redirect()->route('novedades.index')->with('success', 'Novedad actualizada correctamente');
     }
 
     /**
