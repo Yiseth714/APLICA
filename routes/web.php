@@ -110,6 +110,7 @@ Route::resource('areas', AreaController::class)->middleware('auth');
 Route::resource('asistencias', AsistenciaController::class)->middleware('auth');
 Route::resource('documentos', DocumentoController::class)->middleware('auth');
 Route::resource('fichaacademicas', FichaacademicaController::class)->middleware('auth');
+Route::get('/fichaacademicas/{id_ficha_academica}/novedades', [FichaacademicaController::class, 'novedades'])->middleware('auth')->name('fichaacademicas.novedades');
 Route::resource('grupos', GrupoController::class)->middleware('auth');
 Route::resource('novedades', NovedadeController::class)->middleware('auth');
 Route::resource('permisos', PermisoController::class)->middleware('auth');

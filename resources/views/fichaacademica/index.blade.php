@@ -73,6 +73,10 @@
                                         <td>
                                              <div style="text-align:right">
                                                 <a
+                                                    href="{{ route('fichaacademicas.novedades', $fichaacademica->id_ficha_academica) }}"
+                                                    title="Ver novedades"><i class="fa fa-fw fa-bell"
+                                                        style="font-size:20px;color:#00897b;"></i></a>
+                                                <a
                                                     href="{{ route('fichaacademicas.show', $fichaacademica->id_ficha_academica) }}"><i
                                                         class="fa fa-fw fa-eye"
                                                         style="font-size:20px;color:#145da7;"></i></a>

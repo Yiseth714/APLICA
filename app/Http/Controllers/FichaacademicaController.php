@@ -93,6 +93,68 @@ class FichaacademicaController extends Controller
     }
 
     /**
+     * Muestra los aprendices de la ficha seleccionada con sus indicadores de
+     * novedades, retardos, faltas sin justificar y ruta de deserción activa.
+     *
+     * @param  string $id_ficha_academica
+     * @return \Illuminate\Http\Response
+     */
+    public function novedades($id_ficha_academica)
+    {
+        //Codigo de validación de acceso al modulo y formulario
+        /*********************************************************************************/
+        $active_user = Auth::user()->id_usuario;
+        $id_rol = $this->queryFunctions->getPerfil_id($active_user);
+        if ($id_rol === null) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de acceso para este módulo.');
+
+        $acceso = $this->queryFunctions->getValidarAccesoModulo($id_rol->id_rol, '2000');
+        if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene permisos de accceso para este módulo.');
+
+        else{
+            $acceso = $this->queryFunctions->getValidarAccesoFormulario($id_rol->id_rol, '2300');
+            if ($acceso === 0) return redirect()->route('home')->with('info', 'ACCESO DENEGADO: Su perfil no tiene acceso para este recurso.');
+        }
+        /*********************************************************************************/
+
+        $fichaacademica = Fichaacademica::where('id_ficha_academica', '=', $id_ficha_academica)->firstOrFail();
+        $programas = Programa::pluck('nombre', 'id_programa');
+
+        // Conteo de novedades por aprendiz, acotado a la ficha seleccionada.
+        // Retardos = categoria 'R' y faltas sin justificar = categoria 'F'.
+        $novedadesSub = DB::table('novedades as n')
+            ->join('asistencias as a', 'a.id_asistencia', '=', 'n.id_asistencia')
+            ->where('a.id_ficha_academica', $id_ficha_academica)
+            ->where('n.status_at', 'A')
+            ->groupBy('n.id_usuario')
+            ->selectRaw("n.id_usuario,
+                COUNT(*) as novedades,
+                COUNT(*) FILTER (WHERE n.categoria = 'R') as retardos,
+                COUNT(*) FILTER (WHERE n.categoria = 'F') as faltas");
+
+        $aprendices = DB::table('grupos as g')
+            ->join('usuarios as u', 'u.id_usuario', '=', 'g.id_usuario')
+            ->leftJoinSub($novedadesSub, 'nv', 'nv.id_usuario', '=', 'u.id_usuario')
+            ->leftJoin('deserciones as d', function ($join) {
+                $join->on('d.id_usuario', '=', 'u.id_usuario')->where('d.status_at', 'A');
+            })
+            ->where('g.id_ficha_academica', $id_ficha_academica)
+            ->where('g.status_at', 'A')
+            ->where('u.status_at', 'A')
+            ->select('u.id_usuario', 'u.nombre', 'u.apellido')
+            ->selectRaw('COALESCE(nv.novedades, 0) as novedades')
+            ->selectRaw('COALESCE(nv.retardos, 0) as retardos')
+            ->selectRaw('COALESCE(nv.faltas, 0) as faltas')
+            ->selectRaw('(d.id_desercion IS NOT NULL) as desercion_activa')
+            ->groupBy('u.id_usuario', 'u.nombre', 'u.apellido', 'nv.novedades', 'nv.retardos', 'nv.faltas', 'd.id_desercion')
+            ->orderBy('u.apellido')
+            ->orderBy('u.nombre')
+            ->paginate(50);
+
+        return view('fichaacademica.novedades', compact('fichaacademica', 'programas', 'aprendices'))
+            ->with('i', (request()->input('page', 1) - 1) * $aprendices->perPage());
+    }
+
+    /**
      * Show the form for creating a new resource.
      *
      * @return \Illuminate\Http\Response
