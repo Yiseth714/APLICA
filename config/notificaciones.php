@@ -35,4 +35,29 @@ return [
         )),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Ruta de deserción
+    |--------------------------------------------------------------------------
+    |
+    | Destinatarios de las notificaciones al crear una ruta de deserción.
+    | coordinación y el personal encargado reciben una copia siempre, exista o
+    | no un correo válido en el aprendiz, para que ningún caso quede sin registro.
+    |
+    |DESERCION_COPIAS_COORDINACION=coordinacion@dominio.com,otro@dominio.com
+    |DESERCION_CORREOS_ENCARGADOS=encargado@dominio.com
+    |
+    */
+
+    'desercion' => [
+        'correos_coordinacion' => array_values(array_filter(
+            array_map('trim', explode(',', (string) env('DESERCION_COPIAS_COORDINACION', 'contactocai@sena.edu.co'))),
+            fn ($correo) => filter_var($correo, FILTER_VALIDATE_EMAIL)
+        )),
+        'correos_encargados' => array_values(array_filter(
+            array_map('trim', explode(',', (string) env('DESERCION_CORREOS_ENCARGADOS', 'pagonzales@sena.edu.co'))),
+            fn ($correo) => filter_var($correo, FILTER_VALIDATE_EMAIL)
+        )),
+    ],
+
 ];

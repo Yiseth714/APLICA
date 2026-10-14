@@ -32,6 +32,32 @@
         }, 5000);
     </script>
 
+    @if ($message = Session::get('success'))
+        <div class="alert alert-success" id="success-message">
+            <p>{{ $message }}</p>
+        </div>
+    @endif
+    <script>
+        setTimeout(function() {
+            document.querySelectorAll('.alert.alert-success').forEach(function(element) {
+                element.style.display = 'none';
+            });
+        }, 5000);
+    </script>
+
+    @if ($message = Session::get('warning'))
+        <div class="alert alert-warning" id="warning-message">
+            <p>{{ $message }}</p>
+        </div>
+    @endif
+    <script>
+        setTimeout(function() {
+            document.querySelectorAll('.alert.alert-warning').forEach(function(element) {
+                element.style.display = 'none';
+            });
+        }, 10000);
+    </script>
+
     @includeif('partials.errors')
     <form method="POST" action="{{ route('asistencias.update', $asistencia->id_asistencia) }}" role="form"
         enctype="multipart/form-data" id="form-asistencia">

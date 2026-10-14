@@ -11,7 +11,9 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Debug_Structure as st;
 use App\Models\Usuario;
 use App\Notifications\RutaDesercion;
+use App\Notifications\RutaDesercionInterna;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Notification;
 
 /**
@@ -112,18 +114,103 @@ class DesercioneController extends Controller
         // Crear el registro con los datos validados
         // dd($validatedData);
         $deserciones = Desercione::create($validatedData);
-        $recipients = [
-            'mvalenciaz@sena.edu.co' => 'Mauricio Valencia',
-             /*'dcmartinez@sena.edu.co'*/
-        ];
 
+        // Notificaciones por correo. Se intentan envíos independientes: uno al
+        // aprendiz y una copia interna (coordinación y personal encargado). La
+        // copia interna se envía siempre, exista o no un correo válido en el
+        // aprendiz, para que ningún caso quede sin registro aunque el aprendiz
+        // no cuente con correo. Un fallo de correo nunca debe bloquear ni
+        // revertir la ruta de deserción ya registrada.
         $aprendiz = Usuario::find($request->id_usuario);
-        $ficha = $aprendiz->grupos()->where('status_at', 'A')->first();
+        $ficha = $aprendiz ? $aprendiz->grupos()->where('status_at', 'A')->first() : null;
 
-        Notification::route('mail', $recipients)->notify(new RutaDesercion("{$aprendiz->nombre} {$aprendiz->apellido}", $ficha->id_ficha_academica, $deserciones->id_desercion));
-        // Redireccionar con mensaje de éxito
+        $advertencias = [];
+        $notificadoAprendiz = false;
+        $notificadoInterno = false;
+
+        // 1) Aprendiz destinatario.
+        $correoAprendiz = trim((string) ($aprendiz->correo ?? ''));
+
+        if ($aprendiz && filter_var($correoAprendiz, FILTER_VALIDATE_EMAIL)) {
+            try {
+                Notification::route('mail', $correoAprendiz)
+                    ->notify(new RutaDesercion($deserciones, $aprendiz, $ficha));
+
+                $notificadoAprendiz = true;
+                Log::info('Notificación de ruta de deserción enviada al aprendiz.', [
+                    'id_desercion' => $deserciones->id_desercion,
+                    'id_usuario' => $aprendiz->id_usuario,
+                    'correo' => $correoAprendiz,
+                ]);
+            } catch (\Throwable $e) {
+                $advertencias[] = 'No se pudo enviar el correo al aprendiz (' . $e->getMessage() . ').';
+
+                Log::error('Falló el envío del correo de ruta de deserción al aprendiz.', [
+                    'id_desercion' => $deserciones->id_desercion,
+                    'id_usuario' => $aprendiz->id_usuario,
+                    'correo' => $correoAprendiz,
+                    'excepcion' => $e->getMessage(),
+                ]);
+            }
+        } else {
+            $advertencias[] = 'El aprendiz no tiene un correo electrónico registrado en el sistema.';
+
+            Log::warning('Ruta de deserción creada sin notificación al aprendiz: correo ausente o inválido.', [
+                'id_desercion' => $deserciones->id_desercion,
+                'id_usuario' => $request->id_usuario,
+                'correo' => $correoAprendiz,
+            ]);
+        }
+
+        // 2) Copia interna combinada: coordinación + personal encargado.
+        $correosInternos = array_values(array_unique(array_merge(
+            config('notificaciones.desercion.correos_coordinacion', ['contactocai@sena.edu.co']),
+            config('notificaciones.desercion.correos_encargados', ['pagonzales@sena.edu.co'])
+        )));
+
+        if (empty($correosInternos)) {
+            $advertencias[] = 'No hay correos internos configurados (coordinación/encargados), por lo que no se envió la copia.';
+
+            Log::warning('Ruta de deserción creada sin copia interna: la lista de correos está vacía.', [
+                'id_desercion' => $deserciones->id_desercion,
+            ]);
+        } else {
+            try {
+                // Si el aprendiz no existiera, la copia se envía igual con un
+                // objeto vacío para que coordinación nunca se quede sin registro.
+                Notification::route('mail', $correosInternos)
+                    ->notify(new RutaDesercionInterna($deserciones, $aprendiz ?? new Usuario, $ficha));
+
+                $notificadoInterno = true;
+                Log::info('Copia de la ruta de deserción enviada a coordinación y encargados.', [
+                    'id_desercion' => $deserciones->id_desercion,
+                    'correos' => $correosInternos,
+                ]);
+            } catch (\Throwable $e) {
+                $advertencias[] = 'No se pudo enviar la copia interna (' . $e->getMessage() . ').';
+
+                Log::error('Falló el envío de la copia de ruta de deserción a coordinación/encargados.', [
+                    'id_desercion' => $deserciones->id_desercion,
+                    'correos' => $correosInternos,
+                    'excepcion' => $e->getMessage(),
+                ]);
+            }
+        }
+
+        if ($notificadoAprendiz && $notificadoInterno) {
+            $mensaje = 'Ruta de deserción creada correctamente. Se notificó al aprendiz y se envió copia a coordinación y personal encargado.';
+            $tipoAlerta = 'success';
+        } elseif ($notificadoInterno && !$notificadoAprendiz) {
+            $mensaje = 'Ruta de deserción creada correctamente. Se notificó a coordinación y personal encargado (el aprendiz no cuenta con correo registrado).';
+            $tipoAlerta = 'success';
+        } else {
+            $mensaje = 'Ruta de deserción creada. Observaciones en el envío de correos: ' . implode(' ', $advertencias);
+            $tipoAlerta = 'warning';
+        }
+
+        // Redireccionar con mensaje de resultado
         return redirect()->route('asistencias.edit', $request->id_asistencia)
-            ->with('success', 'Ruta de deserción creada correctamente.');
+            ->with($tipoAlerta, $mensaje);
     }
 
     /**

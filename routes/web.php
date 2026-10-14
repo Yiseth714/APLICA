@@ -44,7 +44,6 @@ use App\Http\Controllers\DesercioneController;
 use App\Http\Controllers\MotivocitacioneController;
 use App\Http\Controllers\ParteController;
 use App\Http\Controllers\PlanmejoramientoController;
-use App\Notifications\RutaDesercion;
 use Illuminate\Support\Facades\Notification;
 
 /*
