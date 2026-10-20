@@ -91,7 +91,7 @@ class DesercioneController extends Controller
         if ($data !== null && $data->id_usuario == $idUsuario) {
             $idAsistencia = request('id_asistencia');
             return redirect()->route('asistencias.edit', ['asistencia' => $idAsistencia])
-                ->with('danger', 'El aprendiz ya cuenta con ruta de deserción registrada en esta asistencia.');
+                ->with('danger', 'El aprendiz ya cuenta con ruta de deserción activa registrada.');
         } else {
             return view('desercione.create', compact('deserciones', 'idUsuario', 'data', 'usuario_grupo'));
         }

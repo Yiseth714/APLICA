@@ -192,6 +192,7 @@ class QueryFunctions
             ->join('usuarios', 'deserciones.id_usuario', '=', 'usuarios.id_usuario')
             ->select('deserciones.id_usuario', 'usuarios.nombre', 'usuarios.apellido')
             ->where('deserciones.id_usuario', $idUsuario)
+            ->where('deserciones.status_at', 'A')
             ->first();
 
         return $sql;
