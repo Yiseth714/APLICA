@@ -210,6 +210,7 @@ class NovedadeController extends Controller
 
             $notificadoAprendiz = false;
             $notificadoCoordinacion = false;
+            $notificadoInstructor = false;
 
             // 1) Aprendiz destinatario.
             $correoAprendiz = trim((string) ($usuario->correo ?? ''));
@@ -277,7 +278,47 @@ class NovedadeController extends Controller
                 }
             }
 
-            if ($notificadoAprendiz && $notificadoCoordinacion) {
+            // 3) Copia al usuario que registra la novedad (instructor con sesión
+            //    iniciada). Se toma el correo de la cuenta de acceso, que existe
+            //    incluso cuando el usuario no tiene fila en "usuarios".
+            $correoInstructor = config('notificaciones.novedades.copiar_instructor')
+                ? trim((string) (Auth::user()->email ?? ''))
+                : '';
+
+            if ($correoInstructor === '') {
+                // Copia opcional desactivada o sin correo: no se registra en las
+                // advertencias para no degradar el mensaje de éxito.
+                Log::warning('Novedad creada sin copia al instructor: función desactivada o cuenta sin correo.', [
+                    'id_novedad' => $novedade->id_novedad,
+                ]);
+            } else {
+                try {
+                    Notification::route('mail', $correoInstructor)
+                        ->notify(new NovedadCoordinacion($novedade, $usuario ?? new Usuario, $asistencia, $tipoNovedad, $ficha));
+
+                    $notificadoInstructor = true;
+                    Log::info('Copia de la novedad enviada al instructor.', [
+                        'id_novedad' => $novedade->id_novedad,
+                        'correo' => $correoInstructor,
+                    ]);
+                } catch (\Throwable $e) {
+                    $advertencias[] = 'No se pudo enviar la copia al instructor (' . $e->getMessage() . ').';
+
+                    Log::error('Falló el envío de la copia de novedad al instructor.', [
+                        'id_novedad' => $novedade->id_novedad,
+                        'correo' => $correoInstructor,
+                        'excepcion' => $e->getMessage(),
+                    ]);
+                }
+            }
+
+            if ($notificadoAprendiz && $notificadoCoordinacion && $notificadoInstructor) {
+                $mensaje = 'Novedad registrada exitosamente. Se notificó al aprendiz, a coordinación y al instructor.';
+                $tipoAlerta = 'success';
+            } elseif ($notificadoCoordinacion && !$notificadoAprendiz && $notificadoInstructor) {
+                $mensaje = 'Novedad registrada exitosamente. Se notificó a coordinación y al instructor (el aprendiz no cuenta con correo registrado).';
+                $tipoAlerta = 'success';
+            } elseif ($notificadoCoordinacion && $notificadoAprendiz) {
                 $mensaje = 'Novedad registrada exitosamente. Se notificó al aprendiz y se envió copia a coordinación.';
                 $tipoAlerta = 'success';
             } elseif ($notificadoCoordinacion && !$notificadoAprendiz) {

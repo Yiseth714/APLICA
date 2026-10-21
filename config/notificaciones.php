@@ -26,6 +26,12 @@ return [
     |
     |NOVEDADES_COPIAS_COORDINACION=coordinacion@dominio.com,otro@dominio.com
     |
+    | Además, el usuario que registra la novedad (instructor con sesión iniciada)
+    | recibe una copia en su propio correo. Se puede desactivar con la variable
+    | NOVEDADES_COPIA_INSTRUCTOR=false.
+    |
+    |NOVEDADES_COPIA_INSTRUCTOR=true
+    |
     */
 
     'novedades' => [
@@ -33,6 +39,10 @@ return [
             array_map('trim', explode(',', (string) env('NOVEDADES_COPIAS_COORDINACION', 'contactocai@sena.edu.co'))),
             fn ($correo) => filter_var($correo, FILTER_VALIDATE_EMAIL)
         )),
+        'copiar_instructor' => filter_var(
+            env('NOVEDADES_COPIA_INSTRUCTOR', true),
+            FILTER_VALIDATE_BOOLEAN
+        ),
     ],
 
     /*
