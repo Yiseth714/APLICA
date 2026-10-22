@@ -95,7 +95,7 @@ class NovedadCoordinacion extends Notification
 
         $mail = (new MailMessage)
             ->subject($asunto)
-            ->greeting('Hola Coordinación,')
+            ->greeting($this->saludo())
             ->line('Se ha registrado una nueva novedad en el sistema **' . config('app.name', 'Aplica Pro') . '** con la siguiente información:');
 
         if (!$tieneCorreoValido) {
@@ -128,6 +128,15 @@ class NovedadCoordinacion extends Notification
         ->salutation('Sistema de Gestión - ' . config('app.name', 'Aplica Pro'));
 
         return $mail;
+    }
+
+    /**
+     * Saludo con el que se inicia el correo. Puede ser sobrescrito por las
+     * subclases que envían la copia a un destinatario distinto.
+     */
+    protected function saludo(): string
+    {
+        return 'Hola Coordinación,';
     }
 
     /**

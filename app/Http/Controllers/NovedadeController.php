@@ -15,6 +15,7 @@ use App\Http\Repository\RepositorySql;
 use App\Models\Documento;
 use App\Notifications\NovedadAprendiz;
 use App\Notifications\NovedadCoordinacion;
+use App\Notifications\NovedadInstructor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
@@ -294,7 +295,7 @@ class NovedadeController extends Controller
             } else {
                 try {
                     Notification::route('mail', $correoInstructor)
-                        ->notify(new NovedadCoordinacion($novedade, $usuario ?? new Usuario, $asistencia, $tipoNovedad, $ficha));
+                        ->notify(new NovedadInstructor($novedade, $usuario ?? new Usuario, $asistencia, $tipoNovedad, $ficha));
 
                     $notificadoInstructor = true;
                     Log::info('Copia de la novedad enviada al instructor.', [
