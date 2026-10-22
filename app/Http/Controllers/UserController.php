@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Models\Usuario;
 use App\Models\RepositorySql as Sql;
 use App\Helpers\QueryFunctions;
 use App\Http\Repository\RepositorySql;
@@ -13,6 +14,7 @@ use PhpParser\Node\Expr\Print_;
 use Termwind\Components\Dd;
 use App\Http\Debug_Structure as st;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 /**
  * Class UserController
@@ -200,9 +202,16 @@ class UserController extends Controller
      */
     public function show($id)
     {
-        $user = User::find($id);
+        // El usuario solo puede visualizar su propia cuenta
+        $user = Auth::user();
+        if ($user->id != $id) {
+            return redirect()->route('user.show', ['user' => $user->id])
+                ->with('info', 'Redirigido a su propia información de cuenta.');
+        }
 
-        return view('user.show', compact('user'));
+        $usuario = $user->usuario;
+
+        return view('user.show', compact('user', 'usuario'));
     }
 
     public function show1($id)
@@ -218,6 +227,7 @@ class UserController extends Controller
 
         return view('user.edit1', compact('user'));
     }  //Función anclada al formulario edit1
+
     /**
      * Show the form for editing the specified resource.
      *
@@ -226,9 +236,16 @@ class UserController extends Controller
      */
     public function edit($id)
     {
-        $user = User::find($id);
+        // El usuario solo puede editar su propia cuenta
+        $user = Auth::user();
+        if ($user->id != $id) {
+            return redirect()->route('user.edit', ['user' => $user->id])
+                ->with('info', 'Redirigido al formulario de su propia cuenta.');
+        }
 
-        return view('user.edit', compact('user'));
+        $usuario = $user->usuario;
+
+        return view('user.edit', compact('user', 'usuario'));
     }
 
     /**
@@ -240,18 +257,69 @@ class UserController extends Controller
      */
     public function update(Request $request, User $user)
     {
-        //
-        request()->validate(User::$rulesupdate);
-        $datosuser = request()->except('_token;');
-
-        if ($request->hasFile('foto')) {
-            $datosuser['foto'] = $request->file('foto')->store('uploads/imagenes', 'public');
+        // Seguridad: Garantizar que solo se modifique la cuenta del usuario autenticado
+        $authUser = Auth::user();
+        if ($authUser->id != $user->id) {
+            $user = $authUser;
         }
 
-        $user->update($datosuser);
-        
-        return redirect()->route('user.show', ['user' => Auth::user()])
-            ->with('success', 'Usuario actulizado y guardado con éxito');
+        $rules = User::$rulesupdate;
+        $rules['email'] = [
+            'required',
+            'email',
+            'max:191',
+            Rule::unique('users', 'email')->ignore($user->id),
+        ];
+
+        $validated = $request->validate($rules, [
+            'name.required' => 'El nombre completo es obligatorio.',
+            'email.required' => 'El correo electrónico es obligatorio.',
+            'email.email' => 'El formato del correo electrónico no es válido.',
+            'email.unique' => 'El correo electrónico ingresado ya se encuentra registrado por otra cuenta.',
+            'foto.image' => 'El archivo subido debe ser una imagen.',
+            'foto.max' => 'La imagen no debe superar los 2MB de tamaño.',
+        ]);
+
+        $userData = [
+            'name' => $validated['name'],
+            'email' => $validated['email'],
+        ];
+
+        if ($request->hasFile('foto')) {
+            $userData['foto'] = $request->file('foto')->store('uploads/imagenes', 'public');
+        }
+
+        $user->update($userData);
+
+        // Actualizar datos de perfil personal en la tabla usuarios si existe
+        if (!empty($user->id_usuario)) {
+            $usuario = Usuario::where('id_usuario', '=', $user->id_usuario)->first();
+            if ($usuario) {
+                // Actualizar nombres si se desea sincronizar
+                $parts = explode(' ', trim($validated['name']), 2);
+                $nombre = $parts[0] ?? $usuario->nombre;
+                $apellido = $parts[1] ?? $usuario->apellido;
+
+                $usuarioData = [
+                    'nombre' => $nombre,
+                    'apellido' => $apellido,
+                    'correo' => $validated['email'],
+                    'usermod_at' => $user->id_usuario,
+                ];
+
+                if ($request->has('telefono')) {
+                    $usuarioData['telefono'] = $request->input('telefono');
+                }
+                if ($request->has('direccion')) {
+                    $usuarioData['direccion'] = $request->input('direccion');
+                }
+
+                $usuario->update($usuarioData);
+            }
+        }
+
+        return redirect()->route('user.show', ['user' => $user->id])
+            ->with('success', 'Información de la cuenta actualizada y guardada con éxito.');
     }
 
     public function updateCuenta(Request $request, User $id)
@@ -267,17 +335,31 @@ class UserController extends Controller
         return redirect()->route('users.index1', ['user' => Auth::user()])->with('success', 'Usuario actualizado y guardado con éxito');
     }
 
-
     public function updatePassword(Request $request, User $user)
     {
-        $request->validate(User::$rulesUpdatePassword);
+        // Seguridad: solo modificar la contraseña del usuario actualmente autenticado
+        $authUser = Auth::user();
 
-        User::whereId(auth()->user()->id)->update([
+        $request->validate(User::$rulesUpdatePassword, [
+            'current_password.required' => 'Debe ingresar su contraseña actual.',
+            'password.required' => 'Debe ingresar la nueva contraseña.',
+            'password.min' => 'La nueva contraseña debe tener al menos 8 caracteres.',
+            'password.confirmed' => 'La confirmación de la contraseña no coincide.',
+            'password.different' => 'La nueva contraseña debe ser distinta a la contraseña actual.',
+        ]);
+
+        if (!Hash::check($request->input('current_password'), $authUser->password)) {
+            return back()->withErrors([
+                'current_password' => 'La contraseña actual ingresada es incorrecta.'
+            ])->withInput();
+        }
+
+        User::where('id', $authUser->id)->update([
             'password' => Hash::make($request->input('password'))
         ]);
 
-        return redirect()->route('user.show', ['user' => Auth::user()])
-            ->with('success', 'Contraseña actualizada correctamente');
+        return redirect()->route('user.show', ['user' => $authUser->id])
+            ->with('success', 'Contraseña actualizada correctamente con hash seguro.');
     }
 
     /**

@@ -54,10 +54,10 @@
                     <hr>
                 </div>
                 <div class="card-body"> <small class="text-muted">Correo Electrónico</small>
-                    <h6>{{ Auth::user()->email }}</h6> <small class="text-muted p-t-30 db">Contacto</small>
-                    <h6>{{ Auth::user()->usuario->telefono ?? 'No telefono available' }}</h6> <small
-                        class="text-muted p-t-30 db">Dirección Sede</small>
-                    <h6>Kilómetro 10 vía al Magdalena, Manizales</h6>
+                    <h6>{{ Auth::user()->email }}</h6> <small class="text-muted p-t-30 db">Contacto / Teléfono</small>
+                    <h6>{{ Auth::user()->usuario->telefono ?? 'Sin teléfono registrado' }}</h6> <small
+                        class="text-muted p-t-30 db">Dirección</small>
+                    <h6>{{ Auth::user()->usuario->direccion ?? 'Kilómetro 10 vía al Magdalena, Manizales' }}</h6>
                     <div class="map-box">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31794.50433552481!2d-75.48436482006134!3d5.052910448701608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e4765c431aa372b%3A0x654b7dd7a0d41ff0!2sSENA_Centro%20de%20Automatizaci%C3%B3n%20Industrial!5e0!3m2!1ses!2sco!4v1691388671248!5m2!1ses!2sco"
@@ -185,108 +185,19 @@
                         </div>
                     </div>
                     <div class="tab-pane" id="edit" role="tabpanel">
-                        <form method="POST" action="" role="form" enctype="multipart/form-data">
-                            @csrf
-                            {{ method_field('PUT') }}
-                            <div class="card-body">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="formacion1" placeholder="Nombre de la Formación 1">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="institucion1"  placeholder="Institución">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="fecha1"  placeholder="Fecha Finalización">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group m-b-20">
-                                            <input type="textarea" class="form-control" id="notas1"  placeholder="Nota General">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="formacion2" placeholder="Nombre de la Formación 2">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="institucion2"  placeholder="Institución">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="fecha2"  placeholder="Fecha Finalización">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group m-b-20">
-                                            <input type="textarea" class="form-control" id="notas2"  placeholder="Nota General">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="formacion3" placeholder="Nombre de la Formación 3">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="institucion3"  placeholder="Institución">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="fecha3"  placeholder="Fecha Finalización">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group m-b-20">
-                                            <input type="textarea" class="form-control" id="notas3"  placeholder="Nota General">
-                                        </div>
-                                    </div>
-                                </div>
-                                <hr>
-                                <div class="row">
-                                    <div class="col-md-3">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="proyecto" placeholder="Nombre del Proyecto">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="asesor" placeholder="Asesor(a)">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="empresa" placeholder="Nombre Empresa">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <div class="form-group m-b-20">
-                                            <input type="text" class="form-control" id="publicación" placeholder="Fecha de Publicación">
-                                        </div>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <div class="form-group m-b-20">
-                                            <input type="textarea" class="form-control" id="descripcion" style="width:100%; height:100px;" placeholder="Descripción del Proyecto">
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>   
-                        </form> 
+                        <div class="card-body text-center py-5">
+                            <i class="fa fa-user-circle-o fa-4x text-success mb-3"></i>
+                            <h4 class="font-weight-bold text-dark">Gestión de Cuenta y Perfil Personal</h4>
+                            <p class="text-muted max-w-500 mx-auto mb-4" style="max-width: 500px; margin: 0 auto;">
+                                Puedes consultar y editar toda tu información personal, correo electrónico, número de teléfono, dirección, foto de perfil y contraseña directamente desde el módulo <strong>Mi Cuenta</strong>.
+                            </p>
+                            <a href="{{ route('user.edit', Auth::user()->id) }}" class="btn btn-success waves-effect waves-light px-4 py-2 font-weight-bold mr-2">
+                                <i class="fa fa-edit mr-1"></i> Ir a Editar Mi Cuenta
+                            </a>
+                            <a href="{{ route('user.show', Auth::user()->id) }}" class="btn btn-outline-secondary waves-effect px-4 py-2">
+                                <i class="fa fa-id-card-o mr-1"></i> Ver Mi Cuenta
+                            </a>
+                        </div>
                     </div>  
                 </div>
             </div>

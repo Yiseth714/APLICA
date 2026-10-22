@@ -17,29 +17,28 @@ class User extends Authenticatable
     
     static $rules_store = [
         'id_usuario' => 'required|unique:users,id_usuario', // Verifica si id_usuario es único en la tabla 'users'
-        'email' => 'required|unique:users,email',
+        'email' => 'required|email|unique:users,email',
         // Otras reglas de validación para otros campos
     ];
 
     static $rulesupdate = [
-        'name' => 'required',
-        // 'id_usuario' => 'required',
-        // 'foto' => 'required',
-
+        'name' => 'required|string|max:191',
+        'email' => 'required|email|max:191',
+        'telefono' => 'nullable|string|max:30',
+        'direccion' => 'nullable|string|max:191',
+        'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
     ];
 
     static $rulesUpdatePassword = [
-        'password' => 'required',
-        'password_confirmation' => 'required',
-        // 'id_usuario' => 'required',
-        // 'foto' => 'required',
-
+        'current_password' => 'required|string',
+        'password' => 'required|string|min:8|confirmed|different:current_password',
+        'password_confirmation' => 'required|string|min:8',
     ];
 
     static $rulesUpdateCuenta = [
-        'name' => 'required',
-        'email' => 'required',
-
+        'name' => 'required|string|max:191',
+        'email' => 'required|email|max:191',
+        'foto' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
     ];
     
     protected $perPage = 5000;

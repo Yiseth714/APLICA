@@ -24,6 +24,9 @@
                     <div class="card-body">
 
                         <div class="float-right">
+                            <a href="{{ route('usuarios.edit', $usuario->id_usuario) }}"
+                                class="btn btn-circle btn-warning float-right mr-2" title="Editar" data-placement="left"><i
+                                    class="fa fa-edit"></i></a>
                             <a href="{{ route('usuarios.index') }}" class="btn btn-circle btn-success float-right mr-2"
                                 data-placement="left" title="Regresar"><i class="fa fa-undo"></i></a>
                         </div>
