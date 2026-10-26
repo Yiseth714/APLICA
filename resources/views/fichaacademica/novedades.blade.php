@@ -41,7 +41,7 @@
                                     <th style="text-align:center;"><b>Novedades</b></th>
                                     <th style="text-align:center;"><b>Inasistencias</b></th>
                                     <th style="text-align:center;"><b>Retardos</b></th>
-                                    <th style="text-align:center;"><b>Faltas sin justificar</b></th>
+                                    <th style="text-align:center;"><b>Faltas</b></th>
                                     <th style="text-align:center;"><b>Excusas</b></th>
                                     <th style="text-align:center;"><b>Fugas</b></th>
                                     <th style="text-align:center;"><b>Ruta de deserción</b></th>

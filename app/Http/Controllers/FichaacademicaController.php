@@ -131,7 +131,7 @@ class FichaacademicaController extends Controller
 
         // Métricas de asistencia calculadas sobre el histórico de asistencias
         // (misma fuente usada por la analítica): inasistencias = falto,
-        // faltas sin justificar = falto - fuga - excusa.
+        // faltas = falto - fuga (las excusas no se descuentan).
         $asistenciaSub = DB::table('asistencias as a')
             ->join('asistencias_read as ar', 'ar.id_asistencia', '=', 'a.id_asistencia')
             ->where('a.id_ficha_academica', $id_ficha_academica)
@@ -140,7 +140,7 @@ class FichaacademicaController extends Controller
             ->selectRaw("ar.id_usuario,
                 SUM(CAST(ar.falto AS INTEGER)) as inasistencias,
                 SUM(CAST(ar.retardo AS INTEGER)) as retardos,
-                GREATEST(SUM(CAST(ar.falto AS INTEGER)) - SUM(CAST(ar.fuga AS INTEGER)) - SUM(CAST(ar.excusa AS INTEGER)), 0) as faltas,
+                GREATEST(SUM(CAST(ar.falto AS INTEGER)) - SUM(CAST(ar.fuga AS INTEGER)), 0) as faltas,
                 SUM(CAST(ar.excusa AS INTEGER)) as excusas,
                 SUM(CAST(ar.fuga AS INTEGER)) as fugas");
 
