@@ -94,7 +94,8 @@ class FichaacademicaController extends Controller
 
     /**
      * Muestra los aprendices de la ficha seleccionada con sus indicadores de
-     * novedades, retardos, faltas sin justificar y ruta de deserción activa.
+     * novedades y asistencia (inasistencias, retardos, faltas, excusas y fugas),
+     * además de la ruta de deserción activa.
      *
      * @param  string $id_ficha_academica
      * @return \Illuminate\Http\Response
@@ -120,20 +121,33 @@ class FichaacademicaController extends Controller
         $programas = Programa::pluck('nombre', 'id_programa');
 
         // Conteo de novedades por aprendiz, acotado a la ficha seleccionada.
-        // Retardos = categoria 'R' y faltas sin justificar = categoria 'F'.
         $novedadesSub = DB::table('novedades as n')
             ->join('asistencias as a', 'a.id_asistencia', '=', 'n.id_asistencia')
             ->where('a.id_ficha_academica', $id_ficha_academica)
+            ->where('a.status_at', 'A')
             ->where('n.status_at', 'A')
             ->groupBy('n.id_usuario')
-            ->selectRaw("n.id_usuario,
-                COUNT(*) as novedades,
-                COUNT(*) FILTER (WHERE n.categoria = 'R') as retardos,
-                COUNT(*) FILTER (WHERE n.categoria = 'F') as faltas");
+            ->selectRaw('n.id_usuario, COUNT(*) as novedades');
+
+        // Métricas de asistencia calculadas sobre el histórico de asistencias
+        // (misma fuente usada por la analítica): inasistencias = falto,
+        // faltas sin justificar = falto - fuga - excusa.
+        $asistenciaSub = DB::table('asistencias as a')
+            ->join('asistencias_read as ar', 'ar.id_asistencia', '=', 'a.id_asistencia')
+            ->where('a.id_ficha_academica', $id_ficha_academica)
+            ->where('a.status_at', 'A')
+            ->groupBy('ar.id_usuario')
+            ->selectRaw("ar.id_usuario,
+                SUM(CAST(ar.falto AS INTEGER)) as inasistencias,
+                SUM(CAST(ar.retardo AS INTEGER)) as retardos,
+                GREATEST(SUM(CAST(ar.falto AS INTEGER)) - SUM(CAST(ar.fuga AS INTEGER)) - SUM(CAST(ar.excusa AS INTEGER)), 0) as faltas,
+                SUM(CAST(ar.excusa AS INTEGER)) as excusas,
+                SUM(CAST(ar.fuga AS INTEGER)) as fugas");
 
         $aprendices = DB::table('grupos as g')
             ->join('usuarios as u', 'u.id_usuario', '=', 'g.id_usuario')
             ->leftJoinSub($novedadesSub, 'nv', 'nv.id_usuario', '=', 'u.id_usuario')
+            ->leftJoinSub($asistenciaSub, 'asist', 'asist.id_usuario', '=', 'u.id_usuario')
             ->leftJoin('deserciones as d', function ($join) {
                 $join->on('d.id_usuario', '=', 'u.id_usuario')->where('d.status_at', 'A');
             })
@@ -142,10 +156,24 @@ class FichaacademicaController extends Controller
             ->where('u.status_at', 'A')
             ->select('u.id_usuario', 'u.nombre', 'u.apellido')
             ->selectRaw('COALESCE(nv.novedades, 0) as novedades')
-            ->selectRaw('COALESCE(nv.retardos, 0) as retardos')
-            ->selectRaw('COALESCE(nv.faltas, 0) as faltas')
+            ->selectRaw('COALESCE(asist.inasistencias, 0) as inasistencias')
+            ->selectRaw('COALESCE(asist.retardos, 0) as retardos')
+            ->selectRaw('COALESCE(asist.faltas, 0) as faltas')
+            ->selectRaw('COALESCE(asist.excusas, 0) as excusas')
+            ->selectRaw('COALESCE(asist.fugas, 0) as fugas')
             ->selectRaw('(d.id_desercion IS NOT NULL) as desercion_activa')
-            ->groupBy('u.id_usuario', 'u.nombre', 'u.apellido', 'nv.novedades', 'nv.retardos', 'nv.faltas', 'd.id_desercion')
+            ->groupBy(
+                'u.id_usuario',
+                'u.nombre',
+                'u.apellido',
+                'nv.novedades',
+                'asist.inasistencias',
+                'asist.retardos',
+                'asist.faltas',
+                'asist.excusas',
+                'asist.fugas',
+                'd.id_desercion'
+            )
             ->orderBy('u.apellido')
             ->orderBy('u.nombre')
             ->paginate(50);

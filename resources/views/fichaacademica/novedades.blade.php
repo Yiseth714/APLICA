@@ -39,8 +39,11 @@
                                     <th><b>Aprendiz</b></th>
                                     <th><b>Documento</b></th>
                                     <th style="text-align:center;"><b>Novedades</b></th>
+                                    <th style="text-align:center;"><b>Inasistencias</b></th>
                                     <th style="text-align:center;"><b>Retardos</b></th>
                                     <th style="text-align:center;"><b>Faltas sin justificar</b></th>
+                                    <th style="text-align:center;"><b>Excusas</b></th>
+                                    <th style="text-align:center;"><b>Fugas</b></th>
                                     <th style="text-align:center;"><b>Ruta de deserción</b></th>
                                 </tr>
                             </thead>
@@ -53,10 +56,19 @@
                                             <span class="badge badge-pill badge-info">{{ $aprendiz->novedades }}</span>
                                         </td>
                                         <td style="text-align:center;">
+                                            <span class="badge badge-pill badge-dark">{{ $aprendiz->inasistencias }}</span>
+                                        </td>
+                                        <td style="text-align:center;">
                                             <span class="badge badge-pill badge-warning">{{ $aprendiz->retardos }}</span>
                                         </td>
                                         <td style="text-align:center;">
                                             <span class="badge badge-pill badge-danger">{{ $aprendiz->faltas }}</span>
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <span class="badge badge-pill badge-secondary">{{ $aprendiz->excusas }}</span>
+                                        </td>
+                                        <td style="text-align:center;">
+                                            <span class="badge badge-pill badge-primary">{{ $aprendiz->fugas }}</span>
                                         </td>
                                         <td style="text-align:center;">
                                             @if ($aprendiz->desercion_activa)
