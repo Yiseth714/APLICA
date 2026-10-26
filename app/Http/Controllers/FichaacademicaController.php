@@ -412,6 +412,12 @@ class FichaacademicaController extends Controller
                 }
             }
 
+            // Resincronizar la secuencia de grupos: el CRUD histórico asignó ids manuales
+            // y pudo dejar grupos_id_grupo_seq por detrás de MAX(id_grupo).
+            if (DB::connection()->getDriverName() === 'pgsql') {
+                DB::statement("SELECT setval(pg_get_serial_sequence('grupos', 'id_grupo'), COALESCE((SELECT MAX(id_grupo) FROM grupos), 0))");
+            }
+
             //////////////////////// Insertar ficha y grupo //////////////////////////////////////////////////////////////
             $id_ficha_academica = DB::table('fichaacademicas')->pluck('id_ficha_academica');
             $id_ficha_df14 = DB::table('ficha_import')
