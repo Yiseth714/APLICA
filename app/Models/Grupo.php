@@ -24,10 +24,9 @@ class Grupo extends Model
 {
 
     protected $primaryKey = 'id_grupo';
-    public $incrementing = false;
-    
+    public $incrementing = true;
+
     static $rules = [
-		'id_grupo' => 'required',
 		'id_ficha_academica' => 'required|exists:fichaacademicas,id_ficha_academica',
 		'id_usuario' => 'required|exists:usuarios,id_usuario',
 		'usermod_at' => 'required',
@@ -41,7 +40,7 @@ class Grupo extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_grupo','id_ficha_academica','id_usuario','usermod_at','status_at'];
+    protected $fillable = ['id_ficha_academica','id_usuario','usermod_at','status_at'];
 
 
     /**

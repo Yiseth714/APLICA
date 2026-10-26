@@ -13,7 +13,7 @@
     <div class="col-md-6">
         <div class="form-group">
             <label style="font-weight: bold; color: #979b9b;">Id</label>
-            {{ Form::text('id_grupo', $grupo->id_grupo, ['class' => 'form-control' . ($errors->has('id_grupo') ? ' is-invalid' : ''), 'placeholder' => '', 'readOnly']) }}
+            {{ Form::text('id_grupo', $grupo->id_grupo, ['class' => 'form-control' . ($errors->has('id_grupo') ? ' is-invalid' : ''), 'placeholder' => '', 'disabled']) }}
             {!! $errors->first('id_grupo', '<div class="invalid-feedback">Este campo es requerido</div>') !!}
         </div>
     </div>

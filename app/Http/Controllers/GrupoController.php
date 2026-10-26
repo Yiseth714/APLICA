@@ -114,7 +114,6 @@ class GrupoController extends Controller
     public function store(Request $request)
     {
         request()->validate(Grupo::$rules);
-        request()->id_grupo = Sql::getMaxId('grupos', 'id_grupo');
         $grupo = Grupo::create($request->all());
         return redirect()->route('grupos.index')->with('success', 'Grupo creado satisfactoriamente.');
     }
@@ -166,7 +165,7 @@ class GrupoController extends Controller
         request()->usermod_at = Auth::user()->id_usuario;
         request()->updated_at = date('Y-m-d h:i:s');
 
-        $datosForm = request()->except(['_token', '_method']);
+        $datosForm = request()->except(['_token', '_method', 'id_grupo']);
         Grupo::where('id_grupo', '=', $id_grupo)->update($datosForm);
         return redirect()->route('grupos.index')->with('success', 'Grupo actualizado correctamente');
     }
