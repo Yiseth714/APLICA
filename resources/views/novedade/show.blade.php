@@ -1,6 +1,21 @@
 @extends('layouts.app')
 
 @section('content')
+    <style>
+        .novedad-detalle label,
+        .novedad-detalle .form-control,
+        .novedad-detalle .card-title,
+        .novedad-detalle .card-subtitle,
+        .novedad-detalle h6 {
+            color: #141414 !important;
+        }
+
+        .novedad-detalle .form-control[disabled] {
+            color: #141414 !important;
+            background-color: #f8f9fa;
+            opacity: 1;
+        }
+    </style>
     <!-- ============================================================== -->
     <!-- Bread crumb and right sidebar toggle -->
     <!-- ============================================================== -->
@@ -17,7 +32,7 @@
     <!-- ============================================================== -->
     @includeif('partials.errors')
     <form method="POST" action="{{ route('novedades.update', $novedade->id_novedad) }}" role="form"
-        enctype="multipart/form-data">
+        enctype="multipart/form-data" class="novedad-detalle">
         <div class="row">
             <div class="col-12">
                 <div class="card">
