@@ -118,6 +118,26 @@
                             </div>
                             <hr>
 
+                            @php
+                                $creadorNombre = $novedade->nombre_creador
+                                    ?: trim(
+                                        (optional($novedade->creador)->nombre ?? '') .
+                                            ' ' .
+                                            (optional($novedade->creador)->apellido ?? ''),
+                                    );
+                            @endphp
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label style="font-weight: bold; color: #979b9b;">Registrado por</label>
+                                    {{ Form::text(
+                                        'creador',
+                                        $novedade->id_creador
+                                            ? $novedade->id_creador . ($creadorNombre !== '' ? ' - ' . $creadorNombre : '')
+                                            : 'No disponible (registro migrado)',
+                                        ['class' => 'form-control', 'disabled'],
+                                    ) }}
+                                </div>
+                            </div>
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label style="font-weight: bold; color: #979b9b;">Creado</label>

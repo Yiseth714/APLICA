@@ -15,6 +15,8 @@ use App\Models\Usuario;
  * @property $id_asistencia
  * @property $id_usuario
  * @property $justificacion
+ * @property $id_creador
+ * @property $nombre_creador
  * @property $usermod_at
  * @property $status_at
  * @property $created_at
@@ -23,6 +25,7 @@ use App\Models\Usuario;
  * @property Asistencia $asistencia
  * @property Documento[] $documentos
  * @property Tiponovedade $tiponovedade
+ * @property Usuario $creador
  * @package App
  * @mixin \Illuminate\Database\Eloquent\Builder
  */
@@ -51,7 +54,7 @@ class Novedade extends Model
      *
      * @var array
      */
-    protected $fillable = ['id_novedad','id_tipo_novedad','categoria','id_asistencia','id_usuario','justificacion','id_documento','usermod_at','status_at'];
+    protected $fillable = ['id_novedad','id_tipo_novedad','categoria','id_asistencia','id_usuario','justificacion','id_documento','id_creador','nombre_creador','usermod_at','status_at'];
 
 
     /**
@@ -86,5 +89,16 @@ class Novedade extends Model
     public function usuarios()
     {
         return $this->belongsTo(Usuario::class, 'id_usuario', 'id_usuario');
+    }
+
+    /**
+     * Usuario que registró la novedad. Se guarda al crear y no se modifica
+     * en posteriores ediciones (a diferencia de usermod_at).
+     *
+     * @return \Illuminate\Database\Eloquent\Relations\BelongsTo
+     */
+    public function creador()
+    {
+        return $this->belongsTo(Usuario::class, 'id_creador', 'id_usuario');
     }
 }

@@ -186,6 +186,15 @@ class NovedadeController extends Controller
                 $id_documento = $doc->id_documento;
             }
 
+            // El creador se toma de la sesión activa y se persiste de forma
+            // permanente. No se reutiliza usermod_at porque ese campo se
+            // sobrescribe con cada edición.
+            $auth = Auth::user();
+            $perfilCreador = $auth ? $auth->usuario : null;
+            $nombreCreador = $perfilCreador
+                ? trim(($perfilCreador->nombre ?? '') . ' ' . ($perfilCreador->apellido ?? ''))
+                : trim((string) ($auth->name ?? ''));
+
             $novedade = Novedade::create([
                 'id_novedad' => $id_novedad,
                 'id_tipo_novedad' => $request->id_tipo_novedad,
@@ -194,8 +203,9 @@ class NovedadeController extends Controller
                 'id_usuario' => $request->id_usuario,
                 'justificacion' => $request->justificacion,
                 'id_documento' => $id_documento,
-                'created_at' => Auth::user()->id_usuario, // Utiliza Carbon para obtener la fecha y hora actual
-                'usermod_at' => Auth::user()->id_usuario,
+                'id_creador' => $auth->id_usuario ?? null,
+                'nombre_creador' => $nombreCreador !== '' ? $nombreCreador : null,
+                'usermod_at' => $auth->id_usuario ?? null,
                 'status_at' => $request->status_at,
                 'updated_at' => date('Y-m-d h:i:s'), // Utiliza Carbon para obtener la fecha y hora actual
                 // Resto de los campos de Novedad
@@ -345,7 +355,9 @@ class NovedadeController extends Controller
      */
     public function show($id_novedad)
     {
-        $novedade = Novedade::where('id_novedad', '=', $id_novedad)->firstOrFail();
+        $novedade = Novedade::with(['creador', 'usuarios', 'asistencia'])
+            ->where('id_novedad', '=', $id_novedad)
+            ->firstOrFail();
         $tiponovedade = Tiponovedade::pluck('nombre', 'id_tipo_novedad');
         $documento = $novedade->id_documento ? Documento::find($novedade->id_documento) : $this->queryFunctions->getDocumentoPorNovedad($id_novedad);
 
@@ -406,7 +418,7 @@ class NovedadeController extends Controller
             $id_documento = $doc->id_documento;
         }
 
-        $datosForm = $request->except(['_token', '_method', 'file', 'oldFile']);
+        $datosForm = $request->except(['_token', '_method', 'file', 'oldFile', 'id_creador', 'nombre_creador']);
         $datosForm['id_documento'] = $id_documento;
         $datosForm['usermod_at'] = Auth::user()->id_usuario;
         $datosForm['updated_at'] = \Carbon\Carbon::now();
