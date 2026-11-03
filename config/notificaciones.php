@@ -32,6 +32,12 @@ return [
     |
     |NOVEDADES_COPIA_INSTRUCTOR=true
     |
+    | Para el tipo de novedad "LLamado de Atención Dos" se envía una copia
+    | adicional a un correo fijo de coordinación.
+    |
+    |NOVEDADES_COPIA_COORDINADOR=nbetancurr@sena.edu.co
+    |NOVEDADES_TIPOS_COPIA_COORDINADOR=116
+    |
     */
 
     'novedades' => [
@@ -43,6 +49,14 @@ return [
             env('NOVEDADES_COPIA_INSTRUCTOR', true),
             FILTER_VALIDATE_BOOLEAN
         ),
+        'correo_coordinador' => filter_var(
+            trim((string) env('NOVEDADES_COPIA_COORDINADOR', 'nbetancurr@sena.edu.co')),
+            FILTER_VALIDATE_EMAIL
+        ) ?: null,
+        'tipos_copia_coordinador' => array_values(array_filter(array_map(
+            'intval',
+            explode(',', (string) env('NOVEDADES_TIPOS_COPIA_COORDINADOR', '116'))
+        ))),
     ],
 
     /*

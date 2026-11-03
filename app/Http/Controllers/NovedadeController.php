@@ -15,6 +15,7 @@ use App\Http\Repository\RepositorySql;
 use App\Models\Documento;
 use App\Notifications\NovedadAprendiz;
 use App\Notifications\NovedadCoordinacion;
+use App\Notifications\NovedadCoordinador;
 use App\Notifications\NovedadInstructor;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
@@ -219,9 +220,11 @@ class NovedadeController extends Controller
             $tipoNovedad = Tiponovedade::where('id_tipo_novedad', $request->id_tipo_novedad)->first();
             $ficha = Fichaacademica::where('id_ficha_academica', $request->id_ficha_academica)->first();
 
+            $advertencias = [];
             $notificadoAprendiz = false;
             $notificadoCoordinacion = false;
             $notificadoInstructor = false;
+            $notificadoCoordinador = false;
 
             // 1) Aprendiz destinatario.
             $correoAprendiz = trim((string) ($usuario->correo ?? ''));
@@ -323,6 +326,51 @@ class NovedadeController extends Controller
                 }
             }
 
+            // 4) Copia fija al coordinador/a para el tipo de novedad configurado
+            //    ("LLamado de Atención Dos"). Hereda el cuerpo de la copia a
+            //    coordinación, que ya informa si el aprendiz recibió el correo.
+            $idTipoNovedad = (int) $novedade->id_tipo_novedad;
+            $tiposCopiaCoordinador = config('notificaciones.novedades.tipos_copia_coordinador', [116]);
+            $correoCoordinador = config('notificaciones.novedades.correo_coordinador');
+
+            if (in_array($idTipoNovedad, $tiposCopiaCoordinador, true)) {
+                if (!$correoCoordinador) {
+                    $advertencias[] = 'No hay correo de coordinador/a configurado para este tipo de novedad.';
+
+                    Log::warning('Novedad creada sin copia al coordinador/a: correo no configurado.', [
+                        'id_novedad' => $novedade->id_novedad,
+                    ]);
+                } elseif ($correoInstructor !== '' && strcasecmp($correoCoordinador, $correoInstructor) === 0 && $notificadoInstructor) {
+                    // Evita enviar dos correos al mismo buzón cuando el
+                    // instructor que registra es también el coordinador/a.
+                    $notificadoCoordinador = true;
+
+                    Log::info('Copia al coordinador/a omitida: coincide con el instructor ya notificado.', [
+                        'id_novedad' => $novedade->id_novedad,
+                        'correo' => $correoCoordinador,
+                    ]);
+                } else {
+                    try {
+                        Notification::route('mail', $correoCoordinador)
+                            ->notify(new NovedadCoordinador($novedade, $usuario ?? new Usuario, $asistencia, $tipoNovedad, $ficha));
+
+                        $notificadoCoordinador = true;
+                        Log::info('Copia de la novedad enviada al coordinador/a.', [
+                            'id_novedad' => $novedade->id_novedad,
+                            'correo' => $correoCoordinador,
+                        ]);
+                    } catch (\Throwable $e) {
+                        $advertencias[] = 'No se pudo enviar la copia al coordinador/a (' . $e->getMessage() . ').';
+
+                        Log::error('Falló el envío de la copia de novedad al coordinador/a.', [
+                            'id_novedad' => $novedade->id_novedad,
+                            'correo' => $correoCoordinador,
+                            'excepcion' => $e->getMessage(),
+                        ]);
+                    }
+                }
+            }
+
             if ($notificadoAprendiz && $notificadoCoordinacion && $notificadoInstructor) {
                 $mensaje = 'Novedad registrada exitosamente. Se notificó al aprendiz, a coordinación y al instructor.';
                 $tipoAlerta = 'success';
@@ -338,6 +386,15 @@ class NovedadeController extends Controller
             } else {
                 $mensaje = 'Novedad registrada. Observaciones en el envío de correos: ' . implode(' ', $advertencias);
                 $tipoAlerta = 'warning';
+            }
+
+            if ($notificadoCoordinador) {
+                $mensaje .= ' Además, se envió copia al coordinador/a.';
+            }
+
+            if (in_array($idTipoNovedad, $tiposCopiaCoordinador, true) && !$notificadoCoordinador) {
+                $tipoAlerta = 'warning';
+                $mensaje = 'Novedad registrada. Observaciones en el envío de correos: ' . implode(' ', $advertencias);
             }
 
             return redirect()->route('novedades.index')
